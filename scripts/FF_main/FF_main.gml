@@ -4077,7 +4077,7 @@ function init_player_hud_stats() {
 	        cmp[$"hvalign"][0] = fa_middle
 	        cmp[$"hvalign"][1] = fa_center
 	        cmp[$"val_arr"] = [[hea,FFk.val],[hea,FFk.val_mn],[hea,FFk.val_mx]]
-	        cmp[$"str_arr"] = ["Health:",[hea,FFk.val," / ",hea,FFk.val_mx]]
+	        cmp[$"str_arr"] = ["Health:",[[hea,FFk.val]," / ",[hea,FFk.val_mx]]]
 			
 	        // Mana
 	        varr[1][1] = vert_bar_create([0,0,0,0],[M.FF.color.blue.neon.rgb,M.FF.color.blue.neon.rgb,M.FF.color.blue.dark.rgb,M.FF.color.blue.dark.rgb],1,
@@ -4089,7 +4089,7 @@ function init_player_hud_stats() {
 	        cmp[$"hvalign"][0] = fa_middle
 	        cmp[$"hvalign"][1] = fa_center
 	        cmp[$"val_arr"] = [[man,FFk.val],[man,FFk.val_mn],[man,FFk.val_mx]]
-	        cmp[$"str_arr"] = ["Mana:",[man,FFk.val," / ",man,FFk.val_mx]]
+	        cmp[$"str_arr"] = ["Mana:",[[man,FFk.val]," / ",[man,FFk.val_mx]]]
 			
 	        // Stamina
 	        varr[1][2] = vert_bar_create([0,0,0,0],[M.FF.color.white.rgb,M.FF.color.white.rgb,M.FF.color.gray.darker.rgb,M.FF.color.gray.darker.rgb],1,
@@ -4101,7 +4101,7 @@ function init_player_hud_stats() {
 	        cmp[$"hvalign"][0] = fa_middle
 	        cmp[$"hvalign"][1] = fa_center
 	        cmp[$"val_arr"] = [[sta,FFk.val],[sta,FFk.val_mn],[sta,FFk.val_mx]]
-	        cmp[$"str_arr"] = ["Stamina:",[sta,FFk.val," / ",sta,FFk.val_mx]]
+	        cmp[$"str_arr"] = ["Stamina:",[[sta,FFk.val]," / ",[sta,FFk.val_mx]]]
 			
 	        // Hunger
 	        varr[1][3] = vert_bar_create([0,0,0,0],[M.FF.color.bronze.rgb,M.FF.color.bronze.rgb,M.FF.color.brown.rgb,M.FF.color.brown.rgb],1,
@@ -4113,7 +4113,7 @@ function init_player_hud_stats() {
 	        cmp[$"hvalign"][0] = fa_middle
 	        cmp[$"hvalign"][1] = fa_center
 	        cmp[$"val_arr"] = [[hun,FFk.val],[hun,FFk.val_mn],[hun,FFk.val_mx]]
-	        cmp[$"str_arr"] = ["Hunger:",[hun,FFk.val," / ",hun,FFk.val_mx]]
+	        cmp[$"str_arr"] = ["Hunger:",[[hun,FFk.val]," / ",[hun,FFk.val_mx]]]
 			
 	        // Thirst
 	        varr[1][4] = vert_bar_create([0,0,0,0],[M.FF.color.cyan.rgb,M.FF.color.cyan.rgb,M.FF.color.cyan.dark.rgb,M.FF.color.cyan.dark.rgb],1,
@@ -4125,7 +4125,7 @@ function init_player_hud_stats() {
 	        cmp[$"hvalign"][0] = fa_middle
 	        cmp[$"hvalign"][1] = fa_center
 	        cmp[$"val_arr"] = [[thi,FFk.val],[thi,FFk.val_mn],[thi,FFk.val_mx]]
-	        cmp[$"str_arr"] = ["Thirst:",[thi,FFk.val," / ",thi,FFk.val_mx]]
+	        cmp[$"str_arr"] = ["Thirst:",[[thi,FFk.val]," / ",[thi,FFk.val_mx]]]
 			
 	        // Sleep
 	        varr[1][5] = vert_bar_create([0,0,0,0],[M.FF.color.purple.rgb,M.FF.color.purple.rgb,M.FF.color.purple.dark.rgb,M.FF.color.purple.dark.rgb],1,
@@ -4137,7 +4137,7 @@ function init_player_hud_stats() {
 	        cmp[$"hvalign"][0] = fa_middle
 	        cmp[$"hvalign"][1] = fa_center
 	        cmp[$"val_arr"] = [[sle,FFk.val],[sle,FFk.val_mn],[sle,FFk.val_mx]]
-	        cmp[$"str_arr"] = ["Sleep:",[sle,FFk.val," / ",sle,FFk.val_mx]]
+	        cmp[$"str_arr"] = ["Sleep:",[[sle,FFk.val]," / ",[sle,FFk.val_mx]]]
 			
 	    #endregion
 		

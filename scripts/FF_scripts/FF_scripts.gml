@@ -631,79 +631,50 @@ function init_stat() {
 	
 }
 
-function string_complex_inline() {
-	
-	// Params
-	var str_arr = argument0
-	
-	var res_str = ""
-	for(var iy = 0; iy < array_height_2d(str_arr); iy++) {
-		
-	    var e = noone
-	    if(!is_array(str_arr[iy])) res_str += string(str_arr[iy])
-	    else {
-			
-	        e = str_arr[iy][0]
-	        for(var ix = 1; ix < array_length_2d(str_arr,iy); ix++) {
-				
-	            if(ix == array_length_2d(str_arr,iy)-1)
-	                res_str += string(e[$FF_key_name(str_arr[iy][ix])])
-	            else e = e[$FF_key_name(str_arr[iy][ix])]
-				
-	        }
-			
-	    }
-		
-	}
-	
-	return res_str
-	
+// A field path is [root_struct, key, ...]. Keys are strings (FFk or literals).
+// Explicit paths keep literal text unambiguous even when it equals a key.
+function FF_read_path(path) {
+    
+    if(!is_array(path) or array_length(path) < 2) return undefined
+    
+    var val = path[0]
+    for(var i = 1; i < array_length(path); i++) {
+        if(!is_struct(val) or !is_string(path[i])) return undefined
+        val = val[$path[i]]
+        if(is_undefined(val)) return undefined
+    }
+    
+    return val
+    
 }
 
-function string_complex_multiline() {
-	
-	// Params
-	var str_arr = argument0
-	
-	// Init Resulting String
-	var res_str = ""
-	for(var iy = 0; iy < array_height_2d(str_arr); iy++) { // Loop through 2d array rows
-		
-	    if(!is_array(str_arr[iy])) {
-			
-	        // This row isn'true an array, it is just a single string, so we add it as its own line.
-	        res_str += string(str_arr[iy]) + M.FF.line_break
-	        continue
-			
-	    } else {
-			
-	        // Init ref as noone
-	        var e = noone
-	        for(var ix = 0; ix < array_length_2d(str_arr,iy); ix++) { // Loop through 2d array columns
-				
-	            if(e == noone and !is_string(str_arr[iy][ix])) e = str_arr[iy][ix]
-	            else if(is_string(str_arr[iy][ix])) { // Append strings in the row to the result
-	                if(e != noone) { // If there is a pointer, add the pointed value first
-	                    res_str += string(e)
-	                    e = noone // Clear the pointer
-	                }
-	                res_str += string(string(str_arr[iy][ix])) // Now append the string
-	            } else if(e != noone and ix == array_length_2d(str_arr,iy)-1) // If end of array and pointer is set..
-	                res_str += string(e[$FF_key_name(str_arr[iy][ix])]) // Add the pointed value
-	            else e = e[$FF_key_name(str_arr[iy][ix])] // Otherwise, Continue accessor chain of pointer
-				
-	        }
-			
-	    }
-		
-	    // If there is another row, go to next line in result
-	    if(iy != array_height_2d(str_arr)-1) res_str += M.FF.line_break
-		
-	}
-	
-	// Return Resulting String
-	return res_str
-	
+function string_complex_inline(str_arr) {
+    
+    var res_str = ""
+    for(var i = 0; i < array_length(str_arr); i++) {
+        var part = str_arr[i]
+        if(is_array(part)) res_str += string(FF_read_path(part))
+        else res_str += string(part)
+    }
+    
+    return res_str
+    
+}
+
+// Each row is literal text or an array of literal text and field paths.
+function string_complex_multiline(str_arr) {
+    
+    var res_str = ""
+    for(var iy = 0; iy < array_length(str_arr); iy++) {
+        if(iy > 0) res_str += M.FF.line_break
+        
+        var row = str_arr[iy]
+        if(is_array(row)) res_str += string_complex_inline(row)
+        else res_str += string(row)
+    }
+    
+    return res_str
+    
 }
 
 function pct() {
@@ -718,31 +689,20 @@ function pct() {
 	
 }
 
-function map_val_arr() {
-	
-	// Params
-	var val_arr = argument0
-	
-	var res_map = {}
-	var arr_h = array_height_2d(val_arr)
-	for(var iy = 0; iy < arr_h; iy++) {
-		
-	    var sub_len = array_length_2d(val_arr,iy)
-	    var e = val_arr[iy][0]
-	    for(var ix = 1; ix < sub_len; ix++) {
-			
-	        if(ix == sub_len-1) {
-				
-	            res_map[$FF_key_name(val_arr[iy][ix])] = e[$FF_key_name(val_arr[iy][ix])]
-				
-	        } else e = e[$FF_key_name(val_arr[iy][ix])]
-			
-	    }
-		
-	}
-	
-	return res_map
-	
+// Retain the original function name; the returned value is now a struct.
+function map_val_arr(val_arr) {
+    
+    var res = {}
+    for(var i = 0; i < array_length(val_arr); i++) {
+        var path = val_arr[i]
+        if(!is_array(path) or array_length(path) < 2) continue
+        var key = path[array_length(path)-1]
+        if(!is_string(key)) continue
+        res[$key] = FF_read_path(path)
+    }
+    
+    return res
+    
 }
 
 function get_stat_mods() {
@@ -1486,12 +1446,4 @@ function array_dupe() {
 	
 	return dst
 	
-}
-
-// Legacy numeric field tokens are retained for mixed text/value paths.
-// Structs use string member names; never use the numeric enum as a struct key.
-function FF_key_name(key) {
-    if(is_string(key)) return key
-    static names = ["none", "xx", "yy", "xy", "grid", "rowi", "rows", "columni", "columns", "w", "w_pct", "w_mult", "w_mn", "w_mx", "wo", "h", "h_pct", "h_mult", "h_mn", "h_mx", "ho", "sz", "rsz", "line_w", "offx", "offy", "val", "val_arr", "val_mn", "val_mx", "val_map", "free", "used", "total", "bg", "fg", "bga", "fga", "bgc", "fgc", "bgc_o", "fgc_o", "str", "str_arr", "sym", "desc", "hvalign", "num_dec", "marginx", "marginy", "sep", "uid", "hide_uid", "active", "action", "state", "limit", "time", "mode", "type", "fill", "arr", "arri", "varr", "scrollx", "scrollx_mn", "scrollx_mx", "scrolly", "scrolly_mn", "scrolly_mx", "scroll", "drag", "drag_override", "autodrag", "init_autodrag", "focus", "focus_lock", "resize", "resize_w", "resize_h", "autosize", "title", "ttl_cfg", "xbtn", "pbtn", "mbtn", "tab_group", "tg_cfg", "output", "out_cfg", "input", "inp_cfg", "carot_cfg", "con_cfg", "cmpnt_cfg", "cmpnt_type", "opt_cfg", "cell_cfg", "menu_cfg", "spacer_cfg", "bound", "override", "fname", "lname", "gender", "col_hair", "col_eye", "col_skin", "col_und", "att_cfg", "end_cfg", "str_cfg", "dex_cfg", "int_cfg", "cha_cfg", "fat_cfg", "stat_cfg", "hea_cfg", "man_cfg", "sta_cfg", "hun_cfg", "thi_cfg", "sle_cfg", "spe_cfg", "rate", "rate_type", "mod_varr", "pct", "need_pct", "condition_pct", "ref", "scl_w", "scl_h", "scl", "grid_nums", "owner", "parent", "cmp_list", "cmp_list_toAdd", "surf_id", "surf_wh", "surf_xy", "cmp_w", "cmp_h", "force_bounds", "content_ho", "color", "load", "map_xy", "del_btn", "i", "read", "write", "select_rng", "selected", "list_2d", "overwrite", "carot_end"]
-    return names[key]
 }
