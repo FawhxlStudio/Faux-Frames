@@ -1,12 +1,11 @@
 // Script assets have changed for v2.3.0 see
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
-function string_trim2() {
+function string_trim2(str, lead, xtra, trail) {
 	
 	// Args
-	var str = argument0
-	var lead = argument1 // (Trim Leading Whitespace?)
-	var xtra = argument2 // (Trim Extra/Redundant Whitespace?)
-	var trail = argument3 // (Trim Trailing Whitespace?)
+	// (Trim Leading Whitespace?)
+	// (Trim Extra/Redundant Whitespace?)
+	// (Trim Trailing Whitespace?)
 	
 	// Init
 	var ret_str = str
@@ -32,10 +31,9 @@ function string_trim2() {
 	
 }
 
-function chance() {
+function chance(percent) {
 	
 	// Args
-	var percent = argument0
 	
 	// Return result
 	if(percent >= random_range(0,100)) return true
@@ -43,11 +41,9 @@ function chance() {
 	
 }
 
-function round2() {
+function round2(num, dec) {
 	
 	// Args
-	var num = argument0
-	var dec = argument1
 	
 	// Prepare Calc
 	var base = 1
@@ -58,23 +54,21 @@ function round2() {
 	
 }
 
-function string_capital() {
+function string_capital(str) {
 	
 	// Args
-	var str = argument0
 	
 	// Set first char to uppercase and copy it into new string with first char taken out
 	return string_upper(string_char_at(str,1)) + string_copy(str,2,string_length(str))
 	
 }
 
-function string_capital_all() {
+function string_capital_all(str) {
 	
 	// Args
-	var str = argument0
 	
 	// Init
-	var str_arr = string_split(str," ")
+	var str_arr = FF_string_split(str," ")
 	
 	for(var i = 0; i < array_length_1d(str_arr); i++)
 	    str_arr[i] = string_capital(str_arr[i])
@@ -83,11 +77,9 @@ function string_capital_all() {
 	
 }
 
-function string_split() {
+function FF_string_split(str, delim) {
 	
 	// Args
-	var str = argument0
-	var delim = argument1
 	
 	// Init
 	var ret_arr = []
@@ -130,11 +122,9 @@ function string_split() {
 	
 }
 
-function string_join2() {
+function string_join2(str_arr, delim) {
 	
 	// Args
-	var str_arr = argument0
-	var delim = argument1
 	
 	// Init
 	var ret_str = ""
@@ -151,10 +141,10 @@ function string_join2() {
 	
 }
 
-function string_num() {
+function string_num(_str) {
 	
 	// Args
-	var str = argument0
+	var str = _str
 	
 	// Init
 	var str = string_trim2(str,true,true,false)
@@ -171,10 +161,10 @@ function string_num() {
 	
 }
 
-function string_posnum() {
+function string_posnum(_str) {
 	
 	// Args
-	var str = argument0
+	var str = _str
 	
 	// Init
 	var str = string_trim2(str,true,true,false)
@@ -192,10 +182,10 @@ function string_posnum() {
 	
 }
 
-function string_negnum() {
+function string_negnum(_str) {
 	
 	// Args
-	var str = argument0
+	var str = _str
 	
 	// Init
 	var str = string_trim2(str,true,true,false)
@@ -213,10 +203,10 @@ function string_negnum() {
 	
 }
 
-function string_alpha() {
+function string_alpha(_str) {
 	
 	// Args
-	var str = argument0
+	var str = _str
 	
 	// Init
 	var str = string_trim2(str,true,true,false)
@@ -230,10 +220,10 @@ function string_alpha() {
 	
 }
 
-function string_alphanum() {
+function string_alphanum(_str) {
 	
 	// Args
-	var str = argument0
+	var str = _str
 	
 	// Init
 	var str = string_trim2(str,true,true,false)
@@ -325,21 +315,17 @@ function kb_hold_iter() {
 
 }
 
-function make_random_color_rgb() {
+function make_random_color_rgb(r_arr, g_arr, b_arr) {
 	
 	// Args
-	var r_arr = argument0
-	var g_arr = argument1
-	var b_arr = argument2
 	
 	return make_color_rgb(irandom_range(r_arr[0],r_arr[1]),irandom_range(g_arr[0],g_arr[1]),irandom_range(b_arr[0],b_arr[1]))
 	
 }
 
-function get_color_rgb() {
+function get_color_rgb(col) {
 
 // Args
-var col = argument0
 
 var ret_arr = [0,0,0]
 ret_arr[0] = color_get_red(col)
@@ -350,10 +336,9 @@ return ret_arr
 	
 }
 
-function init_char() {
+function init_char(pmli) {
 	
 	// Param
-	var pmli = argument0
 	
 	// Init
 	var p = M.FF.player.map_list[pmli]
@@ -452,10 +437,9 @@ function init_char() {
 	
 }
 
-function fini_char() {
+function fini_char(pmli) {
 	
 	// Param
-	var pmli = argument0
 	
 	// Init
 	var p = M.FF.player.map_list[pmli]
@@ -585,12 +569,9 @@ function fini_char() {
 	
 }
 
-function init_stat() {
+function init_stat(p, cfg2, stat_dlt) {
 	
 	// Params
-	var p = argument0
-	var cfg2 = argument1
-	var stat_dlt = argument2
 	
 	for(var iy = 0; iy < array_height_2d(cfg2[$"mod_varr"]); iy++) {
 		
@@ -677,12 +658,9 @@ function string_complex_multiline(str_arr) {
     
 }
 
-function pct() {
+function pct(val, val_mn, val_mx) {
 	
 	// Params
-	var val = argument0
-	var val_mn = argument1
-	var val_mx = argument2
 	
 	// Return PCT of value based on range as a val 0 to 1.
 	return ( ( ( val - val_mn ) * 100 ) / ( val_mx - val_mn ) ) / 100
@@ -705,11 +683,9 @@ function map_val_arr(val_arr) {
     
 }
 
-function get_stat_mods() {
+function get_stat_mods(p, cfg) {
 	
 	// Params
-	var p = argument0
-	var cfg = argument1
 	
 	var res_val = 0
 	for(var iy = 0; iy < array_height_2d(cfg[$"mod_varr"]); iy++) {
@@ -734,11 +710,10 @@ function get_stat_mods() {
 	
 }
 
-function get_limit() {
+function get_limit(val, pol) {
 	
 	// Params
-	var val = argument0
-	var pol = argument1 // Polarity
+	// Polarity
 	
 	if(pol == FFv.pos) {
 		
@@ -819,11 +794,9 @@ function spawn_entity() {
 	
 }
 
-function add_to_inv() {
+function add_to_inv(pmli, e) {
 	
 	// Params
-	var pmli = argument0
-	var e = argument1
 	// Extract
 	var inv = get_p_inv(pmli)
 	
@@ -888,10 +861,9 @@ function add_to_inv() {
 	
 }
 
-function get_p_inv() {
+function get_p_inv(pmli) {
 	
 	// Param
-	var pmli = argument0
 	
 	var res = noone
 	var gfml_sz = ds_list_size(M.FF.frame.map_list)
@@ -913,10 +885,9 @@ function get_p_inv() {
 	
 }
 
-function array_to_list() {
+function array_to_list(arr) {
 	
 	// Param
-	var arr = argument0
 	
 	// Init
 	var res_list = ds_list_create()
@@ -939,11 +910,10 @@ function array_to_list() {
 	
 }
 
-function list_to_array() {
+function list_to_array(l) {
 	
 	// NOTE: WILL NEED TO DESTROY LIST IF NEEDED AFTER SCRIPT
 	// Param
-	var l = argument0
 	
 	// Init
 	var res_arr = []
@@ -962,10 +932,9 @@ function list_to_array() {
 	
 }
 
-function list_pop() {
+function list_pop(l) {
 	
 	// Params
-	var l = argument0
 	
 	if(ds_exists(l,ds_type_list) and !ds_list_empty(l)) {
 		
@@ -977,7 +946,7 @@ function list_pop() {
 	
 }
 
-function array_pop() {
+function FF_array_pop_front(arr) {
 	
 	/*
 	 *  NOTE: Returns an arr,
@@ -986,27 +955,25 @@ function array_pop() {
 	 */
 	
 	// Params
-	var arr = argument0
 	
-	var arr_len = array_length_1d(arr)
-	if(is_array(arr) and arr_len > 0) {
+	if(!is_array(arr)) return noone
+	var arr_len = array_length(arr)
+	if(arr_len > 0) {
 		
 	    var rtn = arr[0]
 	    var arr_rtn = []
 	    if(arr_len == 1)
 	        arr_rtn = noone
-	    else array_copy(arr_rtn,0,arr,1,array_length_1d(arr))
+	    else array_copy(arr_rtn,0,arr,1,arr_len-1)
 	    return [rtn,arr_rtn]
 		
 	} else return noone
 	
 }
 
-function drop_entity() {
+function drop_entity(p, e) {
 	
 	// Params
-	var p = argument0
-	var e = argument1
 	
 	// Drop T/B of Player
 	if(chance(50)) {
@@ -1030,9 +997,8 @@ function drop_entity() {
 	
 }
 
-function invert_array() {
+function invert_array(arr) {
 	
-	var arr = argument0
 	var ret = []
 	
 	var arr_sz = array_length_1d(arr)
@@ -1044,11 +1010,9 @@ function invert_array() {
 	
 }
 
-function list_find_self() {
+function list_find_self(toFind, list) {
 	
 	// Params
-	var toFind = argument0
-	var list = argument1
 	
 	var l_sz = ds_list_size(list)
 	for(var i = 0; i < l_sz; i++)
@@ -1058,17 +1022,15 @@ function list_find_self() {
 	
 }
 
-function string_word_count() {
+function string_word_count(str) {
 	
-	var str = argument0
-	return array_length_1d(string_split(str," "))
+	return array_length_1d(FF_string_split(str," "))
 	
 }
 
-function list_to_string() {
+function list_to_string(l) {
 	
 	// Params
-	var l = argument0
 	
 	var str_ret = ""
 	for(var i = 0; i < ds_list_size(l); i++)
@@ -1078,16 +1040,13 @@ function list_to_string() {
 	
 }
 
-function string_extract_word() {
+function string_extract_word(str, toGet, remove) {
 	
 	// Params
-	var str = argument0
-	var toGet = argument1
-	var remove = argument2
 	
 	// Init
 	var word = ""
-	var arr = string_split(str," ")
+	var arr = FF_string_split(str," ")
 	var ws = [string_extract_whitespace(str,toGet-1,false),string_extract_whitespace(str,toGet,false)]
 	
 	// Return noone if can'true extract
@@ -1100,11 +1059,9 @@ function string_extract_word() {
 	
 }
 
-function array_del() {
+function array_del(arr, ind) {
 	
 	//Params
-	var arr = argument0
-	var ind = argument1
 	
 	// Init
 	var arrl = array_length_1d(arr)
@@ -1126,23 +1083,18 @@ function array_del() {
 	
 }
 
-function string_wrap_count() {
+function string_wrap_count(str, w) {
 	
 	// Params
-	var str = argument0
-	var w = argument1
 	
 	// Init
 	return floor(string_width(str)/w)
 	
 }
 
-function list_split() {
+function list_split(l, li, remove) {
 	
 	// Params
-	var l = argument0
-	var li = argument1
-	var remove = argument2
 	
 	// Init
 	var l_sz = ds_list_size(l)
@@ -1161,13 +1113,9 @@ function list_split() {
 	
 }
 
-function list_join() {
+function list_join(src, dst, pos, destroy) {
 	
 	// Params
-	var src = argument0
-	var dst = argument1
-	var pos = argument2
-	var destroy = argument3
 	
 	// Init
 	var src_sz = ds_list_size(src)
@@ -1193,10 +1141,9 @@ function list_join() {
 	
 }
 
-function list_extract_string() {
+function list_extract_string(l) {
 	
 	// Params
-	var l = argument0
 	
 	// Init and Extract
 	var str_ret = ""
@@ -1208,12 +1155,9 @@ function list_extract_string() {
 	
 }
 
-function string_extract_whitespace() {
+function string_extract_whitespace(str, toGet, remove) {
 	
 	// Params
-	var str = argument0
-	var toGet = argument1
-	var remove = argument2
 	
 	// Init
 	var len = string_length(str)
@@ -1237,11 +1181,10 @@ function string_extract_whitespace() {
 	
 }
 
-function stack_can_take() {
+function stack_can_take(slot) {
 	
 	#region Params
     
-	    var slot = argument0
     
 	#endregion
 	
@@ -1285,11 +1228,10 @@ function stack_can_take() {
 	
 }
 
-function stack_can_give() {
+function stack_can_give(slot) {
 	
 	#region Params
 		
-	    var slot = argument0
 		
 	#endregion
 	
@@ -1333,11 +1275,9 @@ function stack_can_give() {
 	
 }
 
-function slot_drag_type_check() {
+function slot_drag_type_check(drag_ref, slot_type) {
 	
 	// Params
-	var drag_ref = argument0
-	var slot_type = argument1
 	
 	// If slot is noone then auto match
 	if(slot_type == noone) {
@@ -1385,10 +1325,9 @@ function slot_drag_type_check() {
 	
 }
 
-function color_get_composite_percentage() {
+function color_get_composite_percentage(color) {
 	
 	// Param
-	var color = argument0
 	
 	// Init
 	var rgb_arr = get_color_rgb(color)
@@ -1398,10 +1337,9 @@ function color_get_composite_percentage() {
 	
 }
 
-function array_sum_of_elements_1d() {
+function array_sum_of_elements_1d(arr) {
 	
 	// Param
-	var arr = argument0
 	
 	// Init
 	if(!array_is_numbers_1d(arr)) return noone
@@ -1416,10 +1354,9 @@ function array_sum_of_elements_1d() {
 	
 }
 
-function array_is_numbers_1d() {
+function array_is_numbers_1d(arr) {
 	
 	// Param
-	var arr = argument0
 	
 	// Init
 	var arr_len = array_length_1d(arr)
@@ -1430,11 +1367,9 @@ function array_is_numbers_1d() {
 	
 }
 
-function array_dupe() {
+function array_dupe(_dst, src) {
 	
 	// Params
-	var dst = argument0
-	var src = argument1
 	
 	// Init
 	var dst = []

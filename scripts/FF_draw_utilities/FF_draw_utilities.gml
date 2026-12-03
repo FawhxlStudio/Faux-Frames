@@ -1,9 +1,6 @@
-function draw_player_at(){
+function draw_player_at(_p, xx, yy, scl){
 	
-	var p = argument0
-	var xx = argument1
-	var yy = argument2
-	var scl = argument3
+	var p = _p
 	
 	var p = M.FF.player.map_list[|0]
 	draw_set_alpha(1)

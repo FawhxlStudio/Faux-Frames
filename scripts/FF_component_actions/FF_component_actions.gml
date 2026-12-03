@@ -1,7 +1,6 @@
-function button_action() {
+function button_action(cmp) {
 	
 	// Params
-	var cmp = argument0
 	
 	// Logic
 	switch(cmp[$"action"]) {
@@ -342,9 +341,8 @@ function button_action() {
 	
 }
 
-function bind_button_action() {
+function bind_button_action(cmp) {
 	
-	var cmp = argument0
 	
 	M.FF.frame.menu_override = true
 	M.FF.frame.component_focus = cmp
@@ -353,10 +351,9 @@ function bind_button_action() {
 	
 }
 
-function color_picker_action() {
+function color_picker_action(cmp) {
 	
 	// Args
-	var cmp = argument0
 	var opt = cmp[$"opt_cfg"]
 	
 	// Logic
@@ -425,9 +422,8 @@ function color_picker_action() {
 	
 }
 
-function cmp_list_action() {
+function cmp_list_action(action) {
 	
-	var action = argument0
 	switch(action) {
 		
 	    default: break
@@ -438,10 +434,9 @@ function cmp_list_action() {
 	
 }
 
-function container_action() { // ISSUE HERE
+function container_action(cmp) { // ISSUE HERE
 	
 	// Params
-	var cmp = argument0
 	
 	// Action Logic
 	/*
@@ -516,11 +511,10 @@ function container_action() { // ISSUE HERE
 	
 }
 
-function dropwdown_action() {
+function dropwdown_action(cmp) {
 	
 	#region Params&CFG
 		
-	    var cmp = argument0
 	    var opt = cmp[$"opt_cfg"]
 	    var menu = cmp[$"menu_cfg"]
 	    var cell = cmp[$"cell_cfg"]
@@ -555,9 +549,8 @@ function dropwdown_action() {
 	
 }
 
-function entry_button_action() {
+function entry_button_action(cmp) {
 	
-	var cmp = argument0
 	
 	switch(cmp[$"action"]) {
 		
@@ -591,9 +584,8 @@ function entry_button_action() {
 	
 }
 
-function horiz_space_action() {
+function horiz_space_action(action) {
 	
-	var action = argument0
 	
 	switch(action) {
 		
@@ -605,11 +597,10 @@ function horiz_space_action() {
 	
 }
 
-function input_field_action() {
+function input_field_action(cmp) {
 	
 	#region Params
 		
-	    var cmp = argument0
 	    var npt = cmp[$"inp_cfg"]
 	    var crt = npt[$"carot_cfg"]
 		
@@ -691,11 +682,9 @@ function input_field_action() {
 	
 }
 
-function iterator_action() {
+function iterator_action(cmp, dlt) {
 	
 	// Args
-	var cmp = argument0
-	var dlt = argument1
 	var opt = cmp[$"opt_cfg"]
 	
 	// Logic
@@ -755,9 +744,8 @@ function iterator_action() {
 	
 }
 
-function label_action() {
+function label_action(action) {
 	
-	var action = argument0
 	
 	switch(action) {
 		
@@ -769,9 +757,8 @@ function label_action() {
 	
 }
 
-function multi_field_action() {
+function multi_field_action(cmp) {
 	
-	var cmp = argument0
 	
 	switch(cmp[$"action"]) {
 		
@@ -783,10 +770,9 @@ function multi_field_action() {
 	
 }
 
-function picker_action() {
+function picker_action(action) {
 	
 	// Args
-	var action = argument0
 	
 	// Logic
 	switch(action) {
@@ -800,9 +786,8 @@ function picker_action() {
 	
 }
 
-function preview_action() {
+function preview_action(action) {
 	
-	var action = argument0
 	switch(action) {
 		
 	    default: break
@@ -813,10 +798,9 @@ function preview_action() {
 	
 }
 
-function slider_action() {
+function slider_action(cmp) {
 	
 	// Args
-	var cmp = argument0
 	
 	// Logic
 	switch(cmp[$"action"]) {
@@ -924,9 +908,8 @@ function slider_action() {
 	
 }
 
-function slot_grid_action() {
+function slot_grid_action(action) {
 	
-	var action = argument0
 	switch(action) {
 		
 	    default: break
@@ -937,10 +920,9 @@ function slot_grid_action() {
 	
 }
 
-function toggle_action() {
+function toggle_action(cmp) {
 	
 	// Arg
-	var cmp = argument0
 	
 	// Init
 	var action = cmp[$"action"]
@@ -1067,10 +1049,9 @@ function toggle_action() {
 	
 }
 
-function vert_bar_action() {
+function vert_bar_action(action) {
 	
 	// Params
-	var action = argument0
 	
 	// Logic
 	switch(action) {
@@ -1083,10 +1064,9 @@ function vert_bar_action() {
 	
 }
 
-function vert_space_action() {
+function vert_space_action(action) {
 	
 	// Params
-	var action = argument0
 	
 	// Logic
 	switch(action) {

@@ -110,7 +110,7 @@ if(FF.debug) trace("End Draw GUI")
                     and (!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list))) {
                     
                     // Pick up 1 more from stack..
-                    var e = array_pop(FF.mouse_drag_destination[$"val_arr"])
+                    var e = FF_array_pop_front(FF.mouse_drag_destination[$"val_arr"])
                     
                     if(e != noone) {
                         

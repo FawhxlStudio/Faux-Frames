@@ -1,11 +1,45 @@
-function gui_frame_create() {
+// Frame identity, state and appearance. Layout is initialized by gui_frame_create().
+function FFFrame(_w, _h, _uid) constructor {
+    
+    #region Defaults
+    
+    w = _w
+    h = _h
+    uid = _uid
+    bg = false
+    fg = false
+    active = false
+    drag = false
+    autodrag = false
+    focus = false
+    scroll = false
+    resize = false
+    resize_w = true      // Resize_w and h are true 
+    resize_h = true      // Because they depend on resize anyway
+    autosize = false
+    title = false
+    xbtn = false
+    pbtn = false
+    mbtn = false
+    output = false
+    input = false
+    drag_override = false
+    tab_group = false
+    owner = noone     // Player Specific Frame
+    bga = 1
+    bgc = [M.FF.color.black.rgb,M.FF.color.black.rgb,M.FF.color.gray.darker.rgb,M.FF.color.gray.darker.rgb]
+    fga = 1
+    fgc = [M.FF.color.white.rgb,M.FF.color.white.rgb,M.FF.color.gray.lighter.rgb,M.FF.color.gray.lighter.rgb]
+    
+    #endregion
+    
+}
+
+function gui_frame_create(w, h, uid) {
 
 	#region Init
     
 	    // Args
-	    var w = argument0
-	    var h = argument1
-	    var uid = argument2
 
 	    if(M.FF.debug) trace("Begin Create Frame: " + uid)
     
@@ -15,188 +49,149 @@ function gui_frame_create() {
     
 	    // Add to M.FF.frame.map_list, get element to init
 	    var i = ds_list_size(M.FF.frame.map_list)
-	    M.FF.frame.map_list[|i] = {}
+	    M.FF.frame.map_list[|i] = new FFFrame(w, h, uid)
 	    var e = M.FF.frame.map_list[|i]
-    
-	    // Add Args
-	    e[$"w"] = w
-	    e[$"h"] = h
-	    e[$"uid"] = uid
-
-	#endregion
-
-	#region Default Flags
-    
-	    e[$"bg"] = false
-	    e[$"fg"] = false
-	    e[$"active"] = false
-	    e[$"drag"] = false
-	    e[$"autodrag"] = false
-	    e[$"focus"] = false
-	    e[$"scroll"] = false
-	    e[$"resize"] = false
-	    e[$"resize_w"] = true      // Resize_w and h are true 
-	    e[$"resize_h"] = true      // Because they depend on resize anyway
-	    e[$"autosize"] = false
-	    e[$"title"] = false
-	    e[$"xbtn"] = false
-	    e[$"pbtn"] = false
-	    e[$"mbtn"] = false
-	    e[$"output"] = false
-	    e[$"input"] = false
-	    e[$"drag_override"] = false
-	    e[$"tab_group"] = false
-	    e[$"owner"] = noone     // Player Specific Frame
-
-	#endregion
-
-	#region Default Color/Alpha
-    
-	    e[$"bga"] = 1
-	    e[$"bgc"] = [M.FF.color.black.rgb,M.FF.color.black.rgb,M.FF.color.gray.darker.rgb,M.FF.color.gray.darker.rgb]
-	    e[$"fga"] = 1
-	    e[$"fgc"] = [M.FF.color.white.rgb,M.FF.color.white.rgb,M.FF.color.gray.lighter.rgb,M.FF.color.gray.lighter.rgb]
     
 	#endregion
 
 	#region Init XX/YY/W/H // Updatees
     
 	    // Frame Auto Align
-	    e[$"hvalign"] = [fa_middle,fa_center]
+	    e.hvalign = [fa_middle,fa_center]
     
-	    var w2 = e[$"w"]/2
-	    var h2 = e[$"h"]/2
+	    var w2 = e.w/2
+	    var h2 = e.h/2
     
 	    // Use: when we want to refrence frame from center origin
-	    e[$"xy"] = []
-	    e[$"xy"][0] = M.FF.margin.RW2 - w2                              // Updatee
-	    e[$"xy"][1] = M.FF.margin.RH2 - h2                              // Updatee
-	    e[$"xy"][2] = e[$"xy"][0] + e[$"w"]                     // Updatee
-	    e[$"xy"][3] = e[$"xy"][1] + e[$"h"]                     // Updatee
-	    e[$"wo"] = e[$"w"]                                      // Updatee
-	    e[$"ho"] = e[$"h"]                                      // Updatee
-	    e[$"xx"] = lerp(e[$"xy"][0],e[$"xy"][2],0.5)            // Updatee
-	    e[$"yy"] = lerp(e[$"xy"][1],e[$"xy"][3],0.5)            // Updatee
-	    e[$"marginx"] = M.FF.margin.BG
-	    e[$"marginy"] = M.FF.margin.BG
-	    e[$"content_ho"] = 0
+	    e.xy = []
+	    e.xy[0] = M.FF.margin.RW2 - w2                              // Updatee
+	    e.xy[1] = M.FF.margin.RH2 - h2                              // Updatee
+	    e.xy[2] = e.xy[0] + e.w                     // Updatee
+	    e.xy[3] = e.xy[1] + e.h                     // Updatee
+	    e.wo = e.w                                      // Updatee
+	    e.ho = e.h                                      // Updatee
+	    e.xx = lerp(e.xy[0],e.xy[2],0.5)            // Updatee
+	    e.yy = lerp(e.xy[1],e.xy[3],0.5)            // Updatee
+	    e.marginx = M.FF.margin.BG
+	    e.marginy = M.FF.margin.BG
+	    e.content_ho = 0
 
 	#endregion
 
 	#region Label/Tab Defaults;
     
-	    e[$"ttl_cfg"] = {}
-	    var ttl = e[$"ttl_cfg"]
-	    ttl[$"uid"] = string(uid)
-	    ttl[$"xy"] = []
-	    ttl[$"xy"][0] = (e[$"xy"][0])                           // Updatee
-	    ttl[$"xy"][1] = (e[$"xy"][1])                           // Updatee
-	    ttl[$"xy"][2] = (e[$"xy"][2])                           // Updatee
-	    ttl[$"xy"][3] = ((e[$"xy"][1])+(M.FF.margin.STR_H*1.5))           // Updatee
-	    ttl[$"w"] = ttl[$"xy"][2]-ttl[$"xy"][0]                 // Updatee
-	    ttl[$"h"] = ttl[$"xy"][3]-ttl[$"xy"][1]                 // Updatee
-	    ttl[$"xx"] = lerp(ttl[$"xy"][0],ttl[$"xy"][2],0.5)      // Updatee
-	    ttl[$"yy"] = lerp(ttl[$"xy"][1],ttl[$"xy"][3],0.5)      // Updatee
-	    ttl[$"w_mn"] = string_width(ttl[$"uid"])                // label_active min width (for minimizing frame)
-	    ttl[$"bga"] = 1
-	    ttl[$"bgc"] = [c_dkgray,c_dkgray,c_black,c_black]
-	    ttl[$"fga"] = 1
-	    ttl[$"fgc"] = [c_ltgray,c_ltgray,c_white,c_white]
-	    ttl[$"bgc_o"] = []
-	    ttl[$"bgc_o"] = array_dupe(ttl[$"bgc_o"],ttl[$"bgc"])
-	    ttl[$"fgc_o"] = []
-	    ttl[$"fgc_o"] = array_dupe(ttl[$"fgc_o"],ttl[$"fgc"])
-	    ttl[$"str_cfg"] = {}
-	    ttl[$"str_cfg"][$"bga"] = ttl[$"bga"]
-	    ttl[$"str_cfg"][$"bgc"] = ttl[$"bgc"]
-	    ttl[$"str_cfg"][$"fga"] = ttl[$"fga"]
-	    ttl[$"str_cfg"][$"fgc"] = ttl[$"fgc"]
-	    ttl[$"pbtn"] = false
-	    ttl[$"mbtn"] = false
-	    e[$"tg_cfg"] = {}
-	    var tg = e[$"tg_cfg"]
-	    tg[$"uid"] = noone
-	    tg[$"xy"] = []
-	    tg[$"xy"][0] = (e[$"xy"][0])                            // Updatee
-	    tg[$"xy"][1] = (ttl[$"xy"][3])                          // Updatee
-	    tg[$"xy"][2] = (e[$"xy"][2])                            // Updatee
-	    tg[$"xy"][3] = ((tg[$"xy"][1])+(M.FF.margin.STR_H*1.5))           // Updatee
-	    tg[$"w"] = tg[$"xy"][2]-tg[$"xy"][0]                    // Updatee
-	    tg[$"h"] = tg[$"xy"][3]-tg[$"xy"][1]                    // Updatee
-	    tg[$"xx"] = lerp(tg[$"xy"][0],tg[$"xy"][2],0.5)         // Updatee
-	    tg[$"yy"] = lerp(tg[$"xy"][0],tg[$"xy"][2],0.5)         // Updatee
+	    e.ttl_cfg = {}
+	    var ttl = e.ttl_cfg
+	    ttl.uid = string(uid)
+	    ttl.xy = []
+	    ttl.xy[0] = (e.xy[0])                           // Updatee
+	    ttl.xy[1] = (e.xy[1])                           // Updatee
+	    ttl.xy[2] = (e.xy[2])                           // Updatee
+	    ttl.xy[3] = ((e.xy[1])+(M.FF.margin.STR_H*1.5))           // Updatee
+	    ttl.w = ttl.xy[2]-ttl.xy[0]                 // Updatee
+	    ttl.h = ttl.xy[3]-ttl.xy[1]                 // Updatee
+	    ttl.xx = lerp(ttl.xy[0],ttl.xy[2],0.5)      // Updatee
+	    ttl.yy = lerp(ttl.xy[1],ttl.xy[3],0.5)      // Updatee
+	    ttl.w_mn = string_width(ttl.uid)                // label_active min width (for minimizing frame)
+	    ttl.bga = 1
+	    ttl.bgc = [c_dkgray,c_dkgray,c_black,c_black]
+	    ttl.fga = 1
+	    ttl.fgc = [c_ltgray,c_ltgray,c_white,c_white]
+	    ttl.bgc_o = []
+	    ttl.bgc_o = array_dupe(ttl.bgc_o,ttl.bgc)
+	    ttl.fgc_o = []
+	    ttl.fgc_o = array_dupe(ttl.fgc_o,ttl.fgc)
+	    ttl.str_cfg = {}
+	    ttl.str_cfg.bga = ttl.bga
+	    ttl.str_cfg.bgc = ttl.bgc
+	    ttl.str_cfg.fga = ttl.fga
+	    ttl.str_cfg.fgc = ttl.fgc
+	    ttl.pbtn = false
+	    ttl.mbtn = false
+	    e.tg_cfg = {}
+	    var tg = e.tg_cfg
+	    tg.uid = noone
+	    tg.xy = []
+	    tg.xy[0] = (e.xy[0])                            // Updatee
+	    tg.xy[1] = (ttl.xy[3])                          // Updatee
+	    tg.xy[2] = (e.xy[2])                            // Updatee
+	    tg.xy[3] = ((tg.xy[1])+(M.FF.margin.STR_H*1.5))           // Updatee
+	    tg.w = tg.xy[2]-tg.xy[0]                    // Updatee
+	    tg.h = tg.xy[3]-tg.xy[1]                    // Updatee
+	    tg.xx = lerp(tg.xy[0],tg.xy[2],0.5)         // Updatee
+	    tg.yy = lerp(tg.xy[0],tg.xy[2],0.5)         // Updatee
 
 	#endregion
 
 	#region Content Inits
     
 	    // Content Mode Flag
-	    e[$"mode"] = FF_content.none
+	    e.mode = FF_content.none
     
 	    #region Console Defaults
         
-	        e[$"con_cfg"] = {}
+	        e.con_cfg = {}
         
 	        // Console
-	        var con = e[$"con_cfg"]
-	        con[$"fga"] = e[$"fga"]
-	        con[$"fgc"] = e[$"fgc"]
-	        con[$"bga"] = e[$"bga"]
-	        con[$"bgc"] = e[$"bgc"]
-	        con[$"sep"] = M.FF.margin.STR_H
-	        con[$"marginx"] = M.FF.margin.SM
-	        con[$"marginy"] = M.FF.margin.SM
-	        con[$"xy"] = []
-	        con[$"xy"][0] = e[$"xy"][0] + con[$"marginx"]       // Updatee
-	        con[$"xy"][1] = e[$"xy"][1] + con[$"marginy"]       // Updatee
-	        if(e[$"title"]) con[$"xy"][1] += ttl[$"h"]          // Updatee
-	        if(e[$"tab_group"]) con[$"xy"][1] += tg[$"h"]       // Updatee
-	        con[$"xy"][2] = e[$"xy"][2] - con[$"marginx"]       // Updatee
-	        con[$"xy"][3] = e[$"xy"][3] - con[$"marginy"]       // Updatee
-	        con[$"w"] = con[$"xy"][2] - con[$"xy"][0]           // Updatee
-	        con[$"h"] = con[$"xy"][3] - con[$"xy"][1]           // Updatee
-	        con[$"xx"] = lerp(con[$"xy"][0],con[$"xy"][2],0.5)  // Updatee
-	        con[$"yy"] = lerp(con[$"xy"][1],con[$"xy"][3],0.5)  // Updatee
-	        con[$"offx"] = 0                                    // Updatee
-	        con[$"offy"] = 0                                    // Updatee
-	        con[$"hvalign"] = []
-	        con[$"hvalign"][0] = fa_left
-	        con[$"hvalign"][1] = fa_top
-	        con[$"out_cfg"] = noone
-	        con[$"inp_cfg"] = {}
+	        var con = e.con_cfg
+	        con.fga = e.fga
+	        con.fgc = e.fgc
+	        con.bga = e.bga
+	        con.bgc = e.bgc
+	        con.sep = M.FF.margin.STR_H
+	        con.marginx = M.FF.margin.SM
+	        con.marginy = M.FF.margin.SM
+	        con.xy = []
+	        con.xy[0] = e.xy[0] + con.marginx       // Updatee
+	        con.xy[1] = e.xy[1] + con.marginy       // Updatee
+	        if(e.title) con.xy[1] += ttl.h          // Updatee
+	        if(e.tab_group) con.xy[1] += tg.h       // Updatee
+	        con.xy[2] = e.xy[2] - con.marginx       // Updatee
+	        con.xy[3] = e.xy[3] - con.marginy       // Updatee
+	        con.w = con.xy[2] - con.xy[0]           // Updatee
+	        con.h = con.xy[3] - con.xy[1]           // Updatee
+	        con.xx = lerp(con.xy[0],con.xy[2],0.5)  // Updatee
+	        con.yy = lerp(con.xy[1],con.xy[3],0.5)  // Updatee
+	        con.offx = 0                                    // Updatee
+	        con.offy = 0                                    // Updatee
+	        con.hvalign = []
+	        con.hvalign[0] = fa_left
+	        con.hvalign[1] = fa_top
+	        con.out_cfg = noone
+	        con.inp_cfg = {}
         
 	        // Input
-	        var npt = con[$"inp_cfg"]
-	        npt[$"arr"] = array_create(1,"")
-	        npt[$"arri"] = 0
-	        npt[$"xy"] = array_create(4,0)
-	        npt[$"xy"][0] = e[$"xy"][0]
-	        npt[$"xy"][1] = e[$"xy"][3]-(M.FF.margin.STR_H+(M.FF.margin.SM*2))
-	        npt[$"xy"][2] = e[$"xy"][2]
-	        npt[$"xy"][3] = e[$"xy"][3]
-	        npt[$"str"] = ""
-	        npt[$"time"] = true
-	        npt[$"carot_cfg"] = {}
+	        var npt = con.inp_cfg
+	        npt.arr = array_create(1,"")
+	        npt.arri = 0
+	        npt.xy = array_create(4,0)
+	        npt.xy[0] = e.xy[0]
+	        npt.xy[1] = e.xy[3]-(M.FF.margin.STR_H+(M.FF.margin.SM*2))
+	        npt.xy[2] = e.xy[2]
+	        npt.xy[3] = e.xy[3]
+	        npt.str = ""
+	        npt.time = true
+	        npt.carot_cfg = {}
         
 	        // Carot
-	        var crt = npt[$"carot_cfg"]
-	        crt[$"xy"] = array_create(4,0)
-	        crt[$"xy"][0] = (npt[$"xy"][0]+M.FF.margin.SM)+string_width(npt[$"str"])
-	        crt[$"xy"][1] = npt[$"xy"][1]+M.FF.margin.SM
-	        crt[$"xy"][2] = (npt[$"xy"][0]+(M.FF.margin.SM+M.FF.margin.STR_H))+string_width(npt[$"str"])
-	        crt[$"xy"][3] = npt[$"xy"][3]-M.FF.margin.SM
+	        var crt = npt.carot_cfg
+	        crt.xy = array_create(4,0)
+	        crt.xy[0] = (npt.xy[0]+M.FF.margin.SM)+string_width(npt.str)
+	        crt.xy[1] = npt.xy[1]+M.FF.margin.SM
+	        crt.xy[2] = (npt.xy[0]+(M.FF.margin.SM+M.FF.margin.STR_H))+string_width(npt.str)
+	        crt.xy[3] = npt.xy[3]-M.FF.margin.SM
     
 	    #endregion
     
 	    #region Components
         
-	        e[$"cmpnt_cfg"] = {}
+	        e.cmpnt_cfg = {}
         
-	        var cmpn = e[$"cmpnt_cfg"]
-	        cmpn[$"varr"] = [[]]
-	        cmpn[$"marginx"] = M.FF.margin.SM
-	        cmpn[$"marginy"] = M.FF.margin.BG
-	        cmpn[$"hvalign"] = [fa_middle,fa_center]
+	        var cmpn = e.cmpnt_cfg
+	        cmpn.varr = [[]]
+	        cmpn.marginx = M.FF.margin.SM
+	        cmpn.marginy = M.FF.margin.BG
+	        cmpn.hvalign = [fa_middle,fa_center]
         
 	    #endregion
 
@@ -204,15 +199,14 @@ function gui_frame_create() {
 
 	if(M.FF.debug) trace("End Create Frame: " + uid + " index @ " + i)
 
-	// Return index of new frame map
+	// Return index of new frame
 	return i
 
 }
 
-function get_frame() {
+function get_frame(uid) {
 
 	// Args
-	var uid = argument0
 
 	// Find Frame by UID; Return index in list
 	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
@@ -1215,11 +1209,11 @@ function draw_gui_frames() {
 
 }
 
-function draw_components() {
+function draw_components(e, var_arr) {
 
 	// Params
-	var e = argument0               // Frame or Parent
-	var var_arr = argument1         // Array of Vars passed/returned associated with component drawing, see below
+	// Frame or Parent
+	// Array of Vars passed/returned associated with component drawing, see below
 
 	// Var Arr Init
 	var content_h = var_arr[0]      // Out Total Height (con+cmps); Relevant to Frames
@@ -3101,9 +3095,8 @@ function draw_components() {
 
 }
 
-function frame_minimize() {
+function frame_minimize(e) {
 	
-	var e = argument0
 	var w2 = e[$"w"]/2
 	var h2 = e[$"h"]/2
 	
@@ -3168,10 +3161,9 @@ function update_tabs() {
 	
 }
 
-function enable_title_buttons() {
+function enable_title_buttons(e) {
 	
 	// Args
-	var e = argument0
 	
 	// Enable
 	e[$"xbtn"] = true
@@ -3182,10 +3174,9 @@ function enable_title_buttons() {
 	
 }
 
-function disable_title_buttons() {
+function disable_title_buttons(e) {
 	
 	// Args
-	var e = argument0
 	
 	// Disable
 	e[$"xbtn"] = false
@@ -3555,10 +3546,9 @@ function draw_gui_frames2() {
 
 }
 
-function is_tab_group_active() {
+function is_tab_group_active(tab_group_uid) {
 	
 	// Arg
-	var tab_group_uid = argument0
 	
 	// Iterate and repopulat tab data
 	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
@@ -3572,12 +3562,10 @@ function is_tab_group_active() {
 	
 }
 
-function cmpnt_find_type_first() {
+function cmpnt_find_type_first(varr, toFind) {
 	
 	#region Params
 		
-	    var varr = argument0
-	    var toFind = argument1
 		
 	#endregion
 	
@@ -3605,12 +3593,10 @@ function cmpnt_find_type_first() {
 	
 }
 
-function cmpnt_find_type_last() {
+function cmpnt_find_type_last(varr, toFind) {
 	
 	#region Params
 		
-	    var varr = argument0
-	    var toFind = argument1
 		
 	#endregion
 	
@@ -3632,14 +3618,10 @@ function cmpnt_find_type_last() {
 	
 }
 
-function prompt_player_creation() {
+function prompt_player_creation(w, h, hvalign, pmli) {
 	
 	#region Params
 		
-	    var w = argument0
-	    var h = argument1
-	    var hvalign = argument2
-	    var pmli = argument3
 		
 	#endregion
 	
@@ -4023,10 +4005,9 @@ function prompt_player_creation() {
 	
 }
 
-function init_player_hud_stats() {
+function init_player_hud_stats(pmli) {
 	
 	// Params
-	var pmli = argument0
 	
 	// Init Stat Vars
 	var p = M.FF.player.map_list[pmli]
@@ -4150,11 +4131,9 @@ function init_player_hud_stats() {
 	
 }
 
-function draw_tool_tip() {
+function draw_tool_tip(e, str_arr) {
 	
 	// Params
-	var e = argument0
-	var str_arr = argument1
 	
 	// Init ToolTip Text
 	var txt = string_complex_multiline(str_arr)
@@ -4187,10 +4166,9 @@ function draw_tool_tip() {
 	
 }
 
-function set_top_frame() {
+function set_top_frame(gfi) {
 	
 	// Params
-	var gfi = argument0
 	
 	if(!is_undefined(M.FF.frame.map_list[|gfi]) and M.FF.frame.map_list[|gfi] != noone) {
 		
@@ -4204,10 +4182,9 @@ function set_top_frame() {
 	
 }
 
-function init_inv() {
+function init_inv(pmli) {
 	
 	// Param
-	var pmli = argument0
 	
 	// Make Frame; Static
 	var gfi = gui_frame_create(M.FF.runtime_width*0.9,M.FF.runtime_height*0.9,string("{0}{1}{2}",M.FF.command.inv.str,M.FF.command.menu_infix,pmli))
@@ -4314,10 +4291,9 @@ function init_inv() {
 	
 }
 
-function init_log() {
+function init_log(pmli) {
 	
 	// Param
-	var pmli = argument0
 	
 	// Make Frame; Static
 	var gfi = gui_frame_create(M.FF.runtime_width*0.9,M.FF.runtime_height*0.9,string("{0}{1}{2}",M.FF.command.log.str,M.FF.command.menu_infix,pmli))

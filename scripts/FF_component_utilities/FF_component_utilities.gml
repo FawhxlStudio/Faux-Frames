@@ -1,9 +1,7 @@
 // From Color Picker
-function goto_color() {
+function goto_color(cmp, goto) {
 	
 	// Params
-	var cmp = argument0
-	var goto = argument1
 	
 	// Init & Loop
 	var found = false
@@ -24,11 +22,10 @@ function goto_color() {
 	
 }
 
-function dropdown_update() {
+function dropdown_update(cmp) {
 	
 	#region Params&CFG
 		
-	    var cmp = argument0
 	    var opt = cmp[$"opt_cfg"]
 	    var menu = cmp[$"menu_cfg"]
 	    var cell = cmp[$"cell_cfg"]
@@ -59,9 +56,8 @@ function dropdown_update() {
 	
 }
 
-function delete_entry() {
+function delete_entry(cmp) {
 	
-	var cmp = argument0
 	
 	switch(cmp[$"action"]) {
 		
@@ -91,10 +87,9 @@ function delete_entry() {
 	
 }
 
-function input_field_update() {
+function input_field_update(cmp) {
 	
 	// Arg
-	var cmp = argument0
 	var npt = cmp[$"inp_cfg"]
 	var crt = npt[$"carot_cfg"]
 	
