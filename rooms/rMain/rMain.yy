@@ -13,8 +13,8 @@
   ],
   "name":"rMain",
   "parent":{
-    "name":"Rooms",
-    "path":"folders/Rooms.yy",
+    "name":"Everything Template",
+    "path":"folders/Everything Template.yy",
   },
   "parentRoom":null,
   "physicsSettings":{

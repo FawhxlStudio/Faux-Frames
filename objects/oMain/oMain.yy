@@ -17,8 +17,8 @@
   "name":"oMain",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Everything Template",
+    "path":"folders/Everything Template.yy",
   },
   "parentObjectId":null,
   "persistent":true,

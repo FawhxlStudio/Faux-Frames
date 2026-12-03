@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"FF_draw_utilities",
+  "%Name":"FF_inventory",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"FF_draw_utilities",
+  "name":"FF_inventory",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Scripts.yy",
+    "name":"Faux-Frames",
+    "path":"folders/Faux-Frames.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

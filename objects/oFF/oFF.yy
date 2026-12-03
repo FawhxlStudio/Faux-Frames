@@ -8,8 +8,8 @@
   "name":"oFF",
   "overriddenProperties":[],
   "parent":{
-    "name":"Objects",
-    "path":"folders/Objects.yy",
+    "name":"Faux-Frames",
+    "path":"folders/Faux-Frames.yy",
   },
   "parentObjectId":null,
   "persistent":true,

@@ -1,3 +1,9 @@
+function init_map() {
+	
+	return noone
+	
+}
+
 /*
  *
  *  Licensing:

@@ -1,27 +1,3 @@
-// From Color Picker
-function goto_color(cmp, goto) {
-	
-	// Params
-	
-	// Init & Loop
-	var found = false
-	for(var i = 0; i < array_length_1d(cloth_color_arr()); i++) {
-		
-	    var c = cloth_color_arr()[i]
-	    if(c == goto) {
-			
-	        found = true
-	        cmp[$"opt_cfg"][$"val"] = i
-	        break
-			
-	    }
-		
-	}
-	
-	return found
-	
-}
-
 function dropdown_update(cmp) {
 	
 	#region Params&CFG
@@ -53,37 +29,6 @@ function dropdown_update(cmp) {
 	menu[$"xy"][3] = cmp[$"xy"][3]+menu[$"h"]
 	
 	return noone
-	
-}
-
-function delete_entry(cmp) {
-	
-	
-	switch(cmp[$"action"]) {
-		
-	    case FF_action.journal_entry: {
-			
-	        // If ref set..
-	        if(!is_undefined(cmp[$"ref"]) or cmp[$"ref"] != noone) {
-				
-	            cmp[$"ref"] = noone
-	            var varr = cmp[$"parent"][$"parent"][$"cmpnt_cfg"][$"varr"]
-	            var contain = varr[1][2]
-	            contain[$"ref"] = noone
-	            var cmp_list = cmp[$"parent"][$"cmp_list"]
-	            var e = list_find_self(cmp,cmp_list)
-	            ds_list_delete(cmp_list,e)
-				
-	        }
-			
-			M.FF.frame.draw_break = true
-	        break
-			
-	    }
-		
-	    default: break
-		
-	}
 	
 }
 

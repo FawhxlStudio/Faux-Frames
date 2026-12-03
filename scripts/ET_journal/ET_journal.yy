@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"FF_arrays",
+  "%Name":"ET_journal",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"FF_arrays",
+  "name":"ET_journal",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Scripts.yy",
+    "name":"Everything Template",
+    "path":"folders/Everything Template.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
