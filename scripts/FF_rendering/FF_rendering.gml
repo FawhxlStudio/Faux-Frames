@@ -1,25 +1,25 @@
 function draw_gui_frames() {
 
-	if(M.FF.debug) trace("Begin Draw Frames 1")
+	if(global.ff.FF.debug) trace("Begin Draw Frames 1")
 
-	// Ensure M.FF.frame.focus is Top
-	if(M.FF.frame.focus != noone) set_top_frame(M.FF.frame.focus)
-	var GFIF_nxt = M.FF.frame.focus
+	// Ensure global.ff.FF.frame.focus is Top
+	if(global.ff.FF.frame.focus != noone) set_top_frame(global.ff.FF.frame.focus)
+	var GFIF_nxt = global.ff.FF.frame.focus
 
-	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
+	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
-	    if(M.FF.debug_frames) trace("Begin " + M.FF.frame.map_list[|i][$"uid"])
+	    if(global.ff.FF.debug_frames) trace("Begin " + global.ff.FF.frame.map_list[|i][$"uid"])
     
 	    // Init
-	    var e = M.FF.frame.map_list[|i]
+	    var e = global.ff.FF.frame.map_list[|i]
     
 	    // Skip Inactive Frames
 	    if(!e[$"active"]) continue
     
-	    // If a focus lock frame was closed and M.FF.frame.focus is noone,
+	    // If a focus lock frame was closed and global.ff.FF.frame.focus is noone,
 	    // but there is another focus locked frame
-	    // switch M.FF.frame.focus to top most focus lock
-	    if(M.FF.frame.focus == noone and e[$"focus_lock"])
+	    // switch global.ff.FF.frame.focus to top most focus lock
+	    if(global.ff.FF.frame.focus == noone and e[$"focus_lock"])
 	        GFIF_nxt = i
     
 	    #region Init CFG Vars
@@ -36,16 +36,16 @@ function draw_gui_frames() {
     
 	    #region Mouse Control Logic; First so changes can be applied before drawing
         
-	        if(mouse_x-M.FF.surface_xy[0] > e[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < e[$"xy"][2]+M.FF.margin.SM
-	            and mouse_y-M.FF.surface_xy[1] > e[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < e[$"xy"][3]+M.FF.margin.SM) {
+	        if(mouse_x-global.ff.FF.surface_xy[0] > e[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < e[$"xy"][2]+global.ff.FF.margin.SM
+	            and mouse_y-global.ff.FF.surface_xy[1] > e[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < e[$"xy"][3]+global.ff.FF.margin.SM) {
             
 	            #region Set Focus
                 
-	                if((e[$"focus"] or e[$"focus_lock"]) and (M.FF.MBLP)) {
+	                if((e[$"focus"] or e[$"focus_lock"]) and (global.ff.FF.MBLP)) {
                     
-	                    if(M.FF.frame.focus != noone) {
+	                    if(global.ff.FF.frame.focus != noone) {
                         
-	                        if(!M.FF.frame.map_list[|M.FF.frame.focus][$"focus_lock"])
+	                        if(!global.ff.FF.frame.map_list[|global.ff.FF.frame.focus][$"focus_lock"])
 	                            GFIF_nxt = i
                         
 	                    } else GFIF_nxt = i
@@ -56,27 +56,27 @@ function draw_gui_frames() {
             
 	            #region Focused
                 
-	                if(M.FF.frame.focus == i or !e[$"focus"]) {
+	                if(global.ff.FF.frame.focus == i or !e[$"focus"]) {
                     
 	                    #region Drag and Resize
                         
 	                        // Ensure Minimum Width if title
-	                        if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],M.FF.runtime_width)
+	                        if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],global.ff.FF.runtime_width)
                         
 	                        // drag_override is true if mouse is inside a button in the frame
 	                        // So that way if user is clicking a button it doesn'true drag_active/resize_active the frame
-	                        if(M.FF.MBL and !ttl[$"pbtn"] and !e[$"drag_override"]) {
+	                        if(global.ff.FF.MBL and !ttl[$"pbtn"] and !e[$"drag_override"]) {
                             
-	                            if(e[$"resize"] and !ttl[$"mbtn"] and M.FF.key_control) {
+	                            if(e[$"resize"] and !ttl[$"mbtn"] and global.ff.FF.key_control) {
                                 
 	                                var wo = e[$"w"]
 	                                var ho = e[$"h"]
                                 
 	                                // Ensure min frame width/height; if label_active, width is min label_active size + btns
 	                                // Otherwise min is just 1/8th window size
-	                                if(e[$"title"] and e[$"resize_w"]) e[$"w"] = clamp(e[$"w"]+M.FF.mouse_x_delta,ttl[$"w_mn"],M.FF.runtime_width)
-	                                else if(e[$"resize_w"]) e[$"w"] = clamp(e[$"w"]+M.FF.mouse_x_delta,M.FF.margin.RW8,M.FF.runtime_width)
-	                                if(e[$"resize_h"]) e[$"h"] = clamp(e[$"h"]+M.FF.mouse_y_delta,M.FF.margin.RH8,M.FF.runtime_height)
+	                                if(e[$"title"] and e[$"resize_w"]) e[$"w"] = clamp(e[$"w"]+global.ff.FF.mouse_x_delta,ttl[$"w_mn"],global.ff.FF.runtime_width)
+	                                else if(e[$"resize_w"]) e[$"w"] = clamp(e[$"w"]+global.ff.FF.mouse_x_delta,global.ff.FF.margin.RW8,global.ff.FF.runtime_width)
+	                                if(e[$"resize_h"]) e[$"h"] = clamp(e[$"h"]+global.ff.FF.mouse_y_delta,global.ff.FF.margin.RH8,global.ff.FF.runtime_height)
                                 
 	                                if(e[$"w"] != wo)
 	                                    e[$"xy"][2] = e[$"xy"][0] + e[$"w"]     // Updatee
@@ -90,10 +90,10 @@ function draw_gui_frames() {
 	                            } else if(e[$"drag"]) {
                                 
 	                                // Add Deltas to XY
-	                                e[$"xy"][0] += M.FF.mouse_x_delta              // Updatee
-	                                e[$"xy"][1] += M.FF.mouse_y_delta              // Updatee
-	                                e[$"xy"][2] += M.FF.mouse_x_delta              // Updatee
-	                                e[$"xy"][3] += M.FF.mouse_y_delta              // Updatee
+	                                e[$"xy"][0] += global.ff.FF.mouse_x_delta              // Updatee
+	                                e[$"xy"][1] += global.ff.FF.mouse_y_delta              // Updatee
+	                                e[$"xy"][2] += global.ff.FF.mouse_x_delta              // Updatee
+	                                e[$"xy"][3] += global.ff.FF.mouse_y_delta              // Updatee
                                 
 	                            }
                             
@@ -105,17 +105,17 @@ function draw_gui_frames() {
                         
 	                        if(e[$"scroll"]) {
                             
-	                            if(M.FF.MWU) {
+	                            if(global.ff.FF.MWU) {
                                 
 	                                // Scroll wheel up; +Shift for faster
-	                                if(M.FF.key_shift) con[$"offy"] += M.FF.main.scroll_spd*2
-	                                else con[$"offy"] += M.FF.main.scroll_spd
+	                                if(global.ff.FF.key_shift) con[$"offy"] += global.ff.FF.scroll_spd*2
+	                                else con[$"offy"] += global.ff.FF.scroll_spd
                                 
-	                            } else if(M.FF.MWD) {
+	                            } else if(global.ff.FF.MWD) {
                                 
 	                                // Scroll wheel down; +Shift for faster
-	                                if(M.FF.key_shift) con[$"offy"] -= M.FF.main.scroll_spd*2
-	                                else con[$"offy"] -= M.FF.main.scroll_spd
+	                                if(global.ff.FF.key_shift) con[$"offy"] -= global.ff.FF.scroll_spd*2
+	                                else con[$"offy"] -= global.ff.FF.scroll_spd
                                 
 	                            }
                             
@@ -127,7 +127,7 @@ function draw_gui_frames() {
                 
 	            #endregion
             
-	        } else if(M.FF.frame.focus == i and M.FF.MBLR and !M.FF.frame.map_list[|M.FF.frame.focus][$"focus_lock"]) GFIF_nxt = noone // Reset focus_active if clicked off
+	        } else if(global.ff.FF.frame.focus == i and global.ff.FF.MBLR and !global.ff.FF.frame.map_list[|global.ff.FF.frame.focus][$"focus_lock"]) GFIF_nxt = noone // Reset focus_active if clicked off
         
 	    #endregion
     
@@ -140,28 +140,28 @@ function draw_gui_frames() {
         
 	        // XX/YY/W/H
 	        // X
-	        if(!e[$"resize_w"]) e[$"w"] = M.FF.runtime_width - (e[$"marginx"]*2)
+	        if(!e[$"resize_w"]) e[$"w"] = global.ff.FF.runtime_width - (e[$"marginx"]*2)
 	        if(!e[$"drag"] and e[$"autodrag"] and (e[$"hvalign"][0] == fa_middle
-	            or e[$"hvalign"][0] == fa_center)) e[$"xy"][0] = M.FF.margin.RW2-w2                 // Updatee
+	            or e[$"hvalign"][0] == fa_center)) e[$"xy"][0] = global.ff.FF.margin.RW2-w2                 // Updatee
 	        else if(!e[$"drag"] and e[$"autodrag"]
 	            and e[$"hvalign"][0] == fa_left) e[$"xy"][0] = e[$"marginx"]                // Updatee
 	        else if(!e[$"drag"] and e[$"autodrag"]
-	            and e[$"hvalign"][0] == fa_right) e[$"xy"][0] = M.FF.runtime_width-(e[$"w"]+e[$"marginx"])  // Updatee
+	            and e[$"hvalign"][0] == fa_right) e[$"xy"][0] = global.ff.FF.runtime_width-(e[$"w"]+e[$"marginx"])  // Updatee
         
 	        // Y
-	        if(!e[$"resize_h"]) e[$"h"] = M.FF.runtime_height - (e[$"marginy"]*2)
+	        if(!e[$"resize_h"]) e[$"h"] = global.ff.FF.runtime_height - (e[$"marginy"]*2)
 	        if(!e[$"drag"] and e[$"autodrag"] and (e[$"hvalign"][1] == fa_center
 	            or e[$"hvalign"][1] == fa_middle) and !(!e[$"resize"] and e[$"autosize"]))
-	            e[$"xy"][1] = M.FF.margin.RH2-h2                                                        // Updatee
+	            e[$"xy"][1] = global.ff.FF.margin.RH2-h2                                                        // Updatee
 	        else if(!e[$"drag"] and e[$"autodrag"] and (e[$"hvalign"][1] == fa_center
 	            or e[$"hvalign"][1] == fa_middle) and (!e[$"resize"] and e[$"autosize"]))
-	            e[$"xy"][1] = M.FF.margin.RH2-ho2                                                       // Updatee
+	            e[$"xy"][1] = global.ff.FF.margin.RH2-ho2                                                       // Updatee
 	        else if(!e[$"drag"] and e[$"autodrag"]
 	            and e[$"hvalign"][1] == fa_top) e[$"xy"][1] = e[$"marginy"]                     // Updatee
 	        else if(!e[$"drag"] and e[$"autodrag"]
 	            and e[$"hvalign"][1] == fa_bottom) {
                 
-	                e[$"xy"][1] = M.FF.runtime_height-(e[$"h"]+e[$"marginy"])    // Updatee
+	                e[$"xy"][1] = global.ff.FF.runtime_height-(e[$"h"]+e[$"marginy"])    // Updatee
 	                e[$"xy"][1] += e[$"h"]-e[$"content_ho"]     // Incase Frame is additionally resized from components
                 
 	        }
@@ -192,7 +192,7 @@ function draw_gui_frames() {
 	            ttl[$"xy"][0] = (e[$"xy"][0])                           // Updatee
 	            ttl[$"xy"][1] = (e[$"xy"][1])                           // Updatee
 	            ttl[$"xy"][2] = (e[$"xy"][2])                           // Updatee
-	            ttl[$"xy"][3] = ((e[$"xy"][1])+(M.FF.margin.STR_H*1.5))           // Updatee
+	            ttl[$"xy"][3] = ((e[$"xy"][1])+(global.ff.FF.margin.STR_H*1.5))           // Updatee
 	            ttl[$"w"] = ttl[$"xy"][2]-ttl[$"xy"][0]                 // Updatee
 	            ttl[$"h"] = ttl[$"xy"][3]-ttl[$"xy"][1]                 // Updatee
 	            ttl[$"xx"] = lerp(ttl[$"xy"][0],ttl[$"xy"][2],0.5)      // Updatee
@@ -202,7 +202,7 @@ function draw_gui_frames() {
 	            tg[$"xy"][0] = (e[$"xy"][0])                            // Updatee
 	            tg[$"xy"][1] = (ttl[$"xy"][3])                          // Updatee
 	            tg[$"xy"][2] = (e[$"xy"][2])                            // Updatee
-	            tg[$"xy"][3] = ((tg[$"xy"][1])+(M.FF.margin.STR_H*1.5))           // Updatee
+	            tg[$"xy"][3] = ((tg[$"xy"][1])+(global.ff.FF.margin.STR_H*1.5))           // Updatee
 	            tg[$"w"] = tg[$"xy"][2]-tg[$"xy"][0]                    // Updatee
 	            tg[$"h"] = tg[$"xy"][3]-tg[$"xy"][1]                    // Updatee
 	            tg[$"xx"] = lerp(tg[$"xy"][0],tg[$"xy"][2],0.5)         // Updatee
@@ -219,15 +219,15 @@ function draw_gui_frames() {
                 
 	                // Update Input Coordinates;
 	                npt[$"xy"][0] = e[$"xy"][0]
-	                npt[$"xy"][1] = e[$"xy"][3]-(M.FF.margin.STR_H*1.5)
+	                npt[$"xy"][1] = e[$"xy"][3]-(global.ff.FF.margin.STR_H*1.5)
 	                npt[$"xy"][2] = e[$"xy"][2]
 	                npt[$"xy"][3] = e[$"xy"][3]
                 
 	                // Carot
-	                crt[$"xy"][0] = (npt[$"xy"][0]+(M.FF.margin.SM+2))+string_width(npt[$"str"])
-	                crt[$"xy"][1] = npt[$"xy"][1]+M.FF.margin.SM
-	                crt[$"xy"][2] = (npt[$"xy"][0]+(M.FF.margin.STR_H))+string_width(npt[$"str"])
-	                crt[$"xy"][3] = npt[$"xy"][3]-M.FF.margin.SM
+	                crt[$"xy"][0] = (npt[$"xy"][0]+(global.ff.FF.margin.SM+2))+string_width(npt[$"str"])
+	                crt[$"xy"][1] = npt[$"xy"][1]+global.ff.FF.margin.SM
+	                crt[$"xy"][2] = (npt[$"xy"][0]+(global.ff.FF.margin.STR_H))+string_width(npt[$"str"])
+	                crt[$"xy"][3] = npt[$"xy"][3]-global.ff.FF.margin.SM
 	                var incy = npt[$"xy"][1]+((npt[$"xy"][3]-npt[$"xy"][1])/2)
                 
 	            }
@@ -262,7 +262,7 @@ function draw_gui_frames() {
 	            // If title or tabs draw black background under them (to prevent transparency)
 	            if(e[$"title"] or e[$"tab_group"])
 	                draw_rectangle_color(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],y1,
-	                    M.FF.color.black.rgb,M.FF.color.black.rgb,M.FF.color.black.rgb,M.FF.color.black.rgb,false)
+	                    global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,false)
             
 	        }
         
@@ -272,7 +272,7 @@ function draw_gui_frames() {
         
 	        case FF_content.con: {
             
-	            if(M.FF.debug_frames) trace("Begin Content (Console)")
+	            if(global.ff.FF.debug_frames) trace("Begin Content (Console)")
             
 	            #region Console Mode
                 
@@ -282,7 +282,7 @@ function draw_gui_frames() {
                         
 	                        // Init
 	                        var a
-	                        if(M.FF.frame.focus == i or !e[$"focus"]) a = con[$"fga"]
+	                        if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = con[$"fga"]
 	                        else a = con[$"fga"]/2
 	                        draw_set_halign(con[$"hvalign"][0])
 	                        draw_set_valign(con[$"hvalign"][1])
@@ -292,17 +292,17 @@ function draw_gui_frames() {
                             
 	                            #region Runtime Console
                             
-	                                for(var arri = 0; arri < array_length_1d(M.FF.runtime_console[$"out_cfg"][$"arr"]); arri++) {
+	                                for(var arri = 0; arri < array_length_1d(global.ff.FF.runtime_console[$"out_cfg"][$"arr"]); arri++) {
                                     
 	                                    //  get height of current string
-	                                    var arri_h = string_height_ext(M.FF.runtime_console[$"out_cfg"][$"arr"][arri],con[$"sep"],con[$"w"])
+	                                    var arri_h = string_height_ext(global.ff.FF.runtime_console[$"out_cfg"][$"arr"][arri],con[$"sep"],con[$"w"])
 	                                    if(arri == 0) arri_h1 = arri_h // Save the height of first string in array for use later in clamping yoffset
                                     
 	                                    // Draw a string from the array while it would still be inside the frame.
 	                                    if(e[$"xy"][1]+con[$"offy"]+content_h > (e[$"xy"][1])
 	                                        and e[$"xy"][1]+con[$"offy"]+content_h+arri_h < (e[$"xy"][3]))
 	                                        draw_text_ext_color(con[$"xy"][0]+con[$"offx"],(e[$"xy"][1]+con[$"offy"])+content_h,
-	                                            M.FF.runtime_console[$"out_cfg"][$"arr"][arri],con[$"sep"],con[$"w"],con[$"fgc"][0],
+	                                            global.ff.FF.runtime_console[$"out_cfg"][$"arr"][arri],con[$"sep"],con[$"w"],con[$"fgc"][0],
 	                                            con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],a)
                                     
 	                                    // Add last string height to the total height
@@ -310,8 +310,8 @@ function draw_gui_frames() {
                                     
 	                                    // Scroll Clamping; using the strings total height, frame height, first and last string heights..
 	                                    // We can keep the beginning of the text and end of the text with in the frame while scrolling
-	                                    if(arri == array_length_1d(M.FF.runtime_console[$"out_cfg"][$"arr"])-1 and e[$"scroll"])
-	                                        con[$"offy"] = clamp(con[$"offy"],-(content_h-(arri_h+M.FF.margin.STR_H)),e[$"h"]-(arri_h1+M.FF.margin.STR_H))
+	                                    if(arri == array_length_1d(global.ff.FF.runtime_console[$"out_cfg"][$"arr"])-1 and e[$"scroll"])
+	                                        con[$"offy"] = clamp(con[$"offy"],-(content_h-(arri_h+global.ff.FF.margin.STR_H)),e[$"h"]-(arri_h1+global.ff.FF.margin.STR_H))
                                     
 	                                }
                                 
@@ -340,7 +340,7 @@ function draw_gui_frames() {
 	                                    // Scroll Clamping; using the strings total height, frame height, first and last string heights..
 	                                    // We can keep the beginning of the text and end of the text with in the frame while scrolling
 	                                    if(arri == array_length_1d(out[$"arr"])-1 and e[$"scroll"])
-	                                        con[$"offy"] = clamp(con[$"offy"],-(content_h-(arri_h+M.FF.margin.STR_H)),e[$"h"]-(arri_h1+M.FF.margin.STR_H))
+	                                        con[$"offy"] = clamp(con[$"offy"],-(content_h-(arri_h+global.ff.FF.margin.STR_H)),e[$"h"]-(arri_h1+global.ff.FF.margin.STR_H))
                                     
 	                                }
                                 
@@ -362,7 +362,7 @@ function draw_gui_frames() {
 	                            con[$"bgc"][0],con[$"bgc"][1],con[$"bgc"][2],con[$"bgc"][3],false)
                         
 	                        // FG
-	                        if(M.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(con[$"fga"])
+	                        if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(con[$"fga"])
 	                        else draw_set_alpha(con[$"fga"]/2)
 	                        draw_line_color(npt[$"xy"][0],npt[$"xy"][1],npt[$"xy"][2],npt[$"xy"][1],
 	                            con[$"fgc"][0],con[$"fgc"][2])
@@ -373,34 +373,34 @@ function draw_gui_frames() {
 	                            keyboard_string = string_trim2(keyboard_string,true,true,false)
                             
 	                            // Trim inp_str if bigger than frame
-	                            while (crt[$"xy"][2] >= npt[$"xy"][2]-M.FF.margin.SM) {
+	                            while (crt[$"xy"][2] >= npt[$"xy"][2]-global.ff.FF.margin.SM) {
                                 
 	                                // Trim from Input and update inp_str again
 	                                keyboard_string = string_copy(keyboard_string,0,string_length(keyboard_string)-1)
 	                                npt[$"str"] = keyboard_string
                                 
 	                                // Reupdate Carot POS
-	                                crt[$"xy"][0] = (npt[$"xy"][0]+(M.FF.margin.SM+2))+string_width(npt[$"str"])
-	                                crt[$"xy"][2] = (npt[$"xy"][0]+(M.FF.margin.STR_H))+string_width(npt[$"str"])
+	                                crt[$"xy"][0] = (npt[$"xy"][0]+(global.ff.FF.margin.SM+2))+string_width(npt[$"str"])
+	                                crt[$"xy"][2] = (npt[$"xy"][0]+(global.ff.FF.margin.STR_H))+string_width(npt[$"str"])
                                 
 	                            }
                             
 	                            // Update Input
-	                            if(M.FF.frame.focus == i) npt[$"str"] = keyboard_string
+	                            if(global.ff.FF.frame.focus == i) npt[$"str"] = keyboard_string
                             
 	                            // Enter Input
-	                            if(M.FF.key_enter_p and npt[$"str"] != "" and M.FF.frame.focus == i) {
+	                            if(global.ff.FF.key_enter_p and npt[$"str"] != "" and global.ff.FF.frame.focus == i) {
                                 
 	                                var outi = 0
-	                                if(out == noone) outi = array_length_1d(M.FF.runtime_console[$"out_cfg"][$"arr"])
+	                                if(out == noone) outi = array_length_1d(global.ff.FF.runtime_console[$"out_cfg"][$"arr"])
 	                                else outi = array_length_1d(out[$"arr"])
 	                                npt[$"arr"][npt[$"arri"]] = string_trim2(npt[$"str"],true,true,true)
                                 
 	                                var str = ""
 	                                if(npt[$"time"]) {
-	                                    var hrs = floor(M.FF.runtime_minute/60)
-	                                    var mns = M.FF.runtime_minute%60
-	                                    var scs = M.FF.runtime_second%60
+	                                    var hrs = floor(global.ff.FF.runtime_minute/60)
+	                                    var mns = global.ff.FF.runtime_minute%60
+	                                    var scs = global.ff.FF.runtime_second%60
 	                                    if(hrs < 10) str += "[0"+string(hrs)+":"
 	                                    else str += "["+string(hrs)+":"
 	                                    if(mns < 10) str += "0"
@@ -412,8 +412,8 @@ function draw_gui_frames() {
                                 
 	                                if(out == noone) {
                                     
-	                                    if(M.FF.runtime_console[$"out_cfg"][$"arr"][outi-1] == "") M.FF.runtime_console[$"out_cfg"][$"arr"][outi-1] = str
-	                                    else M.FF.runtime_console[$"out_cfg"][$"arr"][outi] = str
+	                                    if(global.ff.FF.runtime_console[$"out_cfg"][$"arr"][outi-1] == "") global.ff.FF.runtime_console[$"out_cfg"][$"arr"][outi-1] = str
+	                                    else global.ff.FF.runtime_console[$"out_cfg"][$"arr"][outi] = str
                                     
 	                                } else {
                                     
@@ -427,18 +427,18 @@ function draw_gui_frames() {
                                 
 	                                #region Y Offset reset
                                     
-	                                    if((e[$"xy"][1]+con[$"offy"])+content_h > npt[$"xy"][1]-M.FF.margin.STR_H*1.5) {
+	                                    if((e[$"xy"][1]+con[$"offy"])+content_h > npt[$"xy"][1]-global.ff.FF.margin.STR_H*1.5) {
 	                                        // Input Field (Bottom)
-	                                        con[$"offy"] = ((npt[$"xy"][1]-e[$"xy"][1])-(M.FF.margin.STR_H*1.5))-content_h
+	                                        con[$"offy"] = ((npt[$"xy"][1]-e[$"xy"][1])-(global.ff.FF.margin.STR_H*1.5))-content_h
 	                                    } else if((e[$"tab_group"] and (e[$"xy"][1]+con[$"offy"])+content_h < tg[$"xy"][3])) {
 	                                        // Tabs (Top)
-	                                        con[$"offy"] = ((tg[$"xy"][3]-tg[$"xy"][1])+(M.FF.margin.STR_H*1.5))-content_h
+	                                        con[$"offy"] = ((tg[$"xy"][3]-tg[$"xy"][1])+(global.ff.FF.margin.STR_H*1.5))-content_h
 	                                    } else if((e[$"title"] and (e[$"xy"][1]+con[$"offy"])+content_h < ttl[$"xy"][3])) {
 	                                        // Title (Top)
-	                                        con[$"offy"] = ((ttl[$"xy"][3]-ttl[$"xy"][1])+(M.FF.margin.STR_H*1.5))-content_h
+	                                        con[$"offy"] = ((ttl[$"xy"][3]-ttl[$"xy"][1])+(global.ff.FF.margin.STR_H*1.5))-content_h
 	                                    } else if((e[$"xy"][1]+con[$"offy"])+content_h < e[$"xy"][1]) {
 	                                        // None (Top)
-	                                        con[$"offy"] = (e[$"xy"][1]+(M.FF.margin.STR_H*1.5))-content_h
+	                                        con[$"offy"] = (e[$"xy"][1]+(global.ff.FF.margin.STR_H*1.5))-content_h
 	                                    }
                                     
 	                                #endregion
@@ -448,7 +448,7 @@ function draw_gui_frames() {
 	                        #endregion
                         
 	                        // Carot
-	                        if((M.FF.frame.focus == i or !e[$"focus"]) and M.FF.runtime_frame <= room_speed/2) {
+	                        if((global.ff.FF.frame.focus == i or !e[$"focus"]) and global.ff.FF.runtime_frame <= room_speed/2) {
 	                            draw_set_alpha(e[$"fga"])
 	                            draw_rectangle_color(crt[$"xy"][0],crt[$"xy"][1],crt[$"xy"][2],crt[$"xy"][3],
 	                                con[$"fgc"][0],con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],false)
@@ -456,11 +456,11 @@ function draw_gui_frames() {
                         
 	                        // Text
 	                        var a
-	                        if(M.FF.frame.focus == i or !e[$"focus"]) a = e[$"fga"]
+	                        if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = e[$"fga"]
 	                        else a = e[$"fga"]/2
 	                        draw_set_halign(fa_left)
 	                        draw_set_valign(fa_middle)
-	                        draw_text_color(npt[$"xy"][0]+M.FF.margin.SM,incy,npt[$"str"],
+	                        draw_text_color(npt[$"xy"][0]+global.ff.FF.margin.SM,incy,npt[$"str"],
 	                            con[$"fgc"][0],con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],a)
                             
 	                    }
@@ -469,7 +469,7 @@ function draw_gui_frames() {
                 
 	            #endregion
             
-	            if(M.FF.debug_frames) trace("End Content (Console)")
+	            if(global.ff.FF.debug_frames) trace("End Content (Console)")
             
 	            break
             
@@ -477,7 +477,7 @@ function draw_gui_frames() {
         
 	        case FF_content.cmpnt: {
             
-	            if(M.FF.debug_frames) trace("Begin Content (Component)")
+	            if(global.ff.FF.debug_frames) trace("Begin Content (Component)")
             
 	            var in_cmp = false
 	            if(cmpn[$"varr"] != noone and !ttl[$"mbtn"]) {
@@ -485,7 +485,7 @@ function draw_gui_frames() {
 	                var ret_arr = draw_components(e,[content_h,i,in_cmp])
 					
 				    // ABORT ABORT ABORT ABORT ABORT
-				    if(M.FF.frame.draw_break) break
+				    if(global.ff.FF.frame.draw_break) break
 				    // ABORT ABORT ABORT ABORT ABORT
 					
 	                // Unpack
@@ -496,8 +496,8 @@ function draw_gui_frames() {
 	                if(!e[$"resize"] and e[$"autosize"]) {
                     
 	                    // Init Width to Set
-	                    if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],M.FF.runtime_width)
-	                    else e[$"w"] = clamp(e[$"w"],M.FF.margin.RW8,M.FF.runtime_width)
+	                    if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],global.ff.FF.runtime_width)
+	                    else e[$"w"] = clamp(e[$"w"],global.ff.FF.margin.RW8,global.ff.FF.runtime_width)
                     
 	                    // Apply New Height + Width
 	                    e[$"xy"][2] = e[$"xy"][0] + e[$"w"]
@@ -510,8 +510,8 @@ function draw_gui_frames() {
 	                if(!e[$"resize"] and e[$"autosize"]) {
                     
 	                    // Init Width to Set
-	                    if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],M.FF.runtime_width)
-	                    else e[$"w"] = clamp(e[$"w"],M.FF.margin.RW8,M.FF.runtime_width)
+	                    if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],global.ff.FF.runtime_width)
+	                    else e[$"w"] = clamp(e[$"w"],global.ff.FF.margin.RW8,global.ff.FF.runtime_width)
                     
 	                    // Apply New Height + Width
 	                    e[$"xy"][3] = content_h + cmpn[$"marginy"]
@@ -521,11 +521,11 @@ function draw_gui_frames() {
 	                }
 	                */
                 
-	                if(in_cmp or !M.FF.MBL) e[$"drag_override"] = in_cmp
+	                if(in_cmp or !global.ff.FF.MBL) e[$"drag_override"] = in_cmp
                 
 	            }
             
-	            if(M.FF.debug_frames) trace("End Content (Component)")
+	            if(global.ff.FF.debug_frames) trace("End Content (Component)")
             
 	            break
             
@@ -534,14 +534,14 @@ function draw_gui_frames() {
 	    }
     
 	    // ABORT ABORT ABORT ABORT ABORT
-	    if(M.FF.frame.draw_break) break
+	    if(global.ff.FF.frame.draw_break) break
 	    // ABORT ABORT ABORT ABORT ABORT
     
 	    #region Tabs; Change frames
         
 	        if(e[$"tab_group"] and !ttl[$"mbtn"]) {
             
-	            var tar = M.FF.frame.tab_array_map[$string(tg[$"uid"])]
+	            var tar = global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])]
 	            var sz = array_length_1d(tar)
 	            var tw = (tg[$"xy"][2]-tg[$"xy"][0])/sz
 	            var totw = 0
@@ -553,16 +553,16 @@ function draw_gui_frames() {
 	                var tmx = tg[$"xy"][0]+(((tg[$"xy"][0]+tw)-tg[$"xy"][0])/2)
 	                var tmy = tg[$"xy"][1]+((tg[$"xy"][3]-tg[$"xy"][1])/2)
 	                var xy = [tg[$"xy"][0]+totw,tg[$"xy"][1],tg[$"xy"][0]+tw+totw,tg[$"xy"][3]]
-	                in_t = mouse_x-M.FF.surface_xy[0] > xy[0] and mouse_x-M.FF.surface_xy[0] < xy[2] and mouse_y-M.FF.surface_xy[1] > xy[1] and mouse_y-M.FF.surface_xy[1] < xy[3]
+	                in_t = mouse_x-global.ff.FF.surface_xy[0] > xy[0] and mouse_x-global.ff.FF.surface_xy[0] < xy[2] and mouse_y-global.ff.FF.surface_xy[1] > xy[1] and mouse_y-global.ff.FF.surface_xy[1] < xy[3]
 	                if(in_t) e[$"drag_override"] = true
                 
 	                if(e[$"uid"] != uid) { // Unselected Tab
                     
 	                    // BG
 	                    draw_set_alpha(ttl[$"bga"])
-	                    if(M.FF.frame.focus == i or !e[$"focus"]) {
+	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) {
                         
-	                        if(in_t and M.FF.MBL) {
+	                        if(in_t and global.ff.FF.MBL) {
                             
 	                            if(array_equals(ttl[$"bgc"],ttl[$"bgc_o"]))
 	                                ttl[$"bgc"] = invert_array(ttl[$"bgc"])
@@ -579,26 +579,26 @@ function draw_gui_frames() {
 	                        ttl[$"bgc"][1],ttl[$"bgc"][2],ttl[$"bgc"][3],false)
                     
 	                    // FG
-	                    if(M.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
+	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
 	                    else draw_set_alpha(ttl[$"fga"]/2)
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
 	                        ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                     
 	                    // Text
 	                    var a
-	                    if(M.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"fga"]
+	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"fga"]
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
 	                    draw_text_color(tmx+totw,tmy,uid,ttl[$"fgc"][0],ttl[$"fgc"][1],
 	                        ttl[$"fgc"][2],ttl[$"fgc"][3],a)
                     
-	                    if(in_t and M.FF.MBLR and M.FF.runtime_frame_delay == 0) {
+	                    if(in_t and global.ff.FF.MBLR and global.ff.FF.runtime_frame_delay == 0) {
                         
 	                        var gfi = get_frame(uid)
 	                        gfi = set_top_frame(gfi)
-	                        var e2 = M.FF.frame.map_list[|gfi]
-	                        M.FF.frame.focus = gfi
+	                        var e2 = global.ff.FF.frame.map_list[|gfi]
+	                        global.ff.FF.frame.focus = gfi
 	                        GFIF_nxt = gfi
                         
 	                        // Set up opening tab
@@ -608,7 +608,7 @@ function draw_gui_frames() {
 	                        if(e2[$"resize"] != e[$"resize"]) {
                             
 	                            e2[$"xy"][2] = e2[$"xy"][0] + e[$"ttl_cfg"][$"w_mn"]
-	                            e2[$"xy"][3] = e2[$"xy"][1] + M.FF.runtime_height*.5
+	                            e2[$"xy"][3] = e2[$"xy"][1] + global.ff.FF.runtime_height*.5
                             
 	                        }
                         
@@ -620,28 +620,28 @@ function draw_gui_frames() {
 	                        e2[$"active"] = true
                         
 	                        // Set short frame delay (prevent double clicking)
-	                        M.FF.runtime_frame_delay = 2
+	                        global.ff.FF.runtime_frame_delay = 2
                         
 	                    }
                     
 	                } else { // Selected Tab
                     
 	                    // BG
-	                    if(M.FF.frame.focus == i or !e[$"focus"])
+	                    if(global.ff.FF.frame.focus == i or !e[$"focus"])
 	                        draw_set_alpha(ttl[$"bga"])
 	                    else draw_set_alpha(ttl[$"bga"]/2)
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
 	                        ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                     
 	                    // FG
-	                    if(M.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
+	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
 	                    else draw_set_alpha(ttl[$"fga"]/2)
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
 	                        ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                     
 	                    // Text
 	                    var a
-	                    if(M.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"fga"]
+	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"fga"]
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
@@ -652,7 +652,7 @@ function draw_gui_frames() {
                 
 	                // Update Vars
 	                totw += tw
-	                t_min_w += string_width(uid)*2+(M.FF.margin.SM*2)
+	                t_min_w += string_width(uid)*2+(global.ff.FF.margin.SM*2)
                 
 	            }
             
@@ -662,7 +662,7 @@ function draw_gui_frames() {
             
 	            // Update drag_override; Unless mouse is being clicked
 	            // Avoids dragging again after moving out if mouse is still clicked
-	            if(in_t or !M.FF.MBL) e[$"drag_override"] = in_t
+	            if(in_t or !global.ff.FF.MBL) e[$"drag_override"] = in_t
             
 	        }
         
@@ -675,32 +675,32 @@ function draw_gui_frames() {
 	            // Init Button coordinates
 	            // Exit Button
 	            var xbtn_xy
-	            xbtn_xy[0] = ttl[$"xy"][2]-M.FF.margin.SM // Coordinates are backwards since button is right-aligned
-	            xbtn_xy[1] = ttl[$"xy"][3]-M.FF.margin.SM // i.e. Drawing Bottom-Right to Top-Left
-	            xbtn_xy[2] = xbtn_xy[0]-M.FF.margin.STR_H
-	            xbtn_xy[3] = ttl[$"xy"][1]+M.FF.margin.SM
+	            xbtn_xy[0] = ttl[$"xy"][2]-global.ff.FF.margin.SM // Coordinates are backwards since button is right-aligned
+	            xbtn_xy[1] = ttl[$"xy"][3]-global.ff.FF.margin.SM // i.e. Drawing Bottom-Right to Top-Left
+	            xbtn_xy[2] = xbtn_xy[0]-global.ff.FF.margin.STR_H
+	            xbtn_xy[3] = ttl[$"xy"][1]+global.ff.FF.margin.SM
 	            var xbtnx = xbtn_xy[2]+((xbtn_xy[0]-xbtn_xy[2])/2)
 	            var xbtny = xbtn_xy[3]+((xbtn_xy[1]-xbtn_xy[3])/2)
             
 	            // Pin Button
 	            var pbtn_xy
-	            pbtn_xy[0] = xbtn_xy[2]-M.FF.margin.SM // Coordinates are backwards since button is right-aligned
+	            pbtn_xy[0] = xbtn_xy[2]-global.ff.FF.margin.SM // Coordinates are backwards since button is right-aligned
 	            pbtn_xy[1] = xbtn_xy[1] // i.e. Drawing Bottom-Right to Top-Left
-	            pbtn_xy[2] = pbtn_xy[0]-M.FF.margin.STR_H
+	            pbtn_xy[2] = pbtn_xy[0]-global.ff.FF.margin.STR_H
 	            pbtn_xy[3] = xbtn_xy[3]
 	            var pbtnx = pbtn_xy[2]+((pbtn_xy[0]-pbtn_xy[2])/2)
 	            var pbtny = pbtn_xy[3]+((pbtn_xy[1]-pbtn_xy[3])/2)
             
 	            // Minimize Button
 	            var mbtn_xy
-	            mbtn_xy[0] = pbtn_xy[2]-M.FF.margin.SM // Coordinates are backwards since button is right-aligned
+	            mbtn_xy[0] = pbtn_xy[2]-global.ff.FF.margin.SM // Coordinates are backwards since button is right-aligned
 	            mbtn_xy[1] = pbtn_xy[1] // i.e. Drawing Bottom-Right to Top-Left
-	            mbtn_xy[2] = mbtn_xy[0]-M.FF.margin.STR_H
+	            mbtn_xy[2] = mbtn_xy[0]-global.ff.FF.margin.STR_H
 	            mbtn_xy[3] = pbtn_xy[3]
 	            var mbtnx = mbtn_xy[2]+((mbtn_xy[0]-mbtn_xy[2])/2)
-	            var mbtny = (mbtn_xy[3]+((mbtn_xy[1]-mbtn_xy[3])/2))-M.FF.margin.SM
-	            var btns_w = (xbtn_xy[0]-mbtn_xy[2])+(M.FF.margin.SM*2) // Get total of buttons width to add to lbl_mn_w
-	            ttl[$"w_mn"] = string_width(ttl[$"uid"])+btns_w+M.FF.margin.SM // Update lbl_mn_w
+	            var mbtny = (mbtn_xy[3]+((mbtn_xy[1]-mbtn_xy[3])/2))-global.ff.FF.margin.SM
+	            var btns_w = (xbtn_xy[0]-mbtn_xy[2])+(global.ff.FF.margin.SM*2) // Get total of buttons width to add to lbl_mn_w
+	            ttl[$"w_mn"] = string_width(ttl[$"uid"])+btns_w+global.ff.FF.margin.SM // Update lbl_mn_w
 	            if(e[$"tab_group"]) ttl[$"w_mn"] += string_width(" " + tg[$"uid"])
             
 	            // BG
@@ -709,18 +709,18 @@ function draw_gui_frames() {
 	                ttl[$"bgc"][0],ttl[$"bgc"][1],ttl[$"bgc"][2],ttl[$"bgc"][3],false)
             
 	            // FG
-	            if(M.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
+	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
 	            else draw_set_alpha(ttl[$"fga"]/2)
 	            draw_line_color(ttl[$"xy"][0],ttl[$"xy"][3],ttl[$"xy"][2],ttl[$"xy"][3],
 	                ttl[$"fgc"][0],ttl[$"fgc"][2])
             
 	            // Label
-	            var l_str_x = ttl[$"xy"][0]+M.FF.margin.SM
+	            var l_str_x = ttl[$"xy"][0]+global.ff.FF.margin.SM
 	            var l_str_y = ttl[$"xy"][1]+((ttl[$"xy"][3]-ttl[$"xy"][1])/2)
 	            draw_set_halign(fa_left)
 	            draw_set_valign(fa_center)
 	            var a
-	            if(M.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"bga"]
+	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"bga"]
 	            else a = ttl[$"bga"]/2
 	            if(e[$"tab_group"] and !tg[$"hide_uid"]) draw_text_color(l_str_x,l_str_y,ttl[$"uid"] + " " + tg[$"uid"],
 	                ttl[$"str_cfg"][$"fgc"][0],ttl[$"str_cfg"][$"fgc"][1],ttl[$"str_cfg"][$"fgc"][2],ttl[$"str_cfg"][$"fgc"][3],a)
@@ -735,14 +735,14 @@ function draw_gui_frames() {
 	                    #region X Button
                         
 	                        // Mouse In Logic
-	                        if(mouse_x-M.FF.surface_xy[0] > xbtn_xy[2] and mouse_x-M.FF.surface_xy[0] < xbtn_xy[0]
-	                            and mouse_y-M.FF.surface_xy[1] > xbtn_xy[3] and mouse_y-M.FF.surface_xy[1] < xbtn_xy[1]
-	                            and (M.FF.frame.focus == i or !e[$"focus"])
+	                        if(mouse_x-global.ff.FF.surface_xy[0] > xbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < xbtn_xy[0]
+	                            and mouse_y-global.ff.FF.surface_xy[1] > xbtn_xy[3] and mouse_y-global.ff.FF.surface_xy[1] < xbtn_xy[1]
+	                            and (global.ff.FF.frame.focus == i or !e[$"focus"])
 	                            and e[$"xbtn"]) {
                             
 	                            // Highlight/Fill
 	                            draw_set_alpha(ttl[$"fga"])
-	                            if(M.FF.MBL) {
+	                            if(global.ff.FF.MBL) {
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
 	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
@@ -757,11 +757,11 @@ function draw_gui_frames() {
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                            // Close out Frame
-	                            if(M.FF.MBLR) {
+	                            if(global.ff.FF.MBLR) {
                                 
 	                                e[$"active"] = false
 	                                ttl[$"pbtn"] = false
-	                                M.FF.frame.focus = noone
+	                                global.ff.FF.frame.focus = noone
 	                                GFIF_nxt = noone
                                 
 	                            }
@@ -769,7 +769,7 @@ function draw_gui_frames() {
 	                        } else { // Mouse Out Logic
                             
 	                            // Highlight/Fill
-	                            if((M.FF.frame.focus == i or !e[$"focus"]) and e[$"xbtn"]) {
+	                            if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"xbtn"]) {
                                 
 	                                draw_set_alpha(ttl[$"fga"])
                                 
@@ -788,7 +788,7 @@ function draw_gui_frames() {
                         
 	                        // Icon/Char
 	                        var a
-	                        if((M.FF.frame.focus == i or !e[$"focus"]) and e[$"xbtn"]) a = ttl[$"fga"]
+	                        if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"xbtn"]) a = ttl[$"fga"]
 	                        else a = ttl[$"fga"]/2
 	                        draw_set_halign(fa_middle)
 	                        draw_set_valign(fa_center)
@@ -804,14 +804,14 @@ function draw_gui_frames() {
 	                    #region Pin Button
                         
 	                        // Mouse In Logic
-	                        if(mouse_x-M.FF.surface_xy[0] > pbtn_xy[2] and mouse_x-M.FF.surface_xy[0] < pbtn_xy[0]
-	                            and mouse_y-M.FF.surface_xy[1] > pbtn_xy[3] and mouse_y-M.FF.surface_xy[1] < pbtn_xy[1]
-	                            and (M.FF.frame.focus == i or !e[$"focus"])
+	                        if(mouse_x-global.ff.FF.surface_xy[0] > pbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < pbtn_xy[0]
+	                            and mouse_y-global.ff.FF.surface_xy[1] > pbtn_xy[3] and mouse_y-global.ff.FF.surface_xy[1] < pbtn_xy[1]
+	                            and (global.ff.FF.frame.focus == i or !e[$"focus"])
 	                            and e[$"pbtn"]) {
                             
 	                            // Highlight/Fill
 	                            draw_set_alpha(ttl[$"fga"])
-	                            if(M.FF.MBL) {
+	                            if(global.ff.FF.MBL) {
                                 
 	                                if(!ttl[$"pbtn"]) draw_set_alpha(ttl[$"fga"]*.5)
                                 
@@ -832,12 +832,12 @@ function draw_gui_frames() {
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                             
 	                            // Toggle on release
-	                            if(M.FF.MBLR) ttl[$"pbtn"] = !ttl[$"pbtn"]
+	                            if(global.ff.FF.MBLR) ttl[$"pbtn"] = !ttl[$"pbtn"]
                             
 	                        } else { // Mouse out Logic
                             
 	                            // Highlight/Fill
-	                            if((M.FF.frame.focus == i or !e[$"focus"]) and e[$"pbtn"]) draw_set_alpha(ttl[$"fga"])
+	                            if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"pbtn"]) draw_set_alpha(ttl[$"fga"])
 	                            else draw_set_alpha(ttl[$"fga"]/2)
 	                            if(ttl[$"pbtn"]) draw_rectangle_color(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
@@ -855,14 +855,14 @@ function draw_gui_frames() {
 	                    #region Min Button
                         
 	                        // Mouse In Logic
-	                        if(mouse_x-M.FF.surface_xy[0] > mbtn_xy[2] and mouse_x-M.FF.surface_xy[0] < mbtn_xy[0]
-	                            and mouse_y-M.FF.surface_xy[1] > mbtn_xy[3] and mouse_y-M.FF.surface_xy[1] < mbtn_xy[1]
-	                            and (M.FF.frame.focus == i or !e[$"focus"])
+	                        if(mouse_x-global.ff.FF.surface_xy[0] > mbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < mbtn_xy[0]
+	                            and mouse_y-global.ff.FF.surface_xy[1] > mbtn_xy[3] and mouse_y-global.ff.FF.surface_xy[1] < mbtn_xy[1]
+	                            and (global.ff.FF.frame.focus == i or !e[$"focus"])
 	                            and e[$"mbtn"]) {
                             
 	                            // Highlight/Fill
 	                            draw_set_alpha(ttl[$"fga"])
-	                            if(M.FF.MBL) {
+	                            if(global.ff.FF.MBL) {
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
 	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
@@ -877,12 +877,12 @@ function draw_gui_frames() {
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                            // Toggle Minimize
-	                            if(M.FF.MBLR) frame_minimize(e)
+	                            if(global.ff.FF.MBLR) frame_minimize(e)
                             
 	                        } else { // Mouse Out Logic
                             
 	                            // Highlight/Fill
-	                            if((M.FF.frame.focus == i or !e[$"focus"]) and e[$"mbtn"]) draw_set_alpha(ttl[$"fga"])
+	                            if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"mbtn"]) draw_set_alpha(ttl[$"fga"])
 	                            else draw_set_alpha(ttl[$"fga"]/2)
 	                            draw_rectangle_color(mbtn_xy[0],mbtn_xy[1],mbtn_xy[2],mbtn_xy[3],ttl[$"fgc"][0],
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
@@ -891,7 +891,7 @@ function draw_gui_frames() {
                         
 	                        // Icon/Char
 	                        var a
-	                        if((M.FF.frame.focus == i or !e[$"focus"]) and e[$"mbtn"]) a = ttl[$"fga"]
+	                        if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"mbtn"]) a = ttl[$"fga"]
 	                        else a = ttl[$"fga"]/2
 	                        draw_set_halign(fa_middle)
 	                        draw_set_valign(fa_center)
@@ -917,15 +917,15 @@ function draw_gui_frames() {
     
 	    #region Stretch Indicator
         
-	        if((M.FF.frame.focus == i or !e[$"focus"]) and M.FF.key_control and !ttl[$"pbtn"] and e[$"resize"]) {
+	        if((global.ff.FF.frame.focus == i or !e[$"focus"]) and global.ff.FF.key_control and !ttl[$"pbtn"] and e[$"resize"]) {
             
 	            // Init Triangle X/Y; Bottom Right Corner
-	            var xx1 = (e[$"xy"][2])-M.FF.margin.SM
-	            var yy1 = (e[$"xy"][3])-M.FF.margin.SM
-	            var xx2 = xx1-M.FF.margin.BG
+	            var xx1 = (e[$"xy"][2])-global.ff.FF.margin.SM
+	            var yy1 = (e[$"xy"][3])-global.ff.FF.margin.SM
+	            var xx2 = xx1-global.ff.FF.margin.BG
 	            var yy2 = yy1
 	            var xx3 = xx1
-	            var yy3 = yy1-M.FF.margin.BG
+	            var yy3 = yy1-global.ff.FF.margin.BG
             
 	            draw_set_alpha(e[$"fga"])
 	            draw_set_color(e[$"fgc"][0])
@@ -939,7 +939,7 @@ function draw_gui_frames() {
         
 	        if(e[$"fg"]) { // Draw unless fg disabled
             
-	            if(M.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(e[$"fga"])
+	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(e[$"fga"])
 	            else draw_set_alpha(e[$"fga"]/2)
 	            draw_rectangle_color(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],e[$"xy"][3],
 	                e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],true)
@@ -948,16 +948,16 @@ function draw_gui_frames() {
         
 	    #endregion
     
-	    if(M.FF.debug_frames) trace("End " + M.FF.frame.map_list[|i][$"uid"])
+	    if(global.ff.FF.debug_frames) trace("End " + global.ff.FF.frame.map_list[|i][$"uid"])
     
 	}
 
 
 	// ABORT ABORT ABORT ABORT ABORT
-	if(M.FF.frame.draw_break) return noone
+	if(global.ff.FF.frame.draw_break) return noone
 	// ABORT ABORT ABORT ABORT ABORT
 
-	if(GFIF_nxt != M.FF.frame.focus and M.FF.runtime_frame_delay == 0) {
+	if(GFIF_nxt != global.ff.FF.frame.focus and global.ff.FF.runtime_frame_delay == 0) {
     
 	    if(GFIF_nxt != noone) {
         
@@ -967,7 +967,7 @@ function draw_gui_frames() {
 	        // Get Next's Input config & Update keyboard_string
 	        if(GFIF_nxt[$"input"]) {
             
-	            var npt_nxt = M.FF.frame.map_list[|GFIF_nxt][$"con_cfg"][$"inp_cfg"]
+	            var npt_nxt = global.ff.FF.frame.map_list[|GFIF_nxt][$"con_cfg"][$"inp_cfg"]
 	            keyboard_string = npt_nxt[$"str"]
             
 	        } else keyboard_string = "" // Otherwise clear keyboard_string
@@ -975,11 +975,11 @@ function draw_gui_frames() {
 	    } else keyboard_string = ""
     
 	    // Set new Focus
-	    M.FF.frame.focus = GFIF_nxt
+	    global.ff.FF.frame.focus = GFIF_nxt
     
 	}
 
-	if(M.FF.debug) trace("End Draw Frames 1")
+	if(global.ff.FF.debug) trace("End Draw Frames 1")
 
 	return noone
 
@@ -993,7 +993,7 @@ function draw_components(e, var_arr) {
 
 	// Var Arr Init
 	var content_h = var_arr[0]      // Out Total Height (con+cmps); Relevant to Frames
-	var i = var_arr[1]              // i; index in M.FF.frame.map_list for drawn frame; Relevant to Frames
+	var i = var_arr[1]              // i; index in global.ff.FF.frame.map_list for drawn frame; Relevant to Frames
 	var in_cmp = var_arr[2]         // in_cmp; Whether or not mouse inside a component; to override certain controls
 
 	// Parent Inits
@@ -1006,10 +1006,10 @@ function draw_components(e, var_arr) {
 	var marx = e[$"cmpnt_cfg"][$"marginx"]
 	var mary = e[$"cmpnt_cfg"][$"marginy"]
 	var hv   = e[$"cmpnt_cfg"][$"hvalign"]
-	var x1 = (e[$"xy"][0] + marx) - M.FF.surface_xy[0]
-	var y1 = (e[$"xy"][1] + content_h + mary) - M.FF.surface_xy[1]
-	var x2 = (e[$"xy"][2] - marx) - M.FF.surface_xy[0]
-	var y2 = (e[$"xy"][3] - mary) - M.FF.surface_xy[1]
+	var x1 = (e[$"xy"][0] + marx) - global.ff.FF.surface_xy[0]
+	var y1 = (e[$"xy"][1] + content_h + mary) - global.ff.FF.surface_xy[1]
+	var x2 = (e[$"xy"][2] - marx) - global.ff.FF.surface_xy[0]
+	var y2 = (e[$"xy"][3] - mary) - global.ff.FF.surface_xy[1]
 	var ew = x2-x1
 	var eh = y2-y1
 
@@ -1056,25 +1056,25 @@ function draw_components(e, var_arr) {
 	            var cmp = varr[iy][ix]
 	            if(cmp = noone) continue
             
-	            // If from frame, check focus stuff (i being index in M.FF.frame.map_list)
+	            // If from frame, check focus stuff (i being index in global.ff.FF.frame.map_list)
 	            if(i != noone) {
                 
 	                #region Set Override
                     
-	                    if((M.FF.frame.focus != noone and M.FF.frame.focus != i)
-	                        or (e[$"focus"] and M.FF.frame.focus != i)) cmp[$"override"] = true
+	                    if((global.ff.FF.frame.focus != noone and global.ff.FF.frame.focus != i)
+	                        or (e[$"focus"] and global.ff.FF.frame.focus != i)) cmp[$"override"] = true
 	                    else cmp[$"override"] = false
                     
 	                #endregion
                 
 	                #region Component Alpha w/ Frame during Focus mode
                     
-	                    if(e[$"focus"] and M.FF.frame.focus != i) {
+	                    if(e[$"focus"] and global.ff.FF.frame.focus != i) {
                         
 	                        cmp[$"bga"] = e[$"bga"]/2
 	                        cmp[$"fga"] = e[$"fga"]/2
                         
-	                    } else if(e[$"focus"] and M.FF.frame.focus == i) {
+	                    } else if(e[$"focus"] and global.ff.FF.frame.focus == i) {
                         
 	                        cmp[$"bga"] = e[$"bga"]
 	                        cmp[$"fga"] = e[$"fga"]
@@ -1090,10 +1090,10 @@ function draw_components(e, var_arr) {
 	                if(do_draw and !auto_sz) {
                     
 	                    // In surface..
-	                    if(M.FF.surface_xy != [0,0]) {
+	                    if(global.ff.FF.surface_xy != [0,0]) {
                         
-	                        if(cmp[$"xy"][1] > e[$"xy"][3]-M.FF.surface_xy[1]
-	                            or cmp[$"xy"][3] < e[$"xy"][1]-M.FF.surface_xy[1]) continue
+	                        if(cmp[$"xy"][1] > e[$"xy"][3]-global.ff.FF.surface_xy[1]
+	                            or cmp[$"xy"][3] < e[$"xy"][1]-global.ff.FF.surface_xy[1]) continue
                         
 	                    // Not in surface..
 	                    } else {
@@ -1108,7 +1108,7 @@ function draw_components(e, var_arr) {
 	            #endregion
 				
 				// ABORT ABORT ABORT ABORT ABORT
-				if(M.FF.frame.draw_break) return noone
+				if(global.ff.FF.frame.draw_break) return noone
 				// ABORT ABORT ABORT ABORT ABORT
 				
 	            // "Stages" because we have to setup different things each stage
@@ -1124,7 +1124,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.btn: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Button..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Button..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1164,7 +1164,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1176,7 +1176,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.bnd_btn: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Bind Button..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Bind Button..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1209,7 +1209,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1221,7 +1221,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.ent_btn: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Entry Button..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Entry Button..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1261,7 +1261,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1273,7 +1273,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.sldr: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Slider..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Slider..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1285,7 +1285,7 @@ function draw_components(e, var_arr) {
 	                                    var h_adj = 0
 	                                    if(cmp[$"str"] != noone and cmp[$"str"] != "") {
                                         
-	                                        h_adj = round(M.FF.margin.STR_H*1.34)
+	                                        h_adj = round(global.ff.FF.margin.STR_H*1.34)
 	                                        cmp[$"xy"][1] += h_adj
                                         
 	                                    }
@@ -1315,7 +1315,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1327,7 +1327,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.pckr: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Picker..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Picker..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1360,7 +1360,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1372,7 +1372,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.col_pckr: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Color Picker..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Color Picker..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1422,7 +1422,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1434,7 +1434,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.iter: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Iterator..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Iterator..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1484,7 +1484,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1496,7 +1496,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.togl: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Toggle..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Toggle..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1527,9 +1527,9 @@ function draw_components(e, var_arr) {
 	                                    cmp[$"bound"] = []
 	                                    if(ix+1 < varrw) {
 	                                        var cmp2 = varr[iy][ix+1]
-	                                        var x_adj2 = (((((e[$"w"]/varrw)*(ix+2))-(e[$"w"]/(2*varrw)))-(h/2))-(string_width(cmp2[$"str"])/2))-M.FF.margin.SM
+	                                        var x_adj2 = (((((e[$"w"]/varrw)*(ix+2))-(e[$"w"]/(2*varrw)))-(h/2))-(string_width(cmp2[$"str"])/2))-global.ff.FF.margin.SM
 	                                        cmp[$"bound"][2] = e[$"xy"][0] + x_adj2
-	                                    } else cmp[$"bound"][2] = e[$"xy"][2] - M.FF.margin.SM
+	                                    } else cmp[$"bound"][2] = e[$"xy"][2] - global.ff.FF.margin.SM
 	                                    */
                                     
 	                                    // Space for Text
@@ -1550,7 +1550,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1562,7 +1562,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.drop: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Dropdown..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Dropdown..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1595,7 +1595,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1607,16 +1607,16 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.horiz_spcr: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Horizontal Spacer..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Horizontal Spacer..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
 	                                    else cmp[$"xy"][0] = prvx[$"bound"][2]        // If not first on X-Axis..
 	                                    if(prvy == noone) cmp[$"xy"][1] = y1               // If first on Y-Axis..
-	                                    else cmp[$"xy"][1] = prvy[$"bound"][3]+round(M.FF.margin.STR_H*0.25)        // If not first on Y-Axis..
+	                                    else cmp[$"xy"][1] = prvy[$"bound"][3]+round(global.ff.FF.margin.STR_H*0.25)        // If not first on Y-Axis..
                                     
 	                                    cmp[$"xy"][2] = cmp[$"xy"][0] + round(cmp[$"w_pct"]*ew)
-	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + round(cmp[$"h_pct"]*eh) + round(M.FF.margin.STR_H*0.25)
+	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + round(cmp[$"h_pct"]*eh) + round(global.ff.FF.margin.STR_H*0.25)
                                     
 	                                    cmp[$"w"] = cmp[$"xy"][2]-cmp[$"xy"][0]
 	                                    cmp[$"h"] = cmp[$"xy"][3]-cmp[$"xy"][1]
@@ -1644,13 +1644,13 @@ function draw_components(e, var_arr) {
 	                                    if(prvx == noone) cmp[$"bound"][0] = cmp[$"xy"][0]-marx
 	                                    else cmp[$"bound"][0] = cmp[$"xy"][0]
 	                                    if(prvy == noone) cmp[$"bound"][1] = cmp[$"xy"][1]-mary
-	                                    else cmp[$"bound"][1] = cmp[$"xy"][1]-round(M.FF.margin.STR_H*0.25)
+	                                    else cmp[$"bound"][1] = cmp[$"xy"][1]-round(global.ff.FF.margin.STR_H*0.25)
 	                                    cmp[$"bound"][2] = cmp[$"xy"][2]+marx
 	                                    cmp[$"bound"][3] = cmp[$"xy"][3]+mary
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1662,7 +1662,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.vert_spcr: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Vertical Spacer..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Vertical Spacer..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1704,7 +1704,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1716,7 +1716,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.inpf: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Input Field..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Input Field..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1728,20 +1728,20 @@ function draw_components(e, var_arr) {
 	                                    var h_adj = 0
 	                                    if(cmp[$"str"] != noone and cmp[$"str"] != "") {
                                         
-	                                        h_adj = round(M.FF.margin.STR_H*1.34)
+	                                        h_adj = round(global.ff.FF.margin.STR_H*1.34)
 	                                        cmp[$"xy"][1] += h_adj
                                         
 	                                    }
                                     
 	                                    // Init x2/y
 	                                    cmp[$"xy"][2] = cmp[$"xy"][0] + round(cmp[$"w_pct"]*ew)
-	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + M.FF.margin.STR_H*1.5
+	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + global.ff.FF.margin.STR_H*1.5
                                     
 	                                    /* Legacy
 	                                    cmp[$"xy"][0] = e[$"xy"][0] + ((e[$"w"]/varrw)*(ix)) + (marx*varrw)
 	                                    cmp[$"xy"][1] = (con_tot_h + content_h + mary) + cmp[$"offy"]
 	                                    cmp[$"xy"][2] = cmp[$"xy"][0] + cmp_w
-	                                    cmp[$"xy"][3] = (cmp[$"xy"][1] + M.FF.margin.STR_H+(M.FF.margin.SM*2))
+	                                    cmp[$"xy"][3] = (cmp[$"xy"][1] + global.ff.FF.margin.STR_H+(global.ff.FF.margin.SM*2))
 	                                    used_h = max(used_h,((cmp[$"xy"][3]-cmp[$"xy"][1])+mary)+cmp[$"offy"])
 	                                    */
                                     
@@ -1758,7 +1758,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1770,7 +1770,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.multf: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Multi-Line Field/Area..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Multi-Line Field/Area..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1812,7 +1812,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1824,7 +1824,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.lbl: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Label..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Label..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1838,11 +1838,11 @@ function draw_components(e, var_arr) {
                                     
 	                                    // Text Width 
 	                                    cmp[$"w_mx"] = cmp[$"xy"][2]-cmp[$"xy"][0]
-	                                    cmp[$"w"] = string_width_ext(cmp[$"str"],M.FF.margin.STR_H,cmp[$"w_mx"])
+	                                    cmp[$"w"] = string_width_ext(cmp[$"str"],global.ff.FF.margin.STR_H,cmp[$"w_mx"])
                                     
 	                                    /* Legacy
 	                                    cmp[$"w_mx"] = (e[$"w"]-(marx*2))/varrw
-	                                    cmp[$"w"] = string_width_ext(cmp[$"str"],M.FF.margin.STR_H,cmp[$"w_mx"])
+	                                    cmp[$"w"] = string_width_ext(cmp[$"str"],global.ff.FF.margin.STR_H,cmp[$"w_mx"])
 	                                    cmp[$"xy"][0] = e[$"xy"][0] + ((e[$"w"]/varrw)*(ix)) + (marx*varrw)
 	                                    cmp[$"xy"][1] = con_tot_h + content_h + mary
 	                                    cmp[$"xy"][2] = cmp[$"xy"][0] + cmp[$"w_mx"]
@@ -1863,7 +1863,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1875,7 +1875,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.vbar: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Vertical Bar..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Vertical Bar..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1908,7 +1908,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1920,7 +1920,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.preview: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Preview..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Preview..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -1932,7 +1932,7 @@ function draw_components(e, var_arr) {
 	                                    var h_adj = 0
 	                                    if(cmp[$"str"] != noone and cmp[$"str"] != "") {
                                         
-	                                        h_adj = round(M.FF.margin.STR_H*1.34)
+	                                        h_adj = round(global.ff.FF.margin.STR_H*1.34)
 	                                        cmp[$"xy"][1] += h_adj
                                         
 	                                    }
@@ -1980,7 +1980,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -1992,7 +1992,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.slot_grid: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Slot Grid..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Slot Grid..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -2004,7 +2004,7 @@ function draw_components(e, var_arr) {
 	                                    var h_adj = 0
 	                                    if(cmp[$"str"] != noone and cmp[$"str"] != "") {
                                         
-	                                        h_adj = round(M.FF.margin.STR_H*1.34)
+	                                        h_adj = round(global.ff.FF.margin.STR_H*1.34)
 	                                        cmp[$"xy"][1] += h_adj
                                         
 	                                    }
@@ -2049,7 +2049,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2061,7 +2061,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.cmp_list: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Component List..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Component List..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -2103,7 +2103,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2115,7 +2115,7 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.contain: {
                                     
-	                                    if(M.FF.debug_components) trace("Setup Container..")
+	                                    if(global.ff.FF.debug_components) trace("Setup Container..")
                                     
 	                                    // Init x1/y1
 	                                    if(prvx == noone) cmp[$"xy"][0] = x1               // If first on X-Axis..
@@ -2157,7 +2157,7 @@ function draw_components(e, var_arr) {
 	                                    used_h = max(used_h,(cmp[$"bound"][3]-cmp[$"bound"][1]))
 	                                    used_w += (cmp[$"bound"][2]-cmp[$"bound"][0])
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2170,7 +2170,7 @@ function draw_components(e, var_arr) {
 	                    #endregion
                     
 	                    // ABORT ABORT ABORT ABORT ABORT
-	                    if(M.FF.frame.draw_break) return [content_h,i,in_cmp]
+	                    if(global.ff.FF.frame.draw_break) return [content_h,i,in_cmp]
 	                    // ABORT ABORT ABORT ABORT ABORT
                     
 	                    // Subtract width used from remaining (per component)
@@ -2178,7 +2178,7 @@ function draw_components(e, var_arr) {
                     
 	                } else if(realignx and !realigny and !do_draw) {
                     
-	                    if(M.FF.debug_components) trace("Realign x..")
+	                    if(global.ff.FF.debug_components) trace("Realign x..")
                     
 	                    // TODO: ADD LEFT/RIGHT/BOTTOM/TOP ALIGNMENTS
 	                    #region Realign Row w/ Tallest on row & reamining width
@@ -2218,11 +2218,11 @@ function draw_components(e, var_arr) {
                         
 	                    #endregion
                     
-	                    if(M.FF.debug_components) trace("Success!")
+	                    if(global.ff.FF.debug_components) trace("Success!")
                     
 	                } else if(realigny and !do_draw) {
                     
-	                    if(M.FF.debug_components) trace("Realign y..")
+	                    if(global.ff.FF.debug_components) trace("Realign y..")
                     
 	                    #region Distribute Remaining H
                         
@@ -2238,7 +2238,7 @@ function draw_components(e, var_arr) {
                             
 	                    #endregion
                     
-	                    if(M.FF.debug_components) trace("Success!")
+	                    if(global.ff.FF.debug_components) trace("Success!")
                     
 	                } else if(do_draw) {
                     
@@ -2250,14 +2250,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.btn: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Button..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Button..")
                                     
 	                                    if(button_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2267,7 +2267,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2279,14 +2279,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.bnd_btn: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Bind Button..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Bind Button..")
                                     
 	                                    if(bind_button_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2296,7 +2296,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2308,14 +2308,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.ent_btn: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Entry Button..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Entry Button..")
                                     
 	                                    if(entry_button_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2325,7 +2325,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2337,14 +2337,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.sldr: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Slider..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Slider..")
                                     
 	                                    if(slider_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2354,7 +2354,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2366,14 +2366,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.pckr: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Picker..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Picker..")
                                     
 	                                    if(picker_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2383,7 +2383,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2395,14 +2395,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.col_pckr: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Color Picker..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Color Picker..")
                                     
 	                                    if(color_picker_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2412,7 +2412,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2424,14 +2424,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.iter: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Iterator..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Iterator..")
                                     
 	                                    if(iterator_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2441,7 +2441,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2453,14 +2453,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.togl: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Toggle..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Toggle..")
                                     
 	                                    if(toggle_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2470,7 +2470,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2482,14 +2482,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.drop: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Dropdown..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Dropdown..")
                                     
 	                                    if(dropdown_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2499,7 +2499,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2511,14 +2511,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.horiz_spcr: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Horizontal Spacer..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Horizontal Spacer..")
                                     
 	                                    if(horiz_space_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2528,7 +2528,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2540,14 +2540,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.vert_spcr: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Vertical Spacer..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Vertical Spacer..")
                                     
 	                                    if(vert_space_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2557,7 +2557,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2569,14 +2569,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.inpf: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Input Field..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Input Field..")
                                     
 	                                    if(input_field_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2586,7 +2586,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2598,14 +2598,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.multf: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Multi-Line Field/Area..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Multi-Line Field/Area..")
                                     
 	                                    if(multi_field_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2615,7 +2615,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2627,14 +2627,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.lbl: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Label..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Label..")
                                     
 	                                    if(label_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2644,7 +2644,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2656,14 +2656,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.vbar: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Vertical Bar..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Vertical Bar..")
                                     
 	                                    if(vert_bar_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2673,7 +2673,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2685,14 +2685,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.preview: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Preview..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Preview..")
                                     
 	                                    if(preview_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2702,7 +2702,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2714,14 +2714,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.slot_grid: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Slot Grid..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Slot Grid..")
                                     
 	                                    if(slot_grid_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2731,7 +2731,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2743,14 +2743,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.cmp_list: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Component List..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Component List..")
                                     
 	                                    if(cmp_list_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2760,7 +2760,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2772,14 +2772,14 @@ function draw_components(e, var_arr) {
                                 
 	                                case FF_component.contain: {
                                     
-	                                    if(M.FF.debug_components) trace("Draw Container..")
+	                                    if(global.ff.FF.debug_components) trace("Draw Container..")
                                     
 	                                    if(container_draw(cmp))
 	                                        in_cmp = true
                                     
 	                                    #region Debug Bounds
                                         
-	                                        if(M.FF.debug_bounds) {
+	                                        if(global.ff.FF.debug_bounds) {
                                             
 	                                            draw_set_alpha(.5)
 	                                            draw_set_color(c_red)
@@ -2789,7 +2789,7 @@ function draw_components(e, var_arr) {
                                         
 	                                    #endregion
                                     
-	                                    if(M.FF.debug_components) trace("Success!")
+	                                    if(global.ff.FF.debug_components) trace("Success!")
                                     
 	                                    break
                                     
@@ -2853,7 +2853,7 @@ function draw_components(e, var_arr) {
 	        }
         
 	        // ABORT ABORT ABORT ABORT ABORT
-	        if(M.FF.frame.draw_break) return [content_h,i,in_cmp]
+	        if(global.ff.FF.frame.draw_break) return [content_h,i,in_cmp]
 	        // ABORT ABORT ABORT ABORT ABORT
         
 	        if(!realigny) {
@@ -2873,17 +2873,17 @@ function draw_components(e, var_arr) {
 
 function draw_gui_frames2() {
 
-	if(M.FF.debug) trace("Begin Draw Frames 2")
+	if(global.ff.FF.debug) trace("Begin Draw Frames 2")
 
 	var GFMO_update = false
 
-	// Ensure M.FF.frame.focus is Top
-	if(M.FF.frame.focus != noone) set_top_frame(M.FF.frame.focus)
+	// Ensure global.ff.FF.frame.focus is Top
+	if(global.ff.FF.frame.focus != noone) set_top_frame(global.ff.FF.frame.focus)
 	var GFIF_nxt = noone
 
-	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
+	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
-	    var e = M.FF.frame.map_list[|i]
+	    var e = global.ff.FF.frame.map_list[|i]
     
 	    // Skip Inactive
 	    if(!e[$"active"]) continue
@@ -2964,16 +2964,16 @@ function draw_gui_frames2() {
                                         
 	                                        var cy = cell[$"h"]*iz
                                         
-	                                        if(mouse_x-M.FF.surface_xy[0] > menu[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < menu[$"xy"][2]+M.FF.margin.SM
-	                                            and mouse_y-M.FF.surface_xy[1] > menu[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < menu[$"xy"][3]+M.FF.margin.SM) {
+	                                        if(mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
+	                                            and mouse_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < menu[$"xy"][3]+global.ff.FF.margin.SM) {
                                             
 	                                            // Menu Scroll
-	                                            if(M.FF.MWU and !scrolled) {           // Up
+	                                            if(global.ff.FF.MWU and !scrolled) {           // Up
                                                 
 	                                                opt[$"scrolly"] = clamp(opt[$"scrolly"]-1,0,array_length_1d(opt[$"arr"])-c_cnt)
 	                                                scrolled = true
                                                 
-	                                            } else if(M.FF.MWD and !scrolled) {    // Down
+	                                            } else if(global.ff.FF.MWD and !scrolled) {    // Down
                                                 
 	                                                opt[$"scrolly"] = clamp(opt[$"scrolly"]+1,0,array_length_1d(opt[$"arr"])-c_cnt)
 	                                                scrolled = true
@@ -2984,18 +2984,18 @@ function draw_gui_frames2() {
 	                                                and mouse_y < menu[$"xy"][1]+(cy+cell[$"h"])) { // In Menu Cell
                                                 
 	                                                draw_set_alpha(cmp[$"fga"]) 
-	                                                if(M.FF.MBL and !array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
+	                                                if(global.ff.FF.MBL and !array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
 	                                                    cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"]) // Un-invert when clicking
 	                                                else if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
 	                                                    cmp[$"fgc"] = invert_array(cmp[$"fgc"]) // When not clicking.. Reinvert
-	                                                draw_rectangle_color(menu[$"xy"][0]+M.FF.margin.SM,menu[$"xy"][1]+cy+M.FF.margin.SM,menu[$"xy"][2]-M.FF.margin.SM,
-	                                                    menu[$"xy"][1]+(cy+cell[$"h"])-M.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1], cmp[$"fgc"][2],cmp[$"fgc"][3],false)
+	                                                draw_rectangle_color(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
+	                                                    menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1], cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                                 
-	                                                if(M.FF.MBLR) {
+	                                                if(global.ff.FF.MBLR) {
                                                     
 	                                                    opt[$"val"] = opt[$"scrolly"]+iz
 	                                                    cmp[$"state"] = false
-	                                                    M.FF.frame.focus = i // Incase menu stretches outside frame, keep frame focused
+	                                                    global.ff.FF.frame.focus = i // Incase menu stretches outside frame, keep frame focused
 	                                                    dropwdown_action(cmp)
                                                     
 	                                                }
@@ -3008,12 +3008,12 @@ function draw_gui_frames2() {
                                             
 	                                        }
                                             
-	                                        if(!(mouse_x-M.FF.surface_xy[0] > menu[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < menu[$"xy"][2]+M.FF.margin.SM
-	                                            and mouse_y-M.FF.surface_xy[1] > menu[$"xy"][1]+cy and mouse_y-M.FF.surface_xy[1] < menu[$"xy"][1]+(cy+cell[$"h"]))) { // In Menu Cell
+	                                        if(!(mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
+	                                            and mouse_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]+cy and mouse_y-global.ff.FF.surface_xy[1] < menu[$"xy"][1]+(cy+cell[$"h"]))) { // In Menu Cell
                                             
 	                                            draw_set_alpha(cmp[$"fga"]*.75)
-	                                            draw_rectangle_color(menu[$"xy"][0]+M.FF.margin.SM,menu[$"xy"][1]+cy+M.FF.margin.SM,menu[$"xy"][2]-M.FF.margin.SM,
-	                                                menu[$"xy"][1]+(cy+cell[$"h"])-M.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
+	                                            draw_rectangle_color(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
+	                                                menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                             
 	                                        }
                                         
@@ -3022,7 +3022,7 @@ function draw_gui_frames2() {
 	                                        var txty = menu[$"xy"][1]+cy+(cell[$"h"]/2)
 	                                        draw_set_halign(fa_middle)
 	                                        draw_set_valign(fa_center)
-	                                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,menu[$"w"],cmp[$"bgc"][0],
+	                                        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,menu[$"w"],cmp[$"bgc"][0],
 	                                            cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],cmp[$"fga"])
                                         
 	                                    }
@@ -3046,9 +3046,9 @@ function draw_gui_frames2() {
 	                        case FF_component.vbar: {
                             
 	                            // Draw Tool Tip if Inside Bar
-	                            if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
-	                                and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
-	                                and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	                            if(mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
+	                                and mouse_y-global.ff.FF.surface_xy[1] > cmp[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp[$"xy"][3]+global.ff.FF.margin.SM
+	                                and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
                                     
 	                                    draw_tool_tip(e,cmp[$"str_arr"])
                                     
@@ -3076,16 +3076,16 @@ function draw_gui_frames2() {
 	                                if(cmp[$"scl_h"]) sw = sh
 	                                var h_cnt = round(cmp[$"h"]/sh)
                                 
-	                                if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
-	                                    and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
-	                                    and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	                                if(mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
+	                                    and mouse_y-global.ff.FF.surface_xy[1] > cmp[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp[$"xy"][3]+global.ff.FF.margin.SM
+	                                    and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
                                     
 	                                    if(cmp[$"scroll"]) {
                                         
 	                                        #region Draw Scroll Bar
                                             
 	                                            // Init
-	                                            var sb_w = M.FF.margin.BG
+	                                            var sb_w = global.ff.FF.margin.BG
 	                                            var sb_h = ceil(cmp[$"h"]*(h_cnt/rows))
 	                                            var sbbg_xy = []
 	                                            sbbg_xy[0] = cmp[$"xy"][2]
@@ -3147,9 +3147,9 @@ function draw_gui_frames2() {
                                 
 	                                // Init
 	                                var l_sz = ds_list_size(cmp[$"cmp_list"])
-	                                if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
-	                                    and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
-	                                    and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	                                if(mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
+	                                    and mouse_y-global.ff.FF.surface_xy[1] > cmp[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp[$"xy"][3]+global.ff.FF.margin.SM
+	                                    and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
                                     
 	                                    if(cmp[$"scroll"]) {
                                         
@@ -3157,7 +3157,7 @@ function draw_gui_frames2() {
                                             
 	                                            // Init
 	                                            var h = cmp[$"xy"][3] - cmp[$"xy"][1]
-	                                            var sb_w = M.FF.margin.BG
+	                                            var sb_w = global.ff.FF.margin.BG
 	                                            var sb_h = round(h/l_sz)
 	                                            var per = pct(cmp[$"scrolly"],cmp[$"scrolly_mn"],cmp[$"scrolly_mx"])
 	                                            if(is_nan(per)) break   // If nothing to scroll, don'true draw scroll bar at all
@@ -3224,9 +3224,9 @@ function draw_gui_frames2() {
 
 	}
 
-	M.FF.frame.menu_override = GFMO_update
+	global.ff.FF.frame.menu_override = GFMO_update
 
-	if(M.FF.debug) trace("End Draw Frames 2")
+	if(global.ff.FF.debug) trace("End Draw Frames 2")
 
 }
 
@@ -3236,13 +3236,13 @@ function draw_tool_tip(e, str_arr) {
 	
 	// Init ToolTip Text
 	var txt = string_complex_multiline(str_arr)
-	var txtm = M.FF.margin.MD           // Text Margin
-	var txto = M.FF.margin.MD*1.5       // Text Offset
+	var txtm = global.ff.FF.margin.MD           // Text Margin
+	var txto = global.ff.FF.margin.MD*1.5       // Text Offset
 	var txtx = mouse_x + txtm
 	var txty = mouse_y + txtm
-	var txtw = M.FF.margin.RW4
-	var txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)          // Text Width Ext
-	var txthe = string_height_ext(txt,M.FF.margin.STR_H,txtw)         // Text Height Ext
+	var txtw = global.ff.FF.margin.RW4
+	var txtwe = string_width_ext(txt,global.ff.FF.margin.STR_H,txtw)          // Text Width Ext
+	var txthe = string_height_ext(txt,global.ff.FF.margin.STR_H,txtw)         // Text Height Ext
 	draw_set_halign(fa_left)
 	draw_set_valign(fa_top)
 	
@@ -3258,7 +3258,7 @@ function draw_tool_tip(e, str_arr) {
 	
 	// Draw ToolTip Text
 	var a = e[$"fga"]
-	draw_text_ext_color(txtx+txto,txty+txto,txt,M.FF.margin.STR_H,txtw,
+	draw_text_ext_color(txtx+txto,txty+txto,txt,global.ff.FF.margin.STR_H,txtw,
 	    e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],a)
 	
 	return noone

@@ -1,4 +1,9 @@
 #macro M global.main
-global.ff = instance_create_layer(0,0,"Instances",oFF)
-M = instance_create_layer(0,0,"Instances",oMain)
-FF_init_frames()
+if(!variable_global_exists("ff") or !instance_exists(global.ff)) global.ff = instance_create_layer(0,0,"Instances",oFF)
+if(!variable_global_exists("main") or !instance_exists(M)) {
+    M = instance_create_layer(0,0,"Instances",oMain)
+    global.ff.FF.on_begin_step = ET_begin_step
+    global.ff.FF.on_begin_draw = draw_screen
+    global.ff.FF.on_draw_gui_before = ET_draw_gui_before
+    FF_init_frames()
+}

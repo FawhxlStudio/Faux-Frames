@@ -37,6 +37,8 @@
   },
   "name":"Faux Frames",
   "resources":[
+    {"id":{"name":"FF_runtime","path":"scripts/FF_runtime/FF_runtime.yy",},},
+    {"id":{"name":"ET_lifecycle","path":"scripts/ET_lifecycle/ET_lifecycle.yy",},},
     {"id":{"name":"ET_actions","path":"scripts/ET_actions/ET_actions.yy",},},
     {"id":{"name":"ET_draws","path":"scripts/ET_draws/ET_draws.yy",},},
     {"id":{"name":"ET_entities","path":"scripts/ET_entities/ET_entities.yy",},},

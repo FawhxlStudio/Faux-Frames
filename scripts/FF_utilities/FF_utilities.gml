@@ -293,7 +293,7 @@ function string_complex_multiline(str_arr) {
     
     var res_str = ""
     for(var iy = 0; iy < array_length(str_arr); iy++) {
-        if(iy > 0) res_str += M.FF.line_break
+        if(iy > 0) res_str += global.ff.FF.line_break
         
         var row = str_arr[iy]
         if(is_array(row)) res_str += string_complex_inline(row)
@@ -334,7 +334,7 @@ function array_to_list(arr) {
 	// Param
 	
 	// Init
-	var res_list = ds_list_create()
+	var res_list = FF_list_create()
 	var arr_sz = array_length_1d(arr)
 	
 	// Add Array to List
@@ -344,7 +344,7 @@ function array_to_list(arr) {
 	// If empty, destroy and set res to noone
 	if(ds_list_empty(res_list)) {
 		
-	    ds_list_destroy(res_list)
+	    FF_list_destroy(res_list)
 	    res_list = noone
 		
 	}
@@ -516,7 +516,7 @@ function list_split(l, li, remove) {
 	
 	// Init
 	var l_sz = ds_list_size(l)
-	var l2 = ds_list_create()
+	var l2 = FF_list_create()
 	
 	// Add from list to new list
 	for(var i = li; i < l_sz; i++)
@@ -552,7 +552,7 @@ function list_join(src, dst, pos, destroy) {
 	}
 	
 	// Destroy src
-	if(destroy) ds_list_destroy(src)
+	if(destroy) FF_list_destroy(src)
 	
 	// Return nothing
 	return noone

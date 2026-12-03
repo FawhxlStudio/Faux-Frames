@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"FF_runtime",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"FF_runtime",
+  "parent":{
+    "name":"Faux-Frames",
+    "path":"folders/Faux-Frames.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

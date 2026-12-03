@@ -258,6 +258,12 @@ global.ff = id
                 
             // Surface
             surface_map: {},
+            owned_lists: {},
+            owned_grids: {},
+            scroll_spd: 0,
+            on_begin_step: noone,
+            on_begin_draw: noone,
+            on_draw_gui_before: noone,
             surface_xy: [0,0],
                 
         #endregion
@@ -682,6 +688,7 @@ global.ff = id
     #region Initial GUI dimensions
 
         // Window
+        FF.scroll_spd = FF.margin.STR_H
         FF.margin.RW2 = round(FF.runtime_width/2)
         FF.margin.RW4 = round(FF.runtime_width/4)
         FF.margin.RW8 = round(FF.runtime_width/8)

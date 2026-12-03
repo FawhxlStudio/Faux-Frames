@@ -27,9 +27,9 @@ function FFFrame(_w, _h, _uid) constructor {
     tab_group = false
     owner = noone     // Player Specific Frame
     bga = 1
-    bgc = [M.FF.color.black.rgb,M.FF.color.black.rgb,M.FF.color.gray.darker.rgb,M.FF.color.gray.darker.rgb]
+    bgc = [global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.gray.darker.rgb,global.ff.FF.color.gray.darker.rgb]
     fga = 1
-    fgc = [M.FF.color.white.rgb,M.FF.color.white.rgb,M.FF.color.gray.lighter.rgb,M.FF.color.gray.lighter.rgb]
+    fgc = [global.ff.FF.color.white.rgb,global.ff.FF.color.white.rgb,global.ff.FF.color.gray.lighter.rgb,global.ff.FF.color.gray.lighter.rgb]
     
     #endregion
     
@@ -41,16 +41,16 @@ function gui_frame_create(w, h, uid) {
     
 	    // Args
 
-	    if(M.FF.debug) trace("Begin Create Frame: " + uid)
+	    if(global.ff.FF.debug) trace("Begin Create Frame: " + uid)
     
 	    // Delete old frame w/ matching UID
 	    var gfi = get_frame(uid)
-	    if(gfi != noone) ds_list_delete(M.FF.frame.map_list,gfi)
+	    if(gfi != noone) ds_list_delete(global.ff.FF.frame.map_list,gfi)
     
-	    // Add to M.FF.frame.map_list, get element to init
-	    var i = ds_list_size(M.FF.frame.map_list)
-	    M.FF.frame.map_list[|i] = new FFFrame(w, h, uid)
-	    var e = M.FF.frame.map_list[|i]
+	    // Add to global.ff.FF.frame.map_list, get element to init
+	    var i = ds_list_size(global.ff.FF.frame.map_list)
+	    global.ff.FF.frame.map_list[|i] = new FFFrame(w, h, uid)
+	    var e = global.ff.FF.frame.map_list[|i]
     
 	#endregion
 
@@ -64,16 +64,16 @@ function gui_frame_create(w, h, uid) {
     
 	    // Use: when we want to refrence frame from center origin
 	    e.xy = []
-	    e.xy[0] = M.FF.margin.RW2 - w2                              // Updatee
-	    e.xy[1] = M.FF.margin.RH2 - h2                              // Updatee
+	    e.xy[0] = global.ff.FF.margin.RW2 - w2                              // Updatee
+	    e.xy[1] = global.ff.FF.margin.RH2 - h2                              // Updatee
 	    e.xy[2] = e.xy[0] + e.w                     // Updatee
 	    e.xy[3] = e.xy[1] + e.h                     // Updatee
 	    e.wo = e.w                                      // Updatee
 	    e.ho = e.h                                      // Updatee
 	    e.xx = lerp(e.xy[0],e.xy[2],0.5)            // Updatee
 	    e.yy = lerp(e.xy[1],e.xy[3],0.5)            // Updatee
-	    e.marginx = M.FF.margin.BG
-	    e.marginy = M.FF.margin.BG
+	    e.marginx = global.ff.FF.margin.BG
+	    e.marginy = global.ff.FF.margin.BG
 	    e.content_ho = 0
 
 	#endregion
@@ -87,7 +87,7 @@ function gui_frame_create(w, h, uid) {
 	    ttl.xy[0] = (e.xy[0])                           // Updatee
 	    ttl.xy[1] = (e.xy[1])                           // Updatee
 	    ttl.xy[2] = (e.xy[2])                           // Updatee
-	    ttl.xy[3] = ((e.xy[1])+(M.FF.margin.STR_H*1.5))           // Updatee
+	    ttl.xy[3] = ((e.xy[1])+(global.ff.FF.margin.STR_H*1.5))           // Updatee
 	    ttl.w = ttl.xy[2]-ttl.xy[0]                 // Updatee
 	    ttl.h = ttl.xy[3]-ttl.xy[1]                 // Updatee
 	    ttl.xx = lerp(ttl.xy[0],ttl.xy[2],0.5)      // Updatee
@@ -115,7 +115,7 @@ function gui_frame_create(w, h, uid) {
 	    tg.xy[0] = (e.xy[0])                            // Updatee
 	    tg.xy[1] = (ttl.xy[3])                          // Updatee
 	    tg.xy[2] = (e.xy[2])                            // Updatee
-	    tg.xy[3] = ((tg.xy[1])+(M.FF.margin.STR_H*1.5))           // Updatee
+	    tg.xy[3] = ((tg.xy[1])+(global.ff.FF.margin.STR_H*1.5))           // Updatee
 	    tg.w = tg.xy[2]-tg.xy[0]                    // Updatee
 	    tg.h = tg.xy[3]-tg.xy[1]                    // Updatee
 	    tg.xx = lerp(tg.xy[0],tg.xy[2],0.5)         // Updatee
@@ -138,9 +138,9 @@ function gui_frame_create(w, h, uid) {
 	        con.fgc = e.fgc
 	        con.bga = e.bga
 	        con.bgc = e.bgc
-	        con.sep = M.FF.margin.STR_H
-	        con.marginx = M.FF.margin.SM
-	        con.marginy = M.FF.margin.SM
+	        con.sep = global.ff.FF.margin.STR_H
+	        con.marginx = global.ff.FF.margin.SM
+	        con.marginy = global.ff.FF.margin.SM
 	        con.xy = []
 	        con.xy[0] = e.xy[0] + con.marginx       // Updatee
 	        con.xy[1] = e.xy[1] + con.marginy       // Updatee
@@ -166,7 +166,7 @@ function gui_frame_create(w, h, uid) {
 	        npt.arri = 0
 	        npt.xy = array_create(4,0)
 	        npt.xy[0] = e.xy[0]
-	        npt.xy[1] = e.xy[3]-(M.FF.margin.STR_H+(M.FF.margin.SM*2))
+	        npt.xy[1] = e.xy[3]-(global.ff.FF.margin.STR_H+(global.ff.FF.margin.SM*2))
 	        npt.xy[2] = e.xy[2]
 	        npt.xy[3] = e.xy[3]
 	        npt.str = ""
@@ -176,10 +176,10 @@ function gui_frame_create(w, h, uid) {
 	        // Carot
 	        var crt = npt.carot_cfg
 	        crt.xy = array_create(4,0)
-	        crt.xy[0] = (npt.xy[0]+M.FF.margin.SM)+string_width(npt.str)
-	        crt.xy[1] = npt.xy[1]+M.FF.margin.SM
-	        crt.xy[2] = (npt.xy[0]+(M.FF.margin.SM+M.FF.margin.STR_H))+string_width(npt.str)
-	        crt.xy[3] = npt.xy[3]-M.FF.margin.SM
+	        crt.xy[0] = (npt.xy[0]+global.ff.FF.margin.SM)+string_width(npt.str)
+	        crt.xy[1] = npt.xy[1]+global.ff.FF.margin.SM
+	        crt.xy[2] = (npt.xy[0]+(global.ff.FF.margin.SM+global.ff.FF.margin.STR_H))+string_width(npt.str)
+	        crt.xy[3] = npt.xy[3]-global.ff.FF.margin.SM
     
 	    #endregion
     
@@ -189,15 +189,15 @@ function gui_frame_create(w, h, uid) {
         
 	        var cmpn = e.cmpnt_cfg
 	        cmpn.varr = [[]]
-	        cmpn.marginx = M.FF.margin.SM
-	        cmpn.marginy = M.FF.margin.BG
+	        cmpn.marginx = global.ff.FF.margin.SM
+	        cmpn.marginy = global.ff.FF.margin.BG
 	        cmpn.hvalign = [fa_middle,fa_center]
         
 	    #endregion
 
 	#endregion
 
-	if(M.FF.debug) trace("End Create Frame: " + uid + " index @ " + i)
+	if(global.ff.FF.debug) trace("End Create Frame: " + uid + " index @ " + i)
 
 	// Return index of new frame
 	return i
@@ -209,9 +209,9 @@ function get_frame(uid) {
 	// Args
 
 	// Find Frame by UID; Return index in list
-	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
+	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
-	    var e = M.FF.frame.map_list[|i]
+	    var e = global.ff.FF.frame.map_list[|i]
     
 	    if(e[$"uid"] == uid) return i
     
@@ -268,19 +268,19 @@ function frame_minimize(e) {
 function update_tabs() {
 	
 	// Clear tab data
-	M.FF.frame.tab_array_map = {}
+	global.ff.FF.frame.tab_array_map = {}
 	
 	// Iterate and repopulat tab data
-	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
+	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
 		
-	    var e = M.FF.frame.map_list[|i]
+	    var e = global.ff.FF.frame.map_list[|i]
 	    if(!e[$"tab_group"]) continue // Skip if tab_group_active disabled
 		
 	    var tg = e[$"tg_cfg"]           // Tag Group
 		
-	    if(variable_struct_exists(M.FF.frame.tab_array_map,string(tg[$"uid"])))
-	        M.FF.frame.tab_array_map[$string(tg[$"uid"])][array_length_1d(M.FF.frame.tab_array_map[$string(tg[$"uid"])])] = e[$"uid"]
-	    else M.FF.frame.tab_array_map[$string(tg[$"uid"])] = [e[$"uid"]]
+	    if(variable_struct_exists(global.ff.FF.frame.tab_array_map,string(tg[$"uid"])))
+	        global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])][array_length_1d(global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])])] = e[$"uid"]
+	    else global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])] = [e[$"uid"]]
 		
 	}
 	
@@ -319,9 +319,9 @@ function is_tab_group_active(tab_group_uid) {
 	// Arg
 	
 	// Iterate and repopulat tab data
-	for(var i = 0; i < ds_list_size(M.FF.frame.map_list); i++) {
+	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
 		
-	    var e = M.FF.frame.map_list[|i]
+	    var e = global.ff.FF.frame.map_list[|i]
 	    if(e[$"tg_cfg"][$"uid"] == tab_group_uid and e[$"tab_group"] and e[$"active"]) return true
 		
 	}
@@ -390,14 +390,14 @@ function set_top_frame(gfi) {
 	
 	// Params
 	
-	if(!is_undefined(M.FF.frame.map_list[|gfi]) and M.FF.frame.map_list[|gfi] != noone) {
+	if(!is_undefined(global.ff.FF.frame.map_list[|gfi]) and global.ff.FF.frame.map_list[|gfi] != noone) {
 		
-	    var e = M.FF.frame.map_list[|gfi]
-	    ds_list_delete(M.FF.frame.map_list,gfi)
-	    ds_list_add(M.FF.frame.map_list,e)
+	    var e = global.ff.FF.frame.map_list[|gfi]
+	    ds_list_delete(global.ff.FF.frame.map_list,gfi)
+	    ds_list_add(global.ff.FF.frame.map_list,e)
 		
 	}
 	
-	return ds_list_size(M.FF.frame.map_list)-1
+	return ds_list_size(global.ff.FF.frame.map_list)-1
 	
 }

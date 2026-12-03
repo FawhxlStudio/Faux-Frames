@@ -6,7 +6,7 @@ function stack_can_take(slot) {
 	#endregion
 	
 	// Return noone if slot and drag are empty
-	if(slot[$"val_arr"] == noone and M.FF.mouse_drag_list == noone) return noone
+	if(slot[$"val_arr"] == noone and global.ff.FF.mouse_drag_list == noone) return noone
 	
 	// Otherwise grab references and compare stack sizes for space
 	// Init Source (Slot)
@@ -14,7 +14,7 @@ function stack_can_take(slot) {
 	var src_stack = 0
 	if(slot[$"val_arr"] == noone) {
 		
-	    src_ref = M.FF.mouse_drag_list[|0][$"ref"]
+	    src_ref = global.ff.FF.mouse_drag_list[|0][$"ref"]
 		
 	} else {
 		
@@ -26,19 +26,19 @@ function stack_can_take(slot) {
 	// Init Destination (Drag List)
 	var dst_ref = noone
 	var dst_stack = 0
-	if(M.FF.mouse_drag_list == noone) {
+	if(global.ff.FF.mouse_drag_list == noone) {
 		
 	    dst_ref = slot[$"val_arr"][0][$"ref"]
 		
 	} else {
 		
-	    dst_ref = M.FF.mouse_drag_list[|0][$"ref"]
-	    dst_stack = ds_list_size(M.FF.mouse_drag_list)
+	    dst_ref = global.ff.FF.mouse_drag_list[|0][$"ref"]
+	    dst_stack = ds_list_size(global.ff.FF.mouse_drag_list)
 		
 	}
 	
 	// Compare and return delta unless uids don't match or not able to give
-	var delta = min((src_ref.stack_lim*M.FF.entity.stack_pickup_multiplier)-dst_stack, src_stack)
+	var delta = min((src_ref.stack_lim*global.ff.FF.entity.stack_pickup_multiplier)-dst_stack, src_stack)
 	if(src_ref.uid == dst_ref.uid
 	    and delta > 0) return delta
 	else return false
@@ -53,19 +53,19 @@ function stack_can_give(slot) {
 	#endregion
 	
 	// Return noone if slot and drag are empty
-	if(slot[$"val_arr"] == noone and M.FF.mouse_drag_list == noone) return noone
+	if(slot[$"val_arr"] == noone and global.ff.FF.mouse_drag_list == noone) return noone
 	
 	// Init Source (Drag List)
 	var src_ref = noone
 	var src_stack = 0
-	if(M.FF.mouse_drag_list == noone) {
+	if(global.ff.FF.mouse_drag_list == noone) {
 		
 	    src_ref = slot[$"val_arr"][0][$"ref"]
 		
 	} else {
 		
-	    src_ref = M.FF.mouse_drag_list[|0][$"ref"]
-	    src_stack = ds_list_size(M.FF.mouse_drag_list)
+	    src_ref = global.ff.FF.mouse_drag_list[|0][$"ref"]
+	    src_stack = ds_list_size(global.ff.FF.mouse_drag_list)
 		
 	}
 	
@@ -75,7 +75,7 @@ function stack_can_give(slot) {
 	var dst_stack = 0
 	if(slot[$"val_arr"] == noone) {
 		
-	    dst_ref = M.FF.mouse_drag_list[|0][$"ref"]
+	    dst_ref = global.ff.FF.mouse_drag_list[|0][$"ref"]
 		
 	} else {
 		
@@ -99,7 +99,7 @@ function slot_drag_type_check(drag_ref, slot_type) {
 	// If slot is noone then auto match
 	if(slot_type == noone) {
 		
-	    if(M.FF.debug_slot_grid_types)
+	    if(global.ff.FF.debug_slot_grid_types)
 	        trace("slot type match?: slot_type is noone (no type requirement; true)")
 	    return true
 		
@@ -108,7 +108,7 @@ function slot_drag_type_check(drag_ref, slot_type) {
 	    // If slot type noone, auto match
 	    if(drag_ref == noone) {
 			
-	        if(M.FF.debug_slot_grid_types)
+	        if(global.ff.FF.debug_slot_grid_types)
 	            trace("slot type match?: drag_ref is noone type (nothing to check; true)")
 	        return true
 			
@@ -120,7 +120,7 @@ function slot_drag_type_check(drag_ref, slot_type) {
 					
 	                if(drag_ref.slots[i] == slot_type.uid) {
 						
-	                    if(M.FF.debug_slot_grid_types)
+	                    if(global.ff.FF.debug_slot_grid_types)
 	                        trace("slot type match?: " + drag_ref.slots[i1]
 	                            + " matches " + slot_type + " (match found; true)")
 	                    return true
@@ -136,7 +136,7 @@ function slot_drag_type_check(drag_ref, slot_type) {
 	}
 	
 	// Otherwise no match found, return false
-	if(M.FF.debug_slot_grid_types)
+	if(global.ff.FF.debug_slot_grid_types)
 	    trace("slot type match?: No match found (requirements not met; false)")
 	return false
 	

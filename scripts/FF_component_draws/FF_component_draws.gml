@@ -25,18 +25,18 @@ function button_draw(cmp){
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*0)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*0)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Do Action if Clicked on
-	        if(M.FF.MBLR) {
+	        if(global.ff.FF.MBLR) {
 				
 	            // Undepress look
 	            cmp[$"bgc"] = []
@@ -45,7 +45,7 @@ function button_draw(cmp){
 	            // Do Action
 	            button_action(cmp)
 				
-	        } else if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        } else if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
@@ -78,14 +78,14 @@ function button_draw(cmp){
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 		
 	    // Otherwise Init XY according to alignment
-	    if(cmp[$"hvalign"][0] == fa_left) txtx = cmp.xy[0]+M.FF.margin.MD
-	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2]-M.FF.margin.MD
-	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1]+M.FF.margin.MD
-	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]-M.FF.margin.MD
+	    if(cmp[$"hvalign"][0] == fa_left) txtx = cmp.xy[0]+global.ff.FF.margin.MD
+	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2]-global.ff.FF.margin.MD
+	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1]+global.ff.FF.margin.MD
+	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]-global.ff.FF.margin.MD
 		
 	    var txtw = cmp.xy[2]-cmp.xy[0]
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -121,18 +121,18 @@ function bind_button_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and (!M.FF.frame.menu_override or M.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*0)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*0)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Do Action if Clicked on
-	        if(M.FF.MBLR and M.FF.frame.component_focus != cmp) {
+	        if(global.ff.FF.MBLR and global.ff.FF.frame.component_focus != cmp) {
 				
 	            // Undepress look
 	            cmp[$"bgc"] = []
@@ -140,9 +140,9 @@ function bind_button_draw(cmp) {
 				
 	            // Do Action + Delay
 	            bind_button_action(cmp)
-	            M.FF.runtime_frame_delay = 2
+	            global.ff.FF.runtime_frame_delay = 2
 				
-	        } else if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        } else if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
@@ -159,7 +159,7 @@ function bind_button_draw(cmp) {
 			
 	    }
 		
-	    if(M.FF.frame.component_focus == cmp and M.FF.runtime_frame_delay <= 0) {
+	    if(global.ff.FF.frame.component_focus == cmp and global.ff.FF.runtime_frame_delay <= 0) {
 			
 	        var key_got = noone
 			
@@ -183,8 +183,8 @@ function bind_button_draw(cmp) {
 				
 	            if(key_got) {
 					
-	                M.FF.frame.menu_override = false
-	                M.FF.frame.component_focus = noone
+	                global.ff.FF.frame.menu_override = false
+	                global.ff.FF.frame.component_focus = noone
 					
 	            }
 				
@@ -250,8 +250,8 @@ function bind_button_draw(cmp) {
 				
 	            if(key_got) {
 					
-	                M.FF.frame.menu_override = false
-	                M.FF.frame.component_focus = noone
+	                global.ff.FF.frame.menu_override = false
+	                global.ff.FF.frame.component_focus = noone
 					
 	            }
 				
@@ -267,8 +267,8 @@ function bind_button_draw(cmp) {
 				
 	            if(mouse_got) {
 					
-	                M.FF.frame.menu_override = false
-	                M.FF.frame.component_focus = noone
+	                global.ff.FF.frame.menu_override = false
+	                global.ff.FF.frame.component_focus = noone
 					
 	            }
 				
@@ -348,13 +348,13 @@ function bind_button_draw(cmp) {
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
 	    var txt = ""
-	    if(M.FF.frame.component_focus != cmp) txt = opt[$"str"]
+	    if(global.ff.FF.frame.component_focus != cmp) txt = opt[$"str"]
 	    else txt = "PRESS TO BIND"
 	    var txtx = (((cmp.xy[2]-cmp.xy[0])/2)+cmp.xy[0])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = cmp.xy[2]-cmp.xy[0]
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -432,10 +432,10 @@ function color_picker_draw(cmp) {
 	        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
 		
 	    // Left (Depress Check)
-	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
@@ -461,10 +461,10 @@ function color_picker_draw(cmp) {
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress Check)
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
@@ -496,24 +496,24 @@ function color_picker_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(M.FF.MBLR) {
+	        if(global.ff.FF.MBLR) {
 				
 	            if(opt[$"val"] > 0) opt[$"val"] -= 1
 	            else opt[$"val"] = array_length_1d(opt[$"arr"])-1
@@ -523,24 +523,24 @@ function color_picker_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(M.FF.MBLR) {
+	        if(global.ff.FF.MBLR) {
 				
 	            if(opt[$"val"] < array_length_1d(opt[$"arr"])-1)
 	                opt[$"val"] += 1
@@ -563,8 +563,8 @@ function color_picker_draw(cmp) {
 	    var txtx = (((xyr[0]-xyl[2])/2)+xyl[2])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = (cmp.xy[2]-cmp_h)-(cmp.xy[0]+cmp_h)
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -602,18 +602,18 @@ function cmp_list_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        if(cmp[$"scroll"]) {
 				
-	            if(M.FF.MWU)
-	                if(M.FF.key_shift) cmp[$"scrolly"] += M.FF.margin.STR_H*2
-	                else cmp[$"scrolly"] += M.FF.margin.STR_H
-	            else if(M.FF.MWD)
-	                if(M.FF.key_shift) cmp[$"scrolly"] -= M.FF.margin.STR_H*2
-	                else cmp[$"scrolly"] -= M.FF.margin.STR_H
+	            if(global.ff.FF.MWU)
+	                if(global.ff.FF.key_shift) cmp[$"scrolly"] += global.ff.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] += global.ff.FF.margin.STR_H
+	            else if(global.ff.FF.MWD)
+	                if(global.ff.FF.key_shift) cmp[$"scrolly"] -= global.ff.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] -= global.ff.FF.margin.STR_H
 	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],cmp[$"scrolly_mn"],cmp[$"scrolly_mx"])
 				
 	        }
@@ -628,11 +628,11 @@ function cmp_list_draw(cmp) {
 	    var w = cmp.xy[2] - cmp.xy[0]
 	    var h = cmp.xy[3] - cmp.xy[1]
 	    cmp[$"surf_wh"] = [w-1,h-1]
-	    cmp[$"surf_id"] = variable_struct_names_count(M.FF.surface_map)
-	    M.FF.surface_map[$string(cmp[$"surf_id"])] = surface_create(cmp[$"surf_wh"][0],cmp[$"surf_wh"][1])
-	    surface_set_target(M.FF.surface_map[$string(cmp[$"surf_id"])])
+	    cmp[$"surf_id"] = variable_struct_names_count(global.ff.FF.surface_map)
+	    global.ff.FF.surface_map[$string(cmp[$"surf_id"])] = surface_create(cmp[$"surf_wh"][0],cmp[$"surf_wh"][1])
+	    surface_set_target(global.ff.FF.surface_map[$string(cmp[$"surf_id"])])
 	    cmp[$"surf_xy"] = [cmp.xy[0]+1,cmp.xy[1]+1]
-	    M.FF.surface_xy = cmp[$"surf_xy"]
+	    global.ff.FF.surface_xy = cmp[$"surf_xy"]
 		
 	    var cfg = cmp[$"cmpnt_cfg"]
 	    var l_sz = ds_list_size(cmp[$"cmp_list"])
@@ -678,8 +678,8 @@ function cmp_list_draw(cmp) {
 	    // Draw surface
 	    surface_reset_target()
 	    draw_set_alpha(1)
-	    draw_surface(M.FF.surface_map[$string(cmp[$"surf_id"])],M.FF.surface_xy[0],M.FF.surface_xy[1]+1)
-	    M.FF.surface_xy = [0,0]
+	    draw_surface(global.ff.FF.surface_map[$string(cmp[$"surf_id"])],global.ff.FF.surface_xy[0],global.ff.FF.surface_xy[1]+1)
+	    global.ff.FF.surface_xy = [0,0]
 		
 	#endregion
 	
@@ -713,9 +713,9 @@ function container_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 			// UNUSED
 			
@@ -788,14 +788,14 @@ function dropdown_draw(cmp) {
 		
 	    // Right
 	    // BG
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and (!M.FF.frame.menu_override or cmp[$"state"])
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or cmp[$"state"])
 	        and !cmp[$"override"]) {
 			
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
-	        else if(!M.FF.MBL and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        else if(!global.ff.FF.MBL and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
 	    } else if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -824,31 +824,31 @@ function dropdown_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Drop arrow
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and (!M.FF.frame.menu_override or cmp[$"state"])
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or cmp[$"state"])
 	         and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw Button Highlight
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow Filling
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx,ry+asz,rx-asz,ry-asz,rx+asz,ry-asz,false)
 			
-	        if(M.FF.MBLR) cmp[$"state"] = !cmp[$"state"] // Toggle dropdown
+	        if(global.ff.FF.MBLR) cmp[$"state"] = !cmp[$"state"] // Toggle dropdown
 			
-	    } else if(mouse_x-M.FF.surface_xy[0] > menu[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < menu[$"xy"][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > menu[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < menu[$"xy"][3]+M.FF.margin.SM
+	    } else if(mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < menu[$"xy"][3]+global.ff.FF.margin.SM
 	        and cmp[$"state"]) in_cmp = true // In Menu?
-	    else if(cmp[$"state"] and M.FF.MBLR) cmp[$"state"] = false // Click off menu
+	    else if(cmp[$"state"] and global.ff.FF.MBLR) cmp[$"state"] = false // Click off menu
 		
 	    // Update Drowdown menu vars if needed
 	    dropdown_update(cmp)
@@ -867,8 +867,8 @@ function dropdown_draw(cmp) {
 	    var txtx = ((((cmp.xy[2]-menu[$"offx"])-cmp.xy[0])/2)+cmp.xy[0])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = (cmp.xy[2]-menu[$"offx"])-(cmp.xy[0]+menu[$"offx"])
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -933,30 +933,30 @@ function entry_button_draw(cmp) {
 	#region Interaction/Hilight Logic
     
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // Draw X
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.4)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.4)
 	        else draw_set_alpha(cmp.fga*.8)
 	        var h = cmp[$"h"]
 	        var m = cmp[$"h"]*.2
 	        var xy1 = [cmp.xy[2]-(h-m),cmp.xy[1]+m,cmp.xy[2]-m,cmp.xy[3]-m]
 	        var xy2 = [cmp.xy[2]-(h-m),cmp.xy[3]-m,cmp.xy[2]-m,cmp.xy[1]+m]
-	        var w = M.FF.margin.SM
+	        var w = global.ff.FF.margin.SM
             
-	        if(mouse_x-M.FF.surface_xy[0] > xy1[0] and mouse_x-M.FF.surface_xy[0] < xy1[2]
-	            and mouse_y-M.FF.surface_xy[1] > xy1[1] and mouse_y-M.FF.surface_xy[1] < xy1[3]
-	            and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]
+	        if(mouse_x-global.ff.FF.surface_xy[0] > xy1[0] and mouse_x-global.ff.FF.surface_xy[0] < xy1[2]
+	            and mouse_y-global.ff.FF.surface_xy[1] > xy1[1] and mouse_y-global.ff.FF.surface_xy[1] < xy1[3]
+	            and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]
 	            and cmp[$"del_btn"]) {
                 
-	            if(M.FF.MBL) draw_set_alpha(cmp.fga*.34)
+	            if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.34)
 	            else draw_set_alpha(cmp.fga*.5)
-	            draw_rectangle_color(xy1[0]-M.FF.margin.SM,xy1[1]-M.FF.margin.SM,xy1[2]+M.FF.margin.SM,xy1[3]+M.FF.margin.SM,
+	            draw_rectangle_color(xy1[0]-global.ff.FF.margin.SM,xy1[1]-global.ff.FF.margin.SM,xy1[2]+global.ff.FF.margin.SM,xy1[3]+global.ff.FF.margin.SM,
 	                cmp.fgc[3],cmp.fgc[2],cmp.fgc[1],cmp.fgc[0],false)
             
-	            if(M.FF.MBLR) {
+	            if(global.ff.FF.MBLR) {
                 
 	                delete_entry(cmp)
 	                return noone
@@ -969,13 +969,13 @@ function entry_button_draw(cmp) {
 	        } else {
             
 	            // Draw Hilight
-	            if(M.FF.MBL) draw_set_alpha(cmp.fga*0)
+	            if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*0)
 	            else draw_set_alpha(cmp.fga*.125)
 	            draw_rectangle_color(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
             
 	            // Do Action if Clicked on
-	            if(M.FF.MBLR) {
+	            if(global.ff.FF.MBLR) {
                 
 	                // Undepress look
 	                cmp[$"bgc"] = []
@@ -984,7 +984,7 @@ function entry_button_draw(cmp) {
 	                // Button Action
 	                entry_button_action(cmp)
                 
-	            } else if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            } else if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
             
 	            // Set Alpha for X
@@ -1030,17 +1030,17 @@ function entry_button_draw(cmp) {
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
     
 	    // Otherwise Init XY according to alignment
-	    if(cmp[$"hvalign"][0] == fa_left) txtx = cmp.xy[0]+M.FF.margin.MD
-	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2]-M.FF.margin.MD
-	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1]+M.FF.margin.MD
-	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]-M.FF.margin.MD
+	    if(cmp[$"hvalign"][0] == fa_left) txtx = cmp.xy[0]+global.ff.FF.margin.MD
+	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2]-global.ff.FF.margin.MD
+	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1]+global.ff.FF.margin.MD
+	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]-global.ff.FF.margin.MD
     
     
 	    if(surface_get_target() != application_surface) gpu_set_blendmode(bm_dest_alpha)
     
 	    var txtw = cmp.xy[2]-cmp.xy[0]
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
     
 	    if(surface_get_target() != application_surface) gpu_set_blendmode(bm_normal)
@@ -1097,30 +1097,30 @@ function horiz_space_draw(cmp) {
 	                draw_set_valign(cmp[$"hvalign"][1])
 					
 	                // Text X Left/Right Align
-	                if(cmp[$"hvalign"][0] == fa_left) txtx = cmp.xy[0] + M.FF.margin.SM
-	                else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2] - M.FF.margin.SM
+	                if(cmp[$"hvalign"][0] == fa_left) txtx = cmp.xy[0] + global.ff.FF.margin.SM
+	                else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2] - global.ff.FF.margin.SM
 					
 	                // Text Y Top/Bottom Align
-	                if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1] + M.FF.margin.SM
-	                else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3] - M.FF.margin.SM
+	                if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1] + global.ff.FF.margin.SM
+	                else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3] - global.ff.FF.margin.SM
 					
 	                // Draw text
 	                if(!fill) {
 						
-	                    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	                    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
 						
 	                } else {
 						
-	                    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"bgc"][0],
+	                    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp[$"bgc"][0],
 	                            cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],cmp.fga)
 						  
 	                }
 					
 	                // Get text drawn width
-	                txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
+	                txtwe = string_width_ext(txt,global.ff.FF.margin.STR_H,txtw)
 	                if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 					
 	            }
@@ -1159,24 +1159,24 @@ function horiz_space_draw(cmp) {
 	            if(cmp[$"hvalign"][1] == fa_top) {
 					
 	                draw_set_valign(fa_bottom)
-	                txty += round(M.FF.margin.STR_H*.25)
-	                line_y += round(M.FF.margin.STR_H*.5)
+	                txty += round(global.ff.FF.margin.STR_H*.25)
+	                line_y += round(global.ff.FF.margin.STR_H*.5)
 					
 	            } else if(cmp[$"hvalign"][1] == fa_bottom) {
 					
 	                draw_set_valign(fa_top)
-	                txty -= round(M.FF.margin.STR_H*.25)
-	                line_y -= round(M.FF.margin.STR_H*.5)
+	                txty -= round(global.ff.FF.margin.STR_H*.25)
+	                line_y -= round(global.ff.FF.margin.STR_H*.5)
 					
 	            }
 				
 	            // Draw text
-	            if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	            if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
 				
 	            // Get text drawn width
-	            txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
+	            txtwe = string_width_ext(txt,global.ff.FF.margin.STR_H,txtw)
 	            if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 				
 	        }
@@ -1188,7 +1188,7 @@ function horiz_space_draw(cmp) {
 	            if(cmp[$"hvalign"][0] != fa_left) {
 					
 	                draw_set_alpha(cmp.fga)
-	                draw_line_width_color(cmp.xy[0],line_y,txtx-txtwe-M.FF.margin.MD,line_y,
+	                draw_line_width_color(cmp.xy[0],line_y,txtx-txtwe-global.ff.FF.margin.MD,line_y,
 	                    cmp[$"line_w"],cmp.fgc[0],cmp.fgc[2])
 					
 	            }
@@ -1197,7 +1197,7 @@ function horiz_space_draw(cmp) {
 	            if(cmp[$"hvalign"][0] != fa_right) {
 					
 	                draw_set_alpha(cmp.fga)
-	                draw_line_width_color(txtx+txtwe+M.FF.margin.MD,line_y,cmp.xy[2],line_y,
+	                draw_line_width_color(txtx+txtwe+global.ff.FF.margin.MD,line_y,cmp.xy[2],line_y,
 	                    cmp[$"line_w"],cmp.fgc[0],cmp.fgc[2])
 					
 	            }
@@ -1220,7 +1220,7 @@ function horiz_space_draw(cmp) {
 	        var txt = cmp[$"str"]
 	        // Init Text X/Y w/ Middle&Center
 	        var txtx = lerp(cmp.xy[0],cmp.xy[2],0.5)
-	        var txty = lerp(cmp.xy[1],cmp.xy[3],0.5) - M.FF.margin.SM
+	        var txty = lerp(cmp.xy[1],cmp.xy[3],0.5) - global.ff.FF.margin.SM
 	        var txtw = cmp.xy[2]-cmp.xy[0]
 	        var txtwe = 0
 			
@@ -1234,19 +1234,19 @@ function horiz_space_draw(cmp) {
 	            else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2]
 				
 	            // Text Y Top/Bottom Align
-	            if(cmp[$"hvalign"][1] == fa_top) txty += M.FF.margin.SM
-	            else if(cmp[$"hvalign"][1] == fa_bottom) txty -= M.FF.margin.SM
+	            if(cmp[$"hvalign"][1] == fa_top) txty += global.ff.FF.margin.SM
+	            else if(cmp[$"hvalign"][1] == fa_bottom) txty -= global.ff.FF.margin.SM
 				
 	            while(cmp[$"fill"] and string_width(txt)+string_width(cmp[$"str"]) < cmp[$"w"])
 	                txt += cmp[$"str"]
 				
 	            // Draw text
-	            if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	            if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
 				
 	            // Get text drawn width
-	            txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
+	            txtwe = string_width_ext(txt,global.ff.FF.margin.STR_H,txtw)
 	            if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 				
 	        }
@@ -1261,7 +1261,7 @@ function horiz_space_draw(cmp) {
 	        var txt = string_complex_inline(cmp[$"str_arr"])
 	        // Init Text X/Y w/ Middle&Center
 	        var txtx = lerp(cmp.xy[0],cmp.xy[2],0.5)
-	        var txty = lerp(cmp.xy[1],cmp.xy[3],0.5) - M.FF.margin.SM
+	        var txty = lerp(cmp.xy[1],cmp.xy[3],0.5) - global.ff.FF.margin.SM
 	        var txtw = cmp.xy[2]-cmp.xy[0]
 	        var txtwe = 0
 			
@@ -1275,17 +1275,17 @@ function horiz_space_draw(cmp) {
 	            else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp.xy[2]
 				
 	            // Text Y Top/Bottom Align
-	            if(cmp[$"hvalign"][1] == fa_top) txty += M.FF.margin.SM
-	            else if(cmp[$"hvalign"][1] == fa_bottom) txty -= M.FF.margin.SM
+	            if(cmp[$"hvalign"][1] == fa_top) txty += global.ff.FF.margin.SM
+	            else if(cmp[$"hvalign"][1] == fa_bottom) txty -= global.ff.FF.margin.SM
 				
 	            // Draw text
-	            if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw) {
-	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	            if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw) {
+	                draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
 	            }
 				
 	            // Get text drawn width
-	            txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
+	            txtwe = string_width_ext(txt,global.ff.FF.margin.STR_H,txtw)
 	            if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 				
 	        }
@@ -1338,14 +1338,14 @@ function input_field_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !cmp[$"override"]) {
 			
 	        // Draw Hilight (If not active)
 	        if(!cmp[$"state"]) {
 				
-	            if(M.FF.MBL) {
+	            if(global.ff.FF.MBL) {
 					
 	                // Clicking..
 	                draw_set_alpha(cmp.fga*.05)
@@ -1371,7 +1371,7 @@ function input_field_draw(cmp) {
 	        }
 			
 	        // Do Action if Clicked on
-	        if(M.FF.MBLR and M.FF.runtime_frame_delay = 0) {
+	        if(global.ff.FF.MBLR and global.ff.FF.runtime_frame_delay = 0) {
 				
 	            cmp[$"state"] = true
 	            keyboard_string = npt[$"str"] // So we don'true overwrite what we had on component
@@ -1382,14 +1382,14 @@ function input_field_draw(cmp) {
 				
 	        }
 			
-	    } else if(cmp[$"state"] and M.FF.MBLR) {
+	    } else if(cmp[$"state"] and global.ff.FF.MBLR) {
 			
 	        cmp[$"state"] = false
 	        keyboard_string = ""
 	        input_field_action(cmp)
-	        M.FF.frame.menu_override = false
-	        M.FF.frame.component_focus = noone
-	        M.FF.runtime_frame_delay = 2
+	        global.ff.FF.frame.menu_override = false
+	        global.ff.FF.frame.component_focus = noone
+	        global.ff.FF.runtime_frame_delay = 2
 			
 	        // Undepress..
 	        if(!cmp[$"state"] and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -1410,14 +1410,14 @@ function input_field_draw(cmp) {
 		
 	    if(cmp[$"state"]) {
 			
-	        M.FF.frame.menu_override = true
-	        M.FF.frame.component_focus = cmp
+	        global.ff.FF.frame.menu_override = true
+	        global.ff.FF.frame.component_focus = cmp
 			
 	        // Inits
-	        crt[$"xy"][0] = (cmp.xy[0]+(M.FF.margin.SM*1.5))+string_width(npt[$"str"])
-	        crt[$"xy"][1] = cmp.xy[1]+M.FF.margin.SM
-	        crt[$"xy"][2] = cmp.xy[0]+M.FF.margin.STR_H+string_width(npt[$"str"])
-	        crt[$"xy"][3] = cmp.xy[3]-M.FF.margin.SM
+	        crt[$"xy"][0] = (cmp.xy[0]+(global.ff.FF.margin.SM*1.5))+string_width(npt[$"str"])
+	        crt[$"xy"][1] = cmp.xy[1]+global.ff.FF.margin.SM
+	        crt[$"xy"][2] = cmp.xy[0]+global.ff.FF.margin.STR_H+string_width(npt[$"str"])
+	        crt[$"xy"][3] = cmp.xy[3]-global.ff.FF.margin.SM
 			
 	        #region Logic & Draw Input/Carot
 				
@@ -1427,7 +1427,7 @@ function input_field_draw(cmp) {
 	                keyboard_string = string_trim2(keyboard_string,true,true,false)
 					
 	                // Trim inp_str if bigger than frame
-	                while (crt[$"xy"][2] >= cmp.xy[2]-M.FF.margin.SM
+	                while (crt[$"xy"][2] >= cmp.xy[2]-global.ff.FF.margin.SM
 	                    or (npt[$"limit"] != noone and string_length(keyboard_string) > npt[$"limit"])) {
 						
 	                    // Trim from Input and update inp_str again
@@ -1435,8 +1435,8 @@ function input_field_draw(cmp) {
 	                    npt[$"str"] = keyboard_string
 						
 	                    // Reupdate Carot POS
-	                    crt[$"xy"][0] = (cmp.xy[0]+M.FF.margin.SM)+string_width(npt[$"str"])
-	                    crt[$"xy"][2] = crt[$"xy"][0]+M.FF.margin.STR_H
+	                    crt[$"xy"][0] = (cmp.xy[0]+global.ff.FF.margin.SM)+string_width(npt[$"str"])
+	                    crt[$"xy"][2] = crt[$"xy"][0]+global.ff.FF.margin.STR_H
 						
 	                }
 					
@@ -1459,21 +1459,21 @@ function input_field_draw(cmp) {
 	                }
 					
 	                // Enter Input
-	                if(M.FF.key_enter_p) {
+	                if(global.ff.FF.key_enter_p) {
 						
 	                    cmp[$"state"] = false
 	                    keyboard_string = ""
 	                    input_field_action(cmp)
-	                    M.FF.frame.menu_override = false
-	                    M.FF.frame.component_focus = noone
-	                    M.FF.runtime_frame_delay = 2
+	                    global.ff.FF.frame.menu_override = false
+	                    global.ff.FF.frame.component_focus = noone
+	                    global.ff.FF.runtime_frame_delay = 2
 						
 	                }
 					
 	            #endregion
 				
 	            // Carot
-	            if(M.FF.runtime_frame <= room_speed/2) draw_set_alpha(cmp.fga)
+	            if(global.ff.FF.runtime_frame <= room_speed/2) draw_set_alpha(cmp.fga)
 	            else draw_set_alpha(0)
 	            draw_rectangle_color(crt[$"xy"][0],crt[$"xy"][1],crt[$"xy"][2],crt[$"xy"][3],
 	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
@@ -1487,13 +1487,13 @@ function input_field_draw(cmp) {
 	    if(!cmp[$"active"]) a = cmp.fga/2
 	    else a = cmp.fga
 	    var txt = npt[$"str"]
-	    var txtx = cmp.xy[0]+M.FF.margin.SM
-	    var txty = cmp.xy[1]+M.FF.margin.SM
+	    var txtx = cmp.xy[0]+global.ff.FF.margin.SM
+	    var txty = cmp.xy[1]+global.ff.FF.margin.SM
 	    var txtw = string_width(txt)
 	    var txth = string_height(txt)
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_top)
-	    draw_text_color(cmp.xy[0]+M.FF.margin.SM,cmp.xy[1]+M.FF.margin.SM,npt[$"str"],
+	    draw_text_color(cmp.xy[0]+global.ff.FF.margin.SM,cmp.xy[1]+global.ff.FF.margin.SM,npt[$"str"],
 	        cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -1507,10 +1507,10 @@ function input_field_draw(cmp) {
 	    draw_set_valign(fa_bottom)
 	    var txt = cmp[$"str"]
 	    var txtx = cmp.xy[0]
-	    var txty = cmp.xy[1]-M.FF.margin.SM
+	    var txty = cmp.xy[1]-global.ff.FF.margin.SM
 	    var txtw = npt[$"w"]
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) <= txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) <= txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -1576,10 +1576,10 @@ function iterator_draw(cmp) {
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress Check)
-	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
@@ -1626,15 +1626,15 @@ function iterator_draw(cmp) {
 	    var txtx = (((xyv[2]-xyv[0])/2)+xyv[0])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = (xyv[2]-xyv[0])
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	    // Right (Depress Check)
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
@@ -1666,47 +1666,47 @@ function iterator_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw Hilight 
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(M.FF.MBLR and opt[$"val"] > opt[$"val_mn"])
+	        if(global.ff.FF.MBLR and opt[$"val"] > opt[$"val_mn"])
 	            iterator_action(cmp,-1)
 			
 	    }
 		
 	    // Right
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw Hilight
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(M.FF.MBLR and opt[$"val"] < opt[$"val_mx"])
+	        if(global.ff.FF.MBLR and opt[$"val"] < opt[$"val_mx"])
 	            iterator_action(cmp,1)
 			
 	    }
@@ -1724,8 +1724,8 @@ function iterator_draw(cmp) {
 	    var txtx = (((xyr[0]-xyl[2])/2)+xyl[2])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = (cmp.xy[2]-cmp_h)-(cmp.xy[0]+cmp_h)
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -1760,8 +1760,8 @@ function label_draw(cmp) {
 	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1]
 	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]
 		
-	    if(string_width_ext(txt,M.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,cmp[$"w_mx"],cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
 		
 	    /*
@@ -1769,7 +1769,7 @@ function label_draw(cmp) {
 	    cmp[$"bound"] = [noone,noone,noone,noone]
 	    if(cmp[$"hvalign"][0] == fa_left) {
         
-	        cmp[$"bound"][2] = cmp.xy[0] + string_width_ext(txt,M.FF.margin.STR_H,cmp[$"w_mx"]) + M.FF.margin.STR_H
+	        cmp[$"bound"][2] = cmp.xy[0] + string_width_ext(txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"]) + global.ff.FF.margin.STR_H
         
 	    }
 	    */
@@ -1812,7 +1812,7 @@ function multi_field_draw(cmp) {
 	                cStr[$"str"] = string_alphanum(keyboard_string)
 	            } else cStr[$"str"] = keyboard_string
 				
-	            if(M.FF.caps_lock) cStr[$"str"] = string_upper(cStr[$"str"])
+	            if(global.ff.FF.caps_lock) cStr[$"str"] = string_upper(cStr[$"str"])
 	            keyboard_string = string_char_at(cStr[$"str"],0)
 				
 	            // Add to list
@@ -1839,11 +1839,11 @@ function multi_field_draw(cmp) {
 					
 	            }
 				
-	            if(M.FF.key_enter_p) {
+	            if(global.ff.FF.key_enter_p) {
 					
 	                if(crt[$"carot_end"]) {
 						
-	                    ds_list_add(cStr[$"list_2d"],ds_list_create())
+	                    ds_list_add(cStr[$"list_2d"],FF_list_create())
 	                    keyboard_string = ""
 	                    cStr[$"str"] = ""
 	                    crt[$"yy"] += 1
@@ -1859,7 +1859,7 @@ function multi_field_draw(cmp) {
 						
 	                }
 					
-	            } else if(M.FF.key_back_p) {
+	            } else if(global.ff.FF.key_back_p) {
 					
 	                if(crt[$"carot_end"]) { // End of Text
 						
@@ -1871,7 +1871,7 @@ function multi_field_draw(cmp) {
 	                        var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 							
 	                        // Destroy line/list
-	                        ds_list_destroy(cStr[$"list_2d"][|listy])
+	                        FF_list_destroy(cStr[$"list_2d"][|listy])
 	                        ds_list_delete(cStr[$"list_2d"],listy)
 							
 	                    }
@@ -1900,13 +1900,13 @@ function multi_field_draw(cmp) {
 						
 	                }
 					
-	            } else if(M.FF.key_heldi > room_speed/2) {
+	            } else if(global.ff.FF.key_heldi > room_speed/2) {
 					
 	                #region Repeat Input Logic
 						
-	                    if(M.FF.key_heldi < room_speed*2.5) {
+	                    if(global.ff.FF.key_heldi < room_speed*2.5) {
 							
-	                        if(M.FF.key_back and M.FF.runtime_frame%5 == 0) {
+	                        if(global.ff.FF.key_back and global.ff.FF.runtime_frame%5 == 0) {
 								
 	                            if(crt[$"carot_end"]) { // End of Text
 									
@@ -1918,7 +1918,7 @@ function multi_field_draw(cmp) {
 	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 										
 	                                    // Destroy line/list
-	                                    ds_list_destroy(cStr[$"list_2d"][|listy])
+	                                    FF_list_destroy(cStr[$"list_2d"][|listy])
 	                                    ds_list_delete(cStr[$"list_2d"],listy)
 										
 	                                }
@@ -1949,11 +1949,11 @@ function multi_field_draw(cmp) {
 								
 	                        }
 							
-	                        if(M.FF.key_enter and M.FF.runtime_frame%5 == 0) {
+	                        if(global.ff.FF.key_enter and global.ff.FF.runtime_frame%5 == 0) {
 								
 	                            if(crt[$"carot_end"]) {
 									
-	                                ds_list_add(cStr[$"list_2d"],ds_list_create())
+	                                ds_list_add(cStr[$"list_2d"],FF_list_create())
 	                                keyboard_string = ""
 	                                cStr[$"str"] = ""
 	                                crt[$"yy"] += 1
@@ -1971,9 +1971,9 @@ function multi_field_draw(cmp) {
 								
 	                        }
 							
-	                    } else if (M.FF.key_heldi < room_speed*5) {
+	                    } else if (global.ff.FF.key_heldi < room_speed*5) {
 							
-	                        if(M.FF.key_back and M.FF.runtime_frame%2 == 0) {
+	                        if(global.ff.FF.key_back and global.ff.FF.runtime_frame%2 == 0) {
 								
 	                            if(crt[$"carot_end"]) { // End of Text
 									
@@ -1985,7 +1985,7 @@ function multi_field_draw(cmp) {
 	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 										
 	                                    // Destroy line/list
-	                                    ds_list_destroy(cStr[$"list_2d"][|listy])
+	                                    FF_list_destroy(cStr[$"list_2d"][|listy])
 	                                    ds_list_delete(cStr[$"list_2d"],listy)
 										
 	                                }
@@ -2016,11 +2016,11 @@ function multi_field_draw(cmp) {
 								
 	                        }
 							
-	                        if(M.FF.key_enter and M.FF.runtime_frame%2 == 0) {
+	                        if(global.ff.FF.key_enter and global.ff.FF.runtime_frame%2 == 0) {
 								
 	                            if(crt[$"carot_end"]) {
 									
-	                                ds_list_add(cStr[$"list_2d"],ds_list_create())
+	                                ds_list_add(cStr[$"list_2d"],FF_list_create())
 	                                keyboard_string = ""
 	                                cStr[$"str"] = ""
 	                                crt[$"yy"] += 1
@@ -2040,7 +2040,7 @@ function multi_field_draw(cmp) {
 							
 	                    } else {
 							
-	                        if(M.FF.key_back) {
+	                        if(global.ff.FF.key_back) {
 								
 	                            if(crt[$"carot_end"]) { // End of Text
 									
@@ -2052,7 +2052,7 @@ function multi_field_draw(cmp) {
 	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 										
 	                                    // Destroy line/list
-	                                    ds_list_destroy(cStr[$"list_2d"][|listy])
+	                                    FF_list_destroy(cStr[$"list_2d"][|listy])
 	                                    ds_list_delete(cStr[$"list_2d"],listy)
 										
 	                                }
@@ -2083,11 +2083,11 @@ function multi_field_draw(cmp) {
 								
 	                        }
 							
-	                        if(M.FF.key_enter) {
+	                        if(global.ff.FF.key_enter) {
 								
 	                            if(crt[$"carot_end"]) {
 									
-	                                ds_list_add(cStr[$"list_2d"],ds_list_create())
+	                                ds_list_add(cStr[$"list_2d"],FF_list_create())
 	                                keyboard_string = ""
 	                                cStr[$"str"] = ""
 	                                crt[$"yy"] += 1
@@ -2145,11 +2145,11 @@ function multi_field_draw(cmp) {
 	        var w = cmp.xy[2] - cmp.xy[0]
 	        var h = cmp.xy[3] - cmp.xy[1]
 	        cmp[$"surf_wh"] = [w-1,h-1]
-	        cmp[$"surf_id"] = variable_struct_names_count(M.FF.surface_map)
-	        M.FF.surface_map[$string(cmp[$"surf_id"])] = surface_create(cmp[$"surf_wh"][0],cmp[$"surf_wh"][1])
-	        surface_set_target(M.FF.surface_map[$string(cmp[$"surf_id"])])
+	        cmp[$"surf_id"] = variable_struct_names_count(global.ff.FF.surface_map)
+	        global.ff.FF.surface_map[$string(cmp[$"surf_id"])] = surface_create(cmp[$"surf_wh"][0],cmp[$"surf_wh"][1])
+	        surface_set_target(global.ff.FF.surface_map[$string(cmp[$"surf_id"])])
 	        cmp[$"surf_xy"] = [cmp.xy[0]+1,cmp.xy[1]+1]
-	        M.FF.surface_xy = cmp[$"surf_xy"]
+	        global.ff.FF.surface_xy = cmp[$"surf_xy"]
 			
 	    #endregion
 		
@@ -2183,7 +2183,7 @@ function multi_field_draw(cmp) {
 	        for(var iy = 0; iy < lh; iy++) {
 				
 	            // Init X Loop
-	            if(iy > 0) line += M.FF.line_break
+	            if(iy > 0) line += global.ff.FF.line_break
 	            var lw = ds_list_size(cStr[$"list_2d"][|iy])
 	            if(iy == crt[$"yy"]) crt[$"xx"] = clamp(crt[$"xx"],-1,lw-1)
 	            var xx = txtx
@@ -2206,7 +2206,7 @@ function multi_field_draw(cmp) {
 	                            crt[$"yy"] += 1
 	                            crt[$"xx"] = 0
 	                        }
-	                        yy += M.FF.margin.STR_H
+	                        yy += global.ff.FF.margin.STR_H
 	                        xx = txtx
 							
 	                    } else if(c = " ") {
@@ -2234,7 +2234,7 @@ function multi_field_draw(cmp) {
 	                            line = ""
 	                            crt[$"yy"] += 1
 	                            crt[$"xx"] = string_length(word)-1
-	                            yy += M.FF.margin.STR_H
+	                            yy += global.ff.FF.margin.STR_H
 	                            xx = txtx+string_width(word)
 								
 	                        } else {
@@ -2266,7 +2266,7 @@ function multi_field_draw(cmp) {
 	                                iy += 1
 	                                crt[$"yy"] += 1
 	                                crt[$"xx"] = wordx_len
-	                                yy += M.FF.margin.STR_H
+	                                yy += global.ff.FF.margin.STR_H
 	                                xx = txtx+string_width(lastWord)
 									
 	                            }
@@ -2292,8 +2292,8 @@ function multi_field_draw(cmp) {
 	                            crt[$"xy"] = []
 	                            crt[$"xy"][0] = xx+1
 	                            crt[$"xy"][1] = yy+cmp[$"scrolly"]+3
-	                            crt[$"xy"][2] = crt[$"xy"][0]+(M.FF.margin.STR_W*1.2)
-	                            crt[$"xy"][3] = crt[$"xy"][1]+(M.FF.margin.STR_H*.8)
+	                            crt[$"xy"][2] = crt[$"xy"][0]+(global.ff.FF.margin.STR_W*1.2)
+	                            crt[$"xy"][3] = crt[$"xy"][1]+(global.ff.FF.margin.STR_H*.8)
 	                            var cxy = crt[$"xy"]
 								
 	                            #region Scroll to Carot on key press
@@ -2302,13 +2302,13 @@ function multi_field_draw(cmp) {
 	                                var top_dlt = abs(crt[$"xy"][1])
 	                                if(cmp[$"selected"])
 	                                    if(crt[$"xy"][3] >= cmp[$"h"])
-	                                        cmp[$"scrolly"] -= bot_dlt+(M.FF.margin.STR_H*.5)
+	                                        cmp[$"scrolly"] -= bot_dlt+(global.ff.FF.margin.STR_H*.5)
 	                                    else if(crt[$"xy"][1] <= 0)
-	                                        cmp[$"scrolly"] += top_dlt+(M.FF.margin.STR_H*.5)
+	                                        cmp[$"scrolly"] += top_dlt+(global.ff.FF.margin.STR_H*.5)
 									
 	                            #endregion
 								
-	                            if(M.FF.runtime_frame > room_speed*.34 or keyboard_check(vk_anykey)) {
+	                            if(global.ff.FF.runtime_frame > room_speed*.34 or keyboard_check(vk_anykey)) {
 									
 	                                draw_rectangle_color(cxy[0],cxy[1],cxy[2],cxy[3],cmp.fgc[0],
 	                                    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp[$"overwrite"])
@@ -2327,7 +2327,7 @@ function multi_field_draw(cmp) {
 						
 	                #endregion
 					
-	                if(M.FF.debug_text_input and iy == crt[$"yy"] and ix == crt[$"xx"]) {
+	                if(global.ff.FF.debug_text_input and iy == crt[$"yy"] and ix == crt[$"xx"]) {
 						
 	                    trace("Line : " + line)
 	                    trace("Word : " + word)
@@ -2356,13 +2356,13 @@ function multi_field_draw(cmp) {
 	                        and cmp[$"selected"] and cmp[$"active"]
 	                        and iy == lh-1) {
 							
-	                        if(M.FF.debug_text_input and iy == crt[$"yy"]) trace("CAROT END")
+	                        if(global.ff.FF.debug_text_input and iy == crt[$"yy"]) trace("CAROT END")
 							
 	                        crt[$"xy"] = []
 	                        crt[$"xy"][0] = xx+1
 	                        crt[$"xy"][1] = yy+cmp[$"scrolly"]+3
-	                        crt[$"xy"][2] = crt[$"xy"][0]+(M.FF.margin.STR_W*1.2)
-	                        crt[$"xy"][3] = crt[$"xy"][1]+(M.FF.margin.STR_H*.8)
+	                        crt[$"xy"][2] = crt[$"xy"][0]+(global.ff.FF.margin.STR_W*1.2)
+	                        crt[$"xy"][3] = crt[$"xy"][1]+(global.ff.FF.margin.STR_H*.8)
 	                        var cxy = crt[$"xy"]
 							
 	                        #region Scroll to Carot on key press
@@ -2371,13 +2371,13 @@ function multi_field_draw(cmp) {
 	                            var top_dlt = abs(crt[$"xy"][1])
 	                            if(cmp[$"selected"])
 	                                if(crt[$"xy"][3] >= cmp[$"h"])
-	                                    cmp[$"scrolly"] -= bot_dlt+(M.FF.margin.STR_H*.5)
+	                                    cmp[$"scrolly"] -= bot_dlt+(global.ff.FF.margin.STR_H*.5)
 	                                else if(crt[$"xy"][1] <= 0)
-	                                    cmp[$"scrolly"] += top_dlt+(M.FF.margin.STR_H*.5)
+	                                    cmp[$"scrolly"] += top_dlt+(global.ff.FF.margin.STR_H*.5)
 								
 	                        #endregion
 							
-	                        if(M.FF.runtime_frame > room_speed*.34 or keyboard_check(vk_anykey)) {
+	                        if(global.ff.FF.runtime_frame > room_speed*.34 or keyboard_check(vk_anykey)) {
 								
 	                            draw_rectangle_color(cxy[0],cxy[1],cxy[2],cxy[3],cmp.fgc[0],
 	                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp[$"overwrite"])
@@ -2398,14 +2398,14 @@ function multi_field_draw(cmp) {
 	                line_all += line + word
 	                line = ""
 	                word = ""
-	                yy += M.FF.margin.STR_H
+	                yy += global.ff.FF.margin.STR_H
 	                xx = txtx
 					
 	            }
 				
 	        }
 			
-	        if(M.FF.debug_text_input_all) {
+	        if(global.ff.FF.debug_text_input_all) {
 				
 	            trace("All:")
 	            for(var i = 0; i < ds_list_size(cStr[$"list_2d"]); i++)
@@ -2420,7 +2420,7 @@ function multi_field_draw(cmp) {
 			
 	        // Draw text to surface
 	        gpu_set_colorwriteenable(true,true,true,false)
-	        //draw_text_ext_transformed_color(txtx,txty+cmp[$"scrolly"],line_all+word,M.FF.margin.STR_H,cmp[$"w"],1,1,0,
+	        //draw_text_ext_transformed_color(txtx,txty+cmp[$"scrolly"],line_all+word,global.ff.FF.margin.STR_H,cmp[$"w"],1,1,0,
 	        //    cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],1)
 	        draw_text_transformed_color(txtx,txty+cmp[$"scrolly"],line_all+word,1,1,0,
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],1)
@@ -2433,8 +2433,8 @@ function multi_field_draw(cmp) {
 	        // Draw Surface and Reset
 	        surface_reset_target()
 	        draw_set_alpha(1)
-	        draw_surface(M.FF.surface_map[$string(cmp[$"surf_id"])],M.FF.surface_xy[0],M.FF.surface_xy[1]+1)
-	        M.FF.surface_xy = [0,0]
+	        draw_surface(global.ff.FF.surface_map[$string(cmp[$"surf_id"])],global.ff.FF.surface_xy[0],global.ff.FF.surface_xy[1]+1)
+	        global.ff.FF.surface_xy = [0,0]
 			
 	    #endregion
 		
@@ -2443,15 +2443,15 @@ function multi_field_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Set Beam Cursor
 	        window_set_cursor(cr_beam)
 			
 	        // Draw Hilight
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.0625)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.0625)
 	        else draw_set_alpha(cmp.fga*.125)
 	        if(!cmp[$"selected"]) draw_rectangle_color(cmp.xy[0],cmp.xy[1],
 	            cmp.xy[2],cmp.xy[3],cmp.fgc[0],cmp.fgc[1],
@@ -2459,26 +2459,26 @@ function multi_field_draw(cmp) {
 			
 	        if(cmp[$"scroll"]) {
 				
-	            if(M.FF.MWU)
-	                if(M.FF.key_shift) cmp[$"scrolly"] += M.FF.margin.STR_H*2
-	                else cmp[$"scrolly"] += M.FF.margin.STR_H
-	            else if(M.FF.MWD)
-	                if(M.FF.key_shift) cmp[$"scrolly"] -= M.FF.margin.STR_H*2
-	                else cmp[$"scrolly"] -= M.FF.margin.STR_H
+	            if(global.ff.FF.MWU)
+	                if(global.ff.FF.key_shift) cmp[$"scrolly"] += global.ff.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] += global.ff.FF.margin.STR_H
+	            else if(global.ff.FF.MWD)
+	                if(global.ff.FF.key_shift) cmp[$"scrolly"] -= global.ff.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] -= global.ff.FF.margin.STR_H
 	            cmp[$"scrolly_mn"] = -(string_height(line_all))
 	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],cmp[$"scrolly_mn"],cmp[$"scrolly_mx"])
 				
 	        }
 			
-	        if(M.FF.MBLR and M.FF.runtime_frame_delay == 0) {
+	        if(global.ff.FF.MBLR and global.ff.FF.runtime_frame_delay == 0) {
 				
 	            cmp[$"selected"] = true
 	            keyboard_string = ""
 	            keyboard_string = cStr[$"str"]
 	            crt[$"yy"] = ds_list_size(cStr[$"list_2d"])-1
 	            crt[$"xx"] = ds_list_size((cStr[$"list_2d"][|crt[$"yy"]]))-1
-	            M.FF.frame.component_focus = cmp
-	            M.FF.frame.menu_override = true
+	            global.ff.FF.frame.component_focus = cmp
+	            global.ff.FF.frame.menu_override = true
 				
 	        }
 			
@@ -2489,13 +2489,13 @@ function multi_field_draw(cmp) {
 			
 	        in_cmp = false
 			
-	        if(M.FF.MBLR and cmp[$"selected"]) {
+	        if(global.ff.FF.MBLR and cmp[$"selected"]) {
 				
 	            cmp[$"selected"] = false
 	            keyboard_string = ""
-	            M.FF.frame.menu_override = false
-	            M.FF.frame.component_focus = noone
-	            M.FF.runtime_frame_delay = 2
+	            global.ff.FF.frame.menu_override = false
+	            global.ff.FF.frame.component_focus = noone
+	            global.ff.FF.runtime_frame_delay = 2
 				
 	        }
 			
@@ -2513,13 +2513,13 @@ function multi_field_draw(cmp) {
 	        var lw2 = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]])
 	        var lh2 = ds_list_size(cStr[$"list_2d"])
 			
-	        if(M.FF.key_arrow_p) {
+	        if(global.ff.FF.key_arrow_p) {
 				
-	            if(M.FF.key_up and crt[$"yy"] > 0) crt[$"yy"] -= 1
+	            if(global.ff.FF.key_up and crt[$"yy"] > 0) crt[$"yy"] -= 1
 				
-	            if(M.FF.key_down and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
+	            if(global.ff.FF.key_down and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 				
-	            if(M.FF.key_left) {
+	            if(global.ff.FF.key_left) {
 					
 	                if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 						
@@ -2530,7 +2530,7 @@ function multi_field_draw(cmp) {
 					
 	            }
 				
-	            if(M.FF.key_right) {
+	            if(global.ff.FF.key_right) {
 					
 	                if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 						
@@ -2541,17 +2541,17 @@ function multi_field_draw(cmp) {
 					
 	            }
 				
-	        } else if(M.FF.key_heldi > room_speed/2) {
+	        } else if(global.ff.FF.key_heldi > room_speed/2) {
 				
 	            #region Repeat Input Logic
 					
-	                if(M.FF.key_heldi < room_speed*2.5) {
+	                if(global.ff.FF.key_heldi < room_speed*2.5) {
 						
-	                    if(M.FF.key_up and M.FF.runtime_frame%5 == 0 and crt[$"yy"] > 0) crt[$"yy"] -= 1
+	                    if(global.ff.FF.key_up and global.ff.FF.runtime_frame%5 == 0 and crt[$"yy"] > 0) crt[$"yy"] -= 1
 						
-	                    if(M.FF.key_down and M.FF.runtime_frame%5 == 0 and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
+	                    if(global.ff.FF.key_down and global.ff.FF.runtime_frame%5 == 0 and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 						
-	                    if(M.FF.key_left and M.FF.runtime_frame%5 == 0) {
+	                    if(global.ff.FF.key_left and global.ff.FF.runtime_frame%5 == 0) {
 							
 	                        if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 								
@@ -2562,7 +2562,7 @@ function multi_field_draw(cmp) {
 							
 	                    }
 						
-	                    if(M.FF.key_right and M.FF.runtime_frame%5 == 0) {
+	                    if(global.ff.FF.key_right and global.ff.FF.runtime_frame%5 == 0) {
 							
 	                        if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 								
@@ -2573,13 +2573,13 @@ function multi_field_draw(cmp) {
 							
 	                    }
 						
-	                } else if (M.FF.key_heldi < room_speed*5) {
+	                } else if (global.ff.FF.key_heldi < room_speed*5) {
 						
-	                    if(M.FF.key_up and M.FF.runtime_frame%2 == 0 and crt[$"yy"] > 0) crt[$"yy"] -= 1
+	                    if(global.ff.FF.key_up and global.ff.FF.runtime_frame%2 == 0 and crt[$"yy"] > 0) crt[$"yy"] -= 1
 						
-	                    if(M.FF.key_down and M.FF.runtime_frame%2 == 0 and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
+	                    if(global.ff.FF.key_down and global.ff.FF.runtime_frame%2 == 0 and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 						
-	                    if(M.FF.key_left and M.FF.runtime_frame%2 == 0) {
+	                    if(global.ff.FF.key_left and global.ff.FF.runtime_frame%2 == 0) {
 							
 	                        if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 								
@@ -2590,7 +2590,7 @@ function multi_field_draw(cmp) {
 							
 	                    }
 						
-	                    if(M.FF.key_right and M.FF.runtime_frame%2 == 0) {
+	                    if(global.ff.FF.key_right and global.ff.FF.runtime_frame%2 == 0) {
 							
 	                        if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 								
@@ -2603,11 +2603,11 @@ function multi_field_draw(cmp) {
 						
 	                } else {
 						
-	                    if(M.FF.key_up and crt[$"yy"] > 0) crt[$"yy"] -= 1
+	                    if(global.ff.FF.key_up and crt[$"yy"] > 0) crt[$"yy"] -= 1
 						
-	                    if(M.FF.key_down and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
+	                    if(global.ff.FF.key_down and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 						
-	                    if(M.FF.key_left) {
+	                    if(global.ff.FF.key_left) {
                         
 	                        if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 								
@@ -2618,7 +2618,7 @@ function multi_field_draw(cmp) {
 							
 	                    }
 						
-	                    if(M.FF.key_right) {
+	                    if(global.ff.FF.key_right) {
 							
 	                        if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 								
@@ -2640,7 +2640,7 @@ function multi_field_draw(cmp) {
 	        else crt[$"carot_end"] = false
 			
 	        // Toggle Overwrite (Insert)
-	        if(M.FF.key_insert_p) cmp[$"overwrite"] = !cmp[$"overwrite"]
+	        if(global.ff.FF.key_insert_p) cmp[$"overwrite"] = !cmp[$"overwrite"]
 			
 	    }
 		
@@ -2699,10 +2699,10 @@ function picker_draw(cmp) {
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress/Unpress Check)
-	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
@@ -2727,10 +2727,10 @@ function picker_draw(cmp) {
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress/Unpress Check)
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
-	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
+	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
@@ -2761,25 +2761,25 @@ function picker_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(M.FF.MBLR) {
+	        if(global.ff.FF.MBLR) {
 				
 	            if(opt[$"val"] > 0) opt[$"val"] -= 1
 	            else opt[$"val"] = array_length_1d(opt[$"arr"])-1
@@ -2789,25 +2789,25 @@ function picker_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(M.FF.MBLR) {
+	        if(global.ff.FF.MBLR) {
 				
 	            if(opt[$"val"] < array_length_1d(opt[$"arr"])-1)
 	                opt[$"val"] += 1
@@ -2830,8 +2830,8 @@ function picker_draw(cmp) {
 	    var txtx = (((cmp.xy[2]-cmp.xy[0])/2)+cmp.xy[0])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = (cmp.xy[2]-cmp_h)-(cmp.xy[0]+cmp_h)
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -2866,9 +2866,9 @@ function preview_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 			// UNUSED
 			
@@ -2906,10 +2906,10 @@ function preview_draw(cmp) {
 	    draw_set_valign(fa_bottom)
 	    var txt = cmp[$"str"]
 	    var txtx = cmp.xy[0]
-	    var txty = cmp.xy[1]-M.FF.margin.SM
+	    var txty = cmp.xy[1]-global.ff.FF.margin.SM
 	    var txtw = cmp.xy[2]-cmp.xy[0]
-	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -2945,18 +2945,18 @@ function slider_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.MD and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.MD
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.MD and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.MD
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp.fga*.34)
+	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.34)
 	        else draw_set_alpha(cmp.fga*.5)
 	        draw_rectangle_color(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Update Val
-	        if(M.FF.MBL) {
+	        if(global.ff.FF.MBL) {
 				
 	            var xpct = round2((mouse_x-cmp.xy[0]+adj)/(cmp.xy[2]-cmp.xy[0]+adj),cmp[$"num_dec"])
 	            cmp[$"val"] = clamp(round2(cmp[$"val_mx"]*xpct,cmp[$"num_dec"]),cmp[$"val_mn"],cmp[$"val_mx"])
@@ -2997,9 +2997,9 @@ function slider_draw(cmp) {
 	        var tx = cmp.xy[0]+((cmp.xy[2]-cmp.xy[0])*(i*.05))
 			
 	        var ty = cmp.xy[3]
-	        if(i == 10) ty -= M.FF.margin.BG
-	        else if(i%2 == 0) ty -= M.FF.margin.MD
-	        else ty -= M.FF.margin.SM
+	        if(i == 10) ty -= global.ff.FF.margin.BG
+	        else if(i%2 == 0) ty -= global.ff.FF.margin.MD
+	        else ty -= global.ff.FF.margin.SM
 			
 	        var tw = 1
 	        if(i%10 == 0) tw = 2
@@ -3028,7 +3028,7 @@ function slider_draw(cmp) {
 	    else a = cmp.fga
 	    draw_set_halign(fa_right)
 	    draw_set_valign(fa_center)
-	    draw_text_color(cmp.xy[0]-M.FF.margin.STR_H,cmp.xy[1]+((cmp.xy[3]-cmp.xy[1])/2),
+	    draw_text_color(cmp.xy[0]-global.ff.FF.margin.STR_H,cmp.xy[1]+((cmp.xy[3]-cmp.xy[1])/2),
 	        string("{0}{1}",cmp[$"val_mn"],cmp[$"sym"]),cmp.fgc[0],
 	        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
@@ -3037,7 +3037,7 @@ function slider_draw(cmp) {
 	    else a = cmp.fga
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_center)
-	    draw_text_color(cmp.xy[2]+M.FF.margin.STR_H,cmp.xy[1]+((cmp.xy[3]-cmp.xy[1])/2),
+	    draw_text_color(cmp.xy[2]+global.ff.FF.margin.STR_H,cmp.xy[1]+((cmp.xy[3]-cmp.xy[1])/2),
 	        string("{0}{1}",cmp[$"val_mx"],cmp[$"sym"]),cmp.fgc[0],
 	        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
@@ -3153,11 +3153,11 @@ function slot_grid_draw(cmp) {
 					
 	                if(cmp[$"bg"]) {
 						
-	                    if(mouse_x-M.FF.surface_xy[0] >= xy[0] and mouse_x-M.FF.surface_xy[0] <= xy[2]
-	                        and mouse_y-M.FF.surface_xy[1] >= xy[1] and mouse_y-M.FF.surface_xy[1] <= xy[3]) {
+	                    if(mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
+	                        and mouse_y-global.ff.FF.surface_xy[1] >= xy[1] and mouse_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 							
-	                        if(((M.FF.MBL and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
-	                            or (M.FF.MBR and M.FF.mouse_drag_list != noone))
+	                        if(((global.ff.FF.MBL and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
+	                            or (global.ff.FF.MBR and global.ff.FF.mouse_drag_list != noone))
 	                            and array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
 	                            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 							
@@ -3217,8 +3217,8 @@ function slot_grid_draw(cmp) {
 	                    var txtx = lerp(xy[0],xy[2],0.5)
 	                    var txty = lerp(xy[1],xy[3],0.5)
 	                    var txtw = xy[2]-xy[0]
-	                    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	                    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 						
 	                    if(ge[$"val_arr"] != noone) {
@@ -3230,11 +3230,11 @@ function slot_grid_draw(cmp) {
 	                        draw_set_halign(fa_left)
 	                        draw_set_valign(fa_top)
 	                        var txt = string("{0}{1}{2}",sz,"/",lim)
-	                        var txtx = xy[0]+M.FF.margin.SM
-	                        var txty = xy[1]+M.FF.margin.SM
+	                        var txtx = xy[0]+global.ff.FF.margin.SM
+	                        var txty = xy[1]+global.ff.FF.margin.SM
 	                        var txtw = xy[2]-xy[0]
-	                        if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	                        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                            draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 							
 	                    }
@@ -3252,8 +3252,8 @@ function slot_grid_draw(cmp) {
 	                        var txtx = lerp(xy[0],xy[2],0.5)
 	                        var txty = lerp(xy[1],xy[3],0.5)
 	                        var txtw = xy[2]-xy[0]
-	                        if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	                        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	                            draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 							
 	                    }
@@ -3263,14 +3263,14 @@ function slot_grid_draw(cmp) {
 	            #endregion
 				
 	            // Mouse Inside Slot?
-	            if(mouse_x-M.FF.surface_xy[0] >= xy[0] and mouse_x-M.FF.surface_xy[0] <= xy[2]
-	                and mouse_y-M.FF.surface_xy[1] >= xy[1] and mouse_y-M.FF.surface_xy[1] <= xy[3]) {
+	            if(mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
+	                and mouse_y-global.ff.FF.surface_xy[1] >= xy[1] and mouse_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 					
 	                #region Init Bools
 						
 	                    // Init - What is drag?
-	                    var drag_is_empty = (M.FF.mouse_drag_list == noone)
-	                    var drag_is_single = (!drag_is_empty and (is_struct(M.FF.mouse_drag_list) or !ds_exists(M.FF.mouse_drag_list,ds_type_list)))
+	                    var drag_is_empty = (global.ff.FF.mouse_drag_list == noone)
+	                    var drag_is_single = (!drag_is_empty and (is_struct(global.ff.FF.mouse_drag_list) or !ds_exists(global.ff.FF.mouse_drag_list,ds_type_list)))
 	                    var drag_is_stack = (!drag_is_single and !drag_is_empty)
 						
 	                    // Init - What is slot?
@@ -3281,8 +3281,8 @@ function slot_grid_draw(cmp) {
 	                    // Init - What is ref?
 	                    var drag_ref = noone
 	                    var slot_ref = noone
-	                    if(drag_is_single) drag_ref = M.FF.mouse_drag_list[$"ref"]
-	                    else if(drag_is_stack) drag_ref = M.FF.mouse_drag_list[|0][$"ref"]
+	                    if(drag_is_single) drag_ref = global.ff.FF.mouse_drag_list[$"ref"]
+	                    else if(drag_is_stack) drag_ref = global.ff.FF.mouse_drag_list[|0][$"ref"]
 	                    if(slot_is_single) slot_ref = ge[$"val"][$"ref"]
 	                    else if(slot_is_stack) slot_ref = ge[$"val_arr"][0][$"ref"]
 						
@@ -3312,7 +3312,7 @@ function slot_grid_draw(cmp) {
 					
 	                #region Draw Slot Hover Highlight
 						
-	                    if(M.FF.MBL or M.FF.MBR) draw_set_alpha(0.05)
+	                    if(global.ff.FF.MBL or global.ff.FF.MBR) draw_set_alpha(0.05)
 	                    else draw_set_alpha(.125)
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],cmp.fgc[3],cmp.fgc[2],
 	                        cmp.fgc[1],cmp.fgc[0],false)
@@ -3322,7 +3322,7 @@ function slot_grid_draw(cmp) {
 	                #region Controls
 						
 	                    // Left click release, pick up
-	                    if(M.FF.MBLR and !slot_is_empty and slot_drag_match
+	                    if(global.ff.FF.MBLR and !slot_is_empty and slot_drag_match
 	                        and slot_type_match) {
 							
 	                        #region Left Click (Pick Up/Add to Drag)
@@ -3330,8 +3330,8 @@ function slot_grid_draw(cmp) {
 	                            // Pickup non-stack (val)
 	                            if(slot_is_single and drag_is_empty) {
 									
-	                                M.FF.mouse_drag_list = ge[$"val"]
-	                                M.FF.mouse_drag_source = ge
+	                                global.ff.FF.mouse_drag_list = ge[$"val"]
+	                                global.ff.FF.mouse_drag_source = ge
 	                                ge[$"val"] = noone
 									
 	                            // Pickup stack (val_arr)
@@ -3339,35 +3339,35 @@ function slot_grid_draw(cmp) {
 									
 	                                // Create drag list if not yet
 	                                if(drag_is_empty)
-	                                    M.FF.mouse_drag_list = ds_list_create()
+	                                    global.ff.FF.mouse_drag_list = FF_list_create()
 									
 	                                // Control key? Pick up half stack.
-	                                if(M.FF.key_control) {
+	                                if(global.ff.FF.key_control) {
 										
-	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*M.FF.entity.stack_pickup_multiplier
+	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.entity.stack_pickup_multiplier
 	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
 	                                    repeat(max(1,round(slot_stack_take/2))) {
 											
-	                                        if(ge[$"val_arr"] != [] and ds_list_size(M.FF.mouse_drag_list) < limit) {
+	                                        if(ge[$"val_arr"] != [] and ds_list_size(global.ff.FF.mouse_drag_list) < limit) {
 	                                            var pop_arr = FF_array_pop_front(ge[$"val_arr"])
-	                                            ds_list_add(M.FF.mouse_drag_list,pop_arr[0])
+	                                            ds_list_add(global.ff.FF.mouse_drag_list,pop_arr[0])
 	                                            ge[$"val_arr"] = pop_arr[1]
 	                                        } else break
 											
 	                                    }
 									
 	                                // Shift key, pick up whole stack (as much as possible)
-	                                } else if(M.FF.key_shift) {
+	                                } else if(global.ff.FF.key_shift) {
 										
-	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*M.FF.entity.stack_pickup_multiplier
+	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.entity.stack_pickup_multiplier
 	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
 										repeat(sz) {
 											
-	                                        if(ge[$"val_arr"] != [] and ds_list_size(M.FF.mouse_drag_list) < limit) {
+	                                        if(ge[$"val_arr"] != [] and ds_list_size(global.ff.FF.mouse_drag_list) < limit) {
 	                                            var pop_arr = FF_array_pop_front(ge[$"val_arr"])
-	                                            ds_list_add(M.FF.mouse_drag_list,pop_arr[0])
+	                                            ds_list_add(global.ff.FF.mouse_drag_list,pop_arr[0])
 	                                            ge[$"val_arr"] = pop_arr[1]
 	                                        } else break
 											
@@ -3377,7 +3377,7 @@ function slot_grid_draw(cmp) {
 	                                } else {
 										
 	                                    var pop_arr = FF_array_pop_front(ge[$"val_arr"])
-	                                    ds_list_add(M.FF.mouse_drag_list, pop_arr[0])
+	                                    ds_list_add(global.ff.FF.mouse_drag_list, pop_arr[0])
 	                                    ge[$"val_arr"] = pop_arr[1]
 										
 	                                    if(ge[$"val_arr"] == [])
@@ -3386,21 +3386,21 @@ function slot_grid_draw(cmp) {
 	                                }
 									
 	                                // Destroy Drag List if empty; Set to noone
-	                                if(ds_list_empty(M.FF.mouse_drag_list)) {
+	                                if(ds_list_empty(global.ff.FF.mouse_drag_list)) {
 										
-	                                    ds_list_destroy(M.FF.mouse_drag_list)
-	                                    M.FF.mouse_drag_list = noone
+	                                    FF_list_destroy(global.ff.FF.mouse_drag_list)
+	                                    global.ff.FF.mouse_drag_list = noone
 										
 	                                }
 									
 	                            }
 								
-	                            M.FF.runtime_frame_delay = 1
+	                            global.ff.FF.runtime_frame_delay = 1
 								
 	                        #endregion
 						
 	                    // Right click, put down
-	                    } else if(M.FF.MBRR and !drag_is_empty and slot_drag_match
+	                    } else if(global.ff.FF.MBRR and !drag_is_empty and slot_drag_match
 	                        and slot_type_match) {
 							
 	                        #region Right Click (Add to slot/Put down)
@@ -3408,10 +3408,10 @@ function slot_grid_draw(cmp) {
 	                            // Put non-stack (val)
 	                            if(slot_is_empty and drag_is_single) {
 									
-	                                ge[$"val"] = M.FF.mouse_drag_list
-	                                M.FF.mouse_drag_list = noone
-	                                M.FF.mouse_drag_source = noone
-	                                M.FF.mouse_drag_destination = noone
+	                                ge[$"val"] = global.ff.FF.mouse_drag_list
+	                                global.ff.FF.mouse_drag_list = noone
+	                                global.ff.FF.mouse_drag_source = noone
+	                                global.ff.FF.mouse_drag_destination = noone
 									
 	                            // Put stack (val_arr)
 	                            } else if((!slot_is_single and slot_stack_take > 0)
@@ -3420,54 +3420,54 @@ function slot_grid_draw(cmp) {
 	                                if(slot_is_empty) ge[$"val_arr"] = []
 									
 	                                // Control key? Put half stack.
-	                                if(M.FF.key_control) {
+	                                if(global.ff.FF.key_control) {
 										
-	                                    var limit = M.FF.mouse_drag_list[|0][$"ref"].stack_lim
+	                                    var limit = global.ff.FF.mouse_drag_list[|0][$"ref"].stack_lim
 	                                    repeat(max(1,round(slot_stack_take/2))) {
 											
 	                                        var sz = array_length_1d(ge[$"val_arr"])
-	                                        if(!ds_list_empty(M.FF.mouse_drag_list) and sz < limit)
-	                                            ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(M.FF.mouse_drag_list)
+	                                        if(!ds_list_empty(global.ff.FF.mouse_drag_list) and sz < limit)
+	                                            ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(global.ff.FF.mouse_drag_list)
 	                                        else break
 											
 	                                    }
 										
 	                                // Shift key, Put whole stack (as much as possible)
-	                                } else if(M.FF.key_shift) {
+	                                } else if(global.ff.FF.key_shift) {
 										
-	                                    var limit = M.FF.mouse_drag_list[|0][$"ref"].stack_lim
+	                                    var limit = global.ff.FF.mouse_drag_list[|0][$"ref"].stack_lim
 	                                    repeat(slot_stack_take) {
 											
 	                                        var sz = array_length_1d(ge[$"val_arr"])
-	                                        if(!ds_list_empty(M.FF.mouse_drag_list) and sz < limit)
-	                                            ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(M.FF.mouse_drag_list)
+	                                        if(!ds_list_empty(global.ff.FF.mouse_drag_list) and sz < limit)
+	                                            ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(global.ff.FF.mouse_drag_list)
 	                                        else break
 											
 	                                    }
 										
 	                                // No key, put one
-	                                } else ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(M.FF.mouse_drag_list)
+	                                } else ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(global.ff.FF.mouse_drag_list)
 									
 	                                if(ge[$"val_arr"] == []) ge[$"val_arr"] = noone
 									
 	                                // Destroy Drag List if empty; Set to noone
-	                                if(ds_list_empty(M.FF.mouse_drag_list)) {
+	                                if(ds_list_empty(global.ff.FF.mouse_drag_list)) {
 										
-	                                    ds_list_destroy(M.FF.mouse_drag_list)
-	                                    M.FF.mouse_drag_list = noone
+	                                    FF_list_destroy(global.ff.FF.mouse_drag_list)
+	                                    global.ff.FF.mouse_drag_list = noone
 										
 	                                }
 									
 	                            }
 								
-	                            M.FF.runtime_frame_delay = 1
+	                            global.ff.FF.runtime_frame_delay = 1
 								
 	                        #endregion
 							
 	                    // Nothing, Update drag destination
-	                    } else if(M.FF.mouse_drag_list != noone) {
+	                    } else if(global.ff.FF.mouse_drag_list != noone) {
 							
-	                        M.FF.mouse_drag_destination = ge
+	                        global.ff.FF.mouse_drag_destination = ge
 							
 	                    }
 						
@@ -3484,15 +3484,15 @@ function slot_grid_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        if(cmp[$"scroll"]) {
 				
 	            // Do Scroll (Wheel up/down)
-	            if(M.FF.MWU ) cmp[$"scrolly"] += 1
-	            else if(M.FF.MWD) cmp[$"scrolly"] -= 1
+	            if(global.ff.FF.MWU ) cmp[$"scrolly"] += 1
+	            else if(global.ff.FF.MWD) cmp[$"scrolly"] -= 1
 	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],-rows+1,0)
 				
 	        }
@@ -3512,10 +3512,10 @@ function slot_grid_draw(cmp) {
 	        draw_set_valign(fa_bottom)
 	        var txt = cmp[$"str"]
 	        var txtx = cmp.xy[0]
-	        var txty = cmp.xy[1]-M.FF.margin.SM
+	        var txty = cmp.xy[1]-global.ff.FF.margin.SM
 	        var txtw = cmp.xy[2]-cmp.xy[0]
-	        if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	            draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 			
 	    }
@@ -3552,16 +3552,16 @@ function toggle_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
 	        if(!cmp[$"state"]) {
 				
-	            if(M.FF.MBL) {
+	            if(global.ff.FF.MBL) {
 					
 	                // If Clicking..
 	                draw_set_alpha(cmp.fga*.05)
@@ -3588,7 +3588,7 @@ function toggle_draw(cmp) {
 	        } else {
 				
 	            draw_set_alpha(cmp.fga)
-	            if(M.FF.MBL) {
+	            if(global.ff.FF.MBL) {
 					
 	                // If Clicking..
 	                // Depress..
@@ -3604,13 +3604,13 @@ function toggle_draw(cmp) {
 					
 	            }
 				
-	            draw_rectangle_color(cmp.xy[0]+M.FF.margin.SM,cmp.xy[1]+M.FF.margin.SM,cmp.xy[2]-M.FF.margin.SM,cmp.xy[3]-M.FF.margin.SM,
+	            draw_rectangle_color(cmp.xy[0]+global.ff.FF.margin.SM,cmp.xy[1]+global.ff.FF.margin.SM,cmp.xy[2]-global.ff.FF.margin.SM,cmp.xy[3]-global.ff.FF.margin.SM,
 	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 				
 	        }
 			
 	        // Do Action if Clicked on
-	        if(M.FF.MBLR) { 
+	        if(global.ff.FF.MBLR) { 
 	            cmp[$"state"] = !cmp[$"state"]
 	            toggle_action(cmp)
 	        }
@@ -3618,7 +3618,7 @@ function toggle_draw(cmp) {
 	    } else if(cmp[$"state"]) {
 			
 	        draw_set_alpha(cmp.fga)
-	        draw_rectangle_color(cmp.xy[0]+M.FF.margin.SM,cmp.xy[1]+M.FF.margin.SM,cmp.xy[2]-M.FF.margin.SM,cmp.xy[3]-M.FF.margin.SM,
+	        draw_rectangle_color(cmp.xy[0]+global.ff.FF.margin.SM,cmp.xy[1]+global.ff.FF.margin.SM,cmp.xy[2]-global.ff.FF.margin.SM,cmp.xy[3]-global.ff.FF.margin.SM,
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Undepress.. (BGC)
@@ -3642,11 +3642,11 @@ function toggle_draw(cmp) {
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_center)
 	    var txt = cmp[$"str"]
-	    var txtx = cmp.xy[2] + M.FF.margin.MD
+	    var txtx = cmp.xy[2] + global.ff.FF.margin.MD
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = cmp[$"bound"][2]-txtx
-	    if(txtx+string_width_ext(txt,M.FF.margin.STR_H,txtw) < cmp[$"bound"][2])
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    if(txtx+string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < cmp[$"bound"][2])
+	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
@@ -3689,9 +3689,9 @@ function vert_bar_draw(cmp) {
 	    }
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp.xy[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp.xy[2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp.xy[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp.xy[3]+M.FF.margin.SM
-	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
+	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // BG
 	        draw_set_alpha(cmp[$"bga"]*.8)

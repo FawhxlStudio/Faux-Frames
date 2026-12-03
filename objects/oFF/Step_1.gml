@@ -1,0 +1,76 @@
+/// @description
+
+if(FF.debug) trace("Begin Step")
+#region Begin Step
+    
+    #region Update Input Checks
+        
+        #region Runtime
+            
+            // Window
+            FF.margin.RW2 = round(FF.runtime_width/2)
+            FF.margin.RW4 = round(FF.runtime_width/4)
+            FF.margin.RW8 = round(FF.runtime_width/8)
+            FF.margin.RW16 = round(FF.runtime_width/16)
+            FF.margin.RH2 = round(FF.runtime_height/2)
+            FF.margin.RH4 = round(FF.runtime_height/4)
+            FF.margin.RH8 = round(FF.runtime_height/8)
+            FF.margin.RH16 = round(FF.runtime_height/16)
+            
+            FF.scroll_spd = FF.margin.STR_H
+            
+        #endregion
+        
+        #region Mouse
+            
+            // Buttons/Wheel Checks
+            // MB Left
+            FF.MBL = mouse_check_button(mb_left)
+            FF.MBLP = mouse_check_button_pressed(mb_left)
+            FF.MBLR = mouse_check_button_released(mb_left)
+            
+            // MB Middle
+            FF.MBM = mouse_check_button(mb_middle)
+            FF.MBMP = mouse_check_button_pressed(mb_middle)
+            FF.MBMR = mouse_check_button_released(mb_middle)
+            
+            // MB Right
+            FF.MBR = mouse_check_button(mb_right)
+            FF.MBRP = mouse_check_button_pressed(mb_right)
+            FF.MBRR = mouse_check_button_released(mb_right)
+            
+            // Wheel
+            FF.MWU = mouse_wheel_up()
+            FF.MWD = mouse_wheel_down()
+            
+        #endregion
+        
+        #region Keyboard
+            
+            // Key Checks
+            // General
+            FF.key_enter = keyboard_check(vk_enter)
+            FF.key_enter_p = keyboard_check_pressed(vk_enter)
+            FF.key_back = keyboard_check(vk_backspace)
+            FF.key_back_p = keyboard_check_pressed(vk_backspace)
+            // Mod
+            FF.key_shift = keyboard_check(vk_shift)
+            FF.key_control = keyboard_check(vk_control)
+            FF.key_insert_p = keyboard_check_pressed(vk_insert)
+            // Arrow
+            FF.key_up = keyboard_check(vk_up)
+            FF.key_down = keyboard_check(vk_down)
+            FF.key_left = keyboard_check(vk_left)
+            FF.key_right = keyboard_check(vk_right)
+            FF.key_arrow_p = (keyboard_check_pressed(vk_up) or keyboard_check_pressed(vk_down) or keyboard_check_pressed(vk_left) or keyboard_check_pressed(vk_right))
+            
+        #endregion
+        
+    #endregion
+    
+    // Ensure FF.frame.focus is active
+    FF_validate_focus()
+    
+    if(is_callable(FF.on_begin_step)) FF.on_begin_step()
+
+#endregion

@@ -14,7 +14,7 @@ function dropdown_update(cmp) {
 	    menu[$"w_mx"] = (cmp[$"xy"][2]-cmp[$"xy"][0])-menu[$"offx"]
 	    cell[$"w"] = menu[$"w_mx"]
 	    menu[$"w"] = menu[$"w_mx"]
-	    cell[$"h"] = M.FF.margin.BG*2
+	    cell[$"h"] = global.ff.FF.margin.BG*2
 	    menu[$"h_mx"] = cell[$"h"]*6
 	    menu[$"h"] = clamp(cell[$"h"]*array_length_1d(opt[$"arr"]),cell[$"h"],menu[$"h_mx"])
 	    menu[$"scrollx"] = 0
@@ -46,7 +46,7 @@ function input_field_update(cmp) {
 	cmp[$"w"] = xy[2]-xy[0]
 	cmp[$"h"] = xy[3]-xy[1]
 	npt[$"w"] = cmp[$"w"]*.67
-	cmp[$"offy"] = string_height_ext(str,M.FF.margin.SM,cmp[$"w"]*.5)
+	cmp[$"offy"] = string_height_ext(str,global.ff.FF.margin.SM,cmp[$"w"]*.5)
 	
 	return noone
 	

@@ -1,7 +1,79 @@
-/// @description
-if(FF.debug) trace("Draw GUI")
-#region Draw GUI
-    
+// Everything Template hooks invoked by oFF in the original event sequence.
+function ET_begin_step() {
+    var FF = global.ff.FF
+    FF.main.scroll_spd = FF.scroll_spd
+    if(keyboard_check_pressed(vk_f1)) {
+        
+        FF.runtime_console[$"active"] = !FF.runtime_console[$"active"]
+        if(FF.runtime_console[$"active"]) {
+            set_top_frame(get_frame(FF.UID.rt_console))
+            FF.frame.focus = get_frame(FF.UID.rt_console)
+            keyboard_string = FF.runtime_console[$"con_cfg"][$"inp_cfg"][$"str"]
+        } else FF.frame.focus = noone
+        
+    } else if(FF.main.game.state != FF_game.none and FF.main.game.state != FF_game.pause and keyboard_check_pressed(FF.command.menu.ky)) {
+        
+        #region Toggle Main Menu n game state
+            
+            var mm = FF.frame.map_list[|get_frame(FF.UID.main_menu)]
+            mm[$"active"] = true
+            FF.main.game.state_prv = FF.main.game.state
+            FF.main.game.state = FF_game.pause
+            
+        #endregion
+        
+        #region Insert resume button into menu
+            
+            var varr = mm[$"cmpnt_cfg"][$"varr"]
+            var first_btn = cmpnt_find_type_first(varr,FF_component.btn)
+            if(first_btn != noone) {
+                var btn_h = varr[first_btn[0]][first_btn[1]][$"h_pct"]
+                
+                if(varr[first_btn[0]][first_btn[1]][$"action"] != FF_action.resume) {
+                    
+                    // Move everything up in the cmpnt array to fit resume button in
+                    for(var iy = array_height_2d(varr)-1; iy >= first_btn[0]; iy--) 
+                        varr[iy+1] = varr[iy]
+                    
+                    // Insert new button for resume
+                    varr[first_btn[0]] = []
+                    varr[first_btn[0]][0] = button_create([0,0,0,0],invert_array(mm[$"bgc"]),mm[$"bga"],invert_array(mm[$"fgc"]),mm[$"fga"],"Resume",FF_action.resume,true)
+                    varr[first_btn[0]][0][$"w_pct"] = .5
+                    varr[first_btn[0]][0][$"h_pct"] = btn_h
+                    varr[first_btn[0]][0][$"hvalign"][0] = fa_middle
+                    varr[first_btn[0]][0][$"hvalign"][1] = fa_center
+                        
+                }
+                
+            } else FF.runtime_console[$"out_cfg"][$"arr"][array_length_1d(FF.runtime_console[$"out_cfg"][$"arr"])] = "ERROR: COULDN'T FIND FIRST BUTTON IN MENU."
+            
+        #endregion
+        
+        #region Pop GUI Holds
+            
+            for(var i = 0; i < ds_list_size(FF.frame.map_list); i++) {
+                
+                var frame = FF.frame.map_list[|i]
+                if(frame[$"uid"] == "Main") continue // Skip Main Menu
+                else if(frame[$"active"]) {
+                    
+                    array_push(FF.frame.hold_list,frame)
+                    frame[$"active"] = false
+                    
+                }
+                
+            }
+            
+        #endregion
+        
+        FF.frame.focus = noone
+        FF.frame.draw_break = true
+        
+    }
+}
+
+function ET_draw_gui_before() {
+    var FF = global.ff.FF
     #region In-Game GUI Stuff/Logic
         
         if(!FF.frame.ingame_override) {
@@ -80,8 +152,4 @@ if(FF.debug) trace("Draw GUI")
         }
         
     #endregion
-    
-    if(!FF.frame.draw_break) draw_gui_frames()
-    else if(FF.debug) trace("FF.frame.draw_break GUI Frames")
-    
-#endregion
+}

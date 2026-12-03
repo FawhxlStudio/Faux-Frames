@@ -1,8 +1,8 @@
 function bind_button_action(cmp) {
 	
 	
-	M.FF.frame.menu_override = true
-	M.FF.frame.component_focus = cmp
+	global.ff.FF.frame.menu_override = true
+	global.ff.FF.frame.component_focus = cmp
 	
 	return noone
 	

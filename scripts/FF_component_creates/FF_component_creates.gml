@@ -101,7 +101,7 @@ function cmp_list_create(xy, bgc_arr, bga, fgc_arr, fga, action, active) {
 	    cmp.action = action
 		
 	    // Other inits
-	    cmp.cmp_list = ds_list_create()
+	    cmp.cmp_list = FF_list_create()
 	    cmp.cmp_list_toAdd = noone
 	    cmp.parent = noone
 	    cmp.surf_id = noone
@@ -117,8 +117,8 @@ function cmp_list_create(xy, bgc_arr, bga, fgc_arr, fga, action, active) {
 	    cmp.cmpnt_cfg = {}
 	    var cmpn = cmp.cmpnt_cfg
 	    cmpn.varr = noone
-	    cmpn.marginx = M.FF.margin.MD
-	    cmpn.marginy = M.FF.margin.MD
+	    cmpn.marginx = global.ff.FF.margin.MD
+	    cmpn.marginy = global.ff.FF.margin.MD
 	    cmpn.hvalign = [fa_middle,fa_top]
 		
 	#endregion
@@ -138,8 +138,8 @@ function container_create(xy, bgc_arr, bga, fgc_arr, fga, action, active) {
 	    cmp.cmpnt_cfg = {}
 	    var cmpn = cmp.cmpnt_cfg
 	    cmpn.varr = noone
-	    cmpn.marginx = M.FF.margin.MD
-	    cmpn.marginy = M.FF.margin.MD
+	    cmpn.marginx = global.ff.FF.margin.MD
+	    cmpn.marginy = global.ff.FF.margin.MD
 	    cmpn.hvalign = [fa_middle,fa_center]
 	    cmp.resize = false
 	    cmp.autosize = false
@@ -177,7 +177,7 @@ function dropdown_create(xy, bgc_arr, bga, fgc_arr, fga, opt_arr, action, active
 	    cmp.cell_cfg = {}
 	    var cell = cmp.cell_cfg
 	    cell.w = menu.w_mx
-	    cell.h = M.FF.margin.BG*2
+	    cell.h = global.ff.FF.margin.BG*2
 	    menu.h_mx = cell.h*6
 	    menu.h = clamp(cell.h*array_length_1d(opt.arr),cell.h,menu.h_mx)
 	    menu.offx = 0
@@ -265,7 +265,7 @@ function input_field_create(xy, bgc_arr, bga, fgc_arr, fga, str, inp_type, actio
 	        var crt = npt.carot_cfg
 	        crt.xy = [0,0,0,0]
 	        npt.w = cmp.w*.5
-	        cmp.offy = string_height_ext(str,M.FF.margin.SM,cmp.w*.5)
+	        cmp.offy = string_height_ext(str,global.ff.FF.margin.SM,cmp.w*.5)
 	        npt.limit = noone
 	        cmp.force_bounds = false
 			
@@ -352,16 +352,16 @@ function multi_field_create(xy, bgc_arr, bga, fgc_arr, fga, action, active) {
 	    cmp.str_cfg.hvalign = [fa_left,fa_top]
 	    cmp.str_cfg.limit = noone
 	    cmp.str_cfg.str = ""
-	    cmp.str_cfg.list_2d = ds_list_create()
-	    cmp.str_cfg.list_2d[|0] = ds_list_create()
+	    cmp.str_cfg.list_2d = FF_list_create()
+	    cmp.str_cfg.list_2d[|0] = FF_list_create()
 	    cmp.str_cfg.write = true
 	    cmp.str_cfg.read = true
 	    cmp.str_cfg.bgc = cmp.bgc
 	    cmp.str_cfg.bga = cmp.bga
 	    cmp.str_cfg.fgc = cmp.fgc
 	    cmp.str_cfg.fga = cmp.fga
-	    cmp.str_cfg.marginx = M.FF.margin.MD
-	    cmp.str_cfg.marginy = M.FF.margin.MD
+	    cmp.str_cfg.marginx = global.ff.FF.margin.MD
+	    cmp.str_cfg.marginy = global.ff.FF.margin.MD
 	    cmp.carot_cfg = {}
 	    cmp.carot_cfg.carot_end = true
 	    cmp.carot_cfg.xx = 0
@@ -449,7 +449,7 @@ function slot_grid_create(xy, bgc_arr, bga, fgc_arr, fga, columns, rows, str, ac
 	#region Args
 		
 	    var cmp = new FFComponent(FF_component.slot_grid, xy, bgc_arr, bga, fgc_arr, fga, active)
-	    cmp.grid = ds_grid_create(columns,rows)
+	    cmp.grid = FF_grid_create(columns,rows)
 	    cmp.str = str
 	    cmp.action = action
 		
@@ -532,7 +532,7 @@ function vert_bar_create(xy, bgc_arr, bga, fgc_arr, fga, str, action, active) {
 		
 	    // Other Inits
 	    cmp.w = 15
-	    cmp.h = M.FF.margin.BG*6
+	    cmp.h = global.ff.FF.margin.BG*6
 	    cmp.val_arr = noone
 	    cmp.str_arr = []
 		
