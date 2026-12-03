@@ -5,5 +5,6 @@ if(!variable_global_exists("main") or !instance_exists(M)) {
     global.ff.FF.on_begin_step = ET_begin_step
     global.ff.FF.on_begin_draw = draw_screen
     global.ff.FF.on_draw_gui_before = ET_draw_gui_before
+    ET_register_ui_actions()
     FF_init_frames()
 }

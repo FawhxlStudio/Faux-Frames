@@ -38,7 +38,7 @@ function stack_can_take(slot) {
 	}
 	
 	// Compare and return delta unless uids don't match or not able to give
-	var delta = min((src_ref.stack_lim*global.ff.FF.entity.stack_pickup_multiplier)-dst_stack, src_stack)
+	var delta = min((src_ref.stack_lim*global.ff.FF.stack_pickup_multiplier)-dst_stack, src_stack)
 	if(src_ref.uid == dst_ref.uid
 	    and delta > 0) return delta
 	else return false
@@ -121,7 +121,7 @@ function slot_drag_type_check(drag_ref, slot_type) {
 	                if(drag_ref.slots[i] == slot_type.uid) {
 						
 	                    if(global.ff.FF.debug_slot_grid_types)
-	                        trace("slot type match?: " + drag_ref.slots[i1]
+	                        trace("slot type match?: " + drag_ref.slots[i]
 	                            + " matches " + slot_type + " (match found; true)")
 	                    return true
 						

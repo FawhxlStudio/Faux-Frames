@@ -65,6 +65,7 @@ function FF_release_resources() {
     runtime.mouse_drag_list = noone
     runtime.mouse_drag_source = noone
     runtime.mouse_drag_destination = noone
+    runtime.action_handlers = {}
     runtime.on_begin_step = noone
     runtime.on_begin_draw = noone
     runtime.on_draw_gui_before = noone

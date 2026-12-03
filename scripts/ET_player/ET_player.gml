@@ -8,15 +8,15 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	#region Create Query
 		
 	    // Get Player Data
-	    var p = M.FF.player.map_list[pmli]
-	    M.FF.player.focus = pmli
+	    var p = M.ET.player.map_list[pmli]
+	    M.ET.player.focus = pmli
 		
 	    #region Basic Info; Name - Gender Tab
 			
 	        // Todos: Multi-Line Bio text input?
 			
 	        // Make Frame; Dynamic; Tabbed; First
-	        var gfi = gui_frame_create(w,h,M.FF.UID.char_basic)
+	        var gfi = gui_frame_create(w,h,M.ET.UID.char_basic)
 			
 	        // Shorten Accessors
 	        var e = M.FF.frame.map_list[|gfi]
@@ -31,7 +31,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	        e[$"hvalign"] = hvalign
 	        e[$"title"] = true
 	        e[$"tab_group"] = true
-	        tg[$"uid"] = M.FF.UID.tg_char
+	        tg[$"uid"] = M.ET.UID.tg_char
 			
 	        #region Config Components
 				
@@ -98,7 +98,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	    #region Appearance; Styles/Colors Tab
 			
 	        // Make Frame; Tabbed
-	        var gfi = gui_frame_create(w,h,M.FF.UID.char_appear)
+	        var gfi = gui_frame_create(w,h,M.ET.UID.char_appear)
 			
 	        // Shorten Accessors
 	        var e = M.FF.frame.map_list[|gfi]
@@ -113,7 +113,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	        e[$"hvalign"] = hvalign
 	        e[$"title"] = true
 	        e[$"tab_group"] = true
-	        tg[$"uid"] = M.FF.UID.tg_char
+	        tg[$"uid"] = M.ET.UID.tg_char
 			
 	        #region Config Components
 				
@@ -197,6 +197,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	            cmp[$"hvalign"][0] = fa_middle
 	            cmp[$"hvalign"][1] = fa_center
 	            cmp[$"ref"] = p
+    cmp.on_draw = ET_preview_draw
 				
 	        #endregion
 			
@@ -205,7 +206,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	    #region Attributes Tab
 			
 	        // Init
-	        var gfi = gui_frame_create(w,h,M.FF.UID.char_att)
+	        var gfi = gui_frame_create(w,h,M.ET.UID.char_att)
 			
 	        // Shorten Accessors
 	        var e = M.FF.frame.map_list[|gfi]
@@ -220,7 +221,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 	        e[$"hvalign"] = hvalign
 	        e[$"title"] = true
 	        e[$"tab_group"] = true
-	        tg[$"uid"] = M.FF.UID.tg_char
+	        tg[$"uid"] = M.ET.UID.tg_char
 			
 	        #region Config Components
 				
@@ -348,7 +349,7 @@ function prompt_player_creation(w, h, hvalign, pmli) {
 		        e[$"hvalign"] = hvalign
 		        e[$"title"] = true
 		        e[$"tab_group"] = true
-		        tg[$"uid"] = M.FF.UID.tg_char
+		        tg[$"uid"] = M.ET.UID.tg_char
 				
 		        #region Config Components
 					
@@ -390,7 +391,7 @@ function init_player_hud_stats(pmli) {
 	// Params
 	
 	// Init Stat Vars
-	var p = M.FF.player.map_list[pmli]
+	var p = M.ET.player.map_list[pmli]
 	var cfg = p[$"stat_cfg"]
 	var hea = cfg[$"hea_cfg"]
 	var man = cfg[$"man_cfg"]
@@ -401,7 +402,7 @@ function init_player_hud_stats(pmli) {
 	var spe = cfg[$"spe_cfg"]
 	
 	// Init GUI Vars
-	var gfi = gui_frame_create(M.FF.margin.RW4,M.FF.margin.RH4,string("{0}{1}{2}",M.FF.UID.hud_stat[0],pmli,M.FF.UID.hud_stat[1]))
+	var gfi = gui_frame_create(M.FF.margin.RW4,M.FF.margin.RH4,string("{0}{1}{2}",M.ET.UID.hud_stat[0],pmli,M.ET.UID.hud_stat[1]))
 	var e = M.FF.frame.map_list[|gfi]
 	e[$"fg"] = true
 	e[$"mode"] = FF_content.cmpnt
@@ -522,7 +523,7 @@ function init_char(pmli) {
 	// Param
 	
 	// Init
-	var p = M.FF.player.map_list[pmli]
+	var p = M.ET.player.map_list[pmli]
 	
 	// Misc
 	p[$"type"] = FFv.player
@@ -548,69 +549,69 @@ function init_char(pmli) {
 	    // ATT CFG
 	    p[$"att_cfg"] = {}
 	    var cfg = p[$"att_cfg"]
-	    cfg[$"free"] = M.FF.attribute.free
-	    cfg[$"used"] = M.FF.attribute.used
-	    cfg[$"total"] = M.FF.attribute.total
+	    cfg[$"free"] = M.ET.attribute.free
+	    cfg[$"used"] = M.ET.attribute.used
+	    cfg[$"total"] = M.ET.attribute.total
 		
 	    // Endurance CFG
 	    cfg[$"end_cfg"] = {}
 	    var cfg2 = cfg[$"end_cfg"]
-	    cfg2[$"uid"] = M.FF.attribute.endurance.uid
-	    cfg2[$"str"] = M.FF.attribute.endurance.str
-	    cfg2[$"val"] = M.FF.attribute.endurance.val
-	    cfg2[$"val_mn"] = M.FF.attribute.endurance.val_mn
-	    cfg2[$"val_mx"] = M.FF.attribute.endurance.val_mx
-	    cfg2[$"desc"] = M.FF.attribute.endurance.desc
+	    cfg2[$"uid"] = M.ET.attribute.endurance.uid
+	    cfg2[$"str"] = M.ET.attribute.endurance.str
+	    cfg2[$"val"] = M.ET.attribute.endurance.val
+	    cfg2[$"val_mn"] = M.ET.attribute.endurance.val_mn
+	    cfg2[$"val_mx"] = M.ET.attribute.endurance.val_mx
+	    cfg2[$"desc"] = M.ET.attribute.endurance.desc
 		
 	    // Strength CFG
 	    cfg[$"str_cfg"] = {}
 	    cfg2 = cfg[$"str_cfg"]
-	    cfg2[$"uid"] = M.FF.attribute.strength.uid
-	    cfg2[$"str"] = M.FF.attribute.strength.str
-	    cfg2[$"val"] = M.FF.attribute.strength.val
-	    cfg2[$"val_mn"] = M.FF.attribute.strength.val_mn
-	    cfg2[$"val_mx"] = M.FF.attribute.strength.val_mx
-	    cfg2[$"desc"] = M.FF.attribute.strength.desc
+	    cfg2[$"uid"] = M.ET.attribute.strength.uid
+	    cfg2[$"str"] = M.ET.attribute.strength.str
+	    cfg2[$"val"] = M.ET.attribute.strength.val
+	    cfg2[$"val_mn"] = M.ET.attribute.strength.val_mn
+	    cfg2[$"val_mx"] = M.ET.attribute.strength.val_mx
+	    cfg2[$"desc"] = M.ET.attribute.strength.desc
 		
 	    // Dexterity CFG
 	    cfg[$"dex_cfg"] = {}
 	    cfg2 = cfg[$"dex_cfg"]
-	    cfg2[$"uid"] = M.FF.attribute.dexterity.uid
-	    cfg2[$"str"] = M.FF.attribute.dexterity.str
-	    cfg2[$"val"] = M.FF.attribute.dexterity.val
-	    cfg2[$"val_mn"] = M.FF.attribute.dexterity.val_mn
-	    cfg2[$"val_mx"] = M.FF.attribute.dexterity.val_mx
-	    cfg2[$"desc"] = M.FF.attribute.dexterity.desc
+	    cfg2[$"uid"] = M.ET.attribute.dexterity.uid
+	    cfg2[$"str"] = M.ET.attribute.dexterity.str
+	    cfg2[$"val"] = M.ET.attribute.dexterity.val
+	    cfg2[$"val_mn"] = M.ET.attribute.dexterity.val_mn
+	    cfg2[$"val_mx"] = M.ET.attribute.dexterity.val_mx
+	    cfg2[$"desc"] = M.ET.attribute.dexterity.desc
 		
 	    // Intelligence CFG
 	    cfg[$"int_cfg"] = {}
 	    cfg2 = cfg[$"int_cfg"]
-	    cfg2[$"uid"] = M.FF.attribute.intelligence.uid
-	    cfg2[$"str"] = M.FF.attribute.intelligence.str
-	    cfg2[$"val"] = M.FF.attribute.intelligence.val
-	    cfg2[$"val_mn"] = M.FF.attribute.intelligence.val_mn
-	    cfg2[$"val_mx"] = M.FF.attribute.intelligence.val_mx
-	    cfg2[$"desc"] = M.FF.attribute.intelligence.desc
+	    cfg2[$"uid"] = M.ET.attribute.intelligence.uid
+	    cfg2[$"str"] = M.ET.attribute.intelligence.str
+	    cfg2[$"val"] = M.ET.attribute.intelligence.val
+	    cfg2[$"val_mn"] = M.ET.attribute.intelligence.val_mn
+	    cfg2[$"val_mx"] = M.ET.attribute.intelligence.val_mx
+	    cfg2[$"desc"] = M.ET.attribute.intelligence.desc
 		
 	    // Charisma CFG
 	    cfg[$"cha_cfg"] = {}
 	    cfg2 = cfg[$"cha_cfg"]
-	    cfg2[$"uid"] = M.FF.attribute.charisma.uid
-	    cfg2[$"str"] = M.FF.attribute.charisma.str
-	    cfg2[$"val"] = M.FF.attribute.charisma.val
-	    cfg2[$"val_mn"] = M.FF.attribute.charisma.val_mn
-	    cfg2[$"val_mx"] = M.FF.attribute.charisma.val_mx
-	    cfg2[$"desc"] = M.FF.attribute.charisma.desc
+	    cfg2[$"uid"] = M.ET.attribute.charisma.uid
+	    cfg2[$"str"] = M.ET.attribute.charisma.str
+	    cfg2[$"val"] = M.ET.attribute.charisma.val
+	    cfg2[$"val_mn"] = M.ET.attribute.charisma.val_mn
+	    cfg2[$"val_mx"] = M.ET.attribute.charisma.val_mx
+	    cfg2[$"desc"] = M.ET.attribute.charisma.desc
 		
 	    // Fate CFG
 	    cfg[$"fat_cfg"] = {}
 	    cfg2 = cfg[$"fat_cfg"]
-	    cfg2[$"uid"] = M.FF.attribute.fate.uid
-	    cfg2[$"str"] = M.FF.attribute.fate.str
-	    cfg2[$"val"] = M.FF.attribute.fate.val
-	    cfg2[$"val_mn"] = M.FF.attribute.fate.val_mn
-	    cfg2[$"val_mx"] = M.FF.attribute.fate.val_mx
-	    cfg2[$"desc"] = M.FF.attribute.fate.desc
+	    cfg2[$"uid"] = M.ET.attribute.fate.uid
+	    cfg2[$"str"] = M.ET.attribute.fate.str
+	    cfg2[$"val"] = M.ET.attribute.fate.val
+	    cfg2[$"val_mn"] = M.ET.attribute.fate.val_mn
+	    cfg2[$"val_mx"] = M.ET.attribute.fate.val_mx
+	    cfg2[$"desc"] = M.ET.attribute.fate.desc
 		
 	#endregion
 	
@@ -623,7 +624,7 @@ function fini_char(pmli) {
 	// Param
 	
 	// Init
-	var p = M.FF.player.map_list[pmli]
+	var p = M.ET.player.map_list[pmli]
 	
 	// Position/Size Vars
 	p[$"xx"] = M.FF.margin.RW2
@@ -639,103 +640,103 @@ function fini_char(pmli) {
 	    // Health CFG
 	    cfg[$"hea_cfg"] = {}
 	    var cfg2 = cfg[$"hea_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.vHealth.mod_varr
-	    cfg2[$"str"] = M.FF.stat.vHealth.str
-	    cfg2[$"val"] = M.FF.stat.vHealth.val
-	    cfg2[$"val_mn"] = M.FF.stat.vHealth.val_mn
-	    cfg2[$"val_mx"] = M.FF.stat.vHealth.val_mx
-	    cfg2[$"type"] = M.FF.stat.vHealth.type
-	    cfg2[$"rate"] = M.FF.stat.vHealth.rate
-	    cfg2[$"rate_type"] = M.FF.stat.vHealth.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.vHealth.mod_varr
+	    cfg2[$"str"] = M.ET.stat.vHealth.str
+	    cfg2[$"val"] = M.ET.stat.vHealth.val
+	    cfg2[$"val_mn"] = M.ET.stat.vHealth.val_mn
+	    cfg2[$"val_mx"] = M.ET.stat.vHealth.val_mx
+	    cfg2[$"type"] = M.ET.stat.vHealth.type
+	    cfg2[$"rate"] = M.ET.stat.vHealth.rate
+	    cfg2[$"rate_type"] = M.ET.stat.vHealth.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.vHealth.val_mx)
+	    init_stat(p,cfg2,M.ET.stat.vHealth.val_mx)
 	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Mana CFG
 	    cfg[$"man_cfg"] = {}
 	    var cfg2 = cfg[$"man_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.mana.mod_varr
-	    cfg2[$"str"] = M.FF.stat.mana.str
-	    cfg2[$"val"] = M.FF.stat.mana.val
-	    cfg2[$"val_mn"] = M.FF.stat.mana.val_mn
-	    cfg2[$"val_mx"] = M.FF.stat.mana.val_mx
-	    cfg2[$"type"] = M.FF.stat.mana.type
-	    cfg2[$"rate"] = M.FF.stat.mana.rate
-	    cfg2[$"rate_type"] = M.FF.stat.mana.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.mana.mod_varr
+	    cfg2[$"str"] = M.ET.stat.mana.str
+	    cfg2[$"val"] = M.ET.stat.mana.val
+	    cfg2[$"val_mn"] = M.ET.stat.mana.val_mn
+	    cfg2[$"val_mx"] = M.ET.stat.mana.val_mx
+	    cfg2[$"type"] = M.ET.stat.mana.type
+	    cfg2[$"rate"] = M.ET.stat.mana.rate
+	    cfg2[$"rate_type"] = M.ET.stat.mana.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.mana.val_mx)
+	    init_stat(p,cfg2,M.ET.stat.mana.val_mx)
 	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Stamina CFG
 	    cfg[$"sta_cfg"] = {}
 	    var cfg2 = cfg[$"sta_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.stamina.mod_varr
-	    cfg2[$"str"] = M.FF.stat.stamina.str
-	    cfg2[$"val"] = M.FF.stat.stamina.val
-	    cfg2[$"val_mn"] = M.FF.stat.stamina.val_mn
-	    cfg2[$"val_mx"] = M.FF.stat.stamina.val_mx
-	    cfg2[$"type"] = M.FF.stat.stamina.type
-	    cfg2[$"rate"] = M.FF.stat.stamina.rate
-	    cfg2[$"rate_type"] = M.FF.stat.stamina.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.stamina.mod_varr
+	    cfg2[$"str"] = M.ET.stat.stamina.str
+	    cfg2[$"val"] = M.ET.stat.stamina.val
+	    cfg2[$"val_mn"] = M.ET.stat.stamina.val_mn
+	    cfg2[$"val_mx"] = M.ET.stat.stamina.val_mx
+	    cfg2[$"type"] = M.ET.stat.stamina.type
+	    cfg2[$"rate"] = M.ET.stat.stamina.rate
+	    cfg2[$"rate_type"] = M.ET.stat.stamina.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.stamina.val_mx)
+	    init_stat(p,cfg2,M.ET.stat.stamina.val_mx)
 	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Hunger CFG
 	    cfg[$"hun_cfg"] = {}
 	    var cfg2 = cfg[$"hun_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.hunger.mod_varr
-	    cfg2[$"str"] = M.FF.stat.hunger.str
-	    cfg2[$"val"] = M.FF.stat.hunger.val
-	    cfg2[$"val_mn"] = M.FF.stat.hunger.val_mn
-	    cfg2[$"val_mx"] = M.FF.stat.hunger.val_mx
-	    cfg2[$"type"] = M.FF.stat.hunger.type
-	    cfg2[$"rate"] = M.FF.stat.hunger.rate
-	    cfg2[$"rate_type"] = M.FF.stat.hunger.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.hunger.mod_varr
+	    cfg2[$"str"] = M.ET.stat.hunger.str
+	    cfg2[$"val"] = M.ET.stat.hunger.val
+	    cfg2[$"val_mn"] = M.ET.stat.hunger.val_mn
+	    cfg2[$"val_mx"] = M.ET.stat.hunger.val_mx
+	    cfg2[$"type"] = M.ET.stat.hunger.type
+	    cfg2[$"rate"] = M.ET.stat.hunger.rate
+	    cfg2[$"rate_type"] = M.ET.stat.hunger.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.hunger.val_mx)
+	    init_stat(p,cfg2,M.ET.stat.hunger.val_mx)
 	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Thirst CFG
 	    cfg[$"thi_cfg"] = {}
 	    var cfg2 = cfg[$"thi_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.thirst.mod_varr
-	    cfg2[$"str"] = M.FF.stat.thirst.str
-	    cfg2[$"val"] = M.FF.stat.thirst.val
-	    cfg2[$"val_mn"] = M.FF.stat.thirst.val_mn
-	    cfg2[$"val_mx"] = M.FF.stat.thirst.val_mx
-	    cfg2[$"type"] = M.FF.stat.thirst.type
-	    cfg2[$"rate"] = M.FF.stat.thirst.rate
-	    cfg2[$"rate_type"] = M.FF.stat.thirst.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.thirst.mod_varr
+	    cfg2[$"str"] = M.ET.stat.thirst.str
+	    cfg2[$"val"] = M.ET.stat.thirst.val
+	    cfg2[$"val_mn"] = M.ET.stat.thirst.val_mn
+	    cfg2[$"val_mx"] = M.ET.stat.thirst.val_mx
+	    cfg2[$"type"] = M.ET.stat.thirst.type
+	    cfg2[$"rate"] = M.ET.stat.thirst.rate
+	    cfg2[$"rate_type"] = M.ET.stat.thirst.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.thirst.val_mx)
+	    init_stat(p,cfg2,M.ET.stat.thirst.val_mx)
 	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Sleep CFG
 	    cfg[$"sle_cfg"] = {}
 	    var cfg2 = cfg[$"sle_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.sleep.mod_varr
-	    cfg2[$"str"] = M.FF.stat.sleep.str
-	    cfg2[$"val"] = M.FF.stat.sleep.val
-	    cfg2[$"val_mn"] = M.FF.stat.sleep.val_mn
-	    cfg2[$"val_mx"] = M.FF.stat.sleep.val_mx
-	    cfg2[$"type"] = M.FF.stat.sleep.type
-	    cfg2[$"rate"] = M.FF.stat.sleep.rate
-	    cfg2[$"rate_type"] = M.FF.stat.sleep.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.sleep.mod_varr
+	    cfg2[$"str"] = M.ET.stat.sleep.str
+	    cfg2[$"val"] = M.ET.stat.sleep.val
+	    cfg2[$"val_mn"] = M.ET.stat.sleep.val_mn
+	    cfg2[$"val_mx"] = M.ET.stat.sleep.val_mx
+	    cfg2[$"type"] = M.ET.stat.sleep.type
+	    cfg2[$"rate"] = M.ET.stat.sleep.rate
+	    cfg2[$"rate_type"] = M.ET.stat.sleep.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.sleep.val_mx)
+	    init_stat(p,cfg2,M.ET.stat.sleep.val_mx)
 	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Speed CFG
 	    cfg[$"spe_cfg"] = {}
 	    var cfg2 = cfg[$"spe_cfg"]
-	    cfg2[$"mod_varr"] = M.FF.stat.vSpeed.mod_varr
-	    cfg2[$"str"] = M.FF.stat.vSpeed.str
-	    cfg2[$"val"] = M.FF.stat.vSpeed.val
-	    cfg2[$"type"] = M.FF.stat.vSpeed.type
-	    cfg2[$"rate_type"] = M.FF.stat.vSpeed.rate_type
+	    cfg2[$"mod_varr"] = M.ET.stat.vSpeed.mod_varr
+	    cfg2[$"str"] = M.ET.stat.vSpeed.str
+	    cfg2[$"val"] = M.ET.stat.vSpeed.val
+	    cfg2[$"type"] = M.ET.stat.vSpeed.type
+	    cfg2[$"rate_type"] = M.ET.stat.vSpeed.rate_type
 		
-	    init_stat(p,cfg2,M.FF.stat.vSpeed.val)
+	    init_stat(p,cfg2,M.ET.stat.vSpeed.val)
 	    cfg2[$"pct"] = 1
 		
 	    // PCT Totals
@@ -827,31 +828,31 @@ function get_limit(val, pol) {
 	
 	if(pol == FFv.pos) {
 		
-	    if(val > M.FF.limit.pos.most) return M.FF.limit.pos.most
-	    else if(val > M.FF.limit.pos.highest) return M.FF.limit.pos.highest
-	    else if(val > M.FF.limit.pos.higher) return M.FF.limit.pos.higher
-	    else if(val > M.FF.limit.pos.high) return M.FF.limit.pos.high
-	    else if(val > M.FF.limit.pos.medium_high) return M.FF.limit.pos.medium_high
-	    else if(val > M.FF.limit.pos.medium) return M.FF.limit.pos.medium
-	    else if(val > M.FF.limit.pos.medium_low) return M.FF.limit.pos.medium_low
-	    else if(val > M.FF.limit.pos.low) return M.FF.limit.pos.low
-	    else if(val > M.FF.limit.pos.lower) return M.FF.limit.pos.lower
-	    else if(val > M.FF.limit.pos.lowest) return M.FF.limit.pos.lowest
-	    else return M.FF.limit.pos.least
+	    if(val > M.ET.limit.pos.most) return M.ET.limit.pos.most
+	    else if(val > M.ET.limit.pos.highest) return M.ET.limit.pos.highest
+	    else if(val > M.ET.limit.pos.higher) return M.ET.limit.pos.higher
+	    else if(val > M.ET.limit.pos.high) return M.ET.limit.pos.high
+	    else if(val > M.ET.limit.pos.medium_high) return M.ET.limit.pos.medium_high
+	    else if(val > M.ET.limit.pos.medium) return M.ET.limit.pos.medium
+	    else if(val > M.ET.limit.pos.medium_low) return M.ET.limit.pos.medium_low
+	    else if(val > M.ET.limit.pos.low) return M.ET.limit.pos.low
+	    else if(val > M.ET.limit.pos.lower) return M.ET.limit.pos.lower
+	    else if(val > M.ET.limit.pos.lowest) return M.ET.limit.pos.lowest
+	    else return M.ET.limit.pos.least
 		
 	} else if(pol == FFv.neg) {
 		
-	    if(val > M.FF.limit.neg.most) return M.FF.limit.neg.most
-	    else if(val > M.FF.limit.neg.highest) return M.FF.limit.neg.highest
-	    else if(val > M.FF.limit.neg.higher) return M.FF.limit.neg.higher
-	    else if(val > M.FF.limit.neg.high) return M.FF.limit.neg.high
-	    else if(val > M.FF.limit.neg.medium_high) return M.FF.limit.neg.medium_high
-	    else if(val > M.FF.limit.neg.medium) return M.FF.limit.neg.medium
-	    else if(val > M.FF.limit.neg.medium_low) return M.FF.limit.neg.medium_low
-	    else if(val > M.FF.limit.neg.low) return M.FF.limit.neg.low
-	    else if(val > M.FF.limit.neg.lower) return M.FF.limit.neg.lower
-	    else if(val > M.FF.limit.neg.lowest) return M.FF.limit.neg.lowest
-	    else return M.FF.limit.neg.least
+	    if(val > M.ET.limit.neg.most) return M.ET.limit.neg.most
+	    else if(val > M.ET.limit.neg.highest) return M.ET.limit.neg.highest
+	    else if(val > M.ET.limit.neg.higher) return M.ET.limit.neg.higher
+	    else if(val > M.ET.limit.neg.high) return M.ET.limit.neg.high
+	    else if(val > M.ET.limit.neg.medium_high) return M.ET.limit.neg.medium_high
+	    else if(val > M.ET.limit.neg.medium) return M.ET.limit.neg.medium
+	    else if(val > M.ET.limit.neg.medium_low) return M.ET.limit.neg.medium_low
+	    else if(val > M.ET.limit.neg.low) return M.ET.limit.neg.low
+	    else if(val > M.ET.limit.neg.lower) return M.ET.limit.neg.lower
+	    else if(val > M.ET.limit.neg.lowest) return M.ET.limit.neg.lowest
+	    else return M.ET.limit.neg.least
 		
 	}
 	

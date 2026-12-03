@@ -1,24 +1,25 @@
 // Everything Template hooks invoked by oFF in the original event sequence.
 function ET_begin_step() {
     var FF = global.ff.FF
-    FF.main.scroll_spd = FF.scroll_spd
+    var ET = M.ET
+    ET.main.scroll_spd = FF.scroll_spd
     if(keyboard_check_pressed(vk_f1)) {
         
-        FF.runtime_console[$"active"] = !FF.runtime_console[$"active"]
-        if(FF.runtime_console[$"active"]) {
-            set_top_frame(get_frame(FF.UID.rt_console))
-            FF.frame.focus = get_frame(FF.UID.rt_console)
-            keyboard_string = FF.runtime_console[$"con_cfg"][$"inp_cfg"][$"str"]
+        ET.runtime_console[$"active"] = !ET.runtime_console[$"active"]
+        if(ET.runtime_console[$"active"]) {
+            set_top_frame(get_frame(ET.UID.rt_console))
+            FF.frame.focus = get_frame(ET.UID.rt_console)
+            keyboard_string = ET.runtime_console[$"con_cfg"][$"inp_cfg"][$"str"]
         } else FF.frame.focus = noone
         
-    } else if(FF.main.game.state != FF_game.none and FF.main.game.state != FF_game.pause and keyboard_check_pressed(FF.command.menu.ky)) {
+    } else if(ET.main.game.state != FF_game.none and ET.main.game.state != FF_game.pause and keyboard_check_pressed(ET.command.menu.ky)) {
         
         #region Toggle Main Menu n game state
             
-            var mm = FF.frame.map_list[|get_frame(FF.UID.main_menu)]
+            var mm = FF.frame.map_list[|get_frame(ET.UID.main_menu)]
             mm[$"active"] = true
-            FF.main.game.state_prv = FF.main.game.state
-            FF.main.game.state = FF_game.pause
+            ET.main.game.state_prv = ET.main.game.state
+            ET.main.game.state = FF_game.pause
             
         #endregion
         
@@ -45,7 +46,7 @@ function ET_begin_step() {
                         
                 }
                 
-            } else FF.runtime_console[$"out_cfg"][$"arr"][array_length_1d(FF.runtime_console[$"out_cfg"][$"arr"])] = "ERROR: COULDN'T FIND FIRST BUTTON IN MENU."
+            } else ET.runtime_console[$"out_cfg"][$"arr"][array_length_1d(ET.runtime_console[$"out_cfg"][$"arr"])] = "ERROR: COULDN'T FIND FIRST BUTTON IN MENU."
             
         #endregion
         
@@ -74,6 +75,7 @@ function ET_begin_step() {
 
 function ET_draw_gui_before() {
     var FF = global.ff.FF
+    var ET = M.ET
     #region In-Game GUI Stuff/Logic
         
         if(!FF.frame.ingame_override) {
@@ -82,9 +84,9 @@ function ET_draw_gui_before() {
         // We need to draw tooltips on the GUI layer
         #region Dynamic Entities
                 
-                for(var i = 0; i < array_length(FF.entity.dynamic.map_list); i++) {
+                for(var i = 0; i < array_length(ET.entity.dynamic.map_list); i++) {
                     
-                    var e = FF.entity.dynamic.map_list[i]
+                    var e = ET.entity.dynamic.map_list[i]
                     
                     #region Dynamic Entity Logic
                         
@@ -124,9 +126,9 @@ function ET_draw_gui_before() {
                                     str_arr[3] = ["Stack Limit: "+string(e[$"ref"].stack_lim)]
                                 
                                 // We pass console as the frame since we need
-                                // to use some frame's colors/alphas and FF.runtime_console is
+                                // to use some frame's colors/alphas and ET.runtime_console is
                                 // the global console
-                                draw_tool_tip(FF.runtime_console,str_arr)
+                                draw_tool_tip(ET.runtime_console,str_arr)
                                 
                             #endregion
                             
@@ -135,7 +137,7 @@ function ET_draw_gui_before() {
                                 if(FF.MBLP) {
                                     
                                     // Using 0 for singleplayer
-                                    if(add_to_inv(0,e)) array_delete(FF.entity.dynamic.map_list,i,1)
+                                    if(add_to_inv(0,e)) array_delete(ET.entity.dynamic.map_list,i,1)
                                     
                                 }
                                 

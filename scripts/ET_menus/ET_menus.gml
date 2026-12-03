@@ -33,7 +33,7 @@ function FF_init_frames() {
         #region Main Menu
             
             // Make Frame; Static
-            var gfi = gui_frame_create(M.FF.runtime_width*.34,M.FF.runtime_height*.5,M.FF.UID.main_menu)
+            var gfi = gui_frame_create(M.FF.runtime_width*.34,M.FF.runtime_height*.5,M.ET.UID.main_menu)
             
             // Shorten Accessors
             var frame = M.FF.frame.map_list[|gfi]
@@ -81,7 +81,7 @@ function FF_init_frames() {
                 var cmp = cmp_cfg[$"varr"][0][0]
                 cmp[$"w_pct"] = 1
                 cmp[$"h_pct"] = spcr_h_pct
-                cmp[$"str"] = M.FF.main.game.name + " " + M.FF.main.game.ver
+                cmp[$"str"] = M.ET.main.game.name + " " + M.ET.main.game.ver
                 cmp[$"hvalign"][0] = fa_middle
                 cmp[$"hvalign"][1] = fa_center
                 
@@ -138,7 +138,7 @@ function FF_init_frames() {
             #region Video Tab
                 
                 // Make Frame; Tabbed; Dynamic; First
-                var gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.FF.UID.stg_video)
+                var gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.ET.UID.stg_video)
                 
                 // Shorten Accessors
                 var frame = M.FF.frame.map_list[|gfi]
@@ -154,7 +154,7 @@ function FF_init_frames() {
                 frame[$"title"] = true
                 frame[$"autosize"] = true
                 frame[$"tab_group"] = true
-                tab_cfg[$"uid"] = M.FF.UID.tg_stg
+                tab_cfg[$"uid"] = M.ET.UID.tg_stg
                 
                 #region Config Components
                     
@@ -263,7 +263,7 @@ function FF_init_frames() {
             #region Audio Tab
                 
                 // Frame; Dynamic; Tabbed
-                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.FF.UID.stg_audio)
+                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.ET.UID.stg_audio)
                 
                 // Shorten Accessors
                 frame = M.FF.frame.map_list[|gfi]
@@ -279,7 +279,7 @@ function FF_init_frames() {
                 frame[$"title"] = true
                 frame[$"autosize"] = true
                 frame[$"tab_group"] = true
-                tab_cfg[$"uid"] = M.FF.UID.tg_stg
+                tab_cfg[$"uid"] = M.ET.UID.tg_stg
                 
                 #region Config Components
                     
@@ -298,32 +298,32 @@ function FF_init_frames() {
                     cmp[$"str"] = "Volume Controls"
                     
                     // Volume Sliders
-                    cmp_cfg[$"varr"][1][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.FF.main.vol_master.str,
-                        M.FF.main.vol_master.sym,M.FF.main.vol_master.val,M.FF.main.vol_master.val_mn,M.FF.main.vol_master.val_mx,FF_action.vol_master,true)
+                    cmp_cfg[$"varr"][1][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.ET.main.vol_master.str,
+                        M.ET.main.vol_master.sym,M.ET.main.vol_master.val,M.ET.main.vol_master.val_mn,M.ET.main.vol_master.val_mx,FF_action.vol_master,true)
                     cmp = cmp_cfg[$"varr"][1][0]
                     cmp[$"w_pct"] = .75
                     cmp[$"h_pct"] = .1
                     cmp[$"hvalign"] = []
                     cmp[$"hvalign"][0] = fa_middle
                     cmp[$"hvalign"][1] = fa_center
-                    cmp_cfg[$"varr"][2][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.FF.main.vol_sfx.str,
-                        M.FF.main.vol_sfx.sym,M.FF.main.vol_sfx.val,M.FF.main.vol_sfx.val_mn,M.FF.main.vol_sfx.val_mx,FF_action.vol_sfx,true)
+                    cmp_cfg[$"varr"][2][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.ET.main.vol_sfx.str,
+                        M.ET.main.vol_sfx.sym,M.ET.main.vol_sfx.val,M.ET.main.vol_sfx.val_mn,M.ET.main.vol_sfx.val_mx,FF_action.vol_sfx,true)
                     cmp = cmp_cfg[$"varr"][2][0]
                     cmp[$"w_pct"] = .75
                     cmp[$"h_pct"] = .1
                     cmp[$"hvalign"] = []
                     cmp[$"hvalign"][0] = fa_middle
                     cmp[$"hvalign"][1] = fa_center
-                    cmp_cfg[$"varr"][3][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.FF.main.vol_music.str,
-                        M.FF.main.vol_music.sym,M.FF.main.vol_music.val,M.FF.main.vol_music.val_mn,M.FF.main.vol_music.val_mx,FF_action.vol_music,true)
+                    cmp_cfg[$"varr"][3][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.ET.main.vol_music.str,
+                        M.ET.main.vol_music.sym,M.ET.main.vol_music.val,M.ET.main.vol_music.val_mn,M.ET.main.vol_music.val_mx,FF_action.vol_music,true)
                     cmp = cmp_cfg[$"varr"][3][0]
                     cmp[$"w_pct"] = .75
                     cmp[$"h_pct"] = .1
                     cmp[$"hvalign"] = []
                     cmp[$"hvalign"][0] = fa_middle
                     cmp[$"hvalign"][1] = fa_center
-                    cmp_cfg[$"varr"][4][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.FF.main.vol_voice.str,
-                        M.FF.main.vol_voice.sym,M.FF.main.vol_voice.val,M.FF.main.vol_voice.val_mn,M.FF.main.vol_voice.val_mx,FF_action.vol_voice,true)
+                    cmp_cfg[$"varr"][4][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.ET.main.vol_voice.str,
+                        M.ET.main.vol_voice.sym,M.ET.main.vol_voice.val,M.ET.main.vol_voice.val_mn,M.ET.main.vol_voice.val_mx,FF_action.vol_voice,true)
                     cmp = cmp_cfg[$"varr"][4][0]
                     cmp[$"w_pct"] = .75
                     cmp[$"h_pct"] = .1
@@ -341,7 +341,7 @@ function FF_init_frames() {
             #region Game Tab
                 
                 // Frame; Dynamic; Tabbed
-                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.FF.UID.stg_game)
+                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.ET.UID.stg_game)
                 
                 // Shorten Accessors
                 frame = M.FF.frame.map_list[|gfi]
@@ -357,7 +357,7 @@ function FF_init_frames() {
                 frame[$"title"] = true
                 frame[$"autosize"] = true
                 frame[$"tab_group"] = true
-                tab_cfg[$"uid"] = M.FF.UID.tg_stg
+                tab_cfg[$"uid"] = M.ET.UID.tg_stg
                 
                 #region Config Components
                     
@@ -375,8 +375,8 @@ function FF_init_frames() {
                     cmp[$"str"] = "Gameplay Modifiers"
                     
                     // Difficulty Mult Slider
-                    cmp_cfg[$"varr"][1][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.FF.main.difficulty_scale.str,
-                        M.FF.main.difficulty_scale.sym,M.FF.main.difficulty_scale.val,M.FF.main.difficulty_scale.val_mn,M.FF.main.difficulty_scale.val_mx,FF_action.difficulty_scale,true)
+                    cmp_cfg[$"varr"][1][0] = slider_create([0,0,0,0],frame[$"bgc"],frame[$"bga"],frame[$"fgc"],frame[$"fga"],M.ET.main.difficulty_scale.str,
+                        M.ET.main.difficulty_scale.sym,M.ET.main.difficulty_scale.val,M.ET.main.difficulty_scale.val_mn,M.ET.main.difficulty_scale.val_mx,FF_action.difficulty_scale,true)
                     cmp = cmp_cfg[$"varr"][1][0]
                     cmp[$"w_pct"] = .75
                     cmp[$"h_pct"] = .1
@@ -394,7 +394,7 @@ function FF_init_frames() {
             #region Controls 1 Tab
                 
                 // Frame; Tabbed; Dynamic
-                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.FF.UID.stg_control1)
+                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.ET.UID.stg_control1)
                 
                 // Shorten Accessors
                 frame = M.FF.frame.map_list[|gfi]
@@ -410,7 +410,7 @@ function FF_init_frames() {
                 frame[$"title"] = true
                 frame[$"autosize"] = true
                 frame[$"tab_group"] = true
-                tab_cfg[$"uid"] = M.FF.UID.tg_stg
+                tab_cfg[$"uid"] = M.ET.UID.tg_stg
                 
                 #region Config Components
                     
@@ -441,22 +441,22 @@ function FF_init_frames() {
                     #region Movement Bind Buttons and Labels
                         
                         // First Row
-                        cmp_cfg[$"varr"][2][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.up.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][2][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.up.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][2][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][2][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.up,true)
+                        cmp_cfg[$"varr"][2][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.up,true)
                         cmp = cmp_cfg[$"varr"][2][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][2][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.left.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][2][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.left.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][2][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][2][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.left,true)
+                        cmp_cfg[$"varr"][2][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.left,true)
                         cmp = cmp_cfg[$"varr"][2][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -465,22 +465,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][3][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.down.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][3][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.down.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][3][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][3][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.down,true)
+                        cmp_cfg[$"varr"][3][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.down,true)
                         cmp = cmp_cfg[$"varr"][3][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][3][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.right.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][3][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.right.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][3][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][3][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.right,true)
+                        cmp_cfg[$"varr"][3][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.right,true)
                         cmp = cmp_cfg[$"varr"][3][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -489,22 +489,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][4][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.jump.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][4][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.jump.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][4][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][4][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.jump,true)
+                        cmp_cfg[$"varr"][4][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.jump,true)
                         cmp = cmp_cfg[$"varr"][4][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][4][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.crouch.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][4][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.crouch.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][4][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][4][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.crouch,true)
+                        cmp_cfg[$"varr"][4][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.crouch,true)
                         cmp = cmp_cfg[$"varr"][4][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -513,11 +513,11 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][5][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.sprint.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][5][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.sprint.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][5][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][5][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.sprint,true)
+                        cmp_cfg[$"varr"][5][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.sprint,true)
                         cmp = cmp_cfg[$"varr"][5][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -548,22 +548,22 @@ function FF_init_frames() {
                     #region Interaction Bind Buttons and Labels
                     
                         // First Row
-                        cmp_cfg[$"varr"][7][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.use.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][7][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.use.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][7][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][7][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.use,true)
+                        cmp_cfg[$"varr"][7][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.use,true)
                         cmp = cmp_cfg[$"varr"][7][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][7][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.confirm.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][7][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.confirm.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][7][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][7][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.confirm,true)
+                        cmp_cfg[$"varr"][7][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.confirm,true)
                         cmp = cmp_cfg[$"varr"][7][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -572,11 +572,11 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][8][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.cancel.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][8][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.cancel.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][8][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][8][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.cancel,true)
+                        cmp_cfg[$"varr"][8][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.cancel,true)
                         cmp = cmp_cfg[$"varr"][8][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -608,22 +608,22 @@ function FF_init_frames() {
                     #region Menu Bind Buttons and Labels
                         
                         // First Row
-                        cmp_cfg[$"varr"][10][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.menu.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][10][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.menu.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][10][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][10][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.menu,true)
+                        cmp_cfg[$"varr"][10][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.menu,true)
                         cmp = cmp_cfg[$"varr"][10][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][10][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.inv.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][10][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.inv.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][10][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][10][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.inv,true)
+                        cmp_cfg[$"varr"][10][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.inv,true)
                         cmp = cmp_cfg[$"varr"][10][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -632,22 +632,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][11][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.char.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][11][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.char.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][11][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][11][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.char,true)
+                        cmp_cfg[$"varr"][11][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.char,true)
                         cmp = cmp_cfg[$"varr"][11][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][11][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.log.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][11][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.log.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][11][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][11][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.log,true)
+                        cmp_cfg[$"varr"][11][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.log,true)
                         cmp = cmp_cfg[$"varr"][11][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -656,11 +656,11 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][12][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.map.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][12][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.map.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][12][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][12][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.map,true)
+                        cmp_cfg[$"varr"][12][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.map,true)
                         cmp = cmp_cfg[$"varr"][12][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -689,7 +689,7 @@ function FF_init_frames() {
             #region Controls 2 Tab
                 
                 // Framel Tabbed; Dynamic
-                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.FF.UID.stg_control2)
+                gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.ET.UID.stg_control2)
                 
                 // Shorten Accessors
                 frame = M.FF.frame.map_list[|gfi]
@@ -705,7 +705,7 @@ function FF_init_frames() {
                 frame[$"title"] = true
                 frame[$"autosize"] = true
                 frame[$"tab_group"] = true
-                tab_cfg[$"uid"] = M.FF.UID.tg_stg
+                tab_cfg[$"uid"] = M.ET.UID.tg_stg
                 
                 #region Config Components
                     
@@ -735,22 +735,22 @@ function FF_init_frames() {
                     #region Combat/Other Bind Buttons and Labels
                         
                         // First Row
-                        cmp_cfg[$"varr"][2][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.reload.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][2][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.reload.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][2][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][2][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.reload,true)
+                        cmp_cfg[$"varr"][2][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.reload,true)
                         cmp = cmp_cfg[$"varr"][2][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][2][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.light.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][2][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.light.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][2][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][2][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.light,true)
+                        cmp_cfg[$"varr"][2][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.light,true)
                         cmp = cmp_cfg[$"varr"][2][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -759,22 +759,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][3][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.drop.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][3][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.drop.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][3][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][3][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.drop,true)
+                        cmp_cfg[$"varr"][3][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.drop,true)
                         cmp = cmp_cfg[$"varr"][3][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][3][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.tthrow.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][3][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.tthrow.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][3][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][3][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.tthrow,true)
+                        cmp_cfg[$"varr"][3][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.tthrow,true)
                         cmp = cmp_cfg[$"varr"][3][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -783,22 +783,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][4][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.melee.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][4][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.melee.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][4][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][4][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.melee,true)
+                        cmp_cfg[$"varr"][4][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.melee,true)
                         cmp = cmp_cfg[$"varr"][4][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][4][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.primary.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][4][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.primary.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][4][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][4][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.primary,true)
+                        cmp_cfg[$"varr"][4][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.primary,true)
                         cmp = cmp_cfg[$"varr"][4][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -807,22 +807,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][5][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.alternate.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][5][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.alternate.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][5][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][5][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.alternate,true)
+                        cmp_cfg[$"varr"][5][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.alternate,true)
                         cmp = cmp_cfg[$"varr"][5][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][5][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.aim.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][5][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.aim.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][5][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][5][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.aim,true)
+                        cmp_cfg[$"varr"][5][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.aim,true)
                         cmp = cmp_cfg[$"varr"][5][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -831,22 +831,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Next Row
-                        cmp_cfg[$"varr"][6][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.zoom_in.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][6][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.zoom_in.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][6][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][6][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.zoom_in,true)
+                        cmp_cfg[$"varr"][6][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.zoom_in,true)
                         cmp = cmp_cfg[$"varr"][6][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][6][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.zoom_out.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][6][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.zoom_out.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][6][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][6][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.zoom_out,true)
+                        cmp_cfg[$"varr"][6][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.zoom_out,true)
                         cmp = cmp_cfg[$"varr"][6][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -855,22 +855,22 @@ function FF_init_frames() {
                         cmp[$"hvalign"][1] = fa_center
                         
                         // Last Row
-                        cmp_cfg[$"varr"][7][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.next.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][7][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.next.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][7][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][7][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.next,true)
+                        cmp_cfg[$"varr"][7][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.next,true)
                         cmp = cmp_cfg[$"varr"][7][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][7][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.FF.command.prev.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][7][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.prev.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][7][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][7][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.FF.command.prev,true)
+                        cmp_cfg[$"varr"][7][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.prev,true)
                         cmp = cmp_cfg[$"varr"][7][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
@@ -893,14 +893,14 @@ function FF_init_frames() {
                     #region Crouch/Sprint Toggle Toggles
                         
                         // Single Row
-                        cmp_cfg[$"varr"][9][0] = toggle_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],"Toggle Crouch",M.FF.command.crouch.toggle,[[FF_action.none],FF_action.tog_crouch],true)
+                        cmp_cfg[$"varr"][9][0] = toggle_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],"Toggle Crouch",M.ET.command.crouch.toggle,[[FF_action.none],FF_action.tog_crouch],true)
                         cmp = cmp_cfg[$"varr"][9][0]
                         cmp[$"w_pct"] = .075
                         cmp[$"h_pct"] = .075
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][9][1] = toggle_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],"Toggle Sprint",M.FF.command.sprint.toggle,[[FF_action.none],FF_action.tog_sprint],true)
+                        cmp_cfg[$"varr"][9][1] = toggle_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],"Toggle Sprint",M.ET.command.sprint.toggle,[[FF_action.none],FF_action.tog_sprint],true)
                         cmp = cmp_cfg[$"varr"][9][1]
                         cmp[$"w_pct"] = .075
                         cmp[$"h_pct"] = .075
@@ -920,7 +920,7 @@ function FF_init_frames() {
             #region Console Tab
                 
                 // Frame; Dynamic; Tabbed
-                var gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.FF.UID.stg_console)
+                var gfi = gui_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,M.ET.UID.stg_console)
                 
                 // Shorten Accessors
                 var frame = M.FF.frame.map_list[|gfi]
@@ -938,7 +938,7 @@ function FF_init_frames() {
                 frame[$"output"] = true
                 frame[$"input"] = true
                 frame[$"tab_group"] = true
-                tab_cfg[$"uid"] = M.FF.UID.tg_stg
+                tab_cfg[$"uid"] = M.ET.UID.tg_stg
                 tab_cfg[$"hide_uid"] = true
                 
                 // Enable Title Buttons
@@ -953,27 +953,27 @@ function FF_init_frames() {
     #region Init Runtime Console
         
         // Frame; Static Top Middle
-        var gfi = gui_frame_create(M.FF.runtime_width,M.FF.margin.RH2,M.FF.UID.rt_console)
-        M.FF.runtime_console = M.FF.frame.map_list[|gfi]
+        var gfi = gui_frame_create(M.FF.runtime_width,M.FF.margin.RH2,M.ET.UID.rt_console)
+        M.ET.runtime_console = M.FF.frame.map_list[|gfi]
         
         // Config Frame
-        M.FF.runtime_console[$"bg"] = true
-        M.FF.runtime_console[$"fg"] = true
-        M.FF.runtime_console[$"focus"] = true
-        M.FF.runtime_console[$"focus_lock"] = true
-        M.FF.runtime_console[$"mode"] = FF_content.con
-        M.FF.runtime_console[$"resize"] = true
-        M.FF.runtime_console[$"resize_w"] = false
-        M.FF.runtime_console[$"autodrag"] = true
-        M.FF.runtime_console[$"scroll"] = true
-        M.FF.runtime_console[$"output"] = true
-        M.FF.runtime_console[$"input"] = true
-        M.FF.runtime_console[$"out_cfg"] = {}
-        M.FF.runtime_console[$"out_cfg"][$"arr"] = [""]
-        M.FF.runtime_console[$"hvalign"][0] = fa_middle
-        M.FF.runtime_console[$"hvalign"][1] = fa_top
-        M.FF.runtime_console[$"marginy"] = 0
-        M.FF.runtime_console[$"marginx"] = 0
+        M.ET.runtime_console[$"bg"] = true
+        M.ET.runtime_console[$"fg"] = true
+        M.ET.runtime_console[$"focus"] = true
+        M.ET.runtime_console[$"focus_lock"] = true
+        M.ET.runtime_console[$"mode"] = FF_content.con
+        M.ET.runtime_console[$"resize"] = true
+        M.ET.runtime_console[$"resize_w"] = false
+        M.ET.runtime_console[$"autodrag"] = true
+        M.ET.runtime_console[$"scroll"] = true
+        M.ET.runtime_console[$"output"] = true
+        M.ET.runtime_console[$"input"] = true
+        M.ET.runtime_console[$"out_cfg"] = {}
+        M.ET.runtime_console[$"out_cfg"][$"arr"] = [""]
+        M.ET.runtime_console[$"hvalign"][0] = fa_middle
+        M.ET.runtime_console[$"hvalign"][1] = fa_top
+        M.ET.runtime_console[$"marginy"] = 0
+        M.ET.runtime_console[$"marginx"] = 0
         
     #endregion
     

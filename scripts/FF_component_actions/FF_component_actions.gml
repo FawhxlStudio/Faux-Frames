@@ -128,3 +128,66 @@ function vert_space_action(action) {
 	return noone
 	
 }
+
+// A callable component action takes precedence over the optional host adapter.
+// The host adapter preserves numeric action IDs for existing projects.
+function FF_dispatch_action(cmp, delta = 0) {
+    var action = cmp[$"action"]
+    if(is_callable(action)) {
+        if(cmp.cmpnt_type == FF_component.iter) return action(cmp, delta)
+        return action(cmp)
+    }
+    var handler = global.ff.FF.action_handlers[$string(cmp.cmpnt_type)]
+    if(is_callable(handler)) {
+        if(cmp.cmpnt_type == FF_component.iter) return handler(cmp, delta)
+        return handler(cmp)
+    }
+    return noone
+}
+
+function button_action(cmp) {
+    FF_dispatch_action(cmp)
+    cmp.i += 1
+    return noone
+}
+
+function color_picker_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+
+function container_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+
+function dropwdown_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+
+function entry_button_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+
+function input_field_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+
+function iterator_action(cmp, dlt) {
+    FF_dispatch_action(cmp, dlt)
+    return noone
+}
+
+function slider_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+
+function toggle_action(cmp) {
+    FF_dispatch_action(cmp)
+    return noone
+}
+

@@ -3,7 +3,7 @@ function init_log(pmli) {
 	// Param
 	
 	// Make Frame; Static
-	var gfi = gui_frame_create(M.FF.runtime_width*0.9,M.FF.runtime_height*0.9,string("{0}{1}{2}",M.FF.command.log.str,M.FF.command.menu_infix,pmli))
+	var gfi = gui_frame_create(M.FF.runtime_width*0.9,M.FF.runtime_height*0.9,string("{0}{1}{2}",M.ET.command.log.str,M.ET.command.menu_infix,pmli))
 	
 	// Shorten Accessors
 	var e = M.FF.frame.map_list[|gfi]

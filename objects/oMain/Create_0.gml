@@ -25,63 +25,13 @@ randomize()
             
     }
         
-    enum FF_content {
-            
-        none,
-        con,
-        cmpnt
-            
-    }
+
         
-    enum FF_component {
-            
-        none,                 // None
-        btn,                // Button
-        sldr,               // Slider
-        pckr,               // Picker
-        col_pckr,           // Color Picker
-        iter,               // Iterator
-        togl,               // Toggle
-        drop,               // Dropdown
-        inpf,               // Input Field
-        multf,              // Multi Field
-        lbl,                // Label
-        bnd_btn,            // Bind Button
-        vbar,               // Vertical Bar
-        hbar,               // Horizontal Bar
-        preview,            // Preview "Mirror"
-        slot_grid,          // Slot Grid
-        cmp_list,           // Component List
-        contain,            // Container
-        ent_btn,            // Entry Button
-        horiz_spcr,         // Horizonal Spacer
-        vert_spcr
-        // Vertical Spacer
-            
-    }
+
         
-    enum FF_spacer {
-            
-        none,
-        bar_fill,       // Filled Bar Spacer
-        bar_line,       // Unfilled Bar Spacer
-        line,           // Line Spacer (Text Optional)
-        str_cmplx,      // Custom Complex String Spacer (Updates)
-        str
-        // Custom String Spacer
-            
-    }
+
         
-    enum FF_input {
-            
-        none,
-        alpha,
-        num,
-        posnum,
-        negnum,
-        alphanum
-            
-    }
+
         
     enum FF_action {
             
@@ -178,11 +128,11 @@ randomize()
 
 #region Everything Template initialization
 
-    // Transitional shared reference; oFF owns the core runtime.
-    // Keep M.FF and existing demo call sites compatible during extraction.
+    // The UI state is shared by reference; gameplay state is owned separately.
     FF = global.ff.FF
 
-    var demo = {
+    ET = {
+            runtime_console: noone,
 
             option: {
                     
@@ -799,7 +749,7 @@ randomize()
                             
                         delta: {
                                 
-                            // Speed is not a FF.stat.base.delta since it is directly tied to character stats
+                            // Speed is not a ET.stat.base.delta since it is directly tied to character stats
                             minimum:0.05,
                             stamina:1.0,
                             hunger:1.0,
@@ -1090,7 +1040,7 @@ randomize()
                     
                 map_list: [],
                 focus: noone,
-                stack_pickup_multiplier: 3.0,           // Can hold 3x worth of slot stack in mouse_drag_list
+
                     
                 dynamic: {
                         
@@ -1195,36 +1145,30 @@ randomize()
 
     }
 
-    var keys = variable_struct_get_names(demo)
-    for(var i = 0; i < array_length(keys); i++) {
-        var key = keys[i]
-        FF[$key] = demo[$key]
-    }
-
-    #region Post FF. Inits
+#region Post FF. Inits
             
         // Main
-        FF.main.scroll_spd = FF.margin.STR_H
+        ET.main.scroll_spd = FF.margin.STR_H
             
         // Stat
         // Main
-        FF.stat.vHealth.mod_varr = [[FF.attribute.endurance,0.1],[FF.attribute.strength,0.1]]
-        FF.stat.mana.mod_varr = [[FF.attribute.intelligence,0.15],[FF.attribute.endurance,0.05]]
-        FF.stat.stamina.mod_varr = [[FF.attribute.endurance,0.15],[FF.attribute.dexterity,0.05],[FF.attribute.strength,-0.05]]
+        ET.stat.vHealth.mod_varr = [[ET.attribute.endurance,0.1],[ET.attribute.strength,0.1]]
+        ET.stat.mana.mod_varr = [[ET.attribute.intelligence,0.15],[ET.attribute.endurance,0.05]]
+        ET.stat.stamina.mod_varr = [[ET.attribute.endurance,0.15],[ET.attribute.dexterity,0.05],[ET.attribute.strength,-0.05]]
         // Need
-        FF.stat.hunger.mod_varr = [[FF.attribute.endurance,0.085],[FF.attribute.strength,-0.01]]
-        FF.stat.thirst.mod_varr = [[FF.attribute.endurance,0.085],[FF.attribute.dexterity,-0.01]]
-        FF.stat.sleep.mod_varr = [[FF.attribute.endurance,0.075]]
+        ET.stat.hunger.mod_varr = [[ET.attribute.endurance,0.085],[ET.attribute.strength,-0.01]]
+        ET.stat.thirst.mod_varr = [[ET.attribute.endurance,0.085],[ET.attribute.dexterity,-0.01]]
+        ET.stat.sleep.mod_varr = [[ET.attribute.endurance,0.075]]
         // Movement
-        FF.stat.vSpeed.mod_varr = [[FF.attribute.dexterity,0.1]]
+        ET.stat.vSpeed.mod_varr = [[ET.attribute.dexterity,0.1]]
             
         // Entities
-        FF.entity.apple.col = FF.color.red
-        FF.entity.berry.col = FF.color.blue
-        FF.entity.branch.col = FF.color.brown
-        FF.entity.rock.col = FF.color.gray
-        FF.entity.sword.col = FF.color.gray.light
-        FF.entity.chestplate.col = FF.color.gray.dark
+        ET.entity.apple.col = FF.color.red
+        ET.entity.berry.col = FF.color.blue
+        ET.entity.branch.col = FF.color.brown
+        ET.entity.rock.col = FF.color.gray
+        ET.entity.sword.col = FF.color.gray.light
+        ET.entity.chestplate.col = FF.color.gray.dark
             
     #endregion
         

@@ -28,6 +28,10 @@ function draw_gui_frames() {
 	        var tg = e[$"tg_cfg"]           // Tag Group
 	        var con = e[$"con_cfg"]         // Console
 	        var out = con[$"out_cfg"]         // Output
+        if(e[$"mode"] == FF_content.con and !is_struct(out)) {
+            if(!is_struct(e[$"out_cfg"])) e[$"out_cfg"] = {arr:[""]}
+            out = e[$"out_cfg"]
+        }
 	        var npt = con[$"inp_cfg"]        // Input
 	        var crt = npt[$"carot_cfg"]     // Carot
 	        var cmpn = e[$"cmpnt_cfg"]      // Component
@@ -288,44 +292,13 @@ function draw_gui_frames() {
 	                        draw_set_valign(con[$"hvalign"][1])
                         
 	                        var arri_h1 = 0 // to hold the first string's height
-	                        if(out == noone) {
-                            
-	                            #region Runtime Console
-                            
-	                                for(var arri = 0; arri < array_length_1d(global.ff.FF.runtime_console[$"out_cfg"][$"arr"]); arri++) {
-                                    
-	                                    //  get height of current string
-	                                    var arri_h = string_height_ext(global.ff.FF.runtime_console[$"out_cfg"][$"arr"][arri],con[$"sep"],con[$"w"])
-	                                    if(arri == 0) arri_h1 = arri_h // Save the height of first string in array for use later in clamping yoffset
-                                    
-	                                    // Draw a string from the array while it would still be inside the frame.
-	                                    if(e[$"xy"][1]+con[$"offy"]+content_h > (e[$"xy"][1])
-	                                        and e[$"xy"][1]+con[$"offy"]+content_h+arri_h < (e[$"xy"][3]))
-	                                        draw_text_ext_color(con[$"xy"][0]+con[$"offx"],(e[$"xy"][1]+con[$"offy"])+content_h,
-	                                            global.ff.FF.runtime_console[$"out_cfg"][$"arr"][arri],con[$"sep"],con[$"w"],con[$"fgc"][0],
-	                                            con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],a)
-                                    
-	                                    // Add last string height to the total height
-	                                    content_h += arri_h
-                                    
-	                                    // Scroll Clamping; using the strings total height, frame height, first and last string heights..
-	                                    // We can keep the beginning of the text and end of the text with in the frame while scrolling
-	                                    if(arri == array_length_1d(global.ff.FF.runtime_console[$"out_cfg"][$"arr"])-1 and e[$"scroll"])
-	                                        con[$"offy"] = clamp(con[$"offy"],-(content_h-(arri_h+global.ff.FF.margin.STR_H)),e[$"h"]-(arri_h1+global.ff.FF.margin.STR_H))
-                                    
-	                                }
-                                
-	                            #endregion
-                            
-	                        } else {
-                            
-	                            #region Instance Console
+	                        #region Instance Console
                                 
 	                                for(var arri = 0; arri < array_length_1d(out[$"arr"]); arri++) {
                                     
 	                                    //  get height of current string
 	                                    var arri_h = string_height_ext(out[$"arr"][arri],con[$"sep"],con[$"w"])
-	                                    if(arri = 0) arri_h1 = arri_h // Save the height of first string in array for use later in clamping yoffset
+	                                    if(arri == 0) arri_h1 = arri_h // Save the height of first string in array for use later in clamping yoffset
                                     
 	                                    // Draw a string from the array while it would still be inside the frame.
 	                                    if(e[$"xy"][1]+con[$"offy"]+content_h > (e[$"xy"][1])
@@ -345,8 +318,6 @@ function draw_gui_frames() {
 	                                }
                                 
 	                            #endregion
-                            
-	                        }
                         
 	                    }
                     
@@ -392,8 +363,7 @@ function draw_gui_frames() {
 	                            if(global.ff.FF.key_enter_p and npt[$"str"] != "" and global.ff.FF.frame.focus == i) {
                                 
 	                                var outi = 0
-	                                if(out == noone) outi = array_length_1d(global.ff.FF.runtime_console[$"out_cfg"][$"arr"])
-	                                else outi = array_length_1d(out[$"arr"])
+	                                outi = array_length_1d(out[$"arr"])
 	                                npt[$"arr"][npt[$"arri"]] = string_trim2(npt[$"str"],true,true,true)
                                 
 	                                var str = ""
@@ -410,19 +380,10 @@ function draw_gui_frames() {
 	                                }
 	                                str += " > " + string_trim2(npt[$"arr"][npt[$"arri"]],true,true,true)
                                 
-	                                if(out == noone) {
-                                    
-	                                    if(global.ff.FF.runtime_console[$"out_cfg"][$"arr"][outi-1] == "") global.ff.FF.runtime_console[$"out_cfg"][$"arr"][outi-1] = str
-	                                    else global.ff.FF.runtime_console[$"out_cfg"][$"arr"][outi] = str
-                                    
-	                                } else {
-                                    
-	                                    if(out[$"arr"][outi-1] == "") out[$"arr"][outi-1] = str
-	                                    else out[$"arr"][outi] = str
-                                    
-	                                }
-                                
-	                                npt[$"arri"] += 1
+	                                if(outi > 0 and out[$"arr"][outi-1] == "") out[$"arr"][outi-1] = str
+                                else out[$"arr"][outi] = str
+
+                                npt[$"arri"] += 1
 	                                keyboard_string = ""
                                 
 	                                #region Y Offset reset

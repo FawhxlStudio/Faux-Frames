@@ -209,6 +209,8 @@ function entry_button_create(xy, bgc_arr, bga, fgc_arr, fga, str, action, active
 	    // Other
 	    cmp.hvalign = [fa_middle,fa_center]
 	    cmp.del_btn = true
+        cmp.on_update = noone
+        cmp.on_delete = noone
 	    cmp.bgc_o = []
 	    array_copy(cmp.bgc_o,0,cmp.bgc,0,array_length_1d(cmp.bgc))
 		
@@ -418,6 +420,7 @@ function preview_create(xy, bgc_arr, bga, fgc_arr, fga, str, action, active) {
 	cmp.h = xy[3] - xy[1]
 	cmp.hvalign = [fa_middle,fa_center]
 	cmp.ref = noone
+    cmp.on_draw = noone
 	
 	return cmp
 	
@@ -467,7 +470,7 @@ function slot_grid_create(xy, bgc_arr, bga, fgc_arr, fga, columns, rows, str, ac
 	    cmp.scrolly = 0
 	    cmp.scroll = false
 	    cmp.grid_nums = false
-	    cmp.type = FF_grids.none
+	    cmp.type = 0 // Host-defined grid category
 	    cmp.parent = noone
 	    cmp.bgc_o = []
 	    array_copy(cmp.bgc_o,0,cmp.bgc,0,array_length_1d(cmp.bgc))

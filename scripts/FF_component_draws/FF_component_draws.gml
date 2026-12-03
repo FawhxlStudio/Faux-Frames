@@ -886,34 +886,8 @@ function entry_button_draw(cmp) {
 	#endregion
 
 	#region Ref Action
-    
-	    switch(cmp[$"action"]) {
-        
-	        case FF_action.journal_entry: {
-            
-	            if(cmp[$"ref"] != noone) {
-                
-	                cmp[$"str"] = cmp[$"ref"][$"uid"]
-	                // TODO Pin
-	                var c = get_color_rgb(cmp[$"ref"][$"color"].rgb)
-	                cmp[$"bgc"] = []
-	                cmp[$"bgc"][0] = cmp[$"ref"][$"color"].rgb
-	                cmp[$"bgc"][1] = cmp[$"ref"][$"color"].rgb
-	                cmp[$"bgc"][2] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
-	                cmp[$"bgc"][3] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
-	                // TODO Notes
-                
-	            }
-            
-	            break
-            
-	        }
-        
-	        default: break
-        
-	    }
-    
-	#endregion
+        if(is_callable(cmp[$"on_update"])) cmp.on_update(cmp)
+    #endregion
 
 	#region Draw Body
     
@@ -958,7 +932,8 @@ function entry_button_draw(cmp) {
             
 	            if(global.ff.FF.MBLR) {
                 
-	                delete_entry(cmp)
+	                if(is_callable(cmp[$"on_delete"])) cmp.on_delete(cmp)
+                else FF_entry_delete(cmp)
 	                return noone
                 
 	            }
@@ -2877,25 +2852,13 @@ function preview_draw(cmp) {
 	#endregion
 	
 	#region Reference
-		
-	    if(cmp[$"ref"] != noone) {
-			
-	        var r = cmp[$"ref"]
-			
-	        if(r[$"type"] == FFv.player) {
-				
-	            var scl = clamp(cmp[$"w"]/(r[$"rsz"]*3),0,1)
-	            var xx = lerp(cmp.xy[0],cmp.xy[2],0.5)
-	            var yy = lerp(cmp.xy[1],cmp.xy[3],0.5)
-				
-	            // Draw Player
-	            draw_player_at(r,xx,yy,scl)
-				
-	        }
-			
-	    }
-		
-	#endregion
+        var ref = cmp[$"ref"]
+        if(ref != noone and is_callable(cmp[$"on_draw"])) {
+            var xx = lerp(cmp.xy[0],cmp.xy[2],0.5)
+            var yy = lerp(cmp.xy[1],cmp.xy[3],0.5)
+            cmp.on_draw(cmp,ref,xx,yy)
+        }
+    #endregion
 	
 	#region Text
 		
@@ -3344,7 +3307,7 @@ function slot_grid_draw(cmp) {
 	                                // Control key? Pick up half stack.
 	                                if(global.ff.FF.key_control) {
 										
-	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.entity.stack_pickup_multiplier
+	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.stack_pickup_multiplier
 	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
 	                                    repeat(max(1,round(slot_stack_take/2))) {
@@ -3360,7 +3323,7 @@ function slot_grid_draw(cmp) {
 	                                // Shift key, pick up whole stack (as much as possible)
 	                                } else if(global.ff.FF.key_shift) {
 										
-	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.entity.stack_pickup_multiplier
+	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.stack_pickup_multiplier
 	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
 										repeat(sz) {

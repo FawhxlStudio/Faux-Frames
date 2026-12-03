@@ -4,14 +4,14 @@ if(FF.debug) trace("Draw")
     
     #region Game
         
-        if(FF.main.game.state == FF_game.play
-            or FF.main.game.state == FF_game.pause) {
+        if(ET.main.game.state == FF_game.play
+            or ET.main.game.state == FF_game.pause) {
             
             #region Draw Entities
                 
-                for(var i = 0; i < array_length(FF.entity.map_list); i++) {
+                for(var i = 0; i < array_length(ET.entity.map_list); i++) {
                     
-                    var e = FF.entity.map_list[i]
+                    var e = ET.entity.map_list[i]
                     
                     draw_set_alpha(1)
                     if(e[$"type"] == FFv.food)
@@ -25,9 +25,9 @@ if(FF.debug) trace("Draw")
                     
                     #region Entity Logic
                         
-                        for(var i2 = 0; i2 < array_length(FF.player.map_list); i2++) {
+                        for(var i2 = 0; i2 < array_length(ET.player.map_list); i2++) {
                             
-                            var p2 = FF.player.map_list[i2]
+                            var p2 = ET.player.map_list[i2]
                             
                             if(p2[$"xx"] < e[$"xx"]+e[$"rsz"] and p2[$"xx"] > e[$"xx"]-e[$"rsz"]
                                 and p2[$"yy"] < e[$"yy"]+e[$"rsz"] and p2[$"yy"] > e[$"yy"]-e[$"rsz"]) {
@@ -57,9 +57,9 @@ if(FF.debug) trace("Draw")
             
             #region Draw Dynamic Entities
                 
-                for(var i = 0; i < array_length(FF.entity.dynamic.map_list); i++) {
+                for(var i = 0; i < array_length(ET.entity.dynamic.map_list); i++) {
                     
-                    var e = FF.entity.dynamic.map_list[i]
+                    var e = ET.entity.dynamic.map_list[i]
                     
                     // Init Draw Rules
                     draw_set_alpha(1)
@@ -85,9 +85,9 @@ if(FF.debug) trace("Draw")
             
             #region Draw Player
                 
-                if((array_length(FF.player.map_list) > 0)) {
+                if((array_length(ET.player.map_list) > 0)) {
                 
-                    var p = FF.player.map_list[0]
+                    var p = ET.player.map_list[0]
                     draw_set_alpha(1)
                     
                     // Draw Body
@@ -145,7 +145,7 @@ if(FF.debug) trace("Draw")
             
             #region Pause Fade
             
-                if(FF.main.game.state == FF_game.pause) {
+                if(ET.main.game.state == FF_game.pause) {
                     
                     draw_set_alpha(.67)
                     draw_set_color(FF.color.black.rgb)

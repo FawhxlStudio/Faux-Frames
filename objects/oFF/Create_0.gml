@@ -1,7 +1,6 @@
 /// @description Initialize Faux-Frames runtime ownership
 
-// The demo attaches its compatibility fields after this instance is created.
-// Existing event order is intentionally retained until the lifecycle extraction.
+// Initialize the reusable UI state independently of any host game.
 global.ff = id
 
 #region Keys
@@ -172,6 +171,68 @@ global.ff = id
 
 #endregion
 
+#region Library identifiers
+
+    enum FF_content {
+            
+        none,
+        con,
+        cmpnt
+            
+    }
+
+    enum FF_component {
+            
+        none,                 // None
+        btn,                // Button
+        sldr,               // Slider
+        pckr,               // Picker
+        col_pckr,           // Color Picker
+        iter,               // Iterator
+        togl,               // Toggle
+        drop,               // Dropdown
+        inpf,               // Input Field
+        multf,              // Multi Field
+        lbl,                // Label
+        bnd_btn,            // Bind Button
+        vbar,               // Vertical Bar
+        hbar,               // Horizontal Bar
+        preview,            // Preview "Mirror"
+        slot_grid,          // Slot Grid
+        cmp_list,           // Component List
+        contain,            // Container
+        ent_btn,            // Entry Button
+        horiz_spcr,         // Horizonal Spacer
+        vert_spcr
+        // Vertical Spacer
+            
+    }
+
+    enum FF_spacer {
+            
+        none,
+        bar_fill,       // Filled Bar Spacer
+        bar_line,       // Unfilled Bar Spacer
+        line,           // Line Spacer (Text Optional)
+        str_cmplx,      // Custom Complex String Spacer (Updates)
+        str
+        // Custom String Spacer
+            
+    }
+
+    enum FF_input {
+            
+        none,
+        alpha,
+        num,
+        posnum,
+        negnum,
+        alphanum
+            
+    }
+
+#endregion
+
 #region Runtime
 
     FF = {
@@ -197,7 +258,7 @@ global.ff = id
             runtime_height_next: 768,
             runtime_anti_alias: 0,
             runtime_vertical_sync: false,
-            runtime_console: noone, // Init'd After FF.frame.map_list is
+
             runtime_background_alpha: 1,
             runtime_background_color: c_black,
             runtime_foreground_alpha: 1,
@@ -261,6 +322,8 @@ global.ff = id
             owned_lists: {},
             owned_grids: {},
             scroll_spd: 0,
+            action_handlers: {},
+            stack_pickup_multiplier: 3.0,
             on_begin_step: noone,
             on_begin_draw: noone,
             on_draw_gui_before: noone,

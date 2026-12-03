@@ -3,7 +3,7 @@ function init_inv(pmli) {
 	// Param
 	
 	// Make Frame; Static
-	var gfi = gui_frame_create(M.FF.runtime_width*0.9,M.FF.runtime_height*0.9,string("{0}{1}{2}",M.FF.command.inv.str,M.FF.command.menu_infix,pmli))
+	var gfi = gui_frame_create(M.FF.runtime_width*0.9,M.FF.runtime_height*0.9,string("{0}{1}{2}",M.ET.command.inv.str,M.ET.command.menu_infix,pmli))
 	
 	// Shorten Accessors
 	var e = M.FF.frame.map_list[|gfi]
@@ -43,7 +43,8 @@ function init_inv(pmli) {
 	    cmp[$"w_pct"] = .3
 	    cmp[$"h_pct"] = .4
 	    cmp[$"hvalign"] = [fa_left,fa_center]
-	    cmp[$"ref"] = M.FF.player.map_list[pmli]
+	    cmp[$"ref"] = M.ET.player.map_list[pmli]
+    cmp.on_draw = ET_preview_draw
 		
 	    // Wear Slots
 	    cmpn[$"varr"][1][1] = slot_grid_create([0,0,0,0],e[$"bgc"],e[$"bga"],e[$"fgc"],e[$"fga"],3,4,"Wear",FF_action.none,true)
@@ -54,18 +55,18 @@ function init_inv(pmli) {
 	    cmp[$"type"] = FF_grids.wear
 	    cmp[$"parent"] = e
 	    var g = cmp[$"grid"]
-	    g[#0,0][$"type"] = M.FF.slot_type.wear.back
-	    g[#1,0][$"type"] = M.FF.slot_type.wear.head
-	    g[#2,0][$"type"] = M.FF.slot_type.wear.hands
-	    g[#0,1][$"type"] = M.FF.slot_type.wear.r_shoulder
-	    g[#1,1][$"type"] = M.FF.slot_type.wear.torso
-	    g[#2,1][$"type"] = M.FF.slot_type.wear.l_shoulder
-	    g[#0,2][$"type"] = M.FF.slot_type.wear.r_arm
-	    g[#1,2][$"type"] = M.FF.slot_type.wear.waist
-	    g[#2,2][$"type"] = M.FF.slot_type.wear.l_arm
-	    g[#0,3][$"type"] = M.FF.slot_type.wear.r_leg
-	    g[#1,3][$"type"] = M.FF.slot_type.wear.feet
-	    g[#2,3][$"type"] = M.FF.slot_type.wear.l_arm
+	    g[#0,0][$"type"] = M.ET.slot_type.wear.back
+	    g[#1,0][$"type"] = M.ET.slot_type.wear.head
+	    g[#2,0][$"type"] = M.ET.slot_type.wear.hands
+	    g[#0,1][$"type"] = M.ET.slot_type.wear.r_shoulder
+	    g[#1,1][$"type"] = M.ET.slot_type.wear.torso
+	    g[#2,1][$"type"] = M.ET.slot_type.wear.l_shoulder
+	    g[#0,2][$"type"] = M.ET.slot_type.wear.r_arm
+	    g[#1,2][$"type"] = M.ET.slot_type.wear.waist
+	    g[#2,2][$"type"] = M.ET.slot_type.wear.l_arm
+	    g[#0,3][$"type"] = M.ET.slot_type.wear.r_leg
+	    g[#1,3][$"type"] = M.ET.slot_type.wear.feet
+	    g[#2,3][$"type"] = M.ET.slot_type.wear.l_arm
 		
 	    // Wield Slots
 	    cmpn[$"varr"][1][2] = slot_grid_create([0,0,0,0],e[$"bgc"],e[$"bga"],e[$"fgc"],e[$"fga"],2,1,"Wield/Hold",FF_action.none,true)
@@ -76,8 +77,8 @@ function init_inv(pmli) {
 	    cmp[$"type"] = FF_grids.wield
 	    cmp[$"parent"] = e
 	    var g = cmp[$"grid"]
-	    g[#0,0][$"type"] = M.FF.slot_type.wear.r_hand
-	    g[#1,0][$"type"] = M.FF.slot_type.wear.l_hand
+	    g[#0,0][$"type"] = M.ET.slot_type.wear.r_hand
+	    g[#1,0][$"type"] = M.ET.slot_type.wear.l_hand
 		
 	    // Header 2
 	    cmpn[$"varr"][2][0] = horiz_space_create([0,0,0,0],e[$"fgc"],e[$"bga"],e[$"fgc"],e[$"bga"],e[$"w"]*.8,M.FF.margin.STR_H*2,FF_spacer.line,noone,true)
@@ -184,7 +185,7 @@ function get_p_inv(pmli) {
 		
 	    var e = M.FF.frame.map_list[|i]
 		
-	    if(e[$"uid"] != string("{0}{1}{2}",M.FF.command.inv.str,M.FF.command.menu_infix,pmli)) continue
+	    if(e[$"uid"] != string("{0}{1}{2}",M.ET.command.inv.str,M.ET.command.menu_infix,pmli)) continue
 	    else { 
 			
 	        res = e

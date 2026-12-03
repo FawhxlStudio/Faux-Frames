@@ -19,17 +19,17 @@ function spawn_entity() {
 	    scl = round2(random_range(.8,1.2),2)
 		
 	    // Make sure new entity isnt ontop/too close to another entity
-	    for(var i = 0; i < array_length(M.FF.entity.map_list); i++) {
+	    for(var i = 0; i < array_length(M.ET.entity.map_list); i++) {
 			
-	        var e = M.FF.entity.map_list[i]
+	        var e = M.ET.entity.map_list[i]
 			
 	        if(point_distance(e[$"xx"],e[$"yy"],xx,yy) <= 100)
 	            valid = false
 			
 	    }
-	    for(var i = 0; i < array_length(M.FF.entity.dynamic.map_list); i++) {
+	    for(var i = 0; i < array_length(M.ET.entity.dynamic.map_list); i++) {
 			
-	        var e = M.FF.entity.dynamic.map_list[i]
+	        var e = M.ET.entity.dynamic.map_list[i]
 			
 	        if(point_distance(e[$"xx"],e[$"yy"],xx,yy) <= 100)
 	            valid = false
@@ -38,7 +38,7 @@ function spawn_entity() {
 		
 	    if(!valid) toi += 1
 		
-	} until(valid or toi >= M.FF.main.to_lim)
+	} until(valid or toi >= M.ET.main.to_lim)
 	
 	if(!valid) return noone
 	return [xx,yy,uid,scl]
@@ -65,7 +65,7 @@ function drop_entity(p, e) {
 		
 	}
 	
-	array_push(M.FF.entity.dynamic.map_list,e)
+	array_push(M.ET.entity.dynamic.map_list,e)
 	
 	return noone
 	
