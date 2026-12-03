@@ -38,6 +38,7 @@
     {"id":{"name":"FF_init","path":"scripts/FF_init/FF_init.yy",},},
     {"id":{"name":"FF_scripts","path":"scripts/FF_scripts/FF_scripts.yy",},},
     {"id":{"name":"FF_component_creates","path":"scripts/FF_component_creates/FF_component_creates.yy",},},
+    {"id":{"name":"oFF","path":"objects/oFF/oFF.yy",},},
     {"id":{"name":"oMain","path":"objects/oMain/oMain.yy",},},
     {"id":{"name":"FF_component_draws","path":"scripts/FF_component_draws/FF_component_draws.yy",},},
     {"id":{"name":"FF_draw_utilities","path":"scripts/FF_draw_utilities/FF_draw_utilities.yy",},},
