@@ -359,92 +359,92 @@ function init_char() {
 	var p = M.FF.player.map_list[|pmli]
 	
 	// Misc
-	p[?FFk.type] = FFv.player
+	p[$"type"] = FFv.player
 	
 	// Position/Size Vars
-	p[?FFk.xx] = M.FF.margin.RW2
-	p[?FFk.yy] = M.FF.margin.RH2
-	p[?FFk.rsz] = 67
+	p[$"xx"] = M.FF.margin.RW2
+	p[$"yy"] = M.FF.margin.RH2
+	p[$"rsz"] = 67
 	
 	// Info Init
-	p[?FFk.fname] = "First"
-	p[?FFk.lname] = "Last"
-	p[?FFk.gender] = FFv.male
+	p[$"fname"] = "First"
+	p[$"lname"] = "Last"
+	p[$"gender"] = FFv.male
 	
 	// Colors Init
-	p[?FFk.col_hair] = hair_color_arr()[0]
-	p[?FFk.col_eye] = eye_color_arr()[0]
-	p[?FFk.col_skin] = skin_color_arr()[0]
-	p[?FFk.col_und] = cloth_color_arr()[0]
+	p[$"col_hair"] = hair_color_arr()[0]
+	p[$"col_eye"] = eye_color_arr()[0]
+	p[$"col_skin"] = skin_color_arr()[0]
+	p[$"col_und"] = cloth_color_arr()[0]
 	
 	#region Attribute Init
 		
 	    // ATT CFG
-	    p[?FFk.att_cfg] = ds_map_create()
-	    var cfg = p[?FFk.att_cfg]
-	    cfg[?FFk.free] = M.FF.attribute.free
-	    cfg[?FFk.used] = M.FF.attribute.used
-	    cfg[?FFk.total] = M.FF.attribute.total
+	    p[$"att_cfg"] = {}
+	    var cfg = p[$"att_cfg"]
+	    cfg[$"free"] = M.FF.attribute.free
+	    cfg[$"used"] = M.FF.attribute.used
+	    cfg[$"total"] = M.FF.attribute.total
 		
 	    // Endurance CFG
-	    cfg[?FFk.end_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.end_cfg]
-	    cfg2[?FFk.uid] = M.FF.attribute.endurance.uid
-	    cfg2[?FFk.str] = M.FF.attribute.endurance.str
-	    cfg2[?FFk.val] = M.FF.attribute.endurance.val
-	    cfg2[?FFk.val_mn] = M.FF.attribute.endurance.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.attribute.endurance.val_mx
-	    cfg2[?FFk.desc] = M.FF.attribute.endurance.desc
+	    cfg[$"end_cfg"] = {}
+	    var cfg2 = cfg[$"end_cfg"]
+	    cfg2[$"uid"] = M.FF.attribute.endurance.uid
+	    cfg2[$"str"] = M.FF.attribute.endurance.str
+	    cfg2[$"val"] = M.FF.attribute.endurance.val
+	    cfg2[$"val_mn"] = M.FF.attribute.endurance.val_mn
+	    cfg2[$"val_mx"] = M.FF.attribute.endurance.val_mx
+	    cfg2[$"desc"] = M.FF.attribute.endurance.desc
 		
 	    // Strength CFG
-	    cfg[?FFk.str_cfg] = ds_map_create()
-	    cfg2 = cfg[?FFk.str_cfg]
-	    cfg2[?FFk.uid] = M.FF.attribute.strength.uid
-	    cfg2[?FFk.str] = M.FF.attribute.strength.str
-	    cfg2[?FFk.val] = M.FF.attribute.strength.val
-	    cfg2[?FFk.val_mn] = M.FF.attribute.strength.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.attribute.strength.val_mx
-	    cfg2[?FFk.desc] = M.FF.attribute.strength.desc
+	    cfg[$"str_cfg"] = {}
+	    cfg2 = cfg[$"str_cfg"]
+	    cfg2[$"uid"] = M.FF.attribute.strength.uid
+	    cfg2[$"str"] = M.FF.attribute.strength.str
+	    cfg2[$"val"] = M.FF.attribute.strength.val
+	    cfg2[$"val_mn"] = M.FF.attribute.strength.val_mn
+	    cfg2[$"val_mx"] = M.FF.attribute.strength.val_mx
+	    cfg2[$"desc"] = M.FF.attribute.strength.desc
 		
 	    // Dexterity CFG
-	    cfg[?FFk.dex_cfg] = ds_map_create()
-	    cfg2 = cfg[?FFk.dex_cfg]
-	    cfg2[?FFk.uid] = M.FF.attribute.dexterity.uid
-	    cfg2[?FFk.str] = M.FF.attribute.dexterity.str
-	    cfg2[?FFk.val] = M.FF.attribute.dexterity.val
-	    cfg2[?FFk.val_mn] = M.FF.attribute.dexterity.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.attribute.dexterity.val_mx
-	    cfg2[?FFk.desc] = M.FF.attribute.dexterity.desc
+	    cfg[$"dex_cfg"] = {}
+	    cfg2 = cfg[$"dex_cfg"]
+	    cfg2[$"uid"] = M.FF.attribute.dexterity.uid
+	    cfg2[$"str"] = M.FF.attribute.dexterity.str
+	    cfg2[$"val"] = M.FF.attribute.dexterity.val
+	    cfg2[$"val_mn"] = M.FF.attribute.dexterity.val_mn
+	    cfg2[$"val_mx"] = M.FF.attribute.dexterity.val_mx
+	    cfg2[$"desc"] = M.FF.attribute.dexterity.desc
 		
 	    // Intelligence CFG
-	    cfg[?FFk.int_cfg] = ds_map_create()
-	    cfg2 = cfg[?FFk.int_cfg]
-	    cfg2[?FFk.uid] = M.FF.attribute.intelligence.uid
-	    cfg2[?FFk.str] = M.FF.attribute.intelligence.str
-	    cfg2[?FFk.val] = M.FF.attribute.intelligence.val
-	    cfg2[?FFk.val_mn] = M.FF.attribute.intelligence.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.attribute.intelligence.val_mx
-	    cfg2[?FFk.desc] = M.FF.attribute.intelligence.desc
+	    cfg[$"int_cfg"] = {}
+	    cfg2 = cfg[$"int_cfg"]
+	    cfg2[$"uid"] = M.FF.attribute.intelligence.uid
+	    cfg2[$"str"] = M.FF.attribute.intelligence.str
+	    cfg2[$"val"] = M.FF.attribute.intelligence.val
+	    cfg2[$"val_mn"] = M.FF.attribute.intelligence.val_mn
+	    cfg2[$"val_mx"] = M.FF.attribute.intelligence.val_mx
+	    cfg2[$"desc"] = M.FF.attribute.intelligence.desc
 		
 	    // Charisma CFG
-	    cfg[?FFk.cha_cfg] = ds_map_create()
-	    cfg2 = cfg[?FFk.cha_cfg]
-	    cfg2[?FFk.uid] = M.FF.attribute.charisma.uid
-	    cfg2[?FFk.str] = M.FF.attribute.charisma.str
-	    cfg2[?FFk.val] = M.FF.attribute.charisma.val
-	    cfg2[?FFk.val_mn] = M.FF.attribute.charisma.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.attribute.charisma.val_mx
-	    cfg2[?FFk.desc] = M.FF.attribute.charisma.desc
+	    cfg[$"cha_cfg"] = {}
+	    cfg2 = cfg[$"cha_cfg"]
+	    cfg2[$"uid"] = M.FF.attribute.charisma.uid
+	    cfg2[$"str"] = M.FF.attribute.charisma.str
+	    cfg2[$"val"] = M.FF.attribute.charisma.val
+	    cfg2[$"val_mn"] = M.FF.attribute.charisma.val_mn
+	    cfg2[$"val_mx"] = M.FF.attribute.charisma.val_mx
+	    cfg2[$"desc"] = M.FF.attribute.charisma.desc
 		
 	    // Fate CFG
-	    cfg[?FFk.fat_cfg] = ds_map_create()
-	    cfg2 = cfg[?FFk.fat_cfg]
-	    cfg2[?FFk.uid] = M.FF.attribute.fate.uid
-	    cfg2[?FFk.str] = M.FF.attribute.fate.str
-	    cfg2[?FFk.val] = M.FF.attribute.fate.val
-	    cfg2[?FFk.val_mn] = M.FF.attribute.fate.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.attribute.fate.val_mx
-	    cfg2[?FFk.desc] = M.FF.attribute.fate.desc
+	    cfg[$"fat_cfg"] = {}
+	    cfg2 = cfg[$"fat_cfg"]
+	    cfg2[$"uid"] = M.FF.attribute.fate.uid
+	    cfg2[$"str"] = M.FF.attribute.fate.str
+	    cfg2[$"val"] = M.FF.attribute.fate.val
+	    cfg2[$"val_mn"] = M.FF.attribute.fate.val_mn
+	    cfg2[$"val_mx"] = M.FF.attribute.fate.val_mx
+	    cfg2[$"desc"] = M.FF.attribute.fate.desc
 		
 	#endregion
 	
@@ -461,123 +461,123 @@ function fini_char() {
 	var p = M.FF.player.map_list[|pmli]
 	
 	// Position/Size Vars
-	p[?FFk.xx] = M.FF.margin.RW2
-	p[?FFk.yy] = M.FF.margin.RH2
-	p[?FFk.rsz] = 100
+	p[$"xx"] = M.FF.margin.RW2
+	p[$"yy"] = M.FF.margin.RH2
+	p[$"rsz"] = 100
 	
 	#region Stats
 		
 	    // STAT CFG
-	    p[?FFk.stat_cfg] = ds_map_create()
-	    var cfg = p[?FFk.stat_cfg]
+	    p[$"stat_cfg"] = {}
+	    var cfg = p[$"stat_cfg"]
 		
 	    // Health CFG
-	    cfg[?FFk.hea_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.hea_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.vHealth.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.vHealth.str
-	    cfg2[?FFk.val] = M.FF.stat.vHealth.val
-	    cfg2[?FFk.val_mn] = M.FF.stat.vHealth.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.stat.vHealth.val_mx
-	    cfg2[?FFk.type] = M.FF.stat.vHealth.type
-	    cfg2[?FFk.rate] = M.FF.stat.vHealth.rate
-	    cfg2[?FFk.rate_type] = M.FF.stat.vHealth.rate_type
+	    cfg[$"hea_cfg"] = {}
+	    var cfg2 = cfg[$"hea_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.vHealth.mod_varr
+	    cfg2[$"str"] = M.FF.stat.vHealth.str
+	    cfg2[$"val"] = M.FF.stat.vHealth.val
+	    cfg2[$"val_mn"] = M.FF.stat.vHealth.val_mn
+	    cfg2[$"val_mx"] = M.FF.stat.vHealth.val_mx
+	    cfg2[$"type"] = M.FF.stat.vHealth.type
+	    cfg2[$"rate"] = M.FF.stat.vHealth.rate
+	    cfg2[$"rate_type"] = M.FF.stat.vHealth.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.vHealth.val_mx)
-	    cfg2[?FFk.pct] = pct(cfg2[?FFk.val],cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Mana CFG
-	    cfg[?FFk.man_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.man_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.mana.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.mana.str
-	    cfg2[?FFk.val] = M.FF.stat.mana.val
-	    cfg2[?FFk.val_mn] = M.FF.stat.mana.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.stat.mana.val_mx
-	    cfg2[?FFk.type] = M.FF.stat.mana.type
-	    cfg2[?FFk.rate] = M.FF.stat.mana.rate
-	    cfg2[?FFk.rate_type] = M.FF.stat.mana.rate_type
+	    cfg[$"man_cfg"] = {}
+	    var cfg2 = cfg[$"man_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.mana.mod_varr
+	    cfg2[$"str"] = M.FF.stat.mana.str
+	    cfg2[$"val"] = M.FF.stat.mana.val
+	    cfg2[$"val_mn"] = M.FF.stat.mana.val_mn
+	    cfg2[$"val_mx"] = M.FF.stat.mana.val_mx
+	    cfg2[$"type"] = M.FF.stat.mana.type
+	    cfg2[$"rate"] = M.FF.stat.mana.rate
+	    cfg2[$"rate_type"] = M.FF.stat.mana.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.mana.val_mx)
-	    cfg2[?FFk.pct] = pct(cfg2[?FFk.val],cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Stamina CFG
-	    cfg[?FFk.sta_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.sta_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.stamina.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.stamina.str
-	    cfg2[?FFk.val] = M.FF.stat.stamina.val
-	    cfg2[?FFk.val_mn] = M.FF.stat.stamina.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.stat.stamina.val_mx
-	    cfg2[?FFk.type] = M.FF.stat.stamina.type
-	    cfg2[?FFk.rate] = M.FF.stat.stamina.rate
-	    cfg2[?FFk.rate_type] = M.FF.stat.stamina.rate_type
+	    cfg[$"sta_cfg"] = {}
+	    var cfg2 = cfg[$"sta_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.stamina.mod_varr
+	    cfg2[$"str"] = M.FF.stat.stamina.str
+	    cfg2[$"val"] = M.FF.stat.stamina.val
+	    cfg2[$"val_mn"] = M.FF.stat.stamina.val_mn
+	    cfg2[$"val_mx"] = M.FF.stat.stamina.val_mx
+	    cfg2[$"type"] = M.FF.stat.stamina.type
+	    cfg2[$"rate"] = M.FF.stat.stamina.rate
+	    cfg2[$"rate_type"] = M.FF.stat.stamina.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.stamina.val_mx)
-	    cfg2[?FFk.pct] = pct(cfg2[?FFk.val],cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Hunger CFG
-	    cfg[?FFk.hun_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.hun_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.hunger.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.hunger.str
-	    cfg2[?FFk.val] = M.FF.stat.hunger.val
-	    cfg2[?FFk.val_mn] = M.FF.stat.hunger.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.stat.hunger.val_mx
-	    cfg2[?FFk.type] = M.FF.stat.hunger.type
-	    cfg2[?FFk.rate] = M.FF.stat.hunger.rate
-	    cfg2[?FFk.rate_type] = M.FF.stat.hunger.rate_type
+	    cfg[$"hun_cfg"] = {}
+	    var cfg2 = cfg[$"hun_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.hunger.mod_varr
+	    cfg2[$"str"] = M.FF.stat.hunger.str
+	    cfg2[$"val"] = M.FF.stat.hunger.val
+	    cfg2[$"val_mn"] = M.FF.stat.hunger.val_mn
+	    cfg2[$"val_mx"] = M.FF.stat.hunger.val_mx
+	    cfg2[$"type"] = M.FF.stat.hunger.type
+	    cfg2[$"rate"] = M.FF.stat.hunger.rate
+	    cfg2[$"rate_type"] = M.FF.stat.hunger.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.hunger.val_mx)
-	    cfg2[?FFk.pct] = pct(cfg2[?FFk.val],cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Thirst CFG
-	    cfg[?FFk.thi_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.thi_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.thirst.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.thirst.str
-	    cfg2[?FFk.val] = M.FF.stat.thirst.val
-	    cfg2[?FFk.val_mn] = M.FF.stat.thirst.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.stat.thirst.val_mx
-	    cfg2[?FFk.type] = M.FF.stat.thirst.type
-	    cfg2[?FFk.rate] = M.FF.stat.thirst.rate
-	    cfg2[?FFk.rate_type] = M.FF.stat.thirst.rate_type
+	    cfg[$"thi_cfg"] = {}
+	    var cfg2 = cfg[$"thi_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.thirst.mod_varr
+	    cfg2[$"str"] = M.FF.stat.thirst.str
+	    cfg2[$"val"] = M.FF.stat.thirst.val
+	    cfg2[$"val_mn"] = M.FF.stat.thirst.val_mn
+	    cfg2[$"val_mx"] = M.FF.stat.thirst.val_mx
+	    cfg2[$"type"] = M.FF.stat.thirst.type
+	    cfg2[$"rate"] = M.FF.stat.thirst.rate
+	    cfg2[$"rate_type"] = M.FF.stat.thirst.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.thirst.val_mx)
-	    cfg2[?FFk.pct] = pct(cfg2[?FFk.val],cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Sleep CFG
-	    cfg[?FFk.sle_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.sle_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.sleep.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.sleep.str
-	    cfg2[?FFk.val] = M.FF.stat.sleep.val
-	    cfg2[?FFk.val_mn] = M.FF.stat.sleep.val_mn
-	    cfg2[?FFk.val_mx] = M.FF.stat.sleep.val_mx
-	    cfg2[?FFk.type] = M.FF.stat.sleep.type
-	    cfg2[?FFk.rate] = M.FF.stat.sleep.rate
-	    cfg2[?FFk.rate_type] = M.FF.stat.sleep.rate_type
+	    cfg[$"sle_cfg"] = {}
+	    var cfg2 = cfg[$"sle_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.sleep.mod_varr
+	    cfg2[$"str"] = M.FF.stat.sleep.str
+	    cfg2[$"val"] = M.FF.stat.sleep.val
+	    cfg2[$"val_mn"] = M.FF.stat.sleep.val_mn
+	    cfg2[$"val_mx"] = M.FF.stat.sleep.val_mx
+	    cfg2[$"type"] = M.FF.stat.sleep.type
+	    cfg2[$"rate"] = M.FF.stat.sleep.rate
+	    cfg2[$"rate_type"] = M.FF.stat.sleep.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.sleep.val_mx)
-	    cfg2[?FFk.pct] = pct(cfg2[?FFk.val],cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	    cfg2[$"pct"] = pct(cfg2[$"val"],cfg2[$"val_mn"],cfg2[$"val_mx"])
 		
 	    // Speed CFG
-	    cfg[?FFk.spe_cfg] = ds_map_create()
-	    var cfg2 = cfg[?FFk.spe_cfg]
-	    cfg2[?FFk.mod_varr] = M.FF.stat.vSpeed.mod_varr
-	    cfg2[?FFk.str] = M.FF.stat.vSpeed.str
-	    cfg2[?FFk.val] = M.FF.stat.vSpeed.val
-	    cfg2[?FFk.type] = M.FF.stat.vSpeed.type
-	    cfg2[?FFk.rate_type] = M.FF.stat.vSpeed.rate_type
+	    cfg[$"spe_cfg"] = {}
+	    var cfg2 = cfg[$"spe_cfg"]
+	    cfg2[$"mod_varr"] = M.FF.stat.vSpeed.mod_varr
+	    cfg2[$"str"] = M.FF.stat.vSpeed.str
+	    cfg2[$"val"] = M.FF.stat.vSpeed.val
+	    cfg2[$"type"] = M.FF.stat.vSpeed.type
+	    cfg2[$"rate_type"] = M.FF.stat.vSpeed.rate_type
 		
 	    init_stat(p,cfg2,M.FF.stat.vSpeed.val)
-	    cfg2[?FFk.pct] = 1
+	    cfg2[$"pct"] = 1
 		
 	    // PCT Totals
-	    cfg[?FFk.need_pct] = round2(((cfg[?FFk.hun_cfg][?FFk.pct] + cfg[?FFk.thi_cfg][?FFk.pct]
-	                        + cfg[?FFk.sle_cfg][?FFk.pct])/3)*100,2)/100
-	    cfg[?FFk.condition_pct] = round2(((cfg[?FFk.hea_cfg][?FFk.pct] + cfg[?FFk.man_cfg][?FFk.pct]
-	                        + cfg[?FFk.sta_cfg][?FFk.pct])/3)*100,2)/100
+	    cfg[$"need_pct"] = round2(((cfg[$"hun_cfg"][$"pct"] + cfg[$"thi_cfg"][$"pct"]
+	                        + cfg[$"sle_cfg"][$"pct"])/3)*100,2)/100
+	    cfg[$"condition_pct"] = round2(((cfg[$"hea_cfg"][$"pct"] + cfg[$"man_cfg"][$"pct"]
+	                        + cfg[$"sta_cfg"][$"pct"])/3)*100,2)/100
 		
 	#endregion
 	
@@ -592,38 +592,38 @@ function init_stat() {
 	var cfg2 = argument1
 	var stat_dlt = argument2
 	
-	for(var iy = 0; iy < array_height_2d(cfg2[?FFk.mod_varr]); iy++) {
+	for(var iy = 0; iy < array_height_2d(cfg2[$"mod_varr"]); iy++) {
 		
-	    var mo = cfg2[?FFk.mod_varr][iy][0]
-	    var va = cfg2[?FFk.mod_varr][iy][1] 
+	    var mo = cfg2[$"mod_varr"][iy][0]
+	    var va = cfg2[$"mod_varr"][iy][1] 
 		
-	    var ky = ds_map_find_first(p[?FFk.att_cfg])
-	    while(!is_undefined(p[?FFk.att_cfg][?ky])) {
+	    var keys = variable_struct_get_names(p[$"att_cfg"])
+	    for(var iz = 0; iz < array_length(keys); iz++) {
+	        var ky = keys[iz]
 			
-	        if(!is_undefined(p[?FFk.att_cfg][?ky][?FFk.uid])
-	            and p[?FFk.att_cfg][?ky][?FFk.uid] == mo.uid) {
+	        if(!is_undefined(p[$"att_cfg"][$ky][$"uid"])
+	            and p[$"att_cfg"][$ky][$"uid"] == mo.uid) {
 				
-	            var dlt = round2(stat_dlt * ((p[?FFk.att_cfg][?ky][?FFk.val]-1) * va),1)
+	            var dlt = round2(stat_dlt * ((p[$"att_cfg"][$ky][$"val"]-1) * va),1)
 				
-	            if(cfg2[?FFk.type] == FFv.pos) { // Positive Value Type Mod
+	            if(cfg2[$"type"] == FFv.pos) { // Positive Value Type Mod
 					
-	                cfg2[?FFk.val_mx] += dlt
-	                cfg2[?FFk.val] = clamp(cfg2[?FFk.val]+dlt,cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	                cfg2[$"val_mx"] += dlt
+	                cfg2[$"val"] = clamp(cfg2[$"val"]+dlt,cfg2[$"val_mn"],cfg2[$"val_mx"])
 					
-	            } else if(cfg2[?FFk.type] == FFv.neu) { // Neutral Value Type Mod
+	            } else if(cfg2[$"type"] == FFv.neu) { // Neutral Value Type Mod
 					
-	                cfg2[?FFk.val] += dlt
+	                cfg2[$"val"] += dlt
 					
-	            } else if(cfg2[?FFk.type] == FFv.neg) { // Negative Value Type Mod
+	            } else if(cfg2[$"type"] == FFv.neg) { // Negative Value Type Mod
 					
-	                cfg2[?FFk.val_mx] += dlt
-	                cfg2[?FFk.val] = clamp(cfg2[?FFk.val]-dlt,cfg2[?FFk.val_mn],cfg2[?FFk.val_mx])
+	                cfg2[$"val_mx"] += dlt
+	                cfg2[$"val"] = clamp(cfg2[$"val"]-dlt,cfg2[$"val_mn"],cfg2[$"val_mx"])
 					
 	            }
 				
 	        }
 			
-	        ky = ds_map_find_next(p[?FFk.att_cfg],ky)
 			
 	    }
 		
@@ -647,8 +647,8 @@ function string_complex_inline() {
 	        for(var ix = 1; ix < array_length_2d(str_arr,iy); ix++) {
 				
 	            if(ix == array_length_2d(str_arr,iy)-1)
-	                res_str += string(e[?str_arr[iy][ix]])
-	            else e = e[?str_arr[iy][ix]]
+	                res_str += string(e[$FF_key_name(str_arr[iy][ix])])
+	            else e = e[$FF_key_name(str_arr[iy][ix])]
 				
 	        }
 			
@@ -689,8 +689,8 @@ function string_complex_multiline() {
 	                }
 	                res_str += string(string(str_arr[iy][ix])) // Now append the string
 	            } else if(e != noone and ix == array_length_2d(str_arr,iy)-1) // If end of array and pointer is set..
-	                res_str += string(e[?str_arr[iy][ix]]) // Add the pointed value
-	            else e = e[?str_arr[iy][ix]] // Otherwise, Continue accessor chain of pointer
+	                res_str += string(e[$FF_key_name(str_arr[iy][ix])]) // Add the pointed value
+	            else e = e[$FF_key_name(str_arr[iy][ix])] // Otherwise, Continue accessor chain of pointer
 				
 	        }
 			
@@ -723,7 +723,7 @@ function map_val_arr() {
 	// Params
 	var val_arr = argument0
 	
-	var res_map = ds_map_create()
+	var res_map = {}
 	var arr_h = array_height_2d(val_arr)
 	for(var iy = 0; iy < arr_h; iy++) {
 		
@@ -733,9 +733,9 @@ function map_val_arr() {
 			
 	        if(ix == sub_len-1) {
 				
-	            res_map[?val_arr[iy][ix]] = e[?val_arr[iy][ix]]
+	            res_map[$FF_key_name(val_arr[iy][ix])] = e[$FF_key_name(val_arr[iy][ix])]
 				
-	        } else e = e[?val_arr[iy][ix]]
+	        } else e = e[$FF_key_name(val_arr[iy][ix])]
 			
 	    }
 		
@@ -752,19 +752,19 @@ function get_stat_mods() {
 	var cfg = argument1
 	
 	var res_val = 0
-	for(var iy = 0; iy < array_height_2d(cfg[?FFk.mod_varr]); iy++) {
+	for(var iy = 0; iy < array_height_2d(cfg[$"mod_varr"]); iy++) {
 		
-	    var base_attribute = cfg[?FFk.mod_varr][iy][0]
-	    var weight = cfg[?FFk.mod_varr][iy][1] 
+	    var base_attribute = cfg[$"mod_varr"][iy][0]
+	    var weight = cfg[$"mod_varr"][iy][1] 
 		
-	    var ky = ds_map_find_first(p[?FFk.att_cfg])
-	    while(!is_undefined(p[?FFk.att_cfg][?ky])) {
+	    var keys = variable_struct_get_names(p[$"att_cfg"])
+	    for(var iz = 0; iz < array_length(keys); iz++) {
+	        var ky = keys[iz]
 			
-	        if(!is_undefined(p[?FFk.att_cfg][?ky][?FFk.uid])
-	            and p[?FFk.att_cfg][?ky][?FFk.uid] == base_attribute.uid)
-	            res_val += p[?FFk.att_cfg][?ky][?FFk.val]*weight
+	        if(!is_undefined(p[$"att_cfg"][$ky][$"uid"])
+	            and p[$"att_cfg"][$ky][$"uid"] == base_attribute.uid)
+	            res_val += p[$"att_cfg"][$ky][$"val"]*weight
 			
-	        ky = ds_map_find_next(p[?FFk.att_cfg],ky)
 			
 	    }
 		
@@ -837,7 +837,7 @@ function spawn_entity() {
 			
 	        var e = M.FF.entity.map_list[|i]
 			
-	        if(point_distance(e[?FFk.xx],e[?FFk.yy],xx,yy) <= 100)
+	        if(point_distance(e[$"xx"],e[$"yy"],xx,yy) <= 100)
 	            valid = false
 			
 	    }
@@ -845,7 +845,7 @@ function spawn_entity() {
 			
 	        var e = M.FF.entity.dynamic.map_list[|i]
 			
-	        if(point_distance(e[?FFk.xx],e[?FFk.yy],xx,yy) <= 100)
+	        if(point_distance(e[$"xx"],e[$"yy"],xx,yy) <= 100)
 	            valid = false
 			
 	    }
@@ -867,27 +867,27 @@ function add_to_inv() {
 	// Extract
 	var inv = get_p_inv(pmli)
 	
-	var stack = e[?FFk.ref].stack
+	var stack = e[$"ref"].stack
 	var no_stack = !stack
-	var cmp = inv[?FFk.cmpnt_cfg][?FFk.varr][3][0]
-	var g = cmp[?FFk.grid]
+	var cmp = inv[$"cmpnt_cfg"][$"varr"][3][0]
+	var g = cmp[$"grid"]
 	var gw = ds_grid_width(g)
 	var gh = ds_grid_height(g)
 	for(var iy = 0; iy < gh; iy++) {
 		
 	    for(var ix = 0; ix < gw; ix++) {
 			
-	        if(stack and !no_stack and g[#ix,iy][?FFk.val_arr] != noone) {
+	        if(stack and !no_stack and g[#ix,iy][$"val_arr"] != noone) {
 				
 	            // UID Match
-	            if(g[#ix,iy][?FFk.val_arr][0][?FFk.ref].uid == e[?FFk.ref].uid) {
+	            if(g[#ix,iy][$"val_arr"][0][$"ref"].uid == e[$"ref"].uid) {
 					
 	                // Fit in stack?
-	                var sz = array_length_1d(g[#ix,iy][?FFk.val_arr])
-	                if(sz < e[?FFk.ref].stack_lim) {
+	                var sz = array_length_1d(g[#ix,iy][$"val_arr"])
+	                if(sz < e[$"ref"].stack_lim) {
 						
 	                    // Add to Stack and Return True
-	                    g[#ix,iy][?FFk.val_arr][sz] = e
+	                    g[#ix,iy][$"val_arr"][sz] = e
 	                    return true
 						
 	                }
@@ -895,17 +895,17 @@ function add_to_inv() {
 	            }
 				
 	        // Get Next Empty Slot
-	        } else if(g[#ix,iy][?FFk.val] == noone and g[#ix,iy][?FFk.val_arr] == noone
+	        } else if(g[#ix,iy][$"val"] == noone and g[#ix,iy][$"val_arr"] == noone
 	            and no_stack) {
 				
 	            // If Stack, add to val_arr, if not add to val
 	            // Then return True
 	            if(stack) {
 					
-	                g[#ix,iy][?FFk.val_arr] = []
-	                g[#ix,iy][?FFk.val_arr][0] = e
+	                g[#ix,iy][$"val_arr"] = []
+	                g[#ix,iy][$"val_arr"][0] = e
 					
-	            } else g[#ix,iy][?FFk.val] = e
+	            } else g[#ix,iy][$"val"] = e
 				
 	            return true
 				
@@ -939,7 +939,7 @@ function get_p_inv() {
 		
 	    var e = M.FF.frame.map_list[|i]
 		
-	    if(e[?FFk.uid] != string("{0}{1}{2}",M.FF.command.inv.str,M.FF.command.menu_infix,pmli)) continue
+	    if(e[$"uid"] != string("{0}{1}{2}",M.FF.command.inv.str,M.FF.command.menu_infix,pmli)) continue
 	    else { 
 			
 	        res = e
@@ -1051,16 +1051,16 @@ function drop_entity() {
 	// Drop T/B of Player
 	if(chance(50)) {
     
-	    if(chance(50)) e[?FFk.yy] = p[?FFk.yy]-(p[?FFk.rsz]*1.25)
-	    else e[?FFk.yy] = p[?FFk.yy]+(p[?FFk.rsz]*1.25)
-	    e[?FFk.xx] = irandom_range(p[?FFk.xx]-p[?FFk.rsz],p[?FFk.xx]+p[?FFk.rsz])
+	    if(chance(50)) e[$"yy"] = p[$"yy"]-(p[$"rsz"]*1.25)
+	    else e[$"yy"] = p[$"yy"]+(p[$"rsz"]*1.25)
+	    e[$"xx"] = irandom_range(p[$"xx"]-p[$"rsz"],p[$"xx"]+p[$"rsz"])
 		
 	// Drop L/R of Player
 	} else {
 		
-	    if(chance(50)) e[?FFk.xx] = p[?FFk.xx]-(p[?FFk.rsz]*1.25)
-	    else e[?FFk.xx] = p[?FFk.xx]+(p[?FFk.rsz]*1.25)
-	    e[?FFk.yy] = irandom_range(p[?FFk.yy]-p[?FFk.rsz],p[?FFk.yy]+p[?FFk.rsz])
+	    if(chance(50)) e[$"xx"] = p[$"xx"]-(p[$"rsz"]*1.25)
+	    else e[$"xx"] = p[$"xx"]+(p[$"rsz"]*1.25)
+	    e[$"yy"] = irandom_range(p[$"yy"]-p[$"rsz"],p[$"yy"]+p[$"rsz"])
 		
 	}
 	
@@ -1286,20 +1286,20 @@ function stack_can_take() {
 	#endregion
 	
 	// Return noone if slot and drag are empty
-	if(slot[?FFk.val_arr] == noone and M.FF.mouse_drag_list == noone) return noone
+	if(slot[$"val_arr"] == noone and M.FF.mouse_drag_list == noone) return noone
 	
 	// Otherwise grab references and compare stack sizes for space
 	// Init Source (Slot)
 	var src_ref = noone
 	var src_stack = 0
-	if(slot[?FFk.val_arr] == noone) {
+	if(slot[$"val_arr"] == noone) {
 		
-	    src_ref = M.FF.mouse_drag_list[|0][?FFk.ref]
+	    src_ref = M.FF.mouse_drag_list[|0][$"ref"]
 		
 	} else {
 		
-	    src_ref = slot[?FFk.val_arr][0][?FFk.ref]
-	    src_stack = array_length_1d(slot[?FFk.val_arr])
+	    src_ref = slot[$"val_arr"][0][$"ref"]
+	    src_stack = array_length_1d(slot[$"val_arr"])
 		
 	}
 	
@@ -1308,11 +1308,11 @@ function stack_can_take() {
 	var dst_stack = 0
 	if(M.FF.mouse_drag_list == noone) {
 		
-	    dst_ref = slot[?FFk.val_arr][0][?FFk.ref]
+	    dst_ref = slot[$"val_arr"][0][$"ref"]
 		
 	} else {
 		
-	    dst_ref = M.FF.mouse_drag_list[|0][?FFk.ref]
+	    dst_ref = M.FF.mouse_drag_list[|0][$"ref"]
 	    dst_stack = ds_list_size(M.FF.mouse_drag_list)
 		
 	}
@@ -1334,18 +1334,18 @@ function stack_can_give() {
 	#endregion
 	
 	// Return noone if slot and drag are empty
-	if(slot[?FFk.val_arr] == noone and M.FF.mouse_drag_list == noone) return noone
+	if(slot[$"val_arr"] == noone and M.FF.mouse_drag_list == noone) return noone
 	
 	// Init Source (Drag List)
 	var src_ref = noone
 	var src_stack = 0
 	if(M.FF.mouse_drag_list == noone) {
 		
-	    src_ref = slot[?FFk.val_arr][0][?FFk.ref]
+	    src_ref = slot[$"val_arr"][0][$"ref"]
 		
 	} else {
 		
-	    src_ref = M.FF.mouse_drag_list[|0][?FFk.ref]
+	    src_ref = M.FF.mouse_drag_list[|0][$"ref"]
 	    src_stack = ds_list_size(M.FF.mouse_drag_list)
 		
 	}
@@ -1354,14 +1354,14 @@ function stack_can_give() {
 	// Init Destination (Slot)
 	var dst_ref = noone
 	var dst_stack = 0
-	if(slot[?FFk.val_arr] == noone) {
+	if(slot[$"val_arr"] == noone) {
 		
-	    dst_ref = M.FF.mouse_drag_list[|0][?FFk.ref]
+	    dst_ref = M.FF.mouse_drag_list[|0][$"ref"]
 		
 	} else {
 		
-	    dst_ref = slot[?FFk.val_arr][0][?FFk.ref]
-	    dst_stack = array_length_1d(slot[?FFk.val_arr])
+	    dst_ref = slot[$"val_arr"][0][$"ref"]
+	    dst_stack = array_length_1d(slot[$"val_arr"])
 		
 	}
 	
@@ -1486,4 +1486,12 @@ function array_dupe() {
 	
 	return dst
 	
+}
+
+// Legacy numeric field tokens are retained for mixed text/value paths.
+// Structs use string member names; never use the numeric enum as a struct key.
+function FF_key_name(key) {
+    if(is_string(key)) return key
+    static names = ["none", "xx", "yy", "xy", "grid", "rowi", "rows", "columni", "columns", "w", "w_pct", "w_mult", "w_mn", "w_mx", "wo", "h", "h_pct", "h_mult", "h_mn", "h_mx", "ho", "sz", "rsz", "line_w", "offx", "offy", "val", "val_arr", "val_mn", "val_mx", "val_map", "free", "used", "total", "bg", "fg", "bga", "fga", "bgc", "fgc", "bgc_o", "fgc_o", "str", "str_arr", "sym", "desc", "hvalign", "num_dec", "marginx", "marginy", "sep", "uid", "hide_uid", "active", "action", "state", "limit", "time", "mode", "type", "fill", "arr", "arri", "varr", "scrollx", "scrollx_mn", "scrollx_mx", "scrolly", "scrolly_mn", "scrolly_mx", "scroll", "drag", "drag_override", "autodrag", "init_autodrag", "focus", "focus_lock", "resize", "resize_w", "resize_h", "autosize", "title", "ttl_cfg", "xbtn", "pbtn", "mbtn", "tab_group", "tg_cfg", "output", "out_cfg", "input", "inp_cfg", "carot_cfg", "con_cfg", "cmpnt_cfg", "cmpnt_type", "opt_cfg", "cell_cfg", "menu_cfg", "spacer_cfg", "bound", "override", "fname", "lname", "gender", "col_hair", "col_eye", "col_skin", "col_und", "att_cfg", "end_cfg", "str_cfg", "dex_cfg", "int_cfg", "cha_cfg", "fat_cfg", "stat_cfg", "hea_cfg", "man_cfg", "sta_cfg", "hun_cfg", "thi_cfg", "sle_cfg", "spe_cfg", "rate", "rate_type", "mod_varr", "pct", "need_pct", "condition_pct", "ref", "scl_w", "scl_h", "scl", "grid_nums", "owner", "parent", "cmp_list", "cmp_list_toAdd", "surf_id", "surf_wh", "surf_xy", "cmp_w", "cmp_h", "force_bounds", "content_ho", "color", "load", "map_xy", "del_btn", "i", "read", "write", "select_rng", "selected", "list_2d", "overwrite", "carot_end"]
+    return names[key]
 }

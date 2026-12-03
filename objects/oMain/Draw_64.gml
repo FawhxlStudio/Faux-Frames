@@ -17,19 +17,19 @@ if(FF.debug) trace("Draw GUI")
                     #region Dynamic Entity Logic
                         
                         var xy = []
-                        if(e[?FFk.ref].shape == FFv.circle) {
+                        if(e[$"ref"].shape == FFv.circle) {
                             
-                            xy[0] = (e[?FFk.xx]-(e[?FFk.ref].rsz*e[?FFk.scl]))-FF.margin.SM
-                            xy[1] = (e[?FFk.yy]-(e[?FFk.ref].rsz*e[?FFk.scl]))-FF.margin.SM
-                            xy[2] = (e[?FFk.xx]+(e[?FFk.ref].rsz*e[?FFk.scl]))+FF.margin.SM
-                            xy[3] = (e[?FFk.yy]+(e[?FFk.ref].rsz*e[?FFk.scl]))+FF.margin.SM
+                            xy[0] = (e[$"xx"]-(e[$"ref"].rsz*e[$"scl"]))-FF.margin.SM
+                            xy[1] = (e[$"yy"]-(e[$"ref"].rsz*e[$"scl"]))-FF.margin.SM
+                            xy[2] = (e[$"xx"]+(e[$"ref"].rsz*e[$"scl"]))+FF.margin.SM
+                            xy[3] = (e[$"yy"]+(e[$"ref"].rsz*e[$"scl"]))+FF.margin.SM
                             
-                        } else if(e[?FFk.ref].shape == FFv.rectangle) {
+                        } else if(e[$"ref"].shape == FFv.rectangle) {
                             
-                            xy[0] = (e[?FFk.xx]-((e[?FFk.ref].w/2)*e[?FFk.scl]))-FF.margin.SM
-                            xy[1] = (e[?FFk.yy]-((e[?FFk.ref].h/2)*e[?FFk.scl]))-FF.margin.SM
-                            xy[2] = (e[?FFk.xx]+((e[?FFk.ref].w/2)*e[?FFk.scl]))+FF.margin.SM
-                            xy[3] = (e[?FFk.yy]+((e[?FFk.ref].h/2)*e[?FFk.scl]))+FF.margin.SM
+                            xy[0] = (e[$"xx"]-((e[$"ref"].w/2)*e[$"scl"]))-FF.margin.SM
+                            xy[1] = (e[$"yy"]-((e[$"ref"].h/2)*e[$"scl"]))-FF.margin.SM
+                            xy[2] = (e[$"xx"]+((e[$"ref"].w/2)*e[$"scl"]))+FF.margin.SM
+                            xy[3] = (e[$"yy"]+((e[$"ref"].h/2)*e[$"scl"]))+FF.margin.SM
                             
                         }
                         
@@ -39,17 +39,17 @@ if(FF.debug) trace("Draw GUI")
                             #region Tooltip
                                 
                                 var type_str
-                                if(e[?FFk.ref].type == FFv.food) type_str = "Food"
-                                else if(e[?FFk.ref].type == FFv.resource) type_str = "Resource"
-                                else if(e[?FFk.ref].type == FFv.weapon_tool) type_str = "Weapon/Tool"
-                                else if(e[?FFk.ref].type == FFv.clothe_armor) type_str = "Clothe/Armor"
+                                if(e[$"ref"].type == FFv.food) type_str = "Food"
+                                else if(e[$"ref"].type == FFv.resource) type_str = "Resource"
+                                else if(e[$"ref"].type == FFv.weapon_tool) type_str = "Weapon/Tool"
+                                else if(e[$"ref"].type == FFv.clothe_armor) type_str = "Clothe/Armor"
                                 
-                                var str_arr = [string(e[?FFk.ref].str)+" :",
-                                    ["Weight : "+string(e[?FFk.ref].weight)],
+                                var str_arr = [string(e[$"ref"].str)+" :",
+                                    ["Weight : "+string(e[$"ref"].weight)],
                                     ["Type : "+type_str]]
                                 
-                                if(e[?FFk.ref].stack)
-                                    str_arr[3] = ["Stack Limit: "+string(e[?FFk.ref].stack_lim)]
+                                if(e[$"ref"].stack)
+                                    str_arr[3] = ["Stack Limit: "+string(e[$"ref"].stack_lim)]
                                 
                                 // We pass console as the frame since we need
                                 // to use some frame's colors/alphas and FF.runtime_console is

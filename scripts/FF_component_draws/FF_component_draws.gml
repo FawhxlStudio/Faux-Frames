@@ -11,53 +11,53 @@ function button_draw(){
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*0)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	            cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*0)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	            cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Do Action if Clicked on
 	        if(M.FF.MBLR) {
 				
 	            // Undepress look
-	            cmp[?FFk.bgc] = []
-	            array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	            cmp[$"bgc"] = []
+	            array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
 				
 	            // Do Action
 	            button_action(cmp)
 				
-	        } else if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])  // Depress look
+	        } else if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
 			
 	        in_cmp = false
 			
 	        // Undo depress look if outside button but orginally depressed button
-	        if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o])) {
+	        if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"])) {
 				
-	            cmp[?FFk.bgc] = []
-	            array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	            cmp[$"bgc"] = []
+	            array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
 				
 	        }
 			
@@ -68,26 +68,26 @@ function button_draw(){
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
-	    draw_set_halign(cmp[?FFk.hvalign][0])
-	    draw_set_valign(cmp[?FFk.hvalign][1])
-	    var txt = cmp[?FFk.str]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
+	    draw_set_halign(cmp[$"hvalign"][0])
+	    draw_set_valign(cmp[$"hvalign"][1])
+	    var txt = cmp[$"str"]
 		
 	    // X/Y Init as Middle/Center
-	    var txtx = (((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])/2)+cmp[?FFk.xy][0])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
+	    var txtx = (((cmp[$"xy"][2]-cmp[$"xy"][0])/2)+cmp[$"xy"][0])
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
 		
 	    // Otherwise Init XY according to alignment
-	    if(cmp[?FFk.hvalign][0] == fa_left) txtx = cmp[?FFk.xy][0]+M.FF.margin.MD
-	    else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2]-M.FF.margin.MD
-	    if(cmp[?FFk.hvalign][1] == fa_top) txty = cmp[?FFk.xy][1]+M.FF.margin.MD
-	    else if(cmp[?FFk.hvalign][1] == fa_bottom) txty = cmp[?FFk.xy][3]-M.FF.margin.MD
+	    if(cmp[$"hvalign"][0] == fa_left) txtx = cmp[$"xy"][0]+M.FF.margin.MD
+	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2]-M.FF.margin.MD
+	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp[$"xy"][1]+M.FF.margin.MD
+	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp[$"xy"][3]-M.FF.margin.MD
 		
-	    var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	    var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -101,61 +101,61 @@ function bind_button_draw() {
 	#region Params
 		
 	    var cmp = argument0
-	    var opt = cmp[?FFk.opt_cfg]
+	    var opt = cmp[$"opt_cfg"]
 		
 	#endregion
 	
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and (!M.FF.frame.menu_override or M.FF.frame.component_focus == cmp) and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and (!M.FF.frame.menu_override or M.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*0)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	            cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*0)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	            cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Do Action if Clicked on
 	        if(M.FF.MBLR and M.FF.frame.component_focus != cmp) {
 				
 	            // Undepress look
-	            cmp[?FFk.bgc] = []
-	            array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	            cmp[$"bgc"] = []
+	            array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
 				
 	            // Do Action + Delay
 	            bind_button_action(cmp)
 	            M.FF.runtime_frame_delay = 2
 				
-	        } else if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])  // Depress look
+	        } else if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
 			
 	        in_cmp = false
 			
 	        // Undo depress look if outside button but orginally depressed button
-	        if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o])) {
+	        if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"])) {
 				
-	            cmp[?FFk.bgc] = []
-	            array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	            cmp[$"bgc"] = []
+	            array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
 				
 	        }
 			
@@ -171,12 +171,12 @@ function bind_button_draw() {
 	        if(keyboard_check_direct(vk_anykey)) {
 				
 	            key_got = true
-	            if(keyboard_check_direct(vk_lshift)) variable_instance_set(opt[?FFk.val],"ky",vk_lshift)
-	            else if(keyboard_check_direct(vk_lcontrol)) variable_instance_set(opt[?FFk.val],"ky",vk_lcontrol)
-	            else if(keyboard_check_direct(vk_lalt)) variable_instance_set(opt[?FFk.val],"ky",vk_lalt)
-	            else if(keyboard_check_direct(vk_rshift)) variable_instance_set(opt[?FFk.val],"ky",vk_rshift)
-	            else if(keyboard_check_direct(vk_rcontrol)) variable_instance_set(opt[?FFk.val],"ky",vk_rcontrol)
-	            else if(keyboard_check_direct(vk_ralt)) variable_instance_set(opt[?FFk.val],"ky",vk_ralt)
+	            if(keyboard_check_direct(vk_lshift)) variable_instance_set(opt[$"val"],"ky",vk_lshift)
+	            else if(keyboard_check_direct(vk_lcontrol)) variable_instance_set(opt[$"val"],"ky",vk_lcontrol)
+	            else if(keyboard_check_direct(vk_lalt)) variable_instance_set(opt[$"val"],"ky",vk_lalt)
+	            else if(keyboard_check_direct(vk_rshift)) variable_instance_set(opt[$"val"],"ky",vk_rshift)
+	            else if(keyboard_check_direct(vk_rcontrol)) variable_instance_set(opt[$"val"],"ky",vk_rcontrol)
+	            else if(keyboard_check_direct(vk_ralt)) variable_instance_set(opt[$"val"],"ky",vk_ralt)
 	            else {
 					
 	                key_got = false
@@ -199,55 +199,55 @@ function bind_button_draw() {
 	            // key_got is set to false if last else statement is executed
 	            // Used to initiate keyboard direct checks
 	            key_got = true
-	            if(keyboard_check_pressed(vk_enter)) variable_instance_set(opt[?FFk.val],"ky",vk_enter)
-	            else if(keyboard_check_pressed(vk_return)) variable_instance_set(opt[?FFk.val],"ky",vk_enter)
-	            else if(keyboard_check_pressed(vk_shift)) variable_instance_set(opt[?FFk.val],"ky",vk_shift)
-	            else if(keyboard_check_pressed(vk_control)) variable_instance_set(opt[?FFk.val],"ky",vk_control)
-	            else if(keyboard_check_pressed(vk_alt)) variable_instance_set(opt[?FFk.val],"ky",vk_alt)
-	            else if(keyboard_check_pressed(vk_escape)) variable_instance_set(opt[?FFk.val],"ky",vk_escape)
-	            else if(keyboard_check_pressed(vk_space)) variable_instance_set(opt[?FFk.val],"ky",vk_space)
-	            else if(keyboard_check_pressed(vk_backspace)) variable_instance_set(opt[?FFk.val],"ky",vk_backspace)
-	            else if(keyboard_check_pressed(vk_tab)) variable_instance_set(opt[?FFk.val],"ky",vk_tab)
-	            else if(keyboard_check_pressed(vk_pause)) variable_instance_set(opt[?FFk.val],"ky",vk_pause)
-	            else if(keyboard_check_pressed(vk_printscreen)) variable_instance_set(opt[?FFk.val],"ky",vk_printscreen)
-	            else if(keyboard_check_pressed(vk_left)) variable_instance_set(opt[?FFk.val],"ky",vk_left)
-	            else if(keyboard_check_pressed(vk_right)) variable_instance_set(opt[?FFk.val],"ky",vk_right)
-	            else if(keyboard_check_pressed(vk_up)) variable_instance_set(opt[?FFk.val],"ky",vk_up)
-	            else if(keyboard_check_pressed(vk_down)) variable_instance_set(opt[?FFk.val],"ky",vk_down)
-	            else if(keyboard_check_pressed(vk_home)) variable_instance_set(opt[?FFk.val],"ky",vk_home)
-	            else if(keyboard_check_pressed(vk_end)) variable_instance_set(opt[?FFk.val],"ky",vk_end)
-	            else if(keyboard_check_pressed(vk_delete)) variable_instance_set(opt[?FFk.val],"ky",vk_delete)
-	            else if(keyboard_check_pressed(vk_insert)) variable_instance_set(opt[?FFk.val],"ky",vk_insert)
-	            else if(keyboard_check_pressed(vk_pageup)) variable_instance_set(opt[?FFk.val],"ky",vk_pageup)
-	            else if(keyboard_check_pressed(vk_pagedown)) variable_instance_set(opt[?FFk.val],"ky",vk_pagedown)
-	            else if(keyboard_check_pressed(vk_f1)) variable_instance_set(opt[?FFk.val],"ky",vk_f1)
-	            else if(keyboard_check_pressed(vk_f2)) variable_instance_set(opt[?FFk.val],"ky",vk_f2)
-	            else if(keyboard_check_pressed(vk_f3)) variable_instance_set(opt[?FFk.val],"ky",vk_f3)
-	            else if(keyboard_check_pressed(vk_f4)) variable_instance_set(opt[?FFk.val],"ky",vk_f4)
-	            else if(keyboard_check_pressed(vk_f5)) variable_instance_set(opt[?FFk.val],"ky",vk_f5)
-	            else if(keyboard_check_pressed(vk_f6)) variable_instance_set(opt[?FFk.val],"ky",vk_f6)
-	            else if(keyboard_check_pressed(vk_f7)) variable_instance_set(opt[?FFk.val],"ky",vk_f7)
-	            else if(keyboard_check_pressed(vk_f8)) variable_instance_set(opt[?FFk.val],"ky",vk_f8)
-	            else if(keyboard_check_pressed(vk_f9)) variable_instance_set(opt[?FFk.val],"ky",vk_f9)
-	            else if(keyboard_check_pressed(vk_f10)) variable_instance_set(opt[?FFk.val],"ky",vk_f10)
-	            else if(keyboard_check_pressed(vk_f11)) variable_instance_set(opt[?FFk.val],"ky",vk_f11)
-	            else if(keyboard_check_pressed(vk_f12)) variable_instance_set(opt[?FFk.val],"ky",vk_f12)
-	            else if(keyboard_check_pressed(vk_numpad0)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad0)
-	            else if(keyboard_check_pressed(vk_numpad1)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad1)
-	            else if(keyboard_check_pressed(vk_numpad2)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad2)
-	            else if(keyboard_check_pressed(vk_numpad3)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad3)
-	            else if(keyboard_check_pressed(vk_numpad4)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad4)
-	            else if(keyboard_check_pressed(vk_numpad5)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad5)
-	            else if(keyboard_check_pressed(vk_numpad6)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad6)
-	            else if(keyboard_check_pressed(vk_numpad7)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad7)
-	            else if(keyboard_check_pressed(vk_numpad8)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad8)
-	            else if(keyboard_check_pressed(vk_numpad9)) variable_instance_set(opt[?FFk.val],"ky",vk_numpad9)
-	            else if(keyboard_check_pressed(vk_divide)) variable_instance_set(opt[?FFk.val],"ky",vk_divide)
-	            else if(keyboard_check_pressed(vk_multiply)) variable_instance_set(opt[?FFk.val],"ky",vk_multiply)
-	            else if(keyboard_check_pressed(vk_subtract)) variable_instance_set(opt[?FFk.val],"ky",vk_subtract)
-	            else if(keyboard_check_pressed(vk_add)) variable_instance_set(opt[?FFk.val],"ky",vk_add)
-	            else if(keyboard_check_pressed(vk_decimal)) variable_instance_set(opt[?FFk.val],"ky",vk_decimal)
-	            else if(string_lettersdigits(chr(keyboard_key)) != "") variable_instance_set(opt[?FFk.val],"ky",keyboard_key)
+	            if(keyboard_check_pressed(vk_enter)) variable_instance_set(opt[$"val"],"ky",vk_enter)
+	            else if(keyboard_check_pressed(vk_return)) variable_instance_set(opt[$"val"],"ky",vk_enter)
+	            else if(keyboard_check_pressed(vk_shift)) variable_instance_set(opt[$"val"],"ky",vk_shift)
+	            else if(keyboard_check_pressed(vk_control)) variable_instance_set(opt[$"val"],"ky",vk_control)
+	            else if(keyboard_check_pressed(vk_alt)) variable_instance_set(opt[$"val"],"ky",vk_alt)
+	            else if(keyboard_check_pressed(vk_escape)) variable_instance_set(opt[$"val"],"ky",vk_escape)
+	            else if(keyboard_check_pressed(vk_space)) variable_instance_set(opt[$"val"],"ky",vk_space)
+	            else if(keyboard_check_pressed(vk_backspace)) variable_instance_set(opt[$"val"],"ky",vk_backspace)
+	            else if(keyboard_check_pressed(vk_tab)) variable_instance_set(opt[$"val"],"ky",vk_tab)
+	            else if(keyboard_check_pressed(vk_pause)) variable_instance_set(opt[$"val"],"ky",vk_pause)
+	            else if(keyboard_check_pressed(vk_printscreen)) variable_instance_set(opt[$"val"],"ky",vk_printscreen)
+	            else if(keyboard_check_pressed(vk_left)) variable_instance_set(opt[$"val"],"ky",vk_left)
+	            else if(keyboard_check_pressed(vk_right)) variable_instance_set(opt[$"val"],"ky",vk_right)
+	            else if(keyboard_check_pressed(vk_up)) variable_instance_set(opt[$"val"],"ky",vk_up)
+	            else if(keyboard_check_pressed(vk_down)) variable_instance_set(opt[$"val"],"ky",vk_down)
+	            else if(keyboard_check_pressed(vk_home)) variable_instance_set(opt[$"val"],"ky",vk_home)
+	            else if(keyboard_check_pressed(vk_end)) variable_instance_set(opt[$"val"],"ky",vk_end)
+	            else if(keyboard_check_pressed(vk_delete)) variable_instance_set(opt[$"val"],"ky",vk_delete)
+	            else if(keyboard_check_pressed(vk_insert)) variable_instance_set(opt[$"val"],"ky",vk_insert)
+	            else if(keyboard_check_pressed(vk_pageup)) variable_instance_set(opt[$"val"],"ky",vk_pageup)
+	            else if(keyboard_check_pressed(vk_pagedown)) variable_instance_set(opt[$"val"],"ky",vk_pagedown)
+	            else if(keyboard_check_pressed(vk_f1)) variable_instance_set(opt[$"val"],"ky",vk_f1)
+	            else if(keyboard_check_pressed(vk_f2)) variable_instance_set(opt[$"val"],"ky",vk_f2)
+	            else if(keyboard_check_pressed(vk_f3)) variable_instance_set(opt[$"val"],"ky",vk_f3)
+	            else if(keyboard_check_pressed(vk_f4)) variable_instance_set(opt[$"val"],"ky",vk_f4)
+	            else if(keyboard_check_pressed(vk_f5)) variable_instance_set(opt[$"val"],"ky",vk_f5)
+	            else if(keyboard_check_pressed(vk_f6)) variable_instance_set(opt[$"val"],"ky",vk_f6)
+	            else if(keyboard_check_pressed(vk_f7)) variable_instance_set(opt[$"val"],"ky",vk_f7)
+	            else if(keyboard_check_pressed(vk_f8)) variable_instance_set(opt[$"val"],"ky",vk_f8)
+	            else if(keyboard_check_pressed(vk_f9)) variable_instance_set(opt[$"val"],"ky",vk_f9)
+	            else if(keyboard_check_pressed(vk_f10)) variable_instance_set(opt[$"val"],"ky",vk_f10)
+	            else if(keyboard_check_pressed(vk_f11)) variable_instance_set(opt[$"val"],"ky",vk_f11)
+	            else if(keyboard_check_pressed(vk_f12)) variable_instance_set(opt[$"val"],"ky",vk_f12)
+	            else if(keyboard_check_pressed(vk_numpad0)) variable_instance_set(opt[$"val"],"ky",vk_numpad0)
+	            else if(keyboard_check_pressed(vk_numpad1)) variable_instance_set(opt[$"val"],"ky",vk_numpad1)
+	            else if(keyboard_check_pressed(vk_numpad2)) variable_instance_set(opt[$"val"],"ky",vk_numpad2)
+	            else if(keyboard_check_pressed(vk_numpad3)) variable_instance_set(opt[$"val"],"ky",vk_numpad3)
+	            else if(keyboard_check_pressed(vk_numpad4)) variable_instance_set(opt[$"val"],"ky",vk_numpad4)
+	            else if(keyboard_check_pressed(vk_numpad5)) variable_instance_set(opt[$"val"],"ky",vk_numpad5)
+	            else if(keyboard_check_pressed(vk_numpad6)) variable_instance_set(opt[$"val"],"ky",vk_numpad6)
+	            else if(keyboard_check_pressed(vk_numpad7)) variable_instance_set(opt[$"val"],"ky",vk_numpad7)
+	            else if(keyboard_check_pressed(vk_numpad8)) variable_instance_set(opt[$"val"],"ky",vk_numpad8)
+	            else if(keyboard_check_pressed(vk_numpad9)) variable_instance_set(opt[$"val"],"ky",vk_numpad9)
+	            else if(keyboard_check_pressed(vk_divide)) variable_instance_set(opt[$"val"],"ky",vk_divide)
+	            else if(keyboard_check_pressed(vk_multiply)) variable_instance_set(opt[$"val"],"ky",vk_multiply)
+	            else if(keyboard_check_pressed(vk_subtract)) variable_instance_set(opt[$"val"],"ky",vk_subtract)
+	            else if(keyboard_check_pressed(vk_add)) variable_instance_set(opt[$"val"],"ky",vk_add)
+	            else if(keyboard_check_pressed(vk_decimal)) variable_instance_set(opt[$"val"],"ky",vk_decimal)
+	            else if(string_lettersdigits(chr(keyboard_key)) != "") variable_instance_set(opt[$"val"],"ky",keyboard_key)
 	            else key_got = false
 				
 	            if(key_got) {
@@ -260,11 +260,11 @@ function bind_button_draw() {
 	        } else {
 				
 	            var mouse_got = true
-	            if(mouse_check_button_pressed(mb_left)) variable_instance_set(opt[?FFk.val],"ky",mb_left)
-	            else if(mouse_check_button_pressed(mb_right)) variable_instance_set(opt[?FFk.val],"ky",mb_right)
-	            else if(mouse_check_button_pressed(mb_middle)) variable_instance_set(opt[?FFk.val],"ky",mb_middle)
-	            else if(mouse_wheel_up()) variable_instance_set(opt[?FFk.val],"ky","mb_up")
-	            else if(mouse_wheel_down()) variable_instance_set(opt[?FFk.val],"ky","mb_down")
+	            if(mouse_check_button_pressed(mb_left)) variable_instance_set(opt[$"val"],"ky",mb_left)
+	            else if(mouse_check_button_pressed(mb_right)) variable_instance_set(opt[$"val"],"ky",mb_right)
+	            else if(mouse_check_button_pressed(mb_middle)) variable_instance_set(opt[$"val"],"ky",mb_middle)
+	            else if(mouse_wheel_up()) variable_instance_set(opt[$"val"],"ky","mb_up")
+	            else if(mouse_wheel_down()) variable_instance_set(opt[$"val"],"ky","mb_down")
 	            else mouse_got = false
 				
 	            if(mouse_got) {
@@ -282,82 +282,82 @@ function bind_button_draw() {
 	
 	#region Text
 		
-	    if(opt[?FFk.val].ky == (vk_enter)) opt[?FFk.str] = "Enter"
-	    else if(opt[?FFk.val].ky == (vk_shift)) opt[?FFk.str] = "Shift"
-	    else if(opt[?FFk.val].ky == (vk_control)) opt[?FFk.str] = "Ctrl"
-	    else if(opt[?FFk.val].ky == (vk_alt)) opt[?FFk.str] = "Alt"
-	    else if(opt[?FFk.val].ky == (vk_escape)) opt[?FFk.str] = "Esc"
-	    else if(opt[?FFk.val].ky == (vk_space)) opt[?FFk.str] = "Space"
-	    else if(opt[?FFk.val].ky == (vk_backspace)) opt[?FFk.str] = "Backspace"
-	    else if(opt[?FFk.val].ky == (vk_tab)) opt[?FFk.str] = "Tab"
-	    else if(opt[?FFk.val].ky == (vk_pause)) opt[?FFk.str] = "Pause"
-	    else if(opt[?FFk.val].ky == (vk_printscreen)) opt[?FFk.str] = "Print Screen"
-	    else if(opt[?FFk.val].ky == (vk_left)) opt[?FFk.str] = "Left Arrow"
-	    else if(opt[?FFk.val].ky == (vk_right)) opt[?FFk.str] = "Right Arrow"
-	    else if(opt[?FFk.val].ky == (vk_up)) opt[?FFk.str] = "Up Arrow"
-	    else if(opt[?FFk.val].ky == (vk_down)) opt[?FFk.str] = "Down Arrow"
-	    else if(opt[?FFk.val].ky == (vk_home)) opt[?FFk.str] = "Home"
-	    else if(opt[?FFk.val].ky == (vk_end)) opt[?FFk.str] = "End"
-	    else if(opt[?FFk.val].ky == (vk_delete)) opt[?FFk.str] = "Delete"
-	    else if(opt[?FFk.val].ky == (vk_insert)) opt[?FFk.str] = "Insert"
-	    else if(opt[?FFk.val].ky == (vk_pageup)) opt[?FFk.str] = "Page Up"
-	    else if(opt[?FFk.val].ky == (vk_pagedown)) opt[?FFk.str] = "Page Down"
-	    else if(opt[?FFk.val].ky == (vk_f1)) opt[?FFk.str] = "F1"
-	    else if(opt[?FFk.val].ky == (vk_f2)) opt[?FFk.str] = "F2"
-	    else if(opt[?FFk.val].ky == (vk_f3)) opt[?FFk.str] = "F3"
-	    else if(opt[?FFk.val].ky == (vk_f4)) opt[?FFk.str] = "F4"
-	    else if(opt[?FFk.val].ky == (vk_f5)) opt[?FFk.str] = "F5"
-	    else if(opt[?FFk.val].ky == (vk_f6)) opt[?FFk.str] = "F6"
-	    else if(opt[?FFk.val].ky == (vk_f7)) opt[?FFk.str] = "F7"
-	    else if(opt[?FFk.val].ky == (vk_f8)) opt[?FFk.str] = "F8"
-	    else if(opt[?FFk.val].ky == (vk_f9)) opt[?FFk.str] = "F9"
-	    else if(opt[?FFk.val].ky == (vk_f10)) opt[?FFk.str] = "F10"
-	    else if(opt[?FFk.val].ky == (vk_f11)) opt[?FFk.str] = "F11"
-	    else if(opt[?FFk.val].ky == (vk_f12)) opt[?FFk.str] = "F12"
-	    else if(opt[?FFk.val].ky == (vk_numpad0)) opt[?FFk.str] = "Num 0"
-	    else if(opt[?FFk.val].ky == (vk_numpad1)) opt[?FFk.str] = "Num 1"
-	    else if(opt[?FFk.val].ky == (vk_numpad2)) opt[?FFk.str] = "Num 2"
-	    else if(opt[?FFk.val].ky == (vk_numpad3)) opt[?FFk.str] = "Num 3"
-	    else if(opt[?FFk.val].ky == (vk_numpad4)) opt[?FFk.str] = "Num 4"
-	    else if(opt[?FFk.val].ky == (vk_numpad5)) opt[?FFk.str] = "Num 5"
-	    else if(opt[?FFk.val].ky == (vk_numpad6)) opt[?FFk.str] = "Num 6"
-	    else if(opt[?FFk.val].ky == (vk_numpad7)) opt[?FFk.str] = "Num 7"
-	    else if(opt[?FFk.val].ky == (vk_numpad8)) opt[?FFk.str] = "Num 8"
-	    else if(opt[?FFk.val].ky == (vk_numpad9)) opt[?FFk.str] = "Num 9"
-	    else if(opt[?FFk.val].ky == (vk_divide)) opt[?FFk.str] = "Divide"
-	    else if(opt[?FFk.val].ky == (vk_multiply)) opt[?FFk.str] = "Multiply"
-	    else if(opt[?FFk.val].ky == (vk_subtract)) opt[?FFk.str] = "Subtract"
-	    else if(opt[?FFk.val].ky == (vk_add)) opt[?FFk.str] = "Add"
-	    else if(opt[?FFk.val].ky == (vk_decimal)) opt[?FFk.str] = "Decimal"
+	    if(opt[$"val"].ky == (vk_enter)) opt[$"str"] = "Enter"
+	    else if(opt[$"val"].ky == (vk_shift)) opt[$"str"] = "Shift"
+	    else if(opt[$"val"].ky == (vk_control)) opt[$"str"] = "Ctrl"
+	    else if(opt[$"val"].ky == (vk_alt)) opt[$"str"] = "Alt"
+	    else if(opt[$"val"].ky == (vk_escape)) opt[$"str"] = "Esc"
+	    else if(opt[$"val"].ky == (vk_space)) opt[$"str"] = "Space"
+	    else if(opt[$"val"].ky == (vk_backspace)) opt[$"str"] = "Backspace"
+	    else if(opt[$"val"].ky == (vk_tab)) opt[$"str"] = "Tab"
+	    else if(opt[$"val"].ky == (vk_pause)) opt[$"str"] = "Pause"
+	    else if(opt[$"val"].ky == (vk_printscreen)) opt[$"str"] = "Print Screen"
+	    else if(opt[$"val"].ky == (vk_left)) opt[$"str"] = "Left Arrow"
+	    else if(opt[$"val"].ky == (vk_right)) opt[$"str"] = "Right Arrow"
+	    else if(opt[$"val"].ky == (vk_up)) opt[$"str"] = "Up Arrow"
+	    else if(opt[$"val"].ky == (vk_down)) opt[$"str"] = "Down Arrow"
+	    else if(opt[$"val"].ky == (vk_home)) opt[$"str"] = "Home"
+	    else if(opt[$"val"].ky == (vk_end)) opt[$"str"] = "End"
+	    else if(opt[$"val"].ky == (vk_delete)) opt[$"str"] = "Delete"
+	    else if(opt[$"val"].ky == (vk_insert)) opt[$"str"] = "Insert"
+	    else if(opt[$"val"].ky == (vk_pageup)) opt[$"str"] = "Page Up"
+	    else if(opt[$"val"].ky == (vk_pagedown)) opt[$"str"] = "Page Down"
+	    else if(opt[$"val"].ky == (vk_f1)) opt[$"str"] = "F1"
+	    else if(opt[$"val"].ky == (vk_f2)) opt[$"str"] = "F2"
+	    else if(opt[$"val"].ky == (vk_f3)) opt[$"str"] = "F3"
+	    else if(opt[$"val"].ky == (vk_f4)) opt[$"str"] = "F4"
+	    else if(opt[$"val"].ky == (vk_f5)) opt[$"str"] = "F5"
+	    else if(opt[$"val"].ky == (vk_f6)) opt[$"str"] = "F6"
+	    else if(opt[$"val"].ky == (vk_f7)) opt[$"str"] = "F7"
+	    else if(opt[$"val"].ky == (vk_f8)) opt[$"str"] = "F8"
+	    else if(opt[$"val"].ky == (vk_f9)) opt[$"str"] = "F9"
+	    else if(opt[$"val"].ky == (vk_f10)) opt[$"str"] = "F10"
+	    else if(opt[$"val"].ky == (vk_f11)) opt[$"str"] = "F11"
+	    else if(opt[$"val"].ky == (vk_f12)) opt[$"str"] = "F12"
+	    else if(opt[$"val"].ky == (vk_numpad0)) opt[$"str"] = "Num 0"
+	    else if(opt[$"val"].ky == (vk_numpad1)) opt[$"str"] = "Num 1"
+	    else if(opt[$"val"].ky == (vk_numpad2)) opt[$"str"] = "Num 2"
+	    else if(opt[$"val"].ky == (vk_numpad3)) opt[$"str"] = "Num 3"
+	    else if(opt[$"val"].ky == (vk_numpad4)) opt[$"str"] = "Num 4"
+	    else if(opt[$"val"].ky == (vk_numpad5)) opt[$"str"] = "Num 5"
+	    else if(opt[$"val"].ky == (vk_numpad6)) opt[$"str"] = "Num 6"
+	    else if(opt[$"val"].ky == (vk_numpad7)) opt[$"str"] = "Num 7"
+	    else if(opt[$"val"].ky == (vk_numpad8)) opt[$"str"] = "Num 8"
+	    else if(opt[$"val"].ky == (vk_numpad9)) opt[$"str"] = "Num 9"
+	    else if(opt[$"val"].ky == (vk_divide)) opt[$"str"] = "Divide"
+	    else if(opt[$"val"].ky == (vk_multiply)) opt[$"str"] = "Multiply"
+	    else if(opt[$"val"].ky == (vk_subtract)) opt[$"str"] = "Subtract"
+	    else if(opt[$"val"].ky == (vk_add)) opt[$"str"] = "Add"
+	    else if(opt[$"val"].ky == (vk_decimal)) opt[$"str"] = "Decimal"
 	    /* Commented out, does not seem to work in GMEdit
-	    else if(opt[?FFk.val].ky == (vk_lshift)) opt[?FFk.str] = "L Shift"
-	    else if(opt[?FFk.val].ky == (vk_lcontrol)) opt[?FFk.str] = "L Ctrl"
-	    else if(opt[?FFk.val].ky == (vk_lalt)) opt[?FFk.str] = "L Alt"
-	    else if(opt[?FFk.val].ky == (vk_rshift)) opt[?FFk.str] = "R Shift"
-	    else if(opt[?FFk.val].ky == (vk_rcontrol)) opt[?FFk.str] = "R Ctrl"
-	    else if(opt[?FFk.val].ky == (vk_ralt)) opt[?FFk.str] = "R Alt"
+	    else if(opt[$"val"].ky == (vk_lshift)) opt[$"str"] = "L Shift"
+	    else if(opt[$"val"].ky == (vk_lcontrol)) opt[$"str"] = "L Ctrl"
+	    else if(opt[$"val"].ky == (vk_lalt)) opt[$"str"] = "L Alt"
+	    else if(opt[$"val"].ky == (vk_rshift)) opt[$"str"] = "R Shift"
+	    else if(opt[$"val"].ky == (vk_rcontrol)) opt[$"str"] = "R Ctrl"
+	    else if(opt[$"val"].ky == (vk_ralt)) opt[$"str"] = "R Alt"
 	    */
-	    else if(opt[?FFk.val].ky == (mb_left)) opt[?FFk.str] = "Mouse Left"
-	    else if(opt[?FFk.val].ky == (mb_right)) opt[?FFk.str] = "Mouse Right"
-	    else if(opt[?FFk.val].ky == (mb_middle)) opt[?FFk.str] = "Mouse Middle"
-	    else if(opt[?FFk.val].ky == ("mb_up")) opt[?FFk.str] = "Wheel Up"
-	    else if(opt[?FFk.val].ky == ("mb_down")) opt[?FFk.str] = "Wheel Down"
-	    else opt[?FFk.str] = string(chr(opt[?FFk.val].ky))
+	    else if(opt[$"val"].ky == (mb_left)) opt[$"str"] = "Mouse Left"
+	    else if(opt[$"val"].ky == (mb_right)) opt[$"str"] = "Mouse Right"
+	    else if(opt[$"val"].ky == (mb_middle)) opt[$"str"] = "Mouse Middle"
+	    else if(opt[$"val"].ky == ("mb_up")) opt[$"str"] = "Wheel Up"
+	    else if(opt[$"val"].ky == ("mb_down")) opt[$"str"] = "Wheel Down"
+	    else opt[$"str"] = string(chr(opt[$"val"].ky))
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
 	    var txt = ""
-	    if(M.FF.frame.component_focus != cmp) txt = opt[?FFk.str]
+	    if(M.FF.frame.component_focus != cmp) txt = opt[$"str"]
 	    else txt = "PRESS TO BIND"
-	    var txtx = (((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])/2)+cmp[?FFk.xy][0])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
-	    var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	    var txtx = (((cmp[$"xy"][2]-cmp[$"xy"][0])/2)+cmp[$"xy"][0])
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
+	    var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -371,26 +371,26 @@ function color_picker_draw() {
 	#region Params&CFG
 		
 	    var cmp = argument0
-	    var opt = cmp[?FFk.opt_cfg]
-	    var col = opt[?FFk.arr][opt[?FFk.val]].rgb
+	    var opt = cmp[$"opt_cfg"]
+	    var col = opt[$"arr"][opt[$"val"]].rgb
 		
 	#endregion
 	
 	// Calc Inits
-	var cmp_h = cmp[?FFk.xy][3] - cmp[?FFk.xy][1]
+	var cmp_h = cmp[$"xy"][3] - cmp[$"xy"][1]
 	
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]+cmp_h,cmp[?FFk.xy][1],cmp[?FFk.xy][2]-cmp_h,cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0]+cmp_h,cmp[$"xy"][1],cmp[$"xy"][2]-cmp_h,cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]+cmp_h,cmp[?FFk.xy][1],cmp[?FFk.xy][2]-cmp_h,cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0]+cmp_h,cmp[$"xy"][1],cmp[$"xy"][2]-cmp_h,cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
@@ -400,96 +400,96 @@ function color_picker_draw() {
 	    var asz = round(cmp_h*.25) // Arrow Size
 	    // Color Demo
 	    var xyc
-	    xyc[0] = cmp[?FFk.xy][0]
-	    xyc[1] = cmp[?FFk.xy][1]
-	    xyc[2] = cmp[?FFk.xy][0]+cmp_h
-	    xyc[3] = cmp[?FFk.xy][3]
+	    xyc[0] = cmp[$"xy"][0]
+	    xyc[1] = cmp[$"xy"][1]
+	    xyc[2] = cmp[$"xy"][0]+cmp_h
+	    xyc[3] = cmp[$"xy"][3]
 	    var cx = xyc[0]+((xyc[2]-xyc[0])/2)
 	    var cy = xyc[1]+((xyc[3]-xyc[1])/2)
 	    // Left
 	    var xyl
 	    xyl[0] = xyc[2]
-	    xyl[1] = cmp[?FFk.xy][1]
+	    xyl[1] = cmp[$"xy"][1]
 	    xyl[2] = xyc[2]+cmp_h
-	    xyl[3] = cmp[?FFk.xy][3]
+	    xyl[3] = cmp[$"xy"][3]
 	    var lx = xyl[0]+((xyl[2]-xyl[0])/2)
 	    var ly = xyl[1]+((xyl[3]-xyl[1])/2)
 	    // Right
 	    var xyr
-	    xyr[0] = cmp[?FFk.xy][2]-cmp_h
-	    xyr[1] = cmp[?FFk.xy][1]
-	    xyr[2] = cmp[?FFk.xy][2]
-	    xyr[3] = cmp[?FFk.xy][3]
+	    xyr[0] = cmp[$"xy"][2]-cmp_h
+	    xyr[1] = cmp[$"xy"][1]
+	    xyr[2] = cmp[$"xy"][2]
+	    xyr[3] = cmp[$"xy"][3]
 	    var rx = xyr[0]+((xyr[2]-xyr[0])/2)
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Color Demo
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
+	    draw_set_alpha(cmp[$"bga"])
 	    draw_rectangle_color(xyc[0],xyc[1],xyc[2],xyc[3],col,col,col,col,false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyc[0],xyc[1],xyc[2],xyc[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyc[0],xyc[1],xyc[2],xyc[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Left (Depress Check)
 	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override])
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Undepress..
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_color(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_color(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress Check)
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override])
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Undepress..
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_colour(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_colour(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,true)
 		
 	#endregion
@@ -501,25 +501,25 @@ function color_picker_draw() {
 	    // Left
 	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
 	        if(M.FF.MBLR) {
 				
-	            if(opt[?FFk.val] > 0) opt[?FFk.val] -= 1
-	            else opt[?FFk.val] = array_length_1d(opt[?FFk.arr])-1
+	            if(opt[$"val"] > 0) opt[$"val"] -= 1
+	            else opt[$"val"] = array_length_1d(opt[$"arr"])-1
 				
 	        }
 			
@@ -528,26 +528,26 @@ function color_picker_draw() {
 	    // Right
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
 	        if(M.FF.MBLR) {
 				
-	            if(opt[?FFk.val] < array_length_1d(opt[?FFk.arr])-1)
-	                opt[?FFk.val] += 1
-	            else opt[?FFk.val] = 0
+	            if(opt[$"val"] < array_length_1d(opt[$"arr"])-1)
+	                opt[$"val"] += 1
+	            else opt[$"val"] = 0
 				
 	        }
 			
@@ -558,17 +558,17 @@ function color_picker_draw() {
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
-	    var txt = string_capital_all(opt[?FFk.arr][opt[?FFk.val]].str)
+	    var txt = string_capital_all(opt[$"arr"][opt[$"val"]].str)
 	    var txtx = (((xyr[0]-xyl[2])/2)+xyl[2])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
-	    var txtw = (cmp[?FFk.xy][2]-cmp_h)-(cmp[?FFk.xy][0]+cmp_h)
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
+	    var txtw = (cmp[$"xy"][2]-cmp_h)-(cmp[$"xy"][0]+cmp_h)
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -591,34 +591,34 @@ function cmp_list_draw() {
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
-	        if(cmp[?FFk.scroll]) {
+	        if(cmp[$"scroll"]) {
 				
 	            if(M.FF.MWU)
-	                if(M.FF.key_shift) cmp[?FFk.scrolly] += M.FF.margin.STR_H*2
-	                else cmp[?FFk.scrolly] += M.FF.margin.STR_H
+	                if(M.FF.key_shift) cmp[$"scrolly"] += M.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] += M.FF.margin.STR_H
 	            else if(M.FF.MWD)
-	                if(M.FF.key_shift) cmp[?FFk.scrolly] -= M.FF.margin.STR_H*2
-	                else cmp[?FFk.scrolly] -= M.FF.margin.STR_H
-	            cmp[?FFk.scrolly] = clamp(cmp[?FFk.scrolly],cmp[?FFk.scrolly_mn],cmp[?FFk.scrolly_mx])
+	                if(M.FF.key_shift) cmp[$"scrolly"] -= M.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] -= M.FF.margin.STR_H
+	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],cmp[$"scrolly_mn"],cmp[$"scrolly_mx"])
 				
 	        }
 			
@@ -629,33 +629,33 @@ function cmp_list_draw() {
 	#region Components
 		
 	    // Surface Init
-	    var w = cmp[?FFk.xy][2] - cmp[?FFk.xy][0]
-	    var h = cmp[?FFk.xy][3] - cmp[?FFk.xy][1]
-	    cmp[?FFk.surf_wh] = [w-1,h-1]
-	    cmp[?FFk.surf_id] = ds_map_size(M.FF.surface_map)
-	    M.FF.surface_map[?cmp[?FFk.surf_id]] = surface_create(cmp[?FFk.surf_wh][0],cmp[?FFk.surf_wh][1])
-	    surface_set_target(M.FF.surface_map[?cmp[?FFk.surf_id]])
-	    cmp[?FFk.surf_xy] = [cmp[?FFk.xy][0]+1,cmp[?FFk.xy][1]+1]
-	    M.FF.surface_xy = cmp[?FFk.surf_xy]
+	    var w = cmp[$"xy"][2] - cmp[$"xy"][0]
+	    var h = cmp[$"xy"][3] - cmp[$"xy"][1]
+	    cmp[$"surf_wh"] = [w-1,h-1]
+	    cmp[$"surf_id"] = variable_struct_names_count(M.FF.surface_map)
+	    M.FF.surface_map[$string(cmp[$"surf_id"])] = surface_create(cmp[$"surf_wh"][0],cmp[$"surf_wh"][1])
+	    surface_set_target(M.FF.surface_map[$string(cmp[$"surf_id"])])
+	    cmp[$"surf_xy"] = [cmp[$"xy"][0]+1,cmp[$"xy"][1]+1]
+	    M.FF.surface_xy = cmp[$"surf_xy"]
 		
-	    var cfg = cmp[?FFk.cmpnt_cfg]
-	    var l_sz = ds_list_size(cmp[?FFk.cmp_list])
+	    var cfg = cmp[$"cmpnt_cfg"]
+	    var l_sz = ds_list_size(cmp[$"cmp_list"])
 	    var v_sz = 0
-	    if(cfg[?FFk.varr] != noone) v_sz = array_height_2d(cfg[?FFk.varr])
+	    if(cfg[$"varr"] != noone) v_sz = array_height_2d(cfg[$"varr"])
 		
-		show_debug_message(string(cfg[?FFk.varr]))
+		show_debug_message(string(cfg[$"varr"]))
 	    if(l_sz > v_sz) {
 			
-	        cmp[?FFk.cmpnt_cfg][?FFk.varr] = [[]]
+	        cmp[$"cmpnt_cfg"][$"varr"] = [[]]
 	        if(l_sz > 1) {
 				
 	            var do_last = false
-	            for(var i = 1; i < ds_list_size(cmp[?FFk.cmp_list]); i++) {
+	            for(var i = 1; i < ds_list_size(cmp[$"cmp_list"]); i++) {
 					
-	                if(do_last) cfg[?FFk.varr][array_height_2d(cfg[?FFk.varr])] = []
+	                if(do_last) cfg[$"varr"][array_height_2d(cfg[$"varr"])] = []
 					
-	                if(!do_last) cfg[?FFk.varr][i-1][0] = cmp[?FFk.cmp_list][|i]
-	                else cfg[?FFk.varr][array_height_2d(cfg[?FFk.varr])-1][0] = cmp[?FFk.cmp_list][|i]
+	                if(!do_last) cfg[$"varr"][i-1][0] = cmp[$"cmp_list"][|i]
+	                else cfg[$"varr"][array_height_2d(cfg[$"varr"])-1][0] = cmp[$"cmp_list"][|i]
 					
 	                if(!do_last and i == l_sz-1) {
 						
@@ -668,7 +668,7 @@ function cmp_list_draw() {
 				
 	        } else {
 				
-				cfg[?FFk.varr][0][0] = cmp[?FFk.cmp_list][|0]
+				cfg[$"varr"][0][0] = cmp[$"cmp_list"][|0]
 				
 	        }
 			
@@ -677,12 +677,12 @@ function cmp_list_draw() {
 	    // Draw
 	    var ret_arr = draw_components(cmp,[0,noone,in_cmp])
 		
-	    cmp[?FFk.scrolly_mn] = -(ret_arr[0]-cmp[?FFk.cmp_list][|0][?FFk.h]-(cmp[?FFk.cmpnt_cfg][?FFk.marginy]*2))
+	    cmp[$"scrolly_mn"] = -(ret_arr[0]-cmp[$"cmp_list"][|0][$"h"]-(cmp[$"cmpnt_cfg"][$"marginy"]*2))
 		
 	    // Draw surface
 	    surface_reset_target()
 	    draw_set_alpha(1)
-	    draw_surface(M.FF.surface_map[?cmp[?FFk.surf_id]],M.FF.surface_xy[0],M.FF.surface_xy[1]+1)
+	    draw_surface(M.FF.surface_map[$string(cmp[$"surf_id"])],M.FF.surface_xy[0],M.FF.surface_xy[1]+1)
 	    M.FF.surface_xy = [0,0]
 		
 	#endregion
@@ -703,24 +703,24 @@ function container_draw() {
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 			// UNUSED
 			
@@ -730,7 +730,7 @@ function container_draw() {
 	
 	#region Components
 		
-	    if(cmp[?FFk.cmpnt_cfg][?FFk.varr] != noone) {
+	    if(cmp[$"cmpnt_cfg"][$"varr"] != noone) {
 			
 	        var tot_h = 0
 	        draw_components(cmp,[tot_h,noone,in_cmp])
@@ -752,43 +752,43 @@ function dropdown_draw() {
 	#region Params&CFG
 		
 	    var cmp = argument0
-	    var opt = cmp[?FFk.opt_cfg]
-	    var menu = cmp[?FFk.menu_cfg]
-	    var cell = cmp[?FFk.cell_cfg]
+	    var opt = cmp[$"opt_cfg"]
+	    var menu = cmp[$"menu_cfg"]
+	    var cell = cmp[$"cell_cfg"]
 		
 	#endregion
 	
 	// Calc Inits
-	menu[?FFk.offx] = cmp[?FFk.xy][3] - cmp[?FFk.xy][1]
+	menu[$"offx"] = cmp[$"xy"][3] - cmp[$"xy"][1]
 	
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2]-menu[?FFk.offx],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc_o][0],cmp[?FFk.bgc_o][1],cmp[?FFk.bgc_o][2],cmp[?FFk.bgc_o][3],false)
-	    else draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2]-menu[?FFk.offx],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2]-menu[$"offx"],cmp[$"xy"][3],
+	        cmp[$"bgc_o"][0],cmp[$"bgc_o"][1],cmp[$"bgc_o"][2],cmp[$"bgc_o"][3],false)
+	    else draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2]-menu[$"offx"],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2]-menu[?FFk.offx],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2]-menu[$"offx"],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Draw Arrow
 		
 	    // Inits
-	    var asz = round(menu[?FFk.offx]*.25) // Arrow Size
+	    var asz = round(menu[$"offx"]*.25) // Arrow Size
 	    // Right
 	    var xyr
-	    xyr[0] = cmp[?FFk.xy][2]-menu[?FFk.offx]
-	    xyr[1] = cmp[?FFk.xy][1]
-	    xyr[2] = cmp[?FFk.xy][2]
-	    xyr[3] = cmp[?FFk.xy][3]
+	    xyr[0] = cmp[$"xy"][2]-menu[$"offx"]
+	    xyr[1] = cmp[$"xy"][1]
+	    xyr[2] = cmp[$"xy"][2]
+	    xyr[3] = cmp[$"xy"][3]
 	    var rx = xyr[0]+((xyr[2]-xyr[0])/2)
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
@@ -796,31 +796,31 @@ function dropdown_draw() {
 	    // BG
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and (!M.FF.frame.menu_override or cmp[?FFk.state])
-	        and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and (!M.FF.frame.menu_override or cmp[$"state"])
+	        and !cmp[$"override"]) {
 			
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
-	        else if(!M.FF.MBL and !array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	        else if(!M.FF.MBL and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
-	    } else if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    } else if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_colour(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_colour(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(rx,ry+asz,rx-asz,ry-asz,rx+asz,ry-asz,true)
 		
 	#endregion
@@ -832,29 +832,29 @@ function dropdown_draw() {
 	    // Drop arrow
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and (!M.FF.frame.menu_override or cmp[?FFk.state])
-	         and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and (!M.FF.frame.menu_override or cmp[$"state"])
+	         and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw Button Highlight
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow Filling
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(rx,ry+asz,rx-asz,ry-asz,rx+asz,ry-asz,false)
 			
-	        if(M.FF.MBLR) cmp[?FFk.state] = !cmp[?FFk.state] // Toggle dropdown
+	        if(M.FF.MBLR) cmp[$"state"] = !cmp[$"state"] // Toggle dropdown
 			
-	    } else if(mouse_x-M.FF.surface_xy[0] > menu[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < menu[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > menu[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < menu[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.state]) in_cmp = true // In Menu?
-	    else if(cmp[?FFk.state] and M.FF.MBLR) cmp[?FFk.state] = false // Click off menu
+	    } else if(mouse_x-M.FF.surface_xy[0] > menu[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < menu[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > menu[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < menu[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"state"]) in_cmp = true // In Menu?
+	    else if(cmp[$"state"] and M.FF.MBLR) cmp[$"state"] = false // Click off menu
 		
 	    // Update Drowdown menu vars if needed
 	    dropdown_update(cmp)
@@ -865,17 +865,17 @@ function dropdown_draw() {
 		
 	    // Draw the selected option's text inside the dropdown field
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
-	    var txt = opt[?FFk.arr][opt[?FFk.val]].str
-	    var txtx = ((((cmp[?FFk.xy][2]-menu[?FFk.offx])-cmp[?FFk.xy][0])/2)+cmp[?FFk.xy][0])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
-	    var txtw = (cmp[?FFk.xy][2]-menu[?FFk.offx])-(cmp[?FFk.xy][0]+menu[?FFk.offx])
+	    var txt = opt[$"arr"][opt[$"val"]].str
+	    var txtx = ((((cmp[$"xy"][2]-menu[$"offx"])-cmp[$"xy"][0])/2)+cmp[$"xy"][0])
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
+	    var txtw = (cmp[$"xy"][2]-menu[$"offx"])-(cmp[$"xy"][0]+menu[$"offx"])
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -894,20 +894,20 @@ function entry_button_draw() {
 
 	#region Ref Action
     
-	    switch(cmp[?FFk.action]) {
+	    switch(cmp[$"action"]) {
         
 	        case FF_action.journal_entry: {
             
-	            if(cmp[?FFk.ref] != noone) {
+	            if(cmp[$"ref"] != noone) {
                 
-	                cmp[?FFk.str] = cmp[?FFk.ref][?FFk.uid]
+	                cmp[$"str"] = cmp[$"ref"][$"uid"]
 	                // TODO Pin
-	                var c = get_color_rgb(cmp[?FFk.ref][?FFk.color].rgb)
-	                cmp[?FFk.bgc] = []
-	                cmp[?FFk.bgc][0] = cmp[?FFk.ref][?FFk.color].rgb
-	                cmp[?FFk.bgc][1] = cmp[?FFk.ref][?FFk.color].rgb
-	                cmp[?FFk.bgc][2] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
-	                cmp[?FFk.bgc][3] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
+	                var c = get_color_rgb(cmp[$"ref"][$"color"].rgb)
+	                cmp[$"bgc"] = []
+	                cmp[$"bgc"][0] = cmp[$"ref"][$"color"].rgb
+	                cmp[$"bgc"][1] = cmp[$"ref"][$"color"].rgb
+	                cmp[$"bgc"][2] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
+	                cmp[$"bgc"][3] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
 	                // TODO Notes
                 
 	            }
@@ -925,43 +925,43 @@ function entry_button_draw() {
 	#region Draw Body
     
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
     
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 
 	#endregion
 
 	#region Interaction/Hilight Logic
     
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // Draw X
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.4)
-	        else draw_set_alpha(cmp[?FFk.fga]*.8)
-	        var h = cmp[?FFk.h]
-	        var m = cmp[?FFk.h]*.2
-	        var xy1 = [cmp[?FFk.xy][2]-(h-m),cmp[?FFk.xy][1]+m,cmp[?FFk.xy][2]-m,cmp[?FFk.xy][3]-m]
-	        var xy2 = [cmp[?FFk.xy][2]-(h-m),cmp[?FFk.xy][3]-m,cmp[?FFk.xy][2]-m,cmp[?FFk.xy][1]+m]
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.4)
+	        else draw_set_alpha(cmp[$"fga"]*.8)
+	        var h = cmp[$"h"]
+	        var m = cmp[$"h"]*.2
+	        var xy1 = [cmp[$"xy"][2]-(h-m),cmp[$"xy"][1]+m,cmp[$"xy"][2]-m,cmp[$"xy"][3]-m]
+	        var xy2 = [cmp[$"xy"][2]-(h-m),cmp[$"xy"][3]-m,cmp[$"xy"][2]-m,cmp[$"xy"][1]+m]
 	        var w = M.FF.margin.SM
             
 	        if(mouse_x-M.FF.surface_xy[0] > xy1[0] and mouse_x-M.FF.surface_xy[0] < xy1[2]
 	            and mouse_y-M.FF.surface_xy[1] > xy1[1] and mouse_y-M.FF.surface_xy[1] < xy1[3]
-	            and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]
-	            and cmp[?FFk.del_btn]) {
+	            and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]
+	            and cmp[$"del_btn"]) {
                 
-	            if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.34)
-	            else draw_set_alpha(cmp[?FFk.fga]*.5)
+	            if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.34)
+	            else draw_set_alpha(cmp[$"fga"]*.5)
 	            draw_rectangle_color(xy1[0]-M.FF.margin.SM,xy1[1]-M.FF.margin.SM,xy1[2]+M.FF.margin.SM,xy1[3]+M.FF.margin.SM,
-	                cmp[?FFk.fgc][3],cmp[?FFk.fgc][2],cmp[?FFk.fgc][1],cmp[?FFk.fgc][0],false)
+	                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],false)
             
 	            if(M.FF.MBLR) {
                 
@@ -976,34 +976,34 @@ function entry_button_draw() {
 	        } else {
             
 	            // Draw Hilight
-	            if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*0)
-	            else draw_set_alpha(cmp[?FFk.fga]*.125)
-	            draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	                cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	            if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*0)
+	            else draw_set_alpha(cmp[$"fga"]*.125)
+	            draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
             
 	            // Do Action if Clicked on
 	            if(M.FF.MBLR) {
                 
 	                // Undepress look
-	                cmp[?FFk.bgc] = []
-	                array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	                cmp[$"bgc"] = []
+	                array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
                 
 	                // Button Action
 	                entry_button_action(cmp)
                 
-	            } else if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])  // Depress look
+	            } else if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
             
 	            // Set Alpha for X
-	            if(cmp[?FFk.del_btn]) draw_set_alpha(.5)
+	            if(cmp[$"del_btn"]) draw_set_alpha(.5)
             
 	        }
         
 	        // Draw X if del_btn true
-	        if(cmp[?FFk.del_btn]) {
+	        if(cmp[$"del_btn"]) {
             
-	            draw_line_width_color(xy1[0],xy1[1],xy1[2],xy1[3],w,cmp[?FFk.fgc][0],cmp[?FFk.fgc][2])
-	            draw_line_width_color(xy2[0],xy2[1],xy2[2],xy2[3],w,cmp[?FFk.fgc][3],cmp[?FFk.fgc][1])
+	            draw_line_width_color(xy1[0],xy1[1],xy1[2],xy1[3],w,cmp[$"fgc"][0],cmp[$"fgc"][2])
+	            draw_line_width_color(xy2[0],xy2[1],xy2[2],xy2[3],w,cmp[$"fgc"][3],cmp[$"fgc"][1])
             
 	        }
     
@@ -1012,10 +1012,10 @@ function entry_button_draw() {
 	        in_cmp = false
         
 	        // Undo depress look if outside button but orginally depressed button
-	        if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o])) {
+	        if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"])) {
             
-	            cmp[?FFk.bgc] = []
-	            array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	            cmp[$"bgc"] = []
+	            array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
             
 	        }
         
@@ -1026,29 +1026,29 @@ function entry_button_draw() {
 	#region Text
     
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
-	    draw_set_halign(cmp[?FFk.hvalign][0])
-	    draw_set_valign(cmp[?FFk.hvalign][1])
-	    var txt = cmp[?FFk.str]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
+	    draw_set_halign(cmp[$"hvalign"][0])
+	    draw_set_valign(cmp[$"hvalign"][1])
+	    var txt = cmp[$"str"]
     
 	    // X/Y Init as Middle/Center
-	    var txtx = (((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])/2)+cmp[?FFk.xy][0])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
+	    var txtx = (((cmp[$"xy"][2]-cmp[$"xy"][0])/2)+cmp[$"xy"][0])
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
     
 	    // Otherwise Init XY according to alignment
-	    if(cmp[?FFk.hvalign][0] == fa_left) txtx = cmp[?FFk.xy][0]+M.FF.margin.MD
-	    else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2]-M.FF.margin.MD
-	    if(cmp[?FFk.hvalign][1] == fa_top) txty = cmp[?FFk.xy][1]+M.FF.margin.MD
-	    else if(cmp[?FFk.hvalign][1] == fa_bottom) txty = cmp[?FFk.xy][3]-M.FF.margin.MD
+	    if(cmp[$"hvalign"][0] == fa_left) txtx = cmp[$"xy"][0]+M.FF.margin.MD
+	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2]-M.FF.margin.MD
+	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp[$"xy"][1]+M.FF.margin.MD
+	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp[$"xy"][3]-M.FF.margin.MD
     
     
 	    if(surface_get_target() != application_surface) gpu_set_blendmode(bm_dest_alpha)
     
-	    var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	    var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
     
 	    if(surface_get_target() != application_surface) gpu_set_blendmode(bm_normal)
 
@@ -1067,69 +1067,69 @@ function horiz_space_draw() {
 		
 	#endregion
 	
-	switch(cmp[?FFk.type]) {
+	switch(cmp[$"type"]) {
 		
 	    case FF_spacer.bar_fill:
 	    case FF_spacer.bar_line: {
 			
 	        var fill = false
-	        if(cmp[?FFk.type] == FF_spacer.bar_fill) fill = true
+	        if(cmp[$"type"] == FF_spacer.bar_fill) fill = true
 			
 	        #region Draw Body
 				
 	            // BG
 	            if(fill) {
 					
-	                draw_set_alpha(cmp[?FFk.bga])
-	                draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	                    cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	                draw_set_alpha(cmp[$"bga"])
+	                draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	                    cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 					
 	            }
 				
 	            // Outline
-	            draw_set_alpha(cmp[?FFk.fga])
-	            draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	                cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	            draw_set_alpha(cmp[$"fga"])
+	            draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 				
 	            // Init Text
-	            var txt = cmp[?FFk.str]
+	            var txt = cmp[$"str"]
 	            // Init Text X/Y w/ Middle&Center
-	            var txtx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],0.5)
-	            var txty = lerp(cmp[?FFk.xy][1],cmp[?FFk.xy][3],0.5)
-	            var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	            var txtx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],0.5)
+	            var txty = lerp(cmp[$"xy"][1],cmp[$"xy"][3],0.5)
+	            var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	            var txtwe = 0
 				
-	            if(cmp[?FFk.str] != "") {
+	            if(cmp[$"str"] != "") {
 					
-	                draw_set_halign(cmp[?FFk.hvalign][0])
-	                draw_set_valign(cmp[?FFk.hvalign][1])
+	                draw_set_halign(cmp[$"hvalign"][0])
+	                draw_set_valign(cmp[$"hvalign"][1])
 					
 	                // Text X Left/Right Align
-	                if(cmp[?FFk.hvalign][0] == fa_left) txtx = cmp[?FFk.xy][0] + M.FF.margin.SM
-	                else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2] - M.FF.margin.SM
+	                if(cmp[$"hvalign"][0] == fa_left) txtx = cmp[$"xy"][0] + M.FF.margin.SM
+	                else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2] - M.FF.margin.SM
 					
 	                // Text Y Top/Bottom Align
-	                if(cmp[?FFk.hvalign][1] == fa_top) txty = cmp[?FFk.xy][1] + M.FF.margin.SM
-	                else if(cmp[?FFk.hvalign][1] == fa_bottom) txty = cmp[?FFk.xy][3] - M.FF.margin.SM
+	                if(cmp[$"hvalign"][1] == fa_top) txty = cmp[$"xy"][1] + M.FF.margin.SM
+	                else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp[$"xy"][3] - M.FF.margin.SM
 					
 	                // Draw text
 	                if(!fill) {
 						
 	                    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.fga])
+	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"fga"])
 						
 	                } else {
 						
 	                    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.bgc][0],
-	                            cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],cmp[?FFk.fga])
+	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"bgc"][0],
+	                            cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],cmp[$"fga"])
 						  
 	                }
 					
 	                // Get text drawn width
 	                txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
-	                if(cmp[?FFk.hvalign][0] == fa_middle) txtwe = txtwe/2
+	                if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 					
 	            }
 				
@@ -1142,35 +1142,35 @@ function horiz_space_draw() {
 	    case FF_spacer.line: {
 			
 	        // Init Line
-	        var line_y = lerp(cmp[?FFk.xy][1],cmp[?FFk.xy][3],0.5)
+	        var line_y = lerp(cmp[$"xy"][1],cmp[$"xy"][3],0.5)
 			
 	        // Init Text
-	        var txt = cmp[?FFk.str]
+	        var txt = cmp[$"str"]
 	        // Init Text X/Y w/ Middle&Center
-	        var txtx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],0.5)
+	        var txtx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],0.5)
 	        var txty = line_y-2 // Slight Adjustment to make text look more aligned
-	        var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	        var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	        var txtwe = 0
 			
-	        if(cmp[?FFk.str] != "") {
+	        if(cmp[$"str"] != "") {
 				
-	            draw_set_halign(cmp[?FFk.hvalign][0])
-	            draw_set_valign(cmp[?FFk.hvalign][1])
+	            draw_set_halign(cmp[$"hvalign"][0])
+	            draw_set_valign(cmp[$"hvalign"][1])
 				
 	            // Text X Left/Right Align
-	            if(cmp[?FFk.hvalign][0] == fa_left) txtx = cmp[?FFk.xy][0]
-	            else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2]
+	            if(cmp[$"hvalign"][0] == fa_left) txtx = cmp[$"xy"][0]
+	            else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2]
 				
 	            // Text Y Top/Bottom Align
 	            // valign is inversed here because we want to put text
 	            // on TOP of the line or on BOTTOM of the line
-	            if(cmp[?FFk.hvalign][1] == fa_top) {
+	            if(cmp[$"hvalign"][1] == fa_top) {
 					
 	                draw_set_valign(fa_bottom)
 	                txty += round(M.FF.margin.STR_H*.25)
 	                line_y += round(M.FF.margin.STR_H*.5)
 					
-	            } else if(cmp[?FFk.hvalign][1] == fa_bottom) {
+	            } else if(cmp[$"hvalign"][1] == fa_bottom) {
 					
 	                draw_set_valign(fa_top)
 	                txty -= round(M.FF.margin.STR_H*.25)
@@ -1180,41 +1180,41 @@ function horiz_space_draw() {
 				
 	            // Draw text
 	            if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                    cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.fga])
+	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                    cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"fga"])
 				
 	            // Get text drawn width
 	            txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
-	            if(cmp[?FFk.hvalign][0] == fa_middle) txtwe = txtwe/2
+	            if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 				
 	        }
 			
-	        var break_line = (cmp[?FFk.hvalign][1] == fa_center and cmp[?FFk.str] != "")
+	        var break_line = (cmp[$"hvalign"][1] == fa_center and cmp[$"str"] != "")
 	        if(break_line) { // Break Line for Text
 				
 	            // Before
-	            if(cmp[?FFk.hvalign][0] != fa_left) {
+	            if(cmp[$"hvalign"][0] != fa_left) {
 					
-	                draw_set_alpha(cmp[?FFk.fga])
-	                draw_line_width_color(cmp[?FFk.xy][0],line_y,txtx-txtwe-M.FF.margin.MD,line_y,
-	                    cmp[?FFk.line_w],cmp[?FFk.fgc][0],cmp[?FFk.fgc][2])
+	                draw_set_alpha(cmp[$"fga"])
+	                draw_line_width_color(cmp[$"xy"][0],line_y,txtx-txtwe-M.FF.margin.MD,line_y,
+	                    cmp[$"line_w"],cmp[$"fgc"][0],cmp[$"fgc"][2])
 					
 	            }
 				
 	            // After
-	            if(cmp[?FFk.hvalign][0] != fa_right) {
+	            if(cmp[$"hvalign"][0] != fa_right) {
 					
-	                draw_set_alpha(cmp[?FFk.fga])
-	                draw_line_width_color(txtx+txtwe+M.FF.margin.MD,line_y,cmp[?FFk.xy][2],line_y,
-	                    cmp[?FFk.line_w],cmp[?FFk.fgc][0],cmp[?FFk.fgc][2])
+	                draw_set_alpha(cmp[$"fga"])
+	                draw_line_width_color(txtx+txtwe+M.FF.margin.MD,line_y,cmp[$"xy"][2],line_y,
+	                    cmp[$"line_w"],cmp[$"fgc"][0],cmp[$"fgc"][2])
 					
 	            }
 				
 	        } else { // Draw Full Line
 				
-	            draw_set_alpha(cmp[?FFk.fga])
-	            draw_line_width_color(cmp[?FFk.xy][0],line_y,cmp[?FFk.xy][2],line_y,
-	                cmp[?FFk.line_w],cmp[?FFk.fgc][0],cmp[?FFk.fgc][2])
+	            draw_set_alpha(cmp[$"fga"])
+	            draw_line_width_color(cmp[$"xy"][0],line_y,cmp[$"xy"][2],line_y,
+	                cmp[$"line_w"],cmp[$"fgc"][0],cmp[$"fgc"][2])
 				
 	        }
 			
@@ -1225,37 +1225,37 @@ function horiz_space_draw() {
 	    case FF_spacer.str: {
 			
 	        // Init Text
-	        var txt = cmp[?FFk.str]
+	        var txt = cmp[$"str"]
 	        // Init Text X/Y w/ Middle&Center
-	        var txtx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],0.5)
-	        var txty = lerp(cmp[?FFk.xy][1],cmp[?FFk.xy][3],0.5) - M.FF.margin.SM
-	        var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	        var txtx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],0.5)
+	        var txty = lerp(cmp[$"xy"][1],cmp[$"xy"][3],0.5) - M.FF.margin.SM
+	        var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	        var txtwe = 0
 			
-	        if(cmp[?FFk.str] != "") {
+	        if(cmp[$"str"] != "") {
 				
-	            draw_set_halign(cmp[?FFk.hvalign][0])
-	            draw_set_valign(cmp[?FFk.hvalign][1])
+	            draw_set_halign(cmp[$"hvalign"][0])
+	            draw_set_valign(cmp[$"hvalign"][1])
 				
 	            // Text X Left/Right Align
-	            if(cmp[?FFk.hvalign][0] == fa_left) txtx = cmp[?FFk.xy][0]
-	            else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2]
+	            if(cmp[$"hvalign"][0] == fa_left) txtx = cmp[$"xy"][0]
+	            else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2]
 				
 	            // Text Y Top/Bottom Align
-	            if(cmp[?FFk.hvalign][1] == fa_top) txty += M.FF.margin.SM
-	            else if(cmp[?FFk.hvalign][1] == fa_bottom) txty -= M.FF.margin.SM
+	            if(cmp[$"hvalign"][1] == fa_top) txty += M.FF.margin.SM
+	            else if(cmp[$"hvalign"][1] == fa_bottom) txty -= M.FF.margin.SM
 				
-	            while(cmp[?FFk.fill] and string_width(txt)+string_width(cmp[?FFk.str]) < cmp[?FFk.w])
-	                txt += cmp[?FFk.str]
+	            while(cmp[$"fill"] and string_width(txt)+string_width(cmp[$"str"]) < cmp[$"w"])
+	                txt += cmp[$"str"]
 				
 	            // Draw text
 	            if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                    cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.fga])
+	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                    cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"fga"])
 				
 	            // Get text drawn width
 	            txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
-	            if(cmp[?FFk.hvalign][0] == fa_middle) txtwe = txtwe/2
+	            if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 				
 	        }
 			
@@ -1266,35 +1266,35 @@ function horiz_space_draw() {
 	    case FF_spacer.str_cmplx: {
 			
 	        // Init Text
-	        var txt = string_complex_inline(cmp[?FFk.str_arr])
+	        var txt = string_complex_inline(cmp[$"str_arr"])
 	        // Init Text X/Y w/ Middle&Center
-	        var txtx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],0.5)
-	        var txty = lerp(cmp[?FFk.xy][1],cmp[?FFk.xy][3],0.5) - M.FF.margin.SM
-	        var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	        var txtx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],0.5)
+	        var txty = lerp(cmp[$"xy"][1],cmp[$"xy"][3],0.5) - M.FF.margin.SM
+	        var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	        var txtwe = 0
 			
 	        if(txt != "") {
 				
-	            draw_set_halign(cmp[?FFk.hvalign][0])
-	            draw_set_valign(cmp[?FFk.hvalign][1])
+	            draw_set_halign(cmp[$"hvalign"][0])
+	            draw_set_valign(cmp[$"hvalign"][1])
 				
 	            // Text X Left/Right Align
-	            if(cmp[?FFk.hvalign][0] == fa_left) txtx = cmp[?FFk.xy][0]
-	            else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2]
+	            if(cmp[$"hvalign"][0] == fa_left) txtx = cmp[$"xy"][0]
+	            else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2]
 				
 	            // Text Y Top/Bottom Align
-	            if(cmp[?FFk.hvalign][1] == fa_top) txty += M.FF.margin.SM
-	            else if(cmp[?FFk.hvalign][1] == fa_bottom) txty -= M.FF.margin.SM
+	            if(cmp[$"hvalign"][1] == fa_top) txty += M.FF.margin.SM
+	            else if(cmp[$"hvalign"][1] == fa_bottom) txty -= M.FF.margin.SM
 				
 	            // Draw text
 	            if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw) {
-	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                    cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.fga])
+	                draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                    cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"fga"])
 	            }
 				
 	            // Get text drawn width
 	            txtwe = string_width_ext(txt,M.FF.margin.STR_H,txtw)
-	            if(cmp[?FFk.hvalign][0] == fa_middle) txtwe = txtwe/2
+	            if(cmp[$"hvalign"][0] == fa_middle) txtwe = txtwe/2
 				
 	        }
 			
@@ -1321,8 +1321,8 @@ function input_field_draw() {
 	#region Params
 		
 	    var cmp = argument0
-	    var npt = cmp[?FFk.inp_cfg]
-	    var crt = npt[?FFk.carot_cfg]
+	    var npt = cmp[$"inp_cfg"]
+	    var crt = npt[$"carot_cfg"]
 		
 	#endregion
 	
@@ -1332,68 +1332,68 @@ function input_field_draw() {
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !cmp[$"override"]) {
 			
 	        // Draw Hilight (If not active)
-	        if(!cmp[?FFk.state]) {
+	        if(!cmp[$"state"]) {
 				
 	            if(M.FF.MBL) {
 					
 	                // Clicking..
-	                draw_set_alpha(cmp[?FFk.fga]*.05)
+	                draw_set_alpha(cmp[$"fga"]*.05)
 					
 	                // Depress..
-	                if(array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	                    cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	                if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	                    cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 					
 	            } else {
 					
 	                // Not Clicking..
-	                draw_set_alpha(cmp[?FFk.fga]*.125)
+	                draw_set_alpha(cmp[$"fga"]*.125)
 					
 	                // Undepress..
-	                if(!cmp[?FFk.state] and !array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	                    cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	                if(!cmp[$"state"] and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	                    cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 					
 	            }
 				
-	            draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	                cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	            draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 				
 	        }
 			
 	        // Do Action if Clicked on
 	        if(M.FF.MBLR and M.FF.runtime_frame_delay = 0) {
 				
-	            cmp[?FFk.state] = true
-	            keyboard_string = npt[?FFk.str] // So we don'true overwrite what we had on component
+	            cmp[$"state"] = true
+	            keyboard_string = npt[$"str"] // So we don'true overwrite what we had on component
 				
 	            // Depress..
-	            if(array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	                cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	            if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	                cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 				
 	        }
 			
-	    } else if(cmp[?FFk.state] and M.FF.MBLR) {
+	    } else if(cmp[$"state"] and M.FF.MBLR) {
 			
-	        cmp[?FFk.state] = false
+	        cmp[$"state"] = false
 	        keyboard_string = ""
 	        input_field_action(cmp)
 	        M.FF.frame.menu_override = false
@@ -1401,32 +1401,32 @@ function input_field_draw() {
 	        M.FF.runtime_frame_delay = 2
 			
 	        // Undepress..
-	        if(!cmp[?FFk.state] and !array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	        if(!cmp[$"state"] and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
 	    } else {
 			
 	        in_cmp = false
 			
 	        // Depress..
-	        if(cmp[?FFk.state] and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        if(cmp[$"state"] and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 	        // Undepress..
-	        else if(!cmp[?FFk.state] and !array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	        else if(!cmp[$"state"] and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
 	    }
 		
-	    if(cmp[?FFk.state]) {
+	    if(cmp[$"state"]) {
 			
 	        M.FF.frame.menu_override = true
 	        M.FF.frame.component_focus = cmp
 			
 	        // Inits
-	        crt[?FFk.xy][0] = (cmp[?FFk.xy][0]+(M.FF.margin.SM*1.5))+string_width(npt[?FFk.str])
-	        crt[?FFk.xy][1] = cmp[?FFk.xy][1]+M.FF.margin.SM
-	        crt[?FFk.xy][2] = cmp[?FFk.xy][0]+M.FF.margin.STR_H+string_width(npt[?FFk.str])
-	        crt[?FFk.xy][3] = cmp[?FFk.xy][3]-M.FF.margin.SM
+	        crt[$"xy"][0] = (cmp[$"xy"][0]+(M.FF.margin.SM*1.5))+string_width(npt[$"str"])
+	        crt[$"xy"][1] = cmp[$"xy"][1]+M.FF.margin.SM
+	        crt[$"xy"][2] = cmp[$"xy"][0]+M.FF.margin.STR_H+string_width(npt[$"str"])
+	        crt[$"xy"][3] = cmp[$"xy"][3]-M.FF.margin.SM
 			
 	        #region Logic & Draw Input/Carot
 				
@@ -1436,41 +1436,41 @@ function input_field_draw() {
 	                keyboard_string = string_trim2(keyboard_string,true,true,false)
 					
 	                // Trim inp_str if bigger than frame
-	                while (crt[?FFk.xy][2] >= cmp[?FFk.xy][2]-M.FF.margin.SM
-	                    or (npt[?FFk.limit] != noone and string_length(keyboard_string) > npt[?FFk.limit])) {
+	                while (crt[$"xy"][2] >= cmp[$"xy"][2]-M.FF.margin.SM
+	                    or (npt[$"limit"] != noone and string_length(keyboard_string) > npt[$"limit"])) {
 						
 	                    // Trim from Input and update inp_str again
 	                    keyboard_string = string_copy(keyboard_string,0,string_length(keyboard_string)-1)
-	                    npt[?FFk.str] = keyboard_string
+	                    npt[$"str"] = keyboard_string
 						
 	                    // Reupdate Carot POS
-	                    crt[?FFk.xy][0] = (cmp[?FFk.xy][0]+M.FF.margin.SM)+string_width(npt[?FFk.str])
-	                    crt[?FFk.xy][2] = crt[?FFk.xy][0]+M.FF.margin.STR_H
+	                    crt[$"xy"][0] = (cmp[$"xy"][0]+M.FF.margin.SM)+string_width(npt[$"str"])
+	                    crt[$"xy"][2] = crt[$"xy"][0]+M.FF.margin.STR_H
 						
 	                }
 					
 	                // Apply Input Rules
-	                if(keyboard_string != npt[?FFk.str]) {
+	                if(keyboard_string != npt[$"str"]) {
 						
-	                    if(npt[?FFk.type] == FF_input.num and keyboard_string != "-") {
-	                        npt[?FFk.str] = string_num(keyboard_string)
-	                    } else if(npt[?FFk.type] == FF_input.posnum) {
-	                        npt[?FFk.str] = string_posnum(keyboard_string)
-	                    } else if(npt[?FFk.type] == FF_input.negnum and keyboard_string != "-") {
-	                        npt[?FFk.str] = string_negnum(keyboard_string)
-	                    } else if(npt[?FFk.type] == FF_input.alpha) {
-	                        npt[?FFk.str] = string_alpha(keyboard_string)
-	                    } else if(npt[?FFk.type] == FF_input.alphanum) {
-	                        npt[?FFk.str] = string_alphanum(keyboard_string)
-	                    } else npt[?FFk.str] = keyboard_string
-	                    keyboard_string = npt[?FFk.str]
+	                    if(npt[$"type"] == FF_input.num and keyboard_string != "-") {
+	                        npt[$"str"] = string_num(keyboard_string)
+	                    } else if(npt[$"type"] == FF_input.posnum) {
+	                        npt[$"str"] = string_posnum(keyboard_string)
+	                    } else if(npt[$"type"] == FF_input.negnum and keyboard_string != "-") {
+	                        npt[$"str"] = string_negnum(keyboard_string)
+	                    } else if(npt[$"type"] == FF_input.alpha) {
+	                        npt[$"str"] = string_alpha(keyboard_string)
+	                    } else if(npt[$"type"] == FF_input.alphanum) {
+	                        npt[$"str"] = string_alphanum(keyboard_string)
+	                    } else npt[$"str"] = keyboard_string
+	                    keyboard_string = npt[$"str"]
 						
 	                }
 					
 	                // Enter Input
 	                if(M.FF.key_enter_p) {
 						
-	                    cmp[?FFk.state] = false
+	                    cmp[$"state"] = false
 	                    keyboard_string = ""
 	                    input_field_action(cmp)
 	                    M.FF.frame.menu_override = false
@@ -1482,10 +1482,10 @@ function input_field_draw() {
 	            #endregion
 				
 	            // Carot
-	            if(M.FF.runtime_frame <= room_speed/2) draw_set_alpha(cmp[?FFk.fga])
+	            if(M.FF.runtime_frame <= room_speed/2) draw_set_alpha(cmp[$"fga"])
 	            else draw_set_alpha(0)
-	            draw_rectangle_color(crt[?FFk.xy][0],crt[?FFk.xy][1],crt[?FFk.xy][2],crt[?FFk.xy][3],
-	                cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	            draw_rectangle_color(crt[$"xy"][0],crt[$"xy"][1],crt[$"xy"][2],crt[$"xy"][3],
+	                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 				
 	        #endregion
 			
@@ -1493,34 +1493,34 @@ function input_field_draw() {
 		
 	    // Text
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
-	    var txt = npt[?FFk.str]
-	    var txtx = cmp[?FFk.xy][0]+M.FF.margin.SM
-	    var txty = cmp[?FFk.xy][1]+M.FF.margin.SM
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
+	    var txt = npt[$"str"]
+	    var txtx = cmp[$"xy"][0]+M.FF.margin.SM
+	    var txty = cmp[$"xy"][1]+M.FF.margin.SM
 	    var txtw = string_width(txt)
 	    var txth = string_height(txt)
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_top)
-	    draw_text_color(cmp[?FFk.xy][0]+M.FF.margin.SM,cmp[?FFk.xy][1]+M.FF.margin.SM,npt[?FFk.str],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	    draw_text_color(cmp[$"xy"][0]+M.FF.margin.SM,cmp[$"xy"][1]+M.FF.margin.SM,npt[$"str"],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_bottom)
-	    var txt = cmp[?FFk.str]
-	    var txtx = cmp[?FFk.xy][0]
-	    var txty = cmp[?FFk.xy][1]-M.FF.margin.SM
-	    var txtw = npt[?FFk.w]
+	    var txt = cmp[$"str"]
+	    var txtx = cmp[$"xy"][0]
+	    var txty = cmp[$"xy"][1]-M.FF.margin.SM
+	    var txtw = npt[$"w"]
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) <= txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -1534,25 +1534,25 @@ function iterator_draw() {
 	#region Params&CFG
 		
 	    var cmp = argument0
-	    var opt = cmp[?FFk.opt_cfg]
+	    var opt = cmp[$"opt_cfg"]
 		
 	#endregion
 	
 	// Calc Inits
-	var cmp_h = cmp[?FFk.xy][3] - cmp[?FFk.xy][1]
+	var cmp_h = cmp[$"xy"][3] - cmp[$"xy"][1]
 	
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]+cmp_h,cmp[?FFk.xy][1],cmp[?FFk.xy][2]-cmp_h,cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0]+cmp_h,cmp[$"xy"][1],cmp[$"xy"][2]-cmp_h,cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]+cmp_h,cmp[?FFk.xy][1],cmp[?FFk.xy][2]-cmp_h,cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0]+cmp_h,cmp[$"xy"][1],cmp[$"xy"][2]-cmp_h,cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
@@ -1562,111 +1562,111 @@ function iterator_draw() {
 	    var asz = round(cmp_h*.25) // Arrow Size
 	    // Left
 	    var xyl
-	    xyl[0] = cmp[?FFk.xy][0]
-	    xyl[1] = cmp[?FFk.xy][1]
-	    xyl[2] = cmp[?FFk.xy][0]+cmp_h
-	    xyl[3] = cmp[?FFk.xy][3]
+	    xyl[0] = cmp[$"xy"][0]
+	    xyl[1] = cmp[$"xy"][1]
+	    xyl[2] = cmp[$"xy"][0]+cmp_h
+	    xyl[3] = cmp[$"xy"][3]
 	    var lx = xyl[0]+((xyl[2]-xyl[0])/2)
 	    var ly = xyl[1]+((xyl[3]-xyl[1])/2)
 	    // Value Demo
 	    var xyv
-	    xyv[0] = cmp[?FFk.xy][2]-cmp_h
-	    xyv[1] = cmp[?FFk.xy][1]
-	    xyv[2] = cmp[?FFk.xy][2]
-	    xyv[3] = cmp[?FFk.xy][3]
+	    xyv[0] = cmp[$"xy"][2]-cmp_h
+	    xyv[1] = cmp[$"xy"][1]
+	    xyv[2] = cmp[$"xy"][2]
+	    xyv[3] = cmp[$"xy"][3]
 	    var vx = xyv[0]+((xyv[2]-xyv[0])/2)
 	    var vy = xyv[1]+((xyv[3]-xyv[1])/2)
 	    // Right
 	    var xyr
 	    xyr[0] = xyv[0]-cmp_h
-	    xyr[1] = cmp[?FFk.xy][1]
+	    xyr[1] = cmp[$"xy"][1]
 	    xyr[2] = xyv[0]
-	    xyr[3] = cmp[?FFk.xy][3]
+	    xyr[3] = cmp[$"xy"][3]
 	    var rx = xyr[0]+((xyr[2]-xyr[0])/2)
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress Check)
 	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override])
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Undepress..
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_color(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_color(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Color Demo
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyv[0],xyv[1],xyv[2],xyv[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyv[0],xyv[1],xyv[2],xyv[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyv[0],xyv[1],xyv[2],xyv[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyv[0],xyv[1],xyv[2],xyv[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Value
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
-	    var txt = string_capital_all(opt[?FFk.val])
+	    var txt = string_capital_all(opt[$"val"])
 	    var txtx = (((xyv[2]-xyv[0])/2)+xyv[0])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
 	    var txtw = (xyv[2]-xyv[0])
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	    // Right (Depress Check)
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override])
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Undepress..
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_colour(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_colour(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,true)
 		
 	#endregion
@@ -1678,22 +1678,22 @@ function iterator_draw() {
 	    // Left
 	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw Hilight 
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(M.FF.MBLR and opt[?FFk.val] > opt[?FFk.val_mn])
+	        if(M.FF.MBLR and opt[$"val"] > opt[$"val_mn"])
 	            iterator_action(cmp,-1)
 			
 	    }
@@ -1701,22 +1701,22 @@ function iterator_draw() {
 	    // Right
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw Hilight
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(M.FF.MBLR and opt[?FFk.val] < opt[?FFk.val_mx])
+	        if(M.FF.MBLR and opt[$"val"] < opt[$"val_mx"])
 	            iterator_action(cmp,1)
 			
 	    }
@@ -1726,17 +1726,17 @@ function iterator_draw() {
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
-	    var txt = string_capital_all(opt[?FFk.str])
+	    var txt = string_capital_all(opt[$"str"])
 	    var txtx = (((xyr[0]-xyl[2])/2)+xyl[2])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
-	    var txtw = (cmp[?FFk.xy][2]-cmp_h)-(cmp[?FFk.xy][0]+cmp_h)
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
+	    var txtw = (cmp[$"xy"][2]-cmp_h)-(cmp[$"xy"][0]+cmp_h)
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -1756,31 +1756,31 @@ function label_draw() {
 	#region Text
 		
 	    // Init
-	    draw_set_halign(cmp[?FFk.hvalign][0])
-	    draw_set_valign(cmp[?FFk.hvalign][1])
-	    var txt = cmp[?FFk.str]
-	    var txtx = cmp[?FFk.xy][0]                            // Init as fa_left
-	    var txty = lerp(cmp[?FFk.xy][1],cmp[?FFk.xy][3],0.5)    // Init as fa_center
+	    draw_set_halign(cmp[$"hvalign"][0])
+	    draw_set_valign(cmp[$"hvalign"][1])
+	    var txt = cmp[$"str"]
+	    var txtx = cmp[$"xy"][0]                            // Init as fa_left
+	    var txty = lerp(cmp[$"xy"][1],cmp[$"xy"][3],0.5)    // Init as fa_center
 		
 	    // Adjust middle/right align
-	    if(cmp[?FFk.hvalign][0] == fa_middle or cmp[?FFk.hvalign][0] == fa_center)
-	        txtx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],0.5)
-	    else if(cmp[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.xy][2]
+	    if(cmp[$"hvalign"][0] == fa_middle or cmp[$"hvalign"][0] == fa_center)
+	        txtx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],0.5)
+	    else if(cmp[$"hvalign"][0] == fa_right) txtx = cmp[$"xy"][2]
 		
 	    // Adjust top/bottom align
-	    if(cmp[?FFk.hvalign][1] == fa_top) txty = cmp[?FFk.xy][1]
-	    else if(cmp[?FFk.hvalign][1] == fa_bottom) txty = cmp[?FFk.xy][3]
+	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp[$"xy"][1]
+	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp[$"xy"][3]
 		
-	    if(string_width_ext(txt,M.FF.margin.STR_H,cmp[?FFk.w_mx]) < cmp[?FFk.w_mx])
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,cmp[?FFk.w_mx],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.fga])
+	    if(string_width_ext(txt,M.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,cmp[$"w_mx"],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"fga"])
 		
 	    /*
 	    // Set Bounds if Able
-	    cmp[?FFk.bound] = [noone,noone,noone,noone]
-	    if(cmp[?FFk.hvalign][0] == fa_left) {
+	    cmp[$"bound"] = [noone,noone,noone,noone]
+	    if(cmp[$"hvalign"][0] == fa_left) {
         
-	        cmp[?FFk.bound][2] = cmp[?FFk.xy][0] + string_width_ext(txt,M.FF.margin.STR_H,cmp[?FFk.w_mx]) + M.FF.margin.STR_H
+	        cmp[$"bound"][2] = cmp[$"xy"][0] + string_width_ext(txt,M.FF.margin.STR_H,cmp[$"w_mx"]) + M.FF.margin.STR_H
         
 	    }
 	    */
@@ -1797,8 +1797,8 @@ function multi_field_draw() {
 	#region Params & CFGs
 		
 	    var cmp = argument0
-	    var cStr = cmp[?FFk.str_cfg]
-	    var crt = cmp[?FFk.carot_cfg]
+	    var cStr = cmp[$"str_cfg"]
+	    var crt = cmp[$"carot_cfg"]
 		
 	#endregion
 	
@@ -1807,41 +1807,41 @@ function multi_field_draw() {
 	    #region Keyboard Input to String Config
 			
 	        // Init
-	        var listy = ds_list_size(cStr[?FFk.list_2d])-1
-	        var listx = ds_list_size(cStr[?FFk.list_2d][|listy])
+	        var listy = ds_list_size(cStr[$"list_2d"])-1
+	        var listx = ds_list_size(cStr[$"list_2d"][|listy])
 			
-	        if(cmp[?FFk.selected]) {
+	        if(cmp[$"selected"]) {
 				
-	            if(cStr[?FFk.type] == FF_input.num and keyboard_string != "-") {
-	                cStr[?FFk.str] = string_num(keyboard_string)
-	            } else if(cStr[?FFk.type] == FF_input.posnum) {
-	                cStr[?FFk.str] = string_posnum(keyboard_string)
-	            } else if(cStr[?FFk.type] == FF_input.negnum and keyboard_string != "-") {
-	                cStr[?FFk.str] = string_negnum(keyboard_string)
-	            } else if(cStr[?FFk.type] == FF_input.alpha) {
-	                cStr[?FFk.str] = string_alpha(keyboard_string)
-	            } else if(cStr[?FFk.type] == FF_input.alphanum) {
-	                cStr[?FFk.str] = string_alphanum(keyboard_string)
-	            } else cStr[?FFk.str] = keyboard_string
+	            if(cStr[$"type"] == FF_input.num and keyboard_string != "-") {
+	                cStr[$"str"] = string_num(keyboard_string)
+	            } else if(cStr[$"type"] == FF_input.posnum) {
+	                cStr[$"str"] = string_posnum(keyboard_string)
+	            } else if(cStr[$"type"] == FF_input.negnum and keyboard_string != "-") {
+	                cStr[$"str"] = string_negnum(keyboard_string)
+	            } else if(cStr[$"type"] == FF_input.alpha) {
+	                cStr[$"str"] = string_alpha(keyboard_string)
+	            } else if(cStr[$"type"] == FF_input.alphanum) {
+	                cStr[$"str"] = string_alphanum(keyboard_string)
+	            } else cStr[$"str"] = keyboard_string
 				
-	            if(M.FF.caps_lock) cStr[?FFk.str] = string_upper(cStr[?FFk.str])
-	            keyboard_string = string_char_at(cStr[?FFk.str],0)
+	            if(M.FF.caps_lock) cStr[$"str"] = string_upper(cStr[$"str"])
+	            keyboard_string = string_char_at(cStr[$"str"],0)
 				
 	            // Add to list
 	            if(keyboard_string != "") {
 					
-	                if(crt[?FFk.carot_end]) cStr[?FFk.list_2d][|listy][|listx] = keyboard_string
+	                if(crt[$"carot_end"]) cStr[$"list_2d"][|listy][|listx] = keyboard_string
 	                else {
 						
-	                    if(cmp[?FFk.overwrite]) {
+	                    if(cmp[$"overwrite"]) {
 							
-	                        cStr[?FFk.list_2d][|crt[?FFk.yy]][|crt[?FFk.xx]+1] = keyboard_string
-	                        crt[?FFk.xx] += 1
+	                        cStr[$"list_2d"][|crt[$"yy"]][|crt[$"xx"]+1] = keyboard_string
+	                        crt[$"xx"] += 1
 							
 	                    } else {
 							
-	                        ds_list_insert(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx]+1,keyboard_string)
-	                        crt[?FFk.xx] += 1
+	                        ds_list_insert(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"]+1,keyboard_string)
+	                        crt[$"xx"] += 1
 							
 	                    }
 						
@@ -1853,59 +1853,59 @@ function multi_field_draw() {
 				
 	            if(M.FF.key_enter_p) {
 					
-	                if(crt[?FFk.carot_end]) {
+	                if(crt[$"carot_end"]) {
 						
-	                    ds_list_add(cStr[?FFk.list_2d],ds_list_create())
+	                    ds_list_add(cStr[$"list_2d"],ds_list_create())
 	                    keyboard_string = ""
-	                    cStr[?FFk.str] = ""
-	                    crt[?FFk.yy] += 1
-	                    crt[?FFk.xx] = -1
+	                    cStr[$"str"] = ""
+	                    crt[$"yy"] += 1
+	                    crt[$"xx"] = -1
 						
 	                } else {
 						
-	                    ds_list_insert(cStr[?FFk.list_2d],crt[?FFk.yy]+1,list_split(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx]+1,true))
+	                    ds_list_insert(cStr[$"list_2d"],crt[$"yy"]+1,list_split(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"]+1,true))
 	                    keyboard_string = ""
-	                    cStr[?FFk.str] = ""
-	                    crt[?FFk.yy] += 1
-	                    crt[?FFk.xx] = -1
+	                    cStr[$"str"] = ""
+	                    crt[$"yy"] += 1
+	                    crt[$"xx"] = -1
 						
 	                }
 					
 	            } else if(M.FF.key_back_p) {
 					
-	                if(crt[?FFk.carot_end]) { // End of Text
+	                if(crt[$"carot_end"]) { // End of Text
 						
-	                    if(!ds_list_empty(cStr[?FFk.list_2d][|listy]))
-	                        ds_list_delete(cStr[?FFk.list_2d][|listy],listx-1) // Delete prv char
-	                    else if(ds_list_empty(cStr[?FFk.list_2d][|listy]) and listy > 0) {
+	                    if(!ds_list_empty(cStr[$"list_2d"][|listy]))
+	                        ds_list_delete(cStr[$"list_2d"][|listy],listx-1) // Delete prv char
+	                    else if(ds_list_empty(cStr[$"list_2d"][|listy]) and listy > 0) {
 							
 	                        // Get end xx of last line
-	                        var listx2 = ds_list_size(cStr[?FFk.list_2d][|listy-1])
+	                        var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 							
 	                        // Destroy line/list
-	                        ds_list_destroy(cStr[?FFk.list_2d][|listy])
-	                        ds_list_delete(cStr[?FFk.list_2d],listy)
+	                        ds_list_destroy(cStr[$"list_2d"][|listy])
+	                        ds_list_delete(cStr[$"list_2d"],listy)
 							
 	                    }
 						
 	                } else { // Not end of Text
 						
-	                    if(crt[?FFk.xx] > -1) {
+	                    if(crt[$"xx"] > -1) {
 							
 	                        // Delete Prv Char
-	                        ds_list_delete(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx])
-	                        crt[?FFk.xx] -= 1
+	                        ds_list_delete(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"])
+	                        crt[$"xx"] -= 1
 							
-	                     } else if(crt[?FFk.yy] > 0) {
+	                     } else if(crt[$"yy"] > 0) {
 							
 	                        // Get end xx of last line before joining
-	                        var listx2 = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]-1])-1
+	                        var listx2 = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]-1])-1
 							
 	                        // Join line to previous
-	                        list_join(cStr[?FFk.list_2d][|crt[?FFk.yy]],cStr[?FFk.list_2d][|crt[?FFk.yy]-1],noone,true)
-	                        ds_list_delete(cStr[?FFk.list_2d],crt[?FFk.yy])
-	                        crt[?FFk.yy] -= 1
-	                        crt[?FFk.xx] = listx2
+	                        list_join(cStr[$"list_2d"][|crt[$"yy"]],cStr[$"list_2d"][|crt[$"yy"]-1],noone,true)
+	                        ds_list_delete(cStr[$"list_2d"],crt[$"yy"])
+	                        crt[$"yy"] -= 1
+	                        crt[$"xx"] = listx2
 	                        listy -= 1
 							
 	                    }
@@ -1920,39 +1920,39 @@ function multi_field_draw() {
 							
 	                        if(M.FF.key_back and M.FF.runtime_frame%5 == 0) {
 								
-	                            if(crt[?FFk.carot_end]) { // End of Text
+	                            if(crt[$"carot_end"]) { // End of Text
 									
-	                                if(!ds_list_empty(cStr[?FFk.list_2d][|listy]))
-	                                    ds_list_delete(cStr[?FFk.list_2d][|listy],listx-1) // Delete prv char
-	                                else if(ds_list_empty(cStr[?FFk.list_2d][|listy]) and listy > 0) {
+	                                if(!ds_list_empty(cStr[$"list_2d"][|listy]))
+	                                    ds_list_delete(cStr[$"list_2d"][|listy],listx-1) // Delete prv char
+	                                else if(ds_list_empty(cStr[$"list_2d"][|listy]) and listy > 0) {
 										
 	                                    // Get end xx of last line
-	                                    var listx2 = ds_list_size(cStr[?FFk.list_2d][|listy-1])
+	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 										
 	                                    // Destroy line/list
-	                                    ds_list_destroy(cStr[?FFk.list_2d][|listy])
-	                                    ds_list_delete(cStr[?FFk.list_2d],listy)
+	                                    ds_list_destroy(cStr[$"list_2d"][|listy])
+	                                    ds_list_delete(cStr[$"list_2d"],listy)
 										
 	                                }
 									
 	                            } else { // Not end of Text
 									
-	                                if(crt[?FFk.xx] > -1) {
+	                                if(crt[$"xx"] > -1) {
 										
 	                                    // Delete Prv Char
-	                                    ds_list_delete(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx])
-	                                    crt[?FFk.xx] -= 1
+	                                    ds_list_delete(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"])
+	                                    crt[$"xx"] -= 1
 										
-	                                 } else if(crt[?FFk.yy] > 0) {
+	                                 } else if(crt[$"yy"] > 0) {
 										
 	                                    // Get end xx of last line before joining
-	                                    var listx2 = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]-1])-1
+	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]-1])-1
 										
 	                                    // Join line to previous
-	                                    list_join(cStr[?FFk.list_2d][|crt[?FFk.yy]],cStr[?FFk.list_2d][|crt[?FFk.yy]-1],noone,true)
-	                                    ds_list_delete(cStr[?FFk.list_2d],crt[?FFk.yy])
-	                                    crt[?FFk.yy] -= 1
-	                                    crt[?FFk.xx] = listx2
+	                                    list_join(cStr[$"list_2d"][|crt[$"yy"]],cStr[$"list_2d"][|crt[$"yy"]-1],noone,true)
+	                                    ds_list_delete(cStr[$"list_2d"],crt[$"yy"])
+	                                    crt[$"yy"] -= 1
+	                                    crt[$"xx"] = listx2
 	                                    listy -= 1
 										
 	                                }
@@ -1963,21 +1963,21 @@ function multi_field_draw() {
 							
 	                        if(M.FF.key_enter and M.FF.runtime_frame%5 == 0) {
 								
-	                            if(crt[?FFk.carot_end]) {
+	                            if(crt[$"carot_end"]) {
 									
-	                                ds_list_add(cStr[?FFk.list_2d],ds_list_create())
+	                                ds_list_add(cStr[$"list_2d"],ds_list_create())
 	                                keyboard_string = ""
-	                                cStr[?FFk.str] = ""
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = -1
+	                                cStr[$"str"] = ""
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = -1
 									
 	                            } else {
 									
-	                                ds_list_insert(cStr[?FFk.list_2d],crt[?FFk.yy]+1,list_split(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx]+1,true))
+	                                ds_list_insert(cStr[$"list_2d"],crt[$"yy"]+1,list_split(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"]+1,true))
 	                                keyboard_string = ""
-	                                cStr[?FFk.str] = ""
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = -1
+	                                cStr[$"str"] = ""
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = -1
 									
 	                            }
 								
@@ -1987,39 +1987,39 @@ function multi_field_draw() {
 							
 	                        if(M.FF.key_back and M.FF.runtime_frame%2 == 0) {
 								
-	                            if(crt[?FFk.carot_end]) { // End of Text
+	                            if(crt[$"carot_end"]) { // End of Text
 									
-	                                if(!ds_list_empty(cStr[?FFk.list_2d][|listy]))
-	                                    ds_list_delete(cStr[?FFk.list_2d][|listy],listx-1) // Delete prv char
-	                                else if(ds_list_empty(cStr[?FFk.list_2d][|listy]) and listy > 0) {
+	                                if(!ds_list_empty(cStr[$"list_2d"][|listy]))
+	                                    ds_list_delete(cStr[$"list_2d"][|listy],listx-1) // Delete prv char
+	                                else if(ds_list_empty(cStr[$"list_2d"][|listy]) and listy > 0) {
 										
 	                                    // Get end xx of last line
-	                                    var listx2 = ds_list_size(cStr[?FFk.list_2d][|listy-1])
+	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 										
 	                                    // Destroy line/list
-	                                    ds_list_destroy(cStr[?FFk.list_2d][|listy])
-	                                    ds_list_delete(cStr[?FFk.list_2d],listy)
+	                                    ds_list_destroy(cStr[$"list_2d"][|listy])
+	                                    ds_list_delete(cStr[$"list_2d"],listy)
 										
 	                                }
 									
 	                            } else { // Not end of Text
 									
-	                                if(crt[?FFk.xx] > -1) {
+	                                if(crt[$"xx"] > -1) {
 										
 	                                    // Delete Prv Char
-	                                    ds_list_delete(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx])
-	                                    crt[?FFk.xx] -= 1
+	                                    ds_list_delete(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"])
+	                                    crt[$"xx"] -= 1
 										
-	                                 } else if(crt[?FFk.yy] > 0) {
+	                                 } else if(crt[$"yy"] > 0) {
 										
 	                                    // Get end xx of last line before joining
-	                                    var listx2 = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]-1])-1
+	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]-1])-1
 										
 	                                    // Join line to previous
-	                                    list_join(cStr[?FFk.list_2d][|crt[?FFk.yy]],cStr[?FFk.list_2d][|crt[?FFk.yy]-1],noone,true)
-	                                    ds_list_delete(cStr[?FFk.list_2d],crt[?FFk.yy])
-	                                    crt[?FFk.yy] -= 1
-	                                    crt[?FFk.xx] = listx2
+	                                    list_join(cStr[$"list_2d"][|crt[$"yy"]],cStr[$"list_2d"][|crt[$"yy"]-1],noone,true)
+	                                    ds_list_delete(cStr[$"list_2d"],crt[$"yy"])
+	                                    crt[$"yy"] -= 1
+	                                    crt[$"xx"] = listx2
 	                                    listy -= 1
 										
 	                                }
@@ -2030,21 +2030,21 @@ function multi_field_draw() {
 							
 	                        if(M.FF.key_enter and M.FF.runtime_frame%2 == 0) {
 								
-	                            if(crt[?FFk.carot_end]) {
+	                            if(crt[$"carot_end"]) {
 									
-	                                ds_list_add(cStr[?FFk.list_2d],ds_list_create())
+	                                ds_list_add(cStr[$"list_2d"],ds_list_create())
 	                                keyboard_string = ""
-	                                cStr[?FFk.str] = ""
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = -1
+	                                cStr[$"str"] = ""
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = -1
 									
 	                            } else {
 									
-	                                ds_list_insert(cStr[?FFk.list_2d],crt[?FFk.yy]+1,list_split(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx]+1,true))
+	                                ds_list_insert(cStr[$"list_2d"],crt[$"yy"]+1,list_split(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"]+1,true))
 	                                keyboard_string = ""
-	                                cStr[?FFk.str] = ""
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = -1
+	                                cStr[$"str"] = ""
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = -1
 									
 	                            }
 								
@@ -2054,39 +2054,39 @@ function multi_field_draw() {
 							
 	                        if(M.FF.key_back) {
 								
-	                            if(crt[?FFk.carot_end]) { // End of Text
+	                            if(crt[$"carot_end"]) { // End of Text
 									
-	                                if(!ds_list_empty(cStr[?FFk.list_2d][|listy]))
-	                                    ds_list_delete(cStr[?FFk.list_2d][|listy],listx-1) // Delete prv char
-	                                else if(ds_list_empty(cStr[?FFk.list_2d][|listy]) and listy > 0) {
+	                                if(!ds_list_empty(cStr[$"list_2d"][|listy]))
+	                                    ds_list_delete(cStr[$"list_2d"][|listy],listx-1) // Delete prv char
+	                                else if(ds_list_empty(cStr[$"list_2d"][|listy]) and listy > 0) {
 										
 	                                    // Get end xx of last line
-	                                    var listx2 = ds_list_size(cStr[?FFk.list_2d][|listy-1])
+	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|listy-1])
 										
 	                                    // Destroy line/list
-	                                    ds_list_destroy(cStr[?FFk.list_2d][|listy])
-	                                    ds_list_delete(cStr[?FFk.list_2d],listy)
+	                                    ds_list_destroy(cStr[$"list_2d"][|listy])
+	                                    ds_list_delete(cStr[$"list_2d"],listy)
 										
 	                                }
 									
 	                            } else { // Not end of Text
 									
-	                                if(crt[?FFk.xx] > -1) {
+	                                if(crt[$"xx"] > -1) {
 										
 	                                    // Delete Prv Char
-	                                    ds_list_delete(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx])
-	                                    crt[?FFk.xx] -= 1
+	                                    ds_list_delete(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"])
+	                                    crt[$"xx"] -= 1
 										
-	                                 } else if(crt[?FFk.yy] > 0) {
+	                                 } else if(crt[$"yy"] > 0) {
 										
 	                                    // Get end xx of last line before joining
-	                                    var listx2 = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]-1])-1
+	                                    var listx2 = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]-1])-1
 										
 	                                    // Join line to previous
-	                                    list_join(cStr[?FFk.list_2d][|crt[?FFk.yy]],cStr[?FFk.list_2d][|crt[?FFk.yy]-1],noone,true)
-	                                    ds_list_delete(cStr[?FFk.list_2d],crt[?FFk.yy])
-	                                    crt[?FFk.yy] -= 1
-	                                    crt[?FFk.xx] = listx2
+	                                    list_join(cStr[$"list_2d"][|crt[$"yy"]],cStr[$"list_2d"][|crt[$"yy"]-1],noone,true)
+	                                    ds_list_delete(cStr[$"list_2d"],crt[$"yy"])
+	                                    crt[$"yy"] -= 1
+	                                    crt[$"xx"] = listx2
 	                                    listy -= 1
 										
 	                                }
@@ -2097,21 +2097,21 @@ function multi_field_draw() {
 							
 	                        if(M.FF.key_enter) {
 								
-	                            if(crt[?FFk.carot_end]) {
+	                            if(crt[$"carot_end"]) {
 									
-	                                ds_list_add(cStr[?FFk.list_2d],ds_list_create())
+	                                ds_list_add(cStr[$"list_2d"],ds_list_create())
 	                                keyboard_string = ""
-	                                cStr[?FFk.str] = ""
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = -1
+	                                cStr[$"str"] = ""
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = -1
 									
 	                            } else {
 									
-	                                ds_list_insert(cStr[?FFk.list_2d],crt[?FFk.yy]+1,list_split(cStr[?FFk.list_2d][|crt[?FFk.yy]],crt[?FFk.xx]+1,true))
+	                                ds_list_insert(cStr[$"list_2d"],crt[$"yy"]+1,list_split(cStr[$"list_2d"][|crt[$"yy"]],crt[$"xx"]+1,true))
 	                                keyboard_string = ""
-	                                cStr[?FFk.str] = ""
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = -1
+	                                cStr[$"str"] = ""
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = -1
 									
 	                            }
 								
@@ -2130,63 +2130,63 @@ function multi_field_draw() {
 	    #region Init Draw
 			
 	        var a
-	        if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	        else a = cmp[?FFk.fga]
-	        draw_set_halign(cStr[?FFk.hvalign][0])
-	        draw_set_valign(cStr[?FFk.hvalign][1])
+	        if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	        else a = cmp[$"fga"]
+	        draw_set_halign(cStr[$"hvalign"][0])
+	        draw_set_valign(cStr[$"hvalign"][1])
 			
 	    #endregion
 		
 	    #region Init Txt vars
 			
 	        // X/Y Init as Middle/Center
-	        var txtx = ((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])/2)
-	        var txty = ((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)
+	        var txtx = ((cmp[$"xy"][2]-cmp[$"xy"][0])/2)
+	        var txty = ((cmp[$"xy"][3]-cmp[$"xy"][1])/2)
 			
 	        // Otherwise Init XY according to alignment
-	        if(cStr[?FFk.hvalign][0] == fa_left) txtx = cStr[?FFk.marginx]
-	        else if(cStr[?FFk.hvalign][0] == fa_right) txtx = cmp[?FFk.w]-cStr[?FFk.marginx]
-	        if(cStr[?FFk.hvalign][1] == fa_top) txty = cStr[?FFk.marginy]
-	        else if(cStr[?FFk.hvalign][1] == fa_bottom) txty = cmp[?FFk.h]-cStr[?FFk.marginy]
+	        if(cStr[$"hvalign"][0] == fa_left) txtx = cStr[$"marginx"]
+	        else if(cStr[$"hvalign"][0] == fa_right) txtx = cmp[$"w"]-cStr[$"marginx"]
+	        if(cStr[$"hvalign"][1] == fa_top) txty = cStr[$"marginy"]
+	        else if(cStr[$"hvalign"][1] == fa_bottom) txty = cmp[$"h"]-cStr[$"marginy"]
 			
 	    #endregion
 		
 	    #region Setup Surface
 			
 	        // Doing this here so we can also draw carot to surface.
-	        var w = cmp[?FFk.xy][2] - cmp[?FFk.xy][0]
-	        var h = cmp[?FFk.xy][3] - cmp[?FFk.xy][1]
-	        cmp[?FFk.surf_wh] = [w-1,h-1]
-	        cmp[?FFk.surf_id] = ds_map_size(M.FF.surface_map)
-	        M.FF.surface_map[?cmp[?FFk.surf_id]] = surface_create(cmp[?FFk.surf_wh][0],cmp[?FFk.surf_wh][1])
-	        surface_set_target(M.FF.surface_map[?cmp[?FFk.surf_id]])
-	        cmp[?FFk.surf_xy] = [cmp[?FFk.xy][0]+1,cmp[?FFk.xy][1]+1]
-	        M.FF.surface_xy = cmp[?FFk.surf_xy]
+	        var w = cmp[$"xy"][2] - cmp[$"xy"][0]
+	        var h = cmp[$"xy"][3] - cmp[$"xy"][1]
+	        cmp[$"surf_wh"] = [w-1,h-1]
+	        cmp[$"surf_id"] = variable_struct_names_count(M.FF.surface_map)
+	        M.FF.surface_map[$string(cmp[$"surf_id"])] = surface_create(cmp[$"surf_wh"][0],cmp[$"surf_wh"][1])
+	        surface_set_target(M.FF.surface_map[$string(cmp[$"surf_id"])])
+	        cmp[$"surf_xy"] = [cmp[$"xy"][0]+1,cmp[$"xy"][1]+1]
+	        M.FF.surface_xy = cmp[$"surf_xy"]
 			
 	    #endregion
 		
 	    #region Draw Body
 			
 	        // BG
-	        draw_set_alpha(cmp[?FFk.bga])
-	        draw_rectangle_color(-1,-1,cmp[?FFk.surf_wh][0],cmp[?FFk.surf_wh][1],
-	            cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	        draw_set_alpha(cmp[$"bga"])
+	        draw_rectangle_color(-1,-1,cmp[$"surf_wh"][0],cmp[$"surf_wh"][1],
+	            cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 			
 	        // Outline
-	        if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	        else draw_set_alpha(cmp[?FFk.fga])
-	        draw_rectangle_color(0,0,cmp[?FFk.surf_wh][0]-1,cmp[?FFk.surf_wh][1]-1,
-	            cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	        if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	        else draw_set_alpha(cmp[$"fga"])
+	        draw_rectangle_color(0,0,cmp[$"surf_wh"][0]-1,cmp[$"surf_wh"][1]-1,
+	            cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 			
 	    #endregion
 		
 	    #region Parse String Config
 			
 	        // Init Y Loop
-	        var txtw = (cmp[?FFk.xy][2]-cmp[?FFk.xy][0])-(cStr[?FFk.marginx]*2)
-	        var txth = (cmp[?FFk.xy][3]-cmp[?FFk.xy][1])-(cStr[?FFk.marginy]*2)
-	        var lh = ds_list_size(cStr[?FFk.list_2d])
-	        crt[?FFk.yy] = clamp(crt[?FFk.yy],0,lh-1)   // clamp carot yy
+	        var txtw = (cmp[$"xy"][2]-cmp[$"xy"][0])-(cStr[$"marginx"]*2)
+	        var txth = (cmp[$"xy"][3]-cmp[$"xy"][1])-(cStr[$"marginy"]*2)
+	        var lh = ds_list_size(cStr[$"list_2d"])
+	        crt[$"yy"] = clamp(crt[$"yy"],0,lh-1)   // clamp carot yy
 	        var yy = txty
 	        var line_all = ""
 	        var line = ""
@@ -2196,27 +2196,27 @@ function multi_field_draw() {
 				
 	            // Init X Loop
 	            if(iy > 0) line += M.FF.line_break
-	            var lw = ds_list_size(cStr[?FFk.list_2d][|iy])
-	            if(iy == crt[?FFk.yy]) crt[?FFk.xx] = clamp(crt[?FFk.xx],-1,lw-1)
+	            var lw = ds_list_size(cStr[$"list_2d"][|iy])
+	            if(iy == crt[$"yy"]) crt[$"xx"] = clamp(crt[$"xx"],-1,lw-1)
 	            var xx = txtx
 	            for(var ix = -1; ix < lw; ix++) {
 					
 	                if(ix > -1) {
 						
 	                    // Init
-	                    var c = cStr[?FFk.list_2d][|iy][|ix]
+	                    var c = cStr[$"list_2d"][|iy][|ix]
 						
 	                    if(string_width(word)+string_width(c) >= txtw) {
 							
 	                        // Wrap/Next Line
 	                        ls += 1
 	                        line_all += word
-	                        if(iy < lh-1) ds_list_insert(cStr[?FFk.list_2d][|iy+1],0,c)
-	                        else ds_list_add(cStr[?FFk.list_2d],list_split(cStr[?FFk.list_2d][|iy],ix,true))
+	                        if(iy < lh-1) ds_list_insert(cStr[$"list_2d"][|iy+1],0,c)
+	                        else ds_list_add(cStr[$"list_2d"],list_split(cStr[$"list_2d"][|iy],ix,true))
 	                        word = c
-	                        if(crt[?FFk.xx] >= lw-1) {
-	                            crt[?FFk.yy] += 1
-	                            crt[?FFk.xx] = 0
+	                        if(crt[$"xx"] >= lw-1) {
+	                            crt[$"yy"] += 1
+	                            crt[$"xx"] = 0
 	                        }
 	                        yy += M.FF.margin.STR_H
 	                        xx = txtx
@@ -2236,22 +2236,22 @@ function multi_field_draw() {
 	                        var linex_len = string_length(line)
 	                        var wordx_len = string_length(word)
 							
-	                        if(crt[?FFk.carot_end] and crt[?FFk.yy] == iy) {
+	                        if(crt[$"carot_end"] and crt[$"yy"] == iy) {
 								
 	                            ls += 1
 	                            line_all += line
-	                            var nl = list_split(cStr[?FFk.list_2d][|iy],ix-(wordx_len-1),true)
-	                            ds_list_add(cStr[?FFk.list_2d],nl)
+	                            var nl = list_split(cStr[$"list_2d"][|iy],ix-(wordx_len-1),true)
+	                            ds_list_add(cStr[$"list_2d"],nl)
 	                            iy += 1
 	                            line = ""
-	                            crt[?FFk.yy] += 1
-	                            crt[?FFk.xx] = string_length(word)-1
+	                            crt[$"yy"] += 1
+	                            crt[$"xx"] = string_length(word)-1
 	                            yy += M.FF.margin.STR_H
 	                            xx = txtx+string_width(word)
 								
 	                        } else {
 								
-	                            var lineSelf = list_extract_string(cStr[?FFk.list_2d][|iy])
+	                            var lineSelf = list_extract_string(cStr[$"list_2d"][|iy])
 	                            var word_cnt = string_word_count(lineSelf)
 	                            var extract = string_extract_word(lineSelf,word_cnt-1,false)
 	                            var lastWord = extract[0]
@@ -2262,68 +2262,68 @@ function multi_field_draw() {
 								
 	                            if(iy < lh-1) {
 									
-	                                var nl = list_split(cStr[?FFk.list_2d][|iy],ix-(wordx_len+trail_len),true)
-	                                list_join(nl,cStr[?FFk.list_2d][|iy+1],0,true)
+	                                var nl = list_split(cStr[$"list_2d"][|iy],ix-(wordx_len+trail_len),true)
+	                                list_join(nl,cStr[$"list_2d"][|iy+1],0,true)
 									
 	                            } else {
 									
 	                                ls += 1
-	                                ds_list_add(cStr[?FFk.list_2d],list_split(cStr[?FFk.list_2d][|iy],ix-(wordx_len+trail_len),true))
+	                                ds_list_add(cStr[$"list_2d"],list_split(cStr[$"list_2d"][|iy],ix-(wordx_len+trail_len),true))
 									
 	                            }
 								
-	                            if(crt[?FFk.xx]+1 >= lw-1) {
+	                            if(crt[$"xx"]+1 >= lw-1) {
 									
 	                                line_all += line
 	                                iy += 1
-	                                crt[?FFk.yy] += 1
-	                                crt[?FFk.xx] = wordx_len
+	                                crt[$"yy"] += 1
+	                                crt[$"xx"] = wordx_len
 	                                yy += M.FF.margin.STR_H
 	                                xx = txtx+string_width(lastWord)
 									
 	                            }
 								
-	                            line = list_extract_string(cStr[?FFk.list_2d][|iy])
+	                            line = list_extract_string(cStr[$"list_2d"][|iy])
 								
 	                        }
 							
-	                    } else xx += string_width(cStr[?FFk.list_2d][|iy][|ix])
+	                    } else xx += string_width(cStr[$"list_2d"][|iy][|ix])
 						
 	                }
 					
 	                #region Carot
 						
-	                    if(!crt[?FFk.carot_end]) {
+	                    if(!crt[$"carot_end"]) {
 							
 	                        // Normal Text (TOP LEFT TO BOTTOM RIGHT)
-	                        if((cStr[?FFk.hvalign][0] == fa_top)
-	                            and (cStr[?FFk.hvalign][1] = fa_left)
-	                            and cmp[?FFk.selected] and cmp[?FFk.active]
-	                            and iy == crt[?FFk.yy] and ix == crt[?FFk.xx]) {
+	                        if((cStr[$"hvalign"][0] == fa_top)
+	                            and (cStr[$"hvalign"][1] = fa_left)
+	                            and cmp[$"selected"] and cmp[$"active"]
+	                            and iy == crt[$"yy"] and ix == crt[$"xx"]) {
 								
-	                            crt[?FFk.xy] = []
-	                            crt[?FFk.xy][0] = xx+1
-	                            crt[?FFk.xy][1] = yy+cmp[?FFk.scrolly]+3
-	                            crt[?FFk.xy][2] = crt[?FFk.xy][0]+(M.FF.margin.STR_W*1.2)
-	                            crt[?FFk.xy][3] = crt[?FFk.xy][1]+(M.FF.margin.STR_H*.8)
-	                            var cxy = crt[?FFk.xy]
+	                            crt[$"xy"] = []
+	                            crt[$"xy"][0] = xx+1
+	                            crt[$"xy"][1] = yy+cmp[$"scrolly"]+3
+	                            crt[$"xy"][2] = crt[$"xy"][0]+(M.FF.margin.STR_W*1.2)
+	                            crt[$"xy"][3] = crt[$"xy"][1]+(M.FF.margin.STR_H*.8)
+	                            var cxy = crt[$"xy"]
 								
 	                            #region Scroll to Carot on key press
 									
-	                                var bot_dlt =  abs(cmp[?FFk.h]-crt[?FFk.xy][3])
-	                                var top_dlt = abs(crt[?FFk.xy][1])
-	                                if(cmp[?FFk.selected])
-	                                    if(crt[?FFk.xy][3] >= cmp[?FFk.h])
-	                                        cmp[?FFk.scrolly] -= bot_dlt+(M.FF.margin.STR_H*.5)
-	                                    else if(crt[?FFk.xy][1] <= 0)
-	                                        cmp[?FFk.scrolly] += top_dlt+(M.FF.margin.STR_H*.5)
+	                                var bot_dlt =  abs(cmp[$"h"]-crt[$"xy"][3])
+	                                var top_dlt = abs(crt[$"xy"][1])
+	                                if(cmp[$"selected"])
+	                                    if(crt[$"xy"][3] >= cmp[$"h"])
+	                                        cmp[$"scrolly"] -= bot_dlt+(M.FF.margin.STR_H*.5)
+	                                    else if(crt[$"xy"][1] <= 0)
+	                                        cmp[$"scrolly"] += top_dlt+(M.FF.margin.STR_H*.5)
 									
 	                            #endregion
 								
 	                            if(M.FF.runtime_frame > room_speed*.34 or keyboard_check(vk_anykey)) {
 									
-	                                draw_rectangle_color(cxy[0],cxy[1],cxy[2],cxy[3],cmp[?FFk.fgc][0],
-	                                    cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.overwrite])
+	                                draw_rectangle_color(cxy[0],cxy[1],cxy[2],cxy[3],cmp[$"fgc"][0],
+	                                    cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"overwrite"])
 									
 	                            }
 								
@@ -2332,26 +2332,26 @@ function multi_field_draw() {
 	                    } else if(iy == lh-1 and ix == lw-1) {
 							
 	                        // Update carot xx yy to end..
-	                        crt[?FFk.yy] = iy
-	                        crt[?FFk.xx] = ix
+	                        crt[$"yy"] = iy
+	                        crt[$"xx"] = ix
 							
 	                    }
 						
 	                #endregion
 					
-	                if(M.FF.debug_text_input and iy == crt[?FFk.yy] and ix == crt[?FFk.xx]) {
+	                if(M.FF.debug_text_input and iy == crt[$"yy"] and ix == crt[$"xx"]) {
 						
 	                    trace("Line : " + line)
 	                    trace("Word : " + word)
 	                    trace("Char : " + c)
-	                    trace(list_to_array(cStr[?FFk.list_2d][|iy]))
+	                    trace(list_to_array(cStr[$"list_2d"][|iy]))
 	                    trace("")
 	                    trace("h: " + lh)
 	                    trace("w: " + lw)
-	                    trace("yy:" + crt[?FFk.yy])
-	                    trace("xx: " + crt[?FFk.xx])
-	                    trace("nxt: " + cStr[?FFk.list_2d][|crt[?FFk.yy]][|crt[?FFk.xx]+1])
-	                    trace("prv: " + cStr[?FFk.list_2d][|crt[?FFk.yy]][|crt[?FFk.xx]])
+	                    trace("yy:" + crt[$"yy"])
+	                    trace("xx: " + crt[$"xx"])
+	                    trace("nxt: " + cStr[$"list_2d"][|crt[$"yy"]][|crt[$"xx"]+1])
+	                    trace("prv: " + cStr[$"list_2d"][|crt[$"yy"]][|crt[$"xx"]])
 	                    trace("")
 						
 	                }
@@ -2360,39 +2360,39 @@ function multi_field_draw() {
 				
 	            #region Carot
 					
-	                if(crt[?FFk.carot_end]) {
+	                if(crt[$"carot_end"]) {
 						
 	                    // Normal Text (TOP LEFT TO BOTTOM RIGHT)
-	                    if((cStr[?FFk.hvalign][0] == fa_top)
-	                        and (cStr[?FFk.hvalign][1] = fa_left)
-	                        and cmp[?FFk.selected] and cmp[?FFk.active]
+	                    if((cStr[$"hvalign"][0] == fa_top)
+	                        and (cStr[$"hvalign"][1] = fa_left)
+	                        and cmp[$"selected"] and cmp[$"active"]
 	                        and iy == lh-1) {
 							
-	                        if(M.FF.debug_text_input and iy == crt[?FFk.yy]) trace("CAROT END")
+	                        if(M.FF.debug_text_input and iy == crt[$"yy"]) trace("CAROT END")
 							
-	                        crt[?FFk.xy] = []
-	                        crt[?FFk.xy][0] = xx+1
-	                        crt[?FFk.xy][1] = yy+cmp[?FFk.scrolly]+3
-	                        crt[?FFk.xy][2] = crt[?FFk.xy][0]+(M.FF.margin.STR_W*1.2)
-	                        crt[?FFk.xy][3] = crt[?FFk.xy][1]+(M.FF.margin.STR_H*.8)
-	                        var cxy = crt[?FFk.xy]
+	                        crt[$"xy"] = []
+	                        crt[$"xy"][0] = xx+1
+	                        crt[$"xy"][1] = yy+cmp[$"scrolly"]+3
+	                        crt[$"xy"][2] = crt[$"xy"][0]+(M.FF.margin.STR_W*1.2)
+	                        crt[$"xy"][3] = crt[$"xy"][1]+(M.FF.margin.STR_H*.8)
+	                        var cxy = crt[$"xy"]
 							
 	                        #region Scroll to Carot on key press
 								
-	                            var bot_dlt =  abs(cmp[?FFk.h]-crt[?FFk.xy][3])
-	                            var top_dlt = abs(crt[?FFk.xy][1])
-	                            if(cmp[?FFk.selected])
-	                                if(crt[?FFk.xy][3] >= cmp[?FFk.h])
-	                                    cmp[?FFk.scrolly] -= bot_dlt+(M.FF.margin.STR_H*.5)
-	                                else if(crt[?FFk.xy][1] <= 0)
-	                                    cmp[?FFk.scrolly] += top_dlt+(M.FF.margin.STR_H*.5)
+	                            var bot_dlt =  abs(cmp[$"h"]-crt[$"xy"][3])
+	                            var top_dlt = abs(crt[$"xy"][1])
+	                            if(cmp[$"selected"])
+	                                if(crt[$"xy"][3] >= cmp[$"h"])
+	                                    cmp[$"scrolly"] -= bot_dlt+(M.FF.margin.STR_H*.5)
+	                                else if(crt[$"xy"][1] <= 0)
+	                                    cmp[$"scrolly"] += top_dlt+(M.FF.margin.STR_H*.5)
 								
 	                        #endregion
 							
 	                        if(M.FF.runtime_frame > room_speed*.34 or keyboard_check(vk_anykey)) {
 								
-	                            draw_rectangle_color(cxy[0],cxy[1],cxy[2],cxy[3],cmp[?FFk.fgc][0],
-	                                cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],cmp[?FFk.overwrite])
+	                            draw_rectangle_color(cxy[0],cxy[1],cxy[2],cxy[3],cmp[$"fgc"][0],
+	                                cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],cmp[$"overwrite"])
 								
 	                        }
 							
@@ -2420,8 +2420,8 @@ function multi_field_draw() {
 	        if(M.FF.debug_text_input_all) {
 				
 	            trace("All:")
-	            for(var i = 0; i < ds_list_size(cStr[?FFk.list_2d]); i++)
-	                trace(list_to_array(cStr[?FFk.list_2d][|i]))
+	            for(var i = 0; i < ds_list_size(cStr[$"list_2d"]); i++)
+	                trace(list_to_array(cStr[$"list_2d"][|i]))
 	            trace("")
 				
 	        }
@@ -2432,10 +2432,10 @@ function multi_field_draw() {
 			
 	        // Draw text to surface
 	        gpu_set_colorwriteenable(true,true,true,false)
-	        //draw_text_ext_transformed_color(txtx,txty+cmp[?FFk.scrolly],line_all+word,M.FF.margin.STR_H,cmp[?FFk.w],1,1,0,
-	        //    cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],1)
-	        draw_text_transformed_color(txtx,txty+cmp[?FFk.scrolly],line_all+word,1,1,0,
-	            cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],1)
+	        //draw_text_ext_transformed_color(txtx,txty+cmp[$"scrolly"],line_all+word,M.FF.margin.STR_H,cmp[$"w"],1,1,0,
+	        //    cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],1)
+	        draw_text_transformed_color(txtx,txty+cmp[$"scrolly"],line_all+word,1,1,0,
+	            cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],1)
 	        gpu_set_colorwriteenable(true,true,true,true)
 			
 	    #endregion
@@ -2445,7 +2445,7 @@ function multi_field_draw() {
 	        // Draw Surface and Reset
 	        surface_reset_target()
 	        draw_set_alpha(1)
-	        draw_surface(M.FF.surface_map[?cmp[?FFk.surf_id]],M.FF.surface_xy[0],M.FF.surface_xy[1]+1)
+	        draw_surface(M.FF.surface_map[$string(cmp[$"surf_id"])],M.FF.surface_xy[0],M.FF.surface_xy[1]+1)
 	        M.FF.surface_xy = [0,0]
 			
 	    #endregion
@@ -2455,40 +2455,40 @@ function multi_field_draw() {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Set Beam Cursor
 	        window_set_cursor(cr_beam)
 			
 	        // Draw Hilight
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.0625)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        if(!cmp[?FFk.selected]) draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],
-	            cmp[?FFk.xy][2],cmp[?FFk.xy][3],cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],
-	            cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.0625)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        if(!cmp[$"selected"]) draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],
+	            cmp[$"xy"][2],cmp[$"xy"][3],cmp[$"fgc"][0],cmp[$"fgc"][1],
+	            cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
-	        if(cmp[?FFk.scroll]) {
+	        if(cmp[$"scroll"]) {
 				
 	            if(M.FF.MWU)
-	                if(M.FF.key_shift) cmp[?FFk.scrolly] += M.FF.margin.STR_H*2
-	                else cmp[?FFk.scrolly] += M.FF.margin.STR_H
+	                if(M.FF.key_shift) cmp[$"scrolly"] += M.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] += M.FF.margin.STR_H
 	            else if(M.FF.MWD)
-	                if(M.FF.key_shift) cmp[?FFk.scrolly] -= M.FF.margin.STR_H*2
-	                else cmp[?FFk.scrolly] -= M.FF.margin.STR_H
-	            cmp[?FFk.scrolly_mn] = -(string_height(line_all))
-	            cmp[?FFk.scrolly] = clamp(cmp[?FFk.scrolly],cmp[?FFk.scrolly_mn],cmp[?FFk.scrolly_mx])
+	                if(M.FF.key_shift) cmp[$"scrolly"] -= M.FF.margin.STR_H*2
+	                else cmp[$"scrolly"] -= M.FF.margin.STR_H
+	            cmp[$"scrolly_mn"] = -(string_height(line_all))
+	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],cmp[$"scrolly_mn"],cmp[$"scrolly_mx"])
 				
 	        }
 			
 	        if(M.FF.MBLR and M.FF.runtime_frame_delay == 0) {
 				
-	            cmp[?FFk.selected] = true
+	            cmp[$"selected"] = true
 	            keyboard_string = ""
-	            keyboard_string = cStr[?FFk.str]
-	            crt[?FFk.yy] = ds_list_size(cStr[?FFk.list_2d])-1
-	            crt[?FFk.xx] = ds_list_size((cStr[?FFk.list_2d][|crt[?FFk.yy]]))-1
+	            keyboard_string = cStr[$"str"]
+	            crt[$"yy"] = ds_list_size(cStr[$"list_2d"])-1
+	            crt[$"xx"] = ds_list_size((cStr[$"list_2d"][|crt[$"yy"]]))-1
 	            M.FF.frame.component_focus = cmp
 	            M.FF.frame.menu_override = true
 				
@@ -2501,9 +2501,9 @@ function multi_field_draw() {
 			
 	        in_cmp = false
 			
-	        if(M.FF.MBLR and cmp[?FFk.selected]) {
+	        if(M.FF.MBLR and cmp[$"selected"]) {
 				
-	            cmp[?FFk.selected] = false
+	            cmp[$"selected"] = false
 	            keyboard_string = ""
 	            M.FF.frame.menu_override = false
 	            M.FF.frame.component_focus = noone
@@ -2517,39 +2517,39 @@ function multi_field_draw() {
 	
 	#region Other Controls
 		
-	    if(cmp[?FFk.selected]) {
+	    if(cmp[$"selected"]) {
 			
-	        var l_cnt = [string_wrap_count(cStr[?FFk.list_2d][|crt[?FFk.yy]-1],txtw),
-	            string_wrap_count(cStr[?FFk.list_2d][|crt[?FFk.yy]],txtw),
-	            string_wrap_count(cStr[?FFk.list_2d][|crt[?FFk.yy]+1],txtw)]
-	        var lw2 = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]])
-	        var lh2 = ds_list_size(cStr[?FFk.list_2d])
+	        var l_cnt = [string_wrap_count(cStr[$"list_2d"][|crt[$"yy"]-1],txtw),
+	            string_wrap_count(cStr[$"list_2d"][|crt[$"yy"]],txtw),
+	            string_wrap_count(cStr[$"list_2d"][|crt[$"yy"]+1],txtw)]
+	        var lw2 = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]])
+	        var lh2 = ds_list_size(cStr[$"list_2d"])
 			
 	        if(M.FF.key_arrow_p) {
 				
-	            if(M.FF.key_up and crt[?FFk.yy] > 0) crt[?FFk.yy] -= 1
+	            if(M.FF.key_up and crt[$"yy"] > 0) crt[$"yy"] -= 1
 				
-	            if(M.FF.key_down and crt[?FFk.yy] < lh2-1) crt[?FFk.yy] += 1
+	            if(M.FF.key_down and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 				
 	            if(M.FF.key_left) {
 					
-	                if(crt[?FFk.xx] == -1 and crt[?FFk.yy] > 0) {
+	                if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 						
-	                    crt[?FFk.yy] -= 1
-	                    crt[?FFk.xx] = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]])-1
+	                    crt[$"yy"] -= 1
+	                    crt[$"xx"] = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]])-1
 						
-	                } else crt[?FFk.xx] -= 1
+	                } else crt[$"xx"] -= 1
 					
 	            }
 				
 	            if(M.FF.key_right) {
 					
-	                if(crt[?FFk.xx] == lw2-1 and crt[?FFk.yy] < lh2-1) {
+	                if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 						
-	                    crt[?FFk.yy] += 1
-	                    crt[?FFk.xx] = -1
+	                    crt[$"yy"] += 1
+	                    crt[$"xx"] = -1
 						
-	                } else if(crt[?FFk.xx] < lw2-1) crt[?FFk.xx] += 1
+	                } else if(crt[$"xx"] < lw2-1) crt[$"xx"] += 1
 					
 	            }
 				
@@ -2559,85 +2559,85 @@ function multi_field_draw() {
 					
 	                if(M.FF.key_heldi < room_speed*2.5) {
 						
-	                    if(M.FF.key_up and M.FF.runtime_frame%5 == 0 and crt[?FFk.yy] > 0) crt[?FFk.yy] -= 1
+	                    if(M.FF.key_up and M.FF.runtime_frame%5 == 0 and crt[$"yy"] > 0) crt[$"yy"] -= 1
 						
-	                    if(M.FF.key_down and M.FF.runtime_frame%5 == 0 and crt[?FFk.yy] < lh2-1) crt[?FFk.yy] += 1
+	                    if(M.FF.key_down and M.FF.runtime_frame%5 == 0 and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 						
 	                    if(M.FF.key_left and M.FF.runtime_frame%5 == 0) {
 							
-	                        if(crt[?FFk.xx] == -1 and crt[?FFk.yy] > 0) {
+	                        if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 								
-	                            crt[?FFk.yy] -= 1
-	                            crt[?FFk.xx] = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]])-1
+	                            crt[$"yy"] -= 1
+	                            crt[$"xx"] = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]])-1
 								
-	                        } else crt[?FFk.xx] -= 1
+	                        } else crt[$"xx"] -= 1
 							
 	                    }
 						
 	                    if(M.FF.key_right and M.FF.runtime_frame%5 == 0) {
 							
-	                        if(crt[?FFk.xx] == lw2-1 and crt[?FFk.yy] < lh2-1) {
+	                        if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 								
-	                            crt[?FFk.yy] += 1
-	                            crt[?FFk.xx] = -1
+	                            crt[$"yy"] += 1
+	                            crt[$"xx"] = -1
 								
-	                        } else if(crt[?FFk.xx] < lw2-1) crt[?FFk.xx] += 1
+	                        } else if(crt[$"xx"] < lw2-1) crt[$"xx"] += 1
 							
 	                    }
 						
 	                } else if (M.FF.key_heldi < room_speed*5) {
 						
-	                    if(M.FF.key_up and M.FF.runtime_frame%2 == 0 and crt[?FFk.yy] > 0) crt[?FFk.yy] -= 1
+	                    if(M.FF.key_up and M.FF.runtime_frame%2 == 0 and crt[$"yy"] > 0) crt[$"yy"] -= 1
 						
-	                    if(M.FF.key_down and M.FF.runtime_frame%2 == 0 and crt[?FFk.yy] < lh2-1) crt[?FFk.yy] += 1
+	                    if(M.FF.key_down and M.FF.runtime_frame%2 == 0 and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 						
 	                    if(M.FF.key_left and M.FF.runtime_frame%2 == 0) {
 							
-	                        if(crt[?FFk.xx] == -1 and crt[?FFk.yy] > 0) {
+	                        if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 								
-	                            crt[?FFk.yy] -= 1
-	                            crt[?FFk.xx] = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]])-1
+	                            crt[$"yy"] -= 1
+	                            crt[$"xx"] = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]])-1
 								
-	                        } else crt[?FFk.xx] -= 1
+	                        } else crt[$"xx"] -= 1
 							
 	                    }
 						
 	                    if(M.FF.key_right and M.FF.runtime_frame%2 == 0) {
 							
-	                        if(crt[?FFk.xx] == lw2-1 and crt[?FFk.yy] < lh2-1) {
+	                        if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 								
-	                            crt[?FFk.yy] += 1
-	                            crt[?FFk.xx] = -1
+	                            crt[$"yy"] += 1
+	                            crt[$"xx"] = -1
 								
-	                        } else if(crt[?FFk.xx] < lw2-1) crt[?FFk.xx] += 1
+	                        } else if(crt[$"xx"] < lw2-1) crt[$"xx"] += 1
 							
 	                    }
 						
 	                } else {
 						
-	                    if(M.FF.key_up and crt[?FFk.yy] > 0) crt[?FFk.yy] -= 1
+	                    if(M.FF.key_up and crt[$"yy"] > 0) crt[$"yy"] -= 1
 						
-	                    if(M.FF.key_down and crt[?FFk.yy] < lh2-1) crt[?FFk.yy] += 1
+	                    if(M.FF.key_down and crt[$"yy"] < lh2-1) crt[$"yy"] += 1
 						
 	                    if(M.FF.key_left) {
                         
-	                        if(crt[?FFk.xx] == -1 and crt[?FFk.yy] > 0) {
+	                        if(crt[$"xx"] == -1 and crt[$"yy"] > 0) {
 								
-	                            crt[?FFk.yy] -= 1
-	                            crt[?FFk.xx] = ds_list_size(cStr[?FFk.list_2d][|crt[?FFk.yy]])-1
+	                            crt[$"yy"] -= 1
+	                            crt[$"xx"] = ds_list_size(cStr[$"list_2d"][|crt[$"yy"]])-1
 								
-	                        } else crt[?FFk.xx] -= 1
+	                        } else crt[$"xx"] -= 1
 							
 	                    }
 						
 	                    if(M.FF.key_right) {
 							
-	                        if(crt[?FFk.xx] == lw2-1 and crt[?FFk.yy] < lh2-1) {
+	                        if(crt[$"xx"] == lw2-1 and crt[$"yy"] < lh2-1) {
 								
-	                            crt[?FFk.yy] += 1
-	                            crt[?FFk.xx] = -1
+	                            crt[$"yy"] += 1
+	                            crt[$"xx"] = -1
 								
-	                        } else if(crt[?FFk.xx] < lw2-1) crt[?FFk.xx] += 1
+	                        } else if(crt[$"xx"] < lw2-1) crt[$"xx"] += 1
 							
 	                    }
 						
@@ -2648,11 +2648,11 @@ function multi_field_draw() {
 	        }
 			
 	        // Toggle Carot End
-	        if(crt[?FFk.yy] == lh-1 and crt[?FFk.xx] == lw-1) crt[?FFk.carot_end] = true
-	        else crt[?FFk.carot_end] = false
+	        if(crt[$"yy"] == lh-1 and crt[$"xx"] == lw-1) crt[$"carot_end"] = true
+	        else crt[$"carot_end"] = false
 			
 	        // Toggle Overwrite (Insert)
-	        if(M.FF.key_insert_p) cmp[?FFk.overwrite] = !cmp[?FFk.overwrite]
+	        if(M.FF.key_insert_p) cmp[$"overwrite"] = !cmp[$"overwrite"]
 			
 	    }
 		
@@ -2668,25 +2668,25 @@ function picker_draw() {
 	#region Params&CFG
 		
 	    var cmp = argument0
-	    var opt = cmp[?FFk.opt_cfg]
+	    var opt = cmp[$"opt_cfg"]
 		
 	#endregion
 	
 	// Calc Inits
-	var cmp_h = cmp[?FFk.xy][3] - cmp[?FFk.xy][1]
+	var cmp_h = cmp[$"xy"][3] - cmp[$"xy"][1]
 	
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]+cmp_h,cmp[?FFk.xy][1],cmp[?FFk.xy][2]-cmp_h,cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0]+cmp_h,cmp[$"xy"][1],cmp[$"xy"][2]-cmp_h,cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]+cmp_h,cmp[?FFk.xy][1],cmp[?FFk.xy][2]-cmp_h,cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0]+cmp_h,cmp[$"xy"][1],cmp[$"xy"][2]-cmp_h,cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
@@ -2696,75 +2696,75 @@ function picker_draw() {
 	    var asz = round(cmp_h*.25) // Arrow Size
 	    // Left
 	    var xyl
-	    xyl[0] = cmp[?FFk.xy][0]
-	    xyl[1] = cmp[?FFk.xy][1]
-	    xyl[2] = cmp[?FFk.xy][0]+cmp_h
-	    xyl[3] = cmp[?FFk.xy][3]
+	    xyl[0] = cmp[$"xy"][0]
+	    xyl[1] = cmp[$"xy"][1]
+	    xyl[2] = cmp[$"xy"][0]+cmp_h
+	    xyl[3] = cmp[$"xy"][3]
 	    var lx = xyl[0]+((xyl[2]-xyl[0])/2)
 	    var ly = xyl[1]+((xyl[3]-xyl[1])/2)
 	    // Right
 	    var xyr
-	    xyr[0] = cmp[?FFk.xy][2]-cmp_h
-	    xyr[1] = cmp[?FFk.xy][1]
-	    xyr[2] = cmp[?FFk.xy][2]
-	    xyr[3] = cmp[?FFk.xy][3]
+	    xyr[0] = cmp[$"xy"][2]-cmp_h
+	    xyr[1] = cmp[$"xy"][1]
+	    xyr[2] = cmp[$"xy"][2]
+	    xyr[3] = cmp[$"xy"][3]
 	    var rx = xyr[0]+((xyr[2]-xyr[0])/2)
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress/Unpress Check)
 	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override])
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_color(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_color(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress/Unpress Check)
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override])
-	        if(M.FF.MBL and array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"])
+	        if(M.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.bgc][0],
-	        cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
+	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
-	    if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	    // Arrow
-	    draw_set_colour(cmp[?FFk.fgc][0])
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
+	    draw_set_colour(cmp[$"fgc"][0])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
 	    draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,true)
 		
 	#endregion
@@ -2776,26 +2776,26 @@ function picker_draw() {
 	    // Left
 	    if(mouse_x-M.FF.surface_xy[0] > xyl[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyl[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyl[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyl[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
 	        if(M.FF.MBLR) {
 				
-	            if(opt[?FFk.val] > 0) opt[?FFk.val] -= 1
-	            else opt[?FFk.val] = array_length_1d(opt[?FFk.arr])-1
+	            if(opt[$"val"] > 0) opt[$"val"] -= 1
+	            else opt[$"val"] = array_length_1d(opt[$"arr"])-1
 				
 	        }
 			
@@ -2804,27 +2804,27 @@ function picker_draw() {
 	    // Right
 	    if(mouse_x-M.FF.surface_xy[0] > xyr[0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < xyr[2]+M.FF.margin.SM
 	        and mouse_y-M.FF.surface_xy[1] > xyr[1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < xyr[3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.05)
-	        else draw_set_alpha(cmp[?FFk.fga]*.125)
-	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.05)
+	        else draw_set_alpha(cmp[$"fga"]*.125)
+	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Arrow
-	        draw_set_colour(cmp[?FFk.fgc][0])
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.5)
-	        else draw_set_alpha(cmp[?FFk.fga])
+	        draw_set_colour(cmp[$"fgc"][0])
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.5)
+	        else draw_set_alpha(cmp[$"fga"])
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
 	        if(M.FF.MBLR) {
 				
-	            if(opt[?FFk.val] < array_length_1d(opt[?FFk.arr])-1)
-	                opt[?FFk.val] += 1
-	            else opt[?FFk.val] = 0
+	            if(opt[$"val"] < array_length_1d(opt[$"arr"])-1)
+	                opt[$"val"] += 1
+	            else opt[$"val"] = 0
 				
 	        }
 			
@@ -2835,17 +2835,17 @@ function picker_draw() {
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_center)
-	    var txt = string_capital_all(opt[?FFk.arr][opt[?FFk.val]].str)
-	    var txtx = (((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])/2)+cmp[?FFk.xy][0])
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
-	    var txtw = (cmp[?FFk.xy][2]-cmp_h)-(cmp[?FFk.xy][0]+cmp_h)
+	    var txt = string_capital_all(opt[$"arr"][opt[$"val"]].str)
+	    var txtx = (((cmp[$"xy"][2]-cmp[$"xy"][0])/2)+cmp[$"xy"][0])
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
+	    var txtw = (cmp[$"xy"][2]-cmp_h)-(cmp[$"xy"][0]+cmp_h)
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -2865,24 +2865,24 @@ function preview_draw() {
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 			// UNUSED
 			
@@ -2892,15 +2892,15 @@ function preview_draw() {
 	
 	#region Reference
 		
-	    if(cmp[?FFk.ref] != noone) {
+	    if(cmp[$"ref"] != noone) {
 			
-	        var r = cmp[?FFk.ref]
+	        var r = cmp[$"ref"]
 			
-	        if(r[?FFk.type] == FFv.player) {
+	        if(r[$"type"] == FFv.player) {
 				
-	            var scl = clamp(cmp[?FFk.w]/(r[?FFk.rsz]*3),0,1)
-	            var xx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],0.5)
-	            var yy = lerp(cmp[?FFk.xy][1],cmp[?FFk.xy][3],0.5)
+	            var scl = clamp(cmp[$"w"]/(r[$"rsz"]*3),0,1)
+	            var xx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],0.5)
+	            var yy = lerp(cmp[$"xy"][1],cmp[$"xy"][3],0.5)
 				
 	            // Draw Player
 	            draw_player_at(r,xx,yy,scl)
@@ -2914,17 +2914,17 @@ function preview_draw() {
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_bottom)
-	    var txt = cmp[?FFk.str]
-	    var txtx = cmp[?FFk.xy][0]
-	    var txty = cmp[?FFk.xy][1]-M.FF.margin.SM
-	    var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	    var txt = cmp[$"str"]
+	    var txtx = cmp[$"xy"][0]
+	    var txty = cmp[$"xy"][1]-M.FF.margin.SM
+	    var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -2944,56 +2944,56 @@ function slider_draw() {
 	#region Draw Body
 		
 	    // Outline (BG)
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.bga]/2)
-	    else draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"bga"]/2)
+	    else draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	// Init
-	var pct = cmp[?FFk.val]/cmp[?FFk.val_mx]
-	var pct_min = cmp[?FFk.val_mn]/cmp[?FFk.val_mx]
-	var adj = round2(((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])*pct_min)-(((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])*pct_min)*pct),1)
-	var x2 = (cmp[?FFk.xy][0]+((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])*pct))-adj
+	var pct = cmp[$"val"]/cmp[$"val_mx"]
+	var pct_min = cmp[$"val_mn"]/cmp[$"val_mx"]
+	var adj = round2(((cmp[$"xy"][2]-cmp[$"xy"][0])*pct_min)-(((cmp[$"xy"][2]-cmp[$"xy"][0])*pct_min)*pct),1)
+	var x2 = (cmp[$"xy"][0]+((cmp[$"xy"][2]-cmp[$"xy"][0])*pct))-adj
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.MD and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.MD
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.MD and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.MD
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(M.FF.MBL) draw_set_alpha(cmp[?FFk.fga]*.34)
-	        else draw_set_alpha(cmp[?FFk.fga]*.5)
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],x2,cmp[?FFk.xy][3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        if(M.FF.MBL) draw_set_alpha(cmp[$"fga"]*.34)
+	        else draw_set_alpha(cmp[$"fga"]*.5)
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],x2,cmp[$"xy"][3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Update Val
 	        if(M.FF.MBL) {
 				
-	            var xpct = round2((mouse_x-cmp[?FFk.xy][0]+adj)/(cmp[?FFk.xy][2]-cmp[?FFk.xy][0]+adj),cmp[?FFk.num_dec])
-	            cmp[?FFk.val] = clamp(round2(cmp[?FFk.val_mx]*xpct,cmp[?FFk.num_dec]),cmp[?FFk.val_mn],cmp[?FFk.val_mx])
-	            if(abs(cmp[?FFk.val] - round(cmp[?FFk.val])) <= 0.05) cmp[?FFk.val] = clamp(round(cmp[?FFk.val]),cmp[?FFk.val_mn],cmp[?FFk.val_mx])
+	            var xpct = round2((mouse_x-cmp[$"xy"][0]+adj)/(cmp[$"xy"][2]-cmp[$"xy"][0]+adj),cmp[$"num_dec"])
+	            cmp[$"val"] = clamp(round2(cmp[$"val_mx"]*xpct,cmp[$"num_dec"]),cmp[$"val_mn"],cmp[$"val_mx"])
+	            if(abs(cmp[$"val"] - round(cmp[$"val"])) <= 0.05) cmp[$"val"] = clamp(round(cmp[$"val"]),cmp[$"val_mn"],cmp[$"val_mx"])
 				
 	        }
 			
 	        // Current Value; (Displayed under bar only when hovering)
-	        if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	        else a = cmp[?FFk.fga]
+	        if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	        else a = cmp[$"fga"]
 	        draw_set_halign(fa_middle)
 	        draw_set_valign(fa_top)
-	        draw_text_color(x2,cmp[?FFk.xy][3],string("{0}{1}",cmp[?FFk.val],cmp[?FFk.sym]),cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	        draw_text_color(x2,cmp[$"xy"][3],string("{0}{1}",cmp[$"val"],cmp[$"sym"]),cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 			
 	    } else {
 			
 	        in_cmp = false
 			
-	        draw_set_alpha(cmp[?FFk.fga]*.75)
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],x2,cmp[?FFk.xy][3],cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        draw_set_alpha(cmp[$"fga"]*.75)
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],x2,cmp[$"xy"][3],cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	    }
 		
@@ -3005,13 +3005,13 @@ function slider_draw() {
 	#region Ticks
 		
 	    // 1/5s
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.bga]/2)
-	    else draw_set_alpha(cmp[?FFk.bga])
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"bga"]/2)
+	    else draw_set_alpha(cmp[$"bga"])
 	    for(var i = 1; i < 20; i++) {
 			
-	        var tx = cmp[?FFk.xy][0]+((cmp[?FFk.xy][2]-cmp[?FFk.xy][0])*(i*.05))
+	        var tx = cmp[$"xy"][0]+((cmp[$"xy"][2]-cmp[$"xy"][0])*(i*.05))
 			
-	        var ty = cmp[?FFk.xy][3]
+	        var ty = cmp[$"xy"][3]
 	        if(i == 10) ty -= M.FF.margin.BG
 	        else if(i%2 == 0) ty -= M.FF.margin.MD
 	        else ty -= M.FF.margin.SM
@@ -3019,8 +3019,8 @@ function slider_draw() {
 	        var tw = 1
 	        if(i%10 == 0) tw = 2
 			
-	        if(ceil(x2) >= floor(tx)) draw_line_width_color(tx,cmp[?FFk.xy][3],tx,ty,tw,cmp[?FFk.bgc][0],cmp[?FFk.bgc][2])
-	        else draw_line_width_color(tx,cmp[?FFk.xy][3],tx,ty,tw,cmp[?FFk.fgc][0],cmp[?FFk.fgc][2])
+	        if(ceil(x2) >= floor(tx)) draw_line_width_color(tx,cmp[$"xy"][3],tx,ty,tw,cmp[$"bgc"][0],cmp[$"bgc"][2])
+	        else draw_line_width_color(tx,cmp[$"xy"][3],tx,ty,tw,cmp[$"fgc"][0],cmp[$"fgc"][2])
 			
 	    }
 		
@@ -3030,31 +3030,31 @@ function slider_draw() {
 		
 	    // Label
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_bottom)
-	    var l_str = string("{0} : {1}{2}", cmp[?FFk.str],cmp[?FFk.val],cmp[?FFk.sym])
-	    draw_text_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],l_str,cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	    var l_str = string("{0} : {1}{2}", cmp[$"str"],cmp[$"val"],cmp[$"sym"])
+	    draw_text_color(cmp[$"xy"][0],cmp[$"xy"][1],l_str,cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	    // Min Value
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_right)
 	    draw_set_valign(fa_center)
-	    draw_text_color(cmp[?FFk.xy][0]-M.FF.margin.STR_H,cmp[?FFk.xy][1]+((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2),
-	        string("{0}{1}",cmp[?FFk.val_mn],cmp[?FFk.sym]),cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	    draw_text_color(cmp[$"xy"][0]-M.FF.margin.STR_H,cmp[$"xy"][1]+((cmp[$"xy"][3]-cmp[$"xy"][1])/2),
+	        string("{0}{1}",cmp[$"val_mn"],cmp[$"sym"]),cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	    // Max Value
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_center)
-	    draw_text_color(cmp[?FFk.xy][2]+M.FF.margin.STR_H,cmp[?FFk.xy][1]+((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2),
-	        string("{0}{1}",cmp[?FFk.val_mx],cmp[?FFk.sym]),cmp[?FFk.fgc][0],
-	        cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	    draw_text_color(cmp[$"xy"][2]+M.FF.margin.STR_H,cmp[$"xy"][1]+((cmp[$"xy"][3]-cmp[$"xy"][1])/2),
+	        string("{0}{1}",cmp[$"val_mx"],cmp[$"sym"]),cmp[$"fgc"][0],
+	        cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -3074,21 +3074,21 @@ function slot_grid_draw() {
 	#region Draw Body
 		
 	    // BG
-	    if(cmp[?FFk.bg]) {
+	    if(cmp[$"bg"]) {
 			
-	        draw_set_alpha(cmp[?FFk.bga])
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	            cmp[?FFk.bgc][3],cmp[?FFk.bgc][2],cmp[?FFk.bgc][1],cmp[?FFk.bgc][0],false)
+	        draw_set_alpha(cmp[$"bga"])
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	            cmp[$"bgc"][3],cmp[$"bgc"][2],cmp[$"bgc"][1],cmp[$"bgc"][0],false)
 			
 	    }
 		
 	    // Outline
-	    if(cmp[?FFk.fg]) {
+	    if(cmp[$"fg"]) {
 			
-	        if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	        else draw_set_alpha(cmp[?FFk.fga])
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	            cmp[?FFk.fgc][3],cmp[?FFk.fgc][2],cmp[?FFk.fgc][1],cmp[?FFk.fgc][0],true)
+	        if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	        else draw_set_alpha(cmp[$"fga"])
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	            cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],true)
 			
 	    }
 		
@@ -3097,20 +3097,20 @@ function slot_grid_draw() {
 	#region Init Grid Iteration
 		
 	    var mar = 4
-	    var cols = ds_grid_width(cmp[?FFk.grid])
-	    var rows = ds_grid_height(cmp[?FFk.grid])
-	    var sw = cmp[?FFk.w]/cols
-	    var sh = cmp[?FFk.h]/rows
-	    if(cmp[?FFk.scl_w]) sh = sw
-	    if(cmp[?FFk.scl_h]) sw = sh
-	    var h_cnt = round(cmp[?FFk.h]/sh)
+	    var cols = ds_grid_width(cmp[$"grid"])
+	    var rows = ds_grid_height(cmp[$"grid"])
+	    var sw = cmp[$"w"]/cols
+	    var sh = cmp[$"h"]/rows
+	    if(cmp[$"scl_w"]) sh = sw
+	    if(cmp[$"scl_h"]) sw = sh
+	    var h_cnt = round(cmp[$"h"]/sh)
 		
 	#endregion
 	
 	#region Draw Slots
 		
 	    draw_set_alpha(1)
-	    var scry = abs(cmp[?FFk.scrolly])
+	    var scry = abs(cmp[$"scrolly"])
 	    var ri = 0
 	    for(var ir = scry; ir < rows; ir++) {
 			
@@ -3120,18 +3120,18 @@ function slot_grid_draw() {
 				
 	            #region Init
 					
-	                var ge = cmp[?FFk.grid][#ic,ir]
+	                var ge = cmp[$"grid"][#ic,ir]
 					
 	                // Init Coordinates
 	                var xy = []
-	                xy[0] = (cmp[?FFk.xy][0]+(sw*ic)) + mar
-	                xy[1] = ((cmp[?FFk.xy][1]+(sh*ir)) + mar) - (scry*sh)
+	                xy[0] = (cmp[$"xy"][0]+(sw*ic)) + mar
+	                xy[1] = ((cmp[$"xy"][1]+(sh*ir)) + mar) - (scry*sh)
 	                xy[2] = (xy[0]+sw) - mar
 	                xy[3] = (xy[1]+sh) - mar
 					
 	                // Ignore Blocks Outside
-	                if(xy[3] > cmp[?FFk.xy][3]
-	                    or xy[1] < cmp[?FFk.xy][1])
+	                if(xy[3] > cmp[$"xy"][3]
+	                    or xy[1] < cmp[$"xy"][1])
 	                    break
 					
 	                // Row drawn? (Only counted once per row, regardless of columns)
@@ -3149,42 +3149,42 @@ function slot_grid_draw() {
 	                // Sometimes Edge slot margins might be a little off..
 	                // Adjust Height
 	                if(ir == scry)
-	                    if(abs(cmp[?FFk.xy][1]-xy[1]) < sh)
-	                        xy[1] = cmp[?FFk.xy][1]+mar
+	                    if(abs(cmp[$"xy"][1]-xy[1]) < sh)
+	                        xy[1] = cmp[$"xy"][1]+mar
 	                if(ri == h_cnt)
-	                    if(abs(cmp[?FFk.xy][3]-xy[3]) < sh)
-	                        xy[3] = cmp[?FFk.xy][3]-mar
+	                    if(abs(cmp[$"xy"][3]-xy[3]) < sh)
+	                        xy[3] = cmp[$"xy"][3]-mar
 					
 	                // Adjust Width
 	                if(ic == 0)
-	                    if(abs(cmp[?FFk.xy][0]-xy[0]) < sw)
-	                        xy[0] = cmp[?FFk.xy][0]+mar
+	                    if(abs(cmp[$"xy"][0]-xy[0]) < sw)
+	                        xy[0] = cmp[$"xy"][0]+mar
 	                if(ic == cols-1)
-	                    if(abs(cmp[?FFk.xy][2]-xy[2]) < sw)
-	                        xy[2] = cmp[?FFk.xy][2]-mar
+	                    if(abs(cmp[$"xy"][2]-xy[2]) < sw)
+	                        xy[2] = cmp[$"xy"][2]-mar
 					
 	            #endregion
 				
 	            #region Draw Slot BG
 					
-	                if(cmp[?FFk.bg]) {
+	                if(cmp[$"bg"]) {
 						
 	                    if(mouse_x-M.FF.surface_xy[0] >= xy[0] and mouse_x-M.FF.surface_xy[0] <= xy[2]
 	                        and mouse_y-M.FF.surface_xy[1] >= xy[1] and mouse_y-M.FF.surface_xy[1] <= xy[3]) {
 							
-	                        if(((M.FF.MBL and (ge[?FFk.val] != noone or ge[?FFk.val_arr] != noone))
+	                        if(((M.FF.MBL and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
 	                            or (M.FF.MBR and M.FF.mouse_drag_list != noone))
-	                            and array_equals(cmp[?FFk.bgc_o],cmp[?FFk.bgc]))
-	                            cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	                            and array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
+	                            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 							
 	                    }
 						
-	                    draw_set_alpha(cmp[?FFk.bga])
+	                    draw_set_alpha(cmp[$"bga"])
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],
-	                        cmp[?FFk.bgc][3],cmp[?FFk.bgc][2],cmp[?FFk.bgc][1],cmp[?FFk.bgc][0],false)
+	                        cmp[$"bgc"][3],cmp[$"bgc"][2],cmp[$"bgc"][1],cmp[$"bgc"][0],false)
 						
-	                    if(!array_equals(cmp[?FFk.bgc_o],cmp[?FFk.bgc]))
-	                        array_copy(cmp[?FFk.bgc],0,cmp[?FFk.bgc_o],0,array_length_1d(cmp[?FFk.bgc_o]))
+	                    if(!array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
+	                        array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
 						
 	                }
 					
@@ -3192,13 +3192,13 @@ function slot_grid_draw() {
 				
 	            #region Draw Slot Outline
 					
-	                if(cmp[?FFk.fg]) {
+	                if(cmp[$"fg"]) {
 						
-	                    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	                    else draw_set_alpha(cmp[?FFk.fga])
+	                    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	                    else draw_set_alpha(cmp[$"fga"])
 						
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],
-	                        cmp[?FFk.fgc][3],cmp[?FFk.fgc][2],cmp[?FFk.fgc][1],cmp[?FFk.fgc][0],true)
+	                        cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],true)
 						
 	                }
 					
@@ -3206,7 +3206,7 @@ function slot_grid_draw() {
 				
 	            #region Draw Slot number
 					
-	                if(cmp[?FFk.grid_nums]) {
+	                if(cmp[$"grid_nums"]) {
 						
 	                    draw_set_halign(fa_right)
 	                    draw_set_valign(fa_bottom)
@@ -3221,26 +3221,26 @@ function slot_grid_draw() {
 				
 	            #region Draw Slot Content
 					
-	                if(ge[?FFk.val] != noone or ge[?FFk.val_arr] != noone) {
+	                if(ge[$"val"] != noone or ge[$"val_arr"] != noone) {
 						
 	                    // Slot Holds Something
 	                    var a = 1
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
 	                    var txt = "ERR"
-	                    if(ge[?FFk.val] == noone) txt = ge[?FFk.val_arr][0][?FFk.ref].str
-	                    else txt = ge[?FFk.val][?FFk.ref].str
+	                    if(ge[$"val"] == noone) txt = ge[$"val_arr"][0][$"ref"].str
+	                    else txt = ge[$"val"][$"ref"].str
 	                    var txtx = lerp(xy[0],xy[2],0.5)
 	                    var txty = lerp(xy[1],xy[3],0.5)
 	                    var txtw = xy[2]-xy[0]
 	                    if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	                        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 						
-	                    if(ge[?FFk.val_arr] != noone) {
+	                    if(ge[$"val_arr"] != noone) {
 							
-	                        var sz = array_length_1d(ge[?FFk.val_arr])
-	                        var lim = ge[?FFk.val_arr][0][?FFk.ref].stack_lim
+	                        var sz = array_length_1d(ge[$"val_arr"])
+	                        var lim = ge[$"val_arr"][0][$"ref"].stack_lim
 							
 	                        var a = 0.67
 	                        draw_set_halign(fa_left)
@@ -3250,27 +3250,27 @@ function slot_grid_draw() {
 	                        var txty = xy[1]+M.FF.margin.SM
 	                        var txtw = xy[2]-xy[0]
 	                        if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                                cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	                            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                                cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 							
 	                    }
 						
-	                } else if(ge[?FFk.type] != noone) {
+	                } else if(ge[$"type"] != noone) {
 						
 	                    // Slot Empty, but has paramaters
 	                    // Slot Label
-	                    if(!is_undefined(ge[?FFk.type].str)) {
+	                    if(!is_undefined(ge[$"type"].str)) {
 							
 	                        var a = 0.67
 	                        draw_set_halign(fa_middle)
 	                        draw_set_valign(fa_center)
-	                        var txt = ge[?FFk.type].str
+	                        var txt = ge[$"type"].str
 	                        var txtx = lerp(xy[0],xy[2],0.5)
 	                        var txty = lerp(xy[1],xy[3],0.5)
 	                        var txtw = xy[2]-xy[0]
 	                        if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	                            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                                cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	                            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                                cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 							
 	                    }
 						
@@ -3286,24 +3286,24 @@ function slot_grid_draw() {
 						
 	                    // Init - What is drag?
 	                    var drag_is_empty = (M.FF.mouse_drag_list == noone)
-	                    var drag_is_single = (!drag_is_empty and !ds_exists(M.FF.mouse_drag_list,ds_type_list))
+	                    var drag_is_single = (!drag_is_empty and (is_struct(M.FF.mouse_drag_list) or !ds_exists(M.FF.mouse_drag_list,ds_type_list)))
 	                    var drag_is_stack = (!drag_is_single and !drag_is_empty)
 						
 	                    // Init - What is slot?
-	                    var slot_is_empty = (ge[?FFk.val] == noone and ge[?FFk.val_arr] == noone)
-	                    var slot_is_single = (ge[?FFk.val] != noone and ge[?FFk.val_arr] == noone)
-	                    var slot_is_stack = (ge[?FFk.val] == noone and ge[?FFk.val_arr] != noone)
+	                    var slot_is_empty = (ge[$"val"] == noone and ge[$"val_arr"] == noone)
+	                    var slot_is_single = (ge[$"val"] != noone and ge[$"val_arr"] == noone)
+	                    var slot_is_stack = (ge[$"val"] == noone and ge[$"val_arr"] != noone)
 						
 	                    // Init - What is ref?
 	                    var drag_ref = noone
 	                    var slot_ref = noone
-	                    if(drag_is_single) drag_ref = M.FF.mouse_drag_list[?FFk.ref]
-	                    else if(drag_is_stack) drag_ref = M.FF.mouse_drag_list[|0][?FFk.ref]
-	                    if(slot_is_single) slot_ref = ge[?FFk.val][?FFk.ref]
-	                    else if(slot_is_stack) slot_ref = ge[?FFk.val_arr][0][?FFk.ref]
+	                    if(drag_is_single) drag_ref = M.FF.mouse_drag_list[$"ref"]
+	                    else if(drag_is_stack) drag_ref = M.FF.mouse_drag_list[|0][$"ref"]
+	                    if(slot_is_single) slot_ref = ge[$"val"][$"ref"]
+	                    else if(slot_is_stack) slot_ref = ge[$"val_arr"][0][$"ref"]
 						
 	                    // Init - Types match?
-	                    var slot_type_match = slot_drag_type_check(drag_ref,ge[?FFk.type])
+	                    var slot_type_match = slot_drag_type_check(drag_ref,ge[$"type"])
 						
 	                    // Init - If slot and drag are not empty, do refs match?
 	                    var slot_drag_match = noone
@@ -3330,8 +3330,8 @@ function slot_grid_draw() {
 						
 	                    if(M.FF.MBL or M.FF.MBR) draw_set_alpha(0.05)
 	                    else draw_set_alpha(.125)
-	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],cmp[?FFk.fgc][3],cmp[?FFk.fgc][2],
-	                        cmp[?FFk.fgc][1],cmp[?FFk.fgc][0],false)
+	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],cmp[$"fgc"][3],cmp[$"fgc"][2],
+	                        cmp[$"fgc"][1],cmp[$"fgc"][0],false)
 						
 	                #endregion
 					
@@ -3346,9 +3346,9 @@ function slot_grid_draw() {
 	                            // Pickup non-stack (val)
 	                            if(slot_is_single and drag_is_empty) {
 									
-	                                M.FF.mouse_drag_list = ge[?FFk.val]
+	                                M.FF.mouse_drag_list = ge[$"val"]
 	                                M.FF.mouse_drag_source = ge
-	                                ge[?FFk.val] = noone
+	                                ge[$"val"] = noone
 									
 	                            // Pickup stack (val_arr)
 	                            } else if(slot_is_stack and slot_stack_give > 0) {
@@ -3360,15 +3360,15 @@ function slot_grid_draw() {
 	                                // Control key? Pick up half stack.
 	                                if(M.FF.key_control) {
 										
-	                                    var limit = ge[?FFk.val_arr][0][?FFk.ref].stack_lim*M.FF.entity.stack_pickup_multiplier
-	                                    var sz = array_length_1d(ge[?FFk.val_arr])
+	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*M.FF.entity.stack_pickup_multiplier
+	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
 	                                    repeat(max(1,round(slot_stack_take/2))) {
 											
-	                                        if(ge[?FFk.val_arr] != [] and ds_list_size(M.FF.mouse_drag_list) < limit) {
-	                                            var pop_arr = array_pop(ge[?FFk.val_arr])
+	                                        if(ge[$"val_arr"] != [] and ds_list_size(M.FF.mouse_drag_list) < limit) {
+	                                            var pop_arr = array_pop(ge[$"val_arr"])
 	                                            ds_list_add(M.FF.mouse_drag_list,pop_arr[0])
-	                                            ge[?FFk.val_arr] = pop_arr[1]
+	                                            ge[$"val_arr"] = pop_arr[1]
 	                                        } else break
 											
 	                                    }
@@ -3376,15 +3376,15 @@ function slot_grid_draw() {
 	                                // Shift key, pick up whole stack (as much as possible)
 	                                } else if(M.FF.key_shift) {
 										
-	                                    var limit = ge[?FFk.val_arr][0][?FFk.ref].stack_lim*M.FF.entity.stack_pickup_multiplier
-	                                    var sz = array_length_1d(ge[?FFk.val_arr])
+	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*M.FF.entity.stack_pickup_multiplier
+	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
 										repeat(sz) {
 											
-	                                        if(ge[?FFk.val_arr] != [] and ds_list_size(M.FF.mouse_drag_list) < limit) {
-	                                            var pop_arr = array_pop(ge[?FFk.val_arr])
+	                                        if(ge[$"val_arr"] != [] and ds_list_size(M.FF.mouse_drag_list) < limit) {
+	                                            var pop_arr = array_pop(ge[$"val_arr"])
 	                                            ds_list_add(M.FF.mouse_drag_list,pop_arr[0])
-	                                            ge[?FFk.val_arr] = pop_arr[1]
+	                                            ge[$"val_arr"] = pop_arr[1]
 	                                        } else break
 											
 	                                    }
@@ -3392,12 +3392,12 @@ function slot_grid_draw() {
 	                                // No key, pick up one
 	                                } else {
 										
-	                                    var pop_arr = array_pop(ge[?FFk.val_arr])
+	                                    var pop_arr = array_pop(ge[$"val_arr"])
 	                                    ds_list_add(M.FF.mouse_drag_list, pop_arr[0])
-	                                    ge[?FFk.val_arr] = pop_arr[1]
+	                                    ge[$"val_arr"] = pop_arr[1]
 										
-	                                    if(ge[?FFk.val_arr] == [])
-	                                        ge[?FFk.val_arr] = noone
+	                                    if(ge[$"val_arr"] == [])
+	                                        ge[$"val_arr"] = noone
 										
 	                                }
 									
@@ -3424,7 +3424,7 @@ function slot_grid_draw() {
 	                            // Put non-stack (val)
 	                            if(slot_is_empty and drag_is_single) {
 									
-	                                ge[?FFk.val] = M.FF.mouse_drag_list
+	                                ge[$"val"] = M.FF.mouse_drag_list
 	                                M.FF.mouse_drag_list = noone
 	                                M.FF.mouse_drag_source = noone
 	                                M.FF.mouse_drag_destination = noone
@@ -3433,17 +3433,17 @@ function slot_grid_draw() {
 	                            } else if((!slot_is_single and slot_stack_take > 0)
 	                                or slot_is_empty) {
 									
-	                                if(slot_is_empty) ge[?FFk.val_arr] = []
+	                                if(slot_is_empty) ge[$"val_arr"] = []
 									
 	                                // Control key? Put half stack.
 	                                if(M.FF.key_control) {
 										
-	                                    var limit = M.FF.mouse_drag_list[|0][?FFk.ref].stack_lim
+	                                    var limit = M.FF.mouse_drag_list[|0][$"ref"].stack_lim
 	                                    repeat(max(1,round(slot_stack_take/2))) {
 											
-	                                        var sz = array_length_1d(ge[?FFk.val_arr])
+	                                        var sz = array_length_1d(ge[$"val_arr"])
 	                                        if(!ds_list_empty(M.FF.mouse_drag_list) and sz < limit)
-	                                            ge[?FFk.val_arr][array_length_1d(ge[?FFk.val_arr])] = list_pop(M.FF.mouse_drag_list)
+	                                            ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(M.FF.mouse_drag_list)
 	                                        else break
 											
 	                                    }
@@ -3451,20 +3451,20 @@ function slot_grid_draw() {
 	                                // Shift key, Put whole stack (as much as possible)
 	                                } else if(M.FF.key_shift) {
 										
-	                                    var limit = M.FF.mouse_drag_list[|0][?FFk.ref].stack_lim
+	                                    var limit = M.FF.mouse_drag_list[|0][$"ref"].stack_lim
 	                                    repeat(slot_stack_take) {
 											
-	                                        var sz = array_length_1d(ge[?FFk.val_arr])
+	                                        var sz = array_length_1d(ge[$"val_arr"])
 	                                        if(!ds_list_empty(M.FF.mouse_drag_list) and sz < limit)
-	                                            ge[?FFk.val_arr][array_length_1d(ge[?FFk.val_arr])] = list_pop(M.FF.mouse_drag_list)
+	                                            ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(M.FF.mouse_drag_list)
 	                                        else break
 											
 	                                    }
 										
 	                                // No key, put one
-	                                } else ge[?FFk.val_arr][array_length_1d(ge[?FFk.val_arr])] = list_pop(M.FF.mouse_drag_list)
+	                                } else ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(M.FF.mouse_drag_list)
 									
-	                                if(ge[?FFk.val_arr] == []) ge[?FFk.val_arr] = noone
+	                                if(ge[$"val_arr"] == []) ge[$"val_arr"] = noone
 									
 	                                // Destroy Drag List if empty; Set to noone
 	                                if(ds_list_empty(M.FF.mouse_drag_list)) {
@@ -3500,16 +3500,16 @@ function slot_grid_draw() {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
-	        if(cmp[?FFk.scroll]) {
+	        if(cmp[$"scroll"]) {
 				
 	            // Do Scroll (Wheel up/down)
-	            if(M.FF.MWU ) cmp[?FFk.scrolly] += 1
-	            else if(M.FF.MWD) cmp[?FFk.scrolly] -= 1
-	            cmp[?FFk.scrolly] = clamp(cmp[?FFk.scrolly],-rows+1,0)
+	            if(M.FF.MWU ) cmp[$"scrolly"] += 1
+	            else if(M.FF.MWD) cmp[$"scrolly"] -= 1
+	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],-rows+1,0)
 				
 	        }
 			
@@ -3519,20 +3519,20 @@ function slot_grid_draw() {
 	
 	#region Text
 		
-	    if(cmp[?FFk.str] != noone and cmp[?FFk.str] != "") {
+	    if(cmp[$"str"] != noone and cmp[$"str"] != "") {
 			
 	        var a
-	        if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	        else a = cmp[?FFk.fga]
+	        if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	        else a = cmp[$"fga"]
 	        draw_set_halign(fa_left)
 	        draw_set_valign(fa_bottom)
-	        var txt = cmp[?FFk.str]
-	        var txtx = cmp[?FFk.xy][0]
-	        var txty = cmp[?FFk.xy][1]-M.FF.margin.SM
-	        var txtw = cmp[?FFk.xy][2]-cmp[?FFk.xy][0]
+	        var txt = cmp[$"str"]
+	        var txtx = cmp[$"xy"][0]
+	        var txty = cmp[$"xy"][1]-M.FF.margin.SM
+	        var txtw = cmp[$"xy"][2]-cmp[$"xy"][0]
 	        if(string_width_ext(txt,M.FF.margin.STR_H,txtw) < txtw)
-	            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	                cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	            draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	                cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 			
 	    }
 		
@@ -3554,117 +3554,117 @@ function toggle_draw() {
 	#region Draw Body
 		
 	    // BG
-	    draw_set_alpha(cmp[?FFk.bga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	    draw_set_alpha(cmp[$"bga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(!cmp[?FFk.state]) {
+	        if(!cmp[$"state"]) {
 				
 	            if(M.FF.MBL) {
 					
 	                // If Clicking..
-	                draw_set_alpha(cmp[?FFk.fga]*.05)
+	                draw_set_alpha(cmp[$"fga"]*.05)
 					
 	                // Depress..
-	                if(array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	                    cmp[?FFk.bgc] = invert_array(cmp[?FFk.bgc])
+	                if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	                    cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 					
 	            } else {
 					
 	                // If Unclicked..
-	                draw_set_alpha(cmp[?FFk.fga]*.125)
+	                draw_set_alpha(cmp[$"fga"]*.125)
 					
 	                // Undepress..
-	                if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	                    cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	                if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	                    cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 					
 	            }
 				
 	            // Draw FG
-	            draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][1],cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	                cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	            draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][1],cmp[$"xy"][2],cmp[$"xy"][3],
+	                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 				
 	        } else {
 				
-	            draw_set_alpha(cmp[?FFk.fga])
+	            draw_set_alpha(cmp[$"fga"])
 	            if(M.FF.MBL) {
 					
 	                // If Clicking..
 	                // Depress..
-	                if(array_equals(cmp[?FFk.fgc],cmp[?FFk.fgc_o]))
-	                    cmp[?FFk.fgc] = invert_array(cmp[?FFk.fgc])
+	                if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
+	                    cmp[$"fgc"] = invert_array(cmp[$"fgc"])
 					
 	            } else {
 					
 	                // If Unclicked..
 	                // Undepress..
-	                if(!array_equals(cmp[?FFk.fgc],cmp[?FFk.fgc_o]))
-	                    cmp[?FFk.fgc] = array_dupe(cmp[?FFk.fgc],cmp[?FFk.fgc_o])
+	                if(!array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
+	                    cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"])
 					
 	            }
 				
-	            draw_rectangle_color(cmp[?FFk.xy][0]+M.FF.margin.SM,cmp[?FFk.xy][1]+M.FF.margin.SM,cmp[?FFk.xy][2]-M.FF.margin.SM,cmp[?FFk.xy][3]-M.FF.margin.SM,
-	                cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	            draw_rectangle_color(cmp[$"xy"][0]+M.FF.margin.SM,cmp[$"xy"][1]+M.FF.margin.SM,cmp[$"xy"][2]-M.FF.margin.SM,cmp[$"xy"][3]-M.FF.margin.SM,
+	                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 				
 	        }
 			
 	        // Do Action if Clicked on
 	        if(M.FF.MBLR) { 
-	            cmp[?FFk.state] = !cmp[?FFk.state]
+	            cmp[$"state"] = !cmp[$"state"]
 	            toggle_action(cmp)
 	        }
 			
-	    } else if(cmp[?FFk.state]) {
+	    } else if(cmp[$"state"]) {
 			
-	        draw_set_alpha(cmp[?FFk.fga])
-	        draw_rectangle_color(cmp[?FFk.xy][0]+M.FF.margin.SM,cmp[?FFk.xy][1]+M.FF.margin.SM,cmp[?FFk.xy][2]-M.FF.margin.SM,cmp[?FFk.xy][3]-M.FF.margin.SM,
-	            cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],false)
+	        draw_set_alpha(cmp[$"fga"])
+	        draw_rectangle_color(cmp[$"xy"][0]+M.FF.margin.SM,cmp[$"xy"][1]+M.FF.margin.SM,cmp[$"xy"][2]-M.FF.margin.SM,cmp[$"xy"][3]-M.FF.margin.SM,
+	            cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
 			
 	        // Undepress.. (BGC)
-	        if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o]))
-	            cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	        if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
-	    } else if(!array_equals(cmp[?FFk.bgc],cmp[?FFk.bgc_o])) // Undepress..
-	        cmp[?FFk.bgc] = array_dupe(cmp[?FFk.bgc],cmp[?FFk.bgc_o])
+	    } else if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"])) // Undepress..
+	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    // Undepress.. (FGC)
-	    if(!array_equals(cmp[?FFk.fgc],cmp[?FFk.fgc_o]))
-	        cmp[?FFk.fgc] = array_dupe(cmp[?FFk.fgc],cmp[?FFk.fgc_o])
+	    if(!array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
+	        cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"])
 		
 	#endregion
 	
 	#region Text
 		
 	    var a
-	    if(!cmp[?FFk.active]) a = cmp[?FFk.fga]/2
-	    else a = cmp[?FFk.fga]
+	    if(!cmp[$"active"]) a = cmp[$"fga"]/2
+	    else a = cmp[$"fga"]
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_center)
-	    var txt = cmp[?FFk.str]
-	    var txtx = cmp[?FFk.xy][2] + M.FF.margin.MD
-	    var txty = (((cmp[?FFk.xy][3]-cmp[?FFk.xy][1])/2)+cmp[?FFk.xy][1])
-	    var txtw = cmp[?FFk.bound][2]-txtx
-	    if(txtx+string_width_ext(txt,M.FF.margin.STR_H,txtw) < cmp[?FFk.bound][2])
-	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[?FFk.fgc][0],
-	            cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],a)
+	    var txt = cmp[$"str"]
+	    var txtx = cmp[$"xy"][2] + M.FF.margin.MD
+	    var txty = (((cmp[$"xy"][3]-cmp[$"xy"][1])/2)+cmp[$"xy"][1])
+	    var txtw = cmp[$"bound"][2]-txtx
+	    if(txtx+string_width_ext(txt,M.FF.margin.STR_H,txtw) < cmp[$"bound"][2])
+	        draw_text_ext_color(txtx,txty,txt,M.FF.margin.STR_H,txtw,cmp[$"fgc"][0],
+	            cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],a)
 		
 	#endregion
 	
@@ -3684,10 +3684,10 @@ function vert_bar_draw() {
 	#region Draw Outline
 		
 	    // Outline
-	    if(!cmp[?FFk.active]) draw_set_alpha(cmp[?FFk.fga]/2)
-	    else draw_set_alpha(cmp[?FFk.fga])
-	    draw_rectangle_color(cmp[?FFk.xy][0]-2,cmp[?FFk.xy][1]-2,cmp[?FFk.xy][2]+2,cmp[?FFk.xy][3]+2,
-	        cmp[?FFk.fgc][0],cmp[?FFk.fgc][1],cmp[?FFk.fgc][2],cmp[?FFk.fgc][3],true)
+	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"fga"]/2)
+	    else draw_set_alpha(cmp[$"fga"])
+	    draw_rectangle_color(cmp[$"xy"][0]-2,cmp[$"xy"][1]-2,cmp[$"xy"][2]+2,cmp[$"xy"][3]+2,
+	        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
 		
 	#endregion
 	
@@ -3695,34 +3695,33 @@ function vert_bar_draw() {
 		
 	    // Init H Calc
 	    var h_pct = 1
-	    var h = (cmp[?FFk.xy][3] - cmp[?FFk.xy][1])*h_pct
-	    if(cmp[?FFk.val_arr] != noone) {
+	    var h = (cmp[$"xy"][3] - cmp[$"xy"][1])*h_pct
+	    if(cmp[$"val_arr"] != noone) {
 			
-	        var val_map = map_val_arr(cmp[?FFk.val_arr])
+	        var val_map = map_val_arr(cmp[$"val_arr"])
 			
-	        h_pct = pct(val_map[?FFk.val],val_map[?FFk.val_mn],val_map[?FFk.val_mx])
-	        h = (cmp[?FFk.xy][3] - cmp[?FFk.xy][1])*h_pct
+	        h_pct = pct(val_map[$"val"],val_map[$"val_mn"],val_map[$"val_mx"])
+	        h = (cmp[$"xy"][3] - cmp[$"xy"][1])*h_pct
 			
-	        ds_map_destroy(val_map)
 			
 	    }
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-M.FF.surface_xy[0] > cmp[?FFk.xy][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[?FFk.xy][2]+M.FF.margin.SM
-	        and mouse_y-M.FF.surface_xy[1] > cmp[?FFk.xy][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[?FFk.xy][3]+M.FF.margin.SM
-	        and cmp[?FFk.active] and !M.FF.frame.menu_override and !cmp[?FFk.override]) {
+	    if(mouse_x-M.FF.surface_xy[0] > cmp[$"xy"][0]-M.FF.margin.SM and mouse_x-M.FF.surface_xy[0] < cmp[$"xy"][2]+M.FF.margin.SM
+	        and mouse_y-M.FF.surface_xy[1] > cmp[$"xy"][1]-M.FF.margin.SM and mouse_y-M.FF.surface_xy[1] < cmp[$"xy"][3]+M.FF.margin.SM
+	        and cmp[$"active"] and !M.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // BG
-	        draw_set_alpha(cmp[?FFk.bga]*.8)
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][3]-h,cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	            cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	        draw_set_alpha(cmp[$"bga"]*.8)
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][3]-h,cmp[$"xy"][2],cmp[$"xy"][3],
+	            cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 			
 	    } else {
 			
 	        // BG
-	        draw_set_alpha(cmp[?FFk.bga])
-	        draw_rectangle_color(cmp[?FFk.xy][0],cmp[?FFk.xy][3]-h,cmp[?FFk.xy][2],cmp[?FFk.xy][3],
-	            cmp[?FFk.bgc][0],cmp[?FFk.bgc][1],cmp[?FFk.bgc][2],cmp[?FFk.bgc][3],false)
+	        draw_set_alpha(cmp[$"bga"])
+	        draw_rectangle_color(cmp[$"xy"][0],cmp[$"xy"][3]-h,cmp[$"xy"][2],cmp[$"xy"][3],
+	            cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 			
 	        in_cmp = false
 			
@@ -3743,15 +3742,15 @@ function vert_space_draw() {
 		
 	#endregion
 	
-	switch(cmp[?FFk.type]) {
+	switch(cmp[$"type"]) {
 		
 	    case FF_spacer.line: {
 			
 	        // Draw Full Line
-	        draw_set_alpha(cmp[?FFk.fga])
-	        var xx = lerp(cmp[?FFk.xy][0],cmp[?FFk.xy][2],.5)+1
-	        draw_line_width_color(xx,cmp[?FFk.xy][1],xx,cmp[?FFk.xy][3],
-	            cmp[?FFk.line_w],cmp[?FFk.fgc][0],cmp[?FFk.fgc][2])
+	        draw_set_alpha(cmp[$"fga"])
+	        var xx = lerp(cmp[$"xy"][0],cmp[$"xy"][2],.5)+1
+	        draw_line_width_color(xx,cmp[$"xy"][1],xx,cmp[$"xy"][3],
+	            cmp[$"line_w"],cmp[$"fgc"][0],cmp[$"fgc"][2])
 			
 	        break
 			

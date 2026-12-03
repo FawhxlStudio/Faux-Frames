@@ -424,7 +424,7 @@ randomize()
             key_insert_p: keyboard_check_pressed(vk_insert),
                 
             // Surface
-            surface_map: ds_map_create(),
+            surface_map: {},
             surface_xy: [0,0],
                 
         #endregion
@@ -1730,7 +1730,7 @@ randomize()
                     
                 map_list: ds_list_create(),
                 focus: noone,
-                tab_array_map: ds_map_create(),
+                tab_array_map: {},
                 menu_override: false,
                 component_focus: noone,
                 draw_break: true,

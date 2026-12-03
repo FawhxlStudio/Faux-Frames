@@ -4,7 +4,7 @@ function button_action() {
 	var cmp = argument0
 	
 	// Logic
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    case FF_action.resume: {
 			
@@ -12,15 +12,15 @@ function button_action() {
 	        if(!is_tab_group_active(M.FF.UID.tg_stg)) {
 				
 	            var mm = M.FF.frame.map_list[|get_frame(M.FF.UID.main_menu)]
-	            mm[?FFk.active] = false
-	            M.FF.runtime_console[?FFk.active] = false
+	            mm[$"active"] = false
+	            M.FF.runtime_console[$"active"] = false
 	            M.FF.main.game.state = M.FF.main.game.state_prv
 				
 	            for(var i = 0; i < ds_list_size(M.FF.frame.hold_list); i++) {
 					
 	                var e = M.FF.frame.hold_list[|i]
-	                e[?FFk.active] = true
-	                M.FF.frame.focus = get_frame(e[?FFk.uid])
+	                e[$"active"] = true
+	                M.FF.frame.focus = get_frame(e[$"uid"])
 					
 	            }
 				
@@ -40,8 +40,8 @@ function button_action() {
 	        if(!is_tab_group_active(M.FF.UID.tg_stg)) {
 				
 	            var mm = M.FF.frame.map_list[|get_frame(M.FF.UID.main_menu)]
-	            mm[?FFk.active] = false
-	            M.FF.runtime_console[?FFk.active] = false
+	            mm[$"active"] = false
+	            M.FF.runtime_console[$"active"] = false
 				
 	            // Set Game State to Play
 	            M.FF.main.game.state = FF_game.char_create
@@ -53,8 +53,6 @@ function button_action() {
 	                    // Ensure M.FF.player.map_list is Empty
 	                    if(!ds_list_empty(M.FF.player.map_list)) {
 							
-	                        for(var i = 0; i < ds_list_size(M.FF.player.map_list)-1; i++)
-	                            ds_map_destroy(M.FF.player.map_list[|i])
 							
 	                        ds_list_clear(M.FF.player.map_list)
 	                        M.FF.player.focus = noone
@@ -64,7 +62,7 @@ function button_action() {
 	                    #region Single Player
 							
 	                        // Init Player
-	                        M.FF.player.map_list[|0] = ds_map_create()
+	                        M.FF.player.map_list[|0] = {}
 	                        init_char(0)
 	                        // Create Player
 	                        var gfi = prompt_player_creation(M.FF.margin.RW2,M.FF.margin.RH2,
@@ -79,45 +77,43 @@ function button_action() {
 	                    // Ensure M.FF.entity.map_list is Empty
 	                    if(!ds_list_empty(M.FF.entity.map_list)) {
 							
-	                        for(var i = 0; i < ds_list_size(M.FF.entity.map_list)-1; i++)
-	                            ds_map_destroy(M.FF.entity.map_list[|i])
 							
 	                        ds_list_clear(M.FF.entity.map_list)
 	                        M.FF.entity.focus = noone
 							
 	                    }
 						
-	                    M.FF.entity.map_list[|0] = ds_map_create()
+	                    M.FF.entity.map_list[|0] = {}
 	                    var e = M.FF.entity.map_list[|0]
 						
-	                    e[?FFk.xx] = M.FF.margin.RW4
-	                    e[?FFk.yy] = M.FF.runtime_height-M.FF.margin.RH4
-	                    e[?FFk.rsz] = 50
-	                    e[?FFk.type] = FFv.food
+	                    e[$"xx"] = M.FF.margin.RW4
+	                    e[$"yy"] = M.FF.runtime_height-M.FF.margin.RH4
+	                    e[$"rsz"] = 50
+	                    e[$"type"] = FFv.food
 						
-	                    M.FF.entity.map_list[|1] = ds_map_create()
+	                    M.FF.entity.map_list[|1] = {}
 	                    var e = M.FF.entity.map_list[|1]
 						
-	                    e[?FFk.xx] = M.FF.margin.RW2
-	                    e[?FFk.yy] = M.FF.runtime_height-M.FF.margin.RH4
-	                    e[?FFk.rsz] = 50
-	                    e[?FFk.type] = FFv.water
+	                    e[$"xx"] = M.FF.margin.RW2
+	                    e[$"yy"] = M.FF.runtime_height-M.FF.margin.RH4
+	                    e[$"rsz"] = 50
+	                    e[$"type"] = FFv.water
 						
-	                    M.FF.entity.map_list[|2] = ds_map_create()
+	                    M.FF.entity.map_list[|2] = {}
 	                    var e = M.FF.entity.map_list[|2]
 						
-	                    e[?FFk.xx] = M.FF.runtime_width-M.FF.margin.RW4
-	                    e[?FFk.yy] = M.FF.runtime_height-M.FF.margin.RH4
-	                    e[?FFk.rsz] = 50
-	                    e[?FFk.type] = FFv.lava
+	                    e[$"xx"] = M.FF.runtime_width-M.FF.margin.RW4
+	                    e[$"yy"] = M.FF.runtime_height-M.FF.margin.RH4
+	                    e[$"rsz"] = 50
+	                    e[$"type"] = FFv.lava
 						
-	                    M.FF.entity.map_list[|3] = ds_map_create()
+	                    M.FF.entity.map_list[|3] = {}
 	                    var e = M.FF.entity.map_list[|3]
 						
-	                    e[?FFk.xx] = M.FF.runtime_width-M.FF.margin.RW4
-	                    e[?FFk.yy] = M.FF.margin.RH4
-	                    e[?FFk.rsz] = 100
-	                    e[?FFk.type] = FFv.bed
+	                    e[$"xx"] = M.FF.runtime_width-M.FF.margin.RW4
+	                    e[$"yy"] = M.FF.margin.RH4
+	                    e[$"rsz"] = 100
+	                    e[$"type"] = FFv.bed
 						
 	                #endregion
 					
@@ -151,14 +147,14 @@ function button_action() {
 	            var e = M.FF.frame.map_list[|gfi]
 				
 	            // Re Centerish Position
-	            e[?FFk.w] = M.FF.runtime_width*.75
-	            e[?FFk.h] = M.FF.runtime_height*.75
-	            e[?FFk.xy][0] = M.FF.runtime_width*.125
-	            e[?FFk.xy][1] = M.FF.runtime_height*.125
+	            e[$"w"] = M.FF.runtime_width*.75
+	            e[$"h"] = M.FF.runtime_height*.75
+	            e[$"xy"][0] = M.FF.runtime_width*.125
+	            e[$"xy"][1] = M.FF.runtime_height*.125
 				
 	            // Make active and set focus
-	            e[?FFk.active] = true
-	            if(e[?FFk.focus]) M.FF.frame.focus = gfi
+	            e[$"active"] = true
+	            if(e[$"focus"]) M.FF.frame.focus = gfi
 				
 	            M.FF.runtime_frame_delay = 1
 				
@@ -211,24 +207,21 @@ function button_action() {
 	            // Close Creation Window
 	            var gfi = get_frame(M.FF.UID.char_basic)
 	            var e = M.FF.frame.map_list[|gfi]
-	            e[?FFk.active] = false
-	            ds_map_destroy(e)
+	            e[$"active"] = false
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            var gfi = get_frame(M.FF.UID.char_appear)
 	            var e = M.FF.frame.map_list[|gfi]
-	            e[?FFk.active] = false
-	            ds_map_destroy(e)
+	            e[$"active"] = false
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            var gfi = get_frame(M.FF.UID.char_att)
 	            var e = M.FF.frame.map_list[|gfi]
-	            e[?FFk.active] = false
-	            ds_map_destroy(e)
+	            e[$"active"] = false
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            var e = M.FF.frame.map_list[|get_frame(M.FF.command.inv.str + " : Player 0")]
-	            e[?FFk.cmpnt_cfg][?FFk.varr][1][0][?FFk.ref] = M.FF.player.map_list[|0]
+	            e[$"cmpnt_cfg"][$"varr"][1][0][$"ref"] = M.FF.player.map_list[|0]
 				
 	            M.FF.frame.focus = noone
 	            M.FF.frame.menu_override = false
@@ -255,8 +248,8 @@ function button_action() {
 	    case FF_action.char_cancel: {
 			
 	        var mm = M.FF.frame.map_list[|get_frame(M.FF.UID.main_menu)]
-	        mm[?FFk.active] = true
-	        M.FF.runtime_console[?FFk.active] = false
+	        mm[$"active"] = true
+	        M.FF.runtime_console[$"active"] = false
 			
 	        // Set Game State to NN (Main Menu/Not Paused)
 	        M.FF.main.game.state = FF_game.none
@@ -266,20 +259,17 @@ function button_action() {
 	            // Close Creation Window
 	            var gfi = get_frame(M.FF.UID.char_basic)
 	            var e = M.FF.frame.map_list[|gfi]
-	            e[?FFk.active] = false
-	            ds_map_destroy(e)
+	            e[$"active"] = false
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            var gfi = get_frame(M.FF.UID.char_appear)
 	            var e = M.FF.frame.map_list[|gfi]
-	            e[?FFk.active] = false
-	            ds_map_destroy(e)
+	            e[$"active"] = false
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            var gfi = get_frame(M.FF.UID.char_att)
 	            var e = M.FF.frame.map_list[|gfi]
-	            e[?FFk.active] = false
-	            ds_map_destroy(e)
+	            e[$"active"] = false
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            M.FF.frame.focus = noone
@@ -294,8 +284,6 @@ function button_action() {
 	            // Ensure M.FF.player.map_list is Empty
 	            if(!ds_list_empty(M.FF.player.map_list)) {
 					
-	                for(var i = 0; i < ds_list_size(M.FF.player.map_list); i++)
-	                    ds_map_destroy(M.FF.player.map_list[|i])
 					
 	                ds_list_clear(M.FF.player.map_list)
 	                M.FF.player.focus = noone
@@ -305,8 +293,6 @@ function button_action() {
 	            // Ensure M.FF.entity.map_list is Empty
 	            if(!ds_list_empty(M.FF.entity.map_list)) {
 					
-	                for(var i = 0; i < ds_list_size(M.FF.entity.map_list)-1; i++)
-	                    ds_map_destroy(M.FF.entity.map_list[|i])
 					
 	                ds_list_clear(M.FF.entity.map_list)
 	                M.FF.entity.focus = noone
@@ -324,20 +310,20 @@ function button_action() {
 	    case FF_action.journal_add: {
 			
 	        // If parent set..
-	        if(!is_undefined(cmp[?FFk.parent]) or cmp[?FFk.parent] != noone) {
+	        if(!is_undefined(cmp[$"parent"]) or cmp[$"parent"] != noone) {
 				
-	            var l = cmp[?FFk.parent][?FFk.cmp_list]
-	            var btn = entry_button_create([],cmp[?FFk.bgc],cmp[?FFk.bga],cmp[?FFk.fgc],cmp[?FFk.fga],"Entry "+string(cmp[?FFk.i]),FF_action.journal_entry,true)
-	            btn[?FFk.w_pct] = 1
-	            btn[?FFk.h_pct] = .1
-	            btn[?FFk.hvalign] = [fa_left,fa_center]
-	            btn[?FFk.parent] = cmp[?FFk.parent]
-	            btn[?FFk.ref] = ds_map_create()
-	            var ref = btn[?FFk.ref]
-	            ref[?FFk.uid] = "Entry "+string(cmp[?FFk.i])
-	            ref[?FFk.map_xy] = noone
-	            ref[?FFk.color] = cloth_color_arr()[0]
-	            ref[?FFk.str_arr] = noone
+	            var l = cmp[$"parent"][$"cmp_list"]
+	            var btn = entry_button_create([],cmp[$"bgc"],cmp[$"bga"],cmp[$"fgc"],cmp[$"fga"],"Entry "+string(cmp[$"i"]),FF_action.journal_entry,true)
+	            btn[$"w_pct"] = 1
+	            btn[$"h_pct"] = .1
+	            btn[$"hvalign"] = [fa_left,fa_center]
+	            btn[$"parent"] = cmp[$"parent"]
+	            btn[$"ref"] = {}
+	            var ref = btn[$"ref"]
+	            ref[$"uid"] = "Entry "+string(cmp[$"i"])
+	            ref[$"map_xy"] = noone
+	            ref[$"color"] = cloth_color_arr()[0]
+	            ref[$"str_arr"] = noone
 	            ds_list_add(l,btn)
 				
 	        }
@@ -350,7 +336,7 @@ function button_action() {
 		
 	}
 	
-	cmp[?FFk.i] += 1
+	cmp[$"i"] += 1
 	
 	return noone
 	
@@ -371,17 +357,17 @@ function color_picker_action() {
 	
 	// Args
 	var cmp = argument0
-	var opt = cmp[?FFk.opt_cfg]
+	var opt = cmp[$"opt_cfg"]
 	
 	// Logic
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    case FF_action.col_hair: {
 			
 	        if(M.FF.player.focus != noone) {
 				
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            p[?FFk.col_hair] = opt[?FFk.arr][opt[?FFk.val]]
+	            p[$"col_hair"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
 			
@@ -394,7 +380,7 @@ function color_picker_action() {
 	        if(M.FF.player.focus != noone) {
 				
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            p[?FFk.col_eye] = opt[?FFk.arr][opt[?FFk.val]]
+	            p[$"col_eye"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
 			
@@ -408,7 +394,7 @@ function color_picker_action() {
 	        if(M.FF.player.focus != noone) {
 				
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            p[?FFk.col_skin] = opt[?FFk.arr][opt[?FFk.val]]
+	            p[$"col_skin"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
 			
@@ -422,7 +408,7 @@ function color_picker_action() {
 	        if(M.FF.player.focus != noone) {
 				
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            p[?FFk.col_und] = opt[?FFk.arr][opt[?FFk.val]]
+	            p[$"col_und"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
 			
@@ -459,7 +445,7 @@ function container_action() { // ISSUE HERE
 	
 	// Action Logic
 	/*
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    #region Journal Container
 			
@@ -467,7 +453,7 @@ function container_action() { // ISSUE HERE
                 
 	            #region Component Gets
 					
-	                var varr = cmp[?FFk.cmpnt_cfg][?FFk.varr]
+	                var varr = cmp[$"cmpnt_cfg"][$"varr"]
 	                var title_inpf = varr[0][0]
 	                var pin_btn = varr[1][0]        // TODO : Need Map
 	                var color_pick = varr[1][1]     
@@ -475,42 +461,42 @@ function container_action() { // ISSUE HERE
 					
 	            #endregion
 				
-	            if(cmp[?FFk.ref] != noone) {
+	            if(cmp[$"ref"] != noone) {
 					
-	                title_inpf[?FFk.active] = true
-	                pin_btn[?FFk.active] = true
-	                color_pick[?FFk.active] = true
-	                note_multf[?FFk.active] = true
+	                title_inpf[$"active"] = true
+	                pin_btn[$"active"] = true
+	                color_pick[$"active"] = true
+	                note_multf[$"active"] = true
 					
-	                if(cmp[?FFk.load]) {
+	                if(cmp[$"load"]) {
 						
-	                    title_inpf[?FFk.inp_cfg][?FFk.str] = cmp[?FFk.ref][?FFk.uid]
+	                    title_inpf[$"inp_cfg"][$"str"] = cmp[$"ref"][$"uid"]
 	                    // TODO Pin
-	                    goto_color(color_pick,cmp[?FFk.ref][?FFk.color])
+	                    goto_color(color_pick,cmp[$"ref"][$"color"])
 	                    // TODO Notes
-	                    cmp[?FFk.load] = false
+	                    cmp[$"load"] = false
 						
 	                } else {
 						
-	                    cmp[?FFk.ref][?FFk.uid] = title_inpf[?FFk.inp_cfg][?FFk.str]
+	                    cmp[$"ref"][$"uid"] = title_inpf[$"inp_cfg"][$"str"]
 	                    // TODO Pin
-	                    cmp[?FFk.ref][?FFk.color] = cloth_color_arr()[color_pick[?FFk.opt_cfg][?FFk.val]]
+	                    cmp[$"ref"][$"color"] = cloth_color_arr()[color_pick[$"opt_cfg"][$"val"]]
 	                    // TODO Notes
 						
 	                }
 					
 	            } else {
 					
-	                title_inpf[?FFk.inp_cfg][?FFk.str] = ""
+	                title_inpf[$"inp_cfg"][$"str"] = ""
 	                // TODO Pin
 	                goto_color(color_pick,cloth_color_arr()[0])
 	                // TODO Notes
-	                cmp[?FFk.load] = false
+	                cmp[$"load"] = false
 					
-	                title_inpf[?FFk.active] = false
-	                pin_btn[?FFk.active] = false
-	                color_pick[?FFk.active] = false
-	                note_multf[?FFk.active] = false
+	                title_inpf[$"active"] = false
+	                pin_btn[$"active"] = false
+	                color_pick[$"active"] = false
+	                note_multf[$"active"] = false
 					
 	            }
 				
@@ -535,19 +521,19 @@ function dropwdown_action() {
 	#region Params&CFG
 		
 	    var cmp = argument0
-	    var opt = cmp[?FFk.opt_cfg]
-	    var menu = cmp[?FFk.menu_cfg]
-	    var cell = cmp[?FFk.cell_cfg]
+	    var opt = cmp[$"opt_cfg"]
+	    var menu = cmp[$"menu_cfg"]
+	    var cell = cmp[$"cell_cfg"]
 		
 	#endregion
 	
 	// Logic
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    case FF_action.rwh: {
 			
-	        M.FF.runtime_width_next = opt[?FFk.arr][opt[?FFk.val]].w
-	        M.FF.runtime_height_next = opt[?FFk.arr][opt[?FFk.val]].h
+	        M.FF.runtime_width_next = opt[$"arr"][opt[$"val"]].w
+	        M.FF.runtime_height_next = opt[$"arr"][opt[$"val"]].h
 			
 	        break
 			
@@ -555,7 +541,7 @@ function dropwdown_action() {
 		
 	    case FF_action.aa: {
 			
-	        M.FF.runtime_anti_alias = opt[?FFk.arr][opt[?FFk.val]].val
+	        M.FF.runtime_anti_alias = opt[$"arr"][opt[$"val"]].val
 	        break
 			
 	    }
@@ -573,23 +559,23 @@ function entry_button_action() {
 	
 	var cmp = argument0
 	
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    case FF_action.journal_entry: {
 			
 	        // If ref set..
-	        if(!is_undefined(cmp[?FFk.ref]) or cmp[?FFk.ref] != noone) {
+	        if(!is_undefined(cmp[$"ref"]) or cmp[$"ref"] != noone) {
 				
-	            var ref = cmp[?FFk.ref]
-	            var varr = cmp[?FFk.parent][?FFk.parent][?FFk.cmpnt_cfg][?FFk.varr]
+	            var ref = cmp[$"ref"]
+	            var varr = cmp[$"parent"][$"parent"][$"cmpnt_cfg"][$"varr"]
 	            var contain = varr[1][2]
 				
-	            if(ref != contain[?FFk.ref]) {
+	            if(ref != contain[$"ref"]) {
 					
-	                contain[?FFk.ref] = ref
-	                contain[?FFk.load] = true
+	                contain[$"ref"] = ref
+	                contain[$"load"] = true
 					
-	            } else contain[?FFk.ref] = noone
+	            } else contain[$"ref"] = noone
 				
 	        }
 			
@@ -624,20 +610,20 @@ function input_field_action() {
 	#region Params
 		
 	    var cmp = argument0
-	    var npt = cmp[?FFk.inp_cfg]
-	    var crt = npt[?FFk.carot_cfg]
+	    var npt = cmp[$"inp_cfg"]
+	    var crt = npt[$"carot_cfg"]
 		
 	#endregion
 	
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    case FF_action.set_rw: {
 			
 	        // Set Width Next
-	        if(npt[?FFk.str] != "" and npt[?FFk.str] != noone) {
+	        if(npt[$"str"] != "" and npt[$"str"] != noone) {
 				
-	            npt[?FFk.str] = string(clamp(int64(npt[?FFk.str]),800,3840))
-	            M.FF.runtime_width_next = int64(npt[?FFk.str])
+	            npt[$"str"] = string(clamp(int64(npt[$"str"]),800,3840))
+	            M.FF.runtime_width_next = int64(npt[$"str"])
 				
 	        }
 			
@@ -648,10 +634,10 @@ function input_field_action() {
 	    case FF_action.set_rh: {
 			
 	        // Set Height Next
-	        if(npt[?FFk.str] != "" and npt[?FFk.str] != noone) {
+	        if(npt[$"str"] != "" and npt[$"str"] != noone) {
 				
-	            npt[?FFk.str] = string(clamp(int64(npt[?FFk.str]),600,2160))
-	            M.FF.runtime_height_next = int64(npt[?FFk.str])
+	            npt[$"str"] = string(clamp(int64(npt[$"str"]),600,2160))
+	            M.FF.runtime_height_next = int64(npt[$"str"])
 				
 	        }
 			
@@ -664,7 +650,7 @@ function input_field_action() {
 	        if(M.FF.player.focus != noone) {
 				
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            p[?FFk.fname] = npt[?FFk.str]
+	            p[$"fname"] = npt[$"str"]
 				
 	        }
 			
@@ -677,7 +663,7 @@ function input_field_action() {
 	        if(M.FF.player.focus != noone) {
 				
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            p[?FFk.lname] = npt[?FFk.str]
+	            p[$"lname"] = npt[$"str"]
 				
 	        }
 			
@@ -687,9 +673,9 @@ function input_field_action() {
 		
 	    case FF_action.journal_uid: {
 			
-	        if(!is_undefined(cmp[?FFk.ref]) and cmp[?FFk.ref] != noone) {
+	        if(!is_undefined(cmp[$"ref"]) and cmp[$"ref"] != noone) {
 				
-	            cmp[?FFk.ref][?FFk.uid] = npt[?FFk.str]
+	            cmp[$"ref"][$"uid"] = npt[$"str"]
 				
 	        }
 			
@@ -710,10 +696,10 @@ function iterator_action() {
 	// Args
 	var cmp = argument0
 	var dlt = argument1
-	var opt = cmp[?FFk.opt_cfg]
+	var opt = cmp[$"opt_cfg"]
 	
 	// Logic
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    case FF_action.iter_fat:
 	    case FF_action.iter_cha:
@@ -726,29 +712,29 @@ function iterator_action() {
 				
 	            // Init
 	            var p = M.FF.player.map_list[|M.FF.player.focus]
-	            var stat = p[?FFk.att_cfg]
+	            var stat = p[$"att_cfg"]
 				
 	            if(dlt == 1) { // Up Iter
 					
-	                if(stat[?FFk.used] == stat[?FFk.total]) // Cancel
+	                if(stat[$"used"] == stat[$"total"]) // Cancel
 	                    return noone
 	                else {
 						
-	                    stat[?FFk.used] += 1
-	                    stat[?FFk.free] -= 1
-	                    opt[?FFk.val] += 1
+	                    stat[$"used"] += 1
+	                    stat[$"free"] -= 1
+	                    opt[$"val"] += 1
 						
 	                }
 					
 	            } else { // Down Iter
 					
-	                if(stat[?FFk.free] == stat[?FFk.total]) // Cancel
+	                if(stat[$"free"] == stat[$"total"]) // Cancel
 	                    return noone
 	                else {
 						
-	                    stat[?FFk.used] -= 1
-	                    stat[?FFk.free] += 1
-	                    opt[?FFk.val] -= 1
+	                    stat[$"used"] -= 1
+	                    stat[$"free"] += 1
+	                    opt[$"val"] -= 1
 						
 	                }
 					
@@ -787,7 +773,7 @@ function multi_field_action() {
 	
 	var cmp = argument0
 	
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    default: break
 		
@@ -833,23 +819,23 @@ function slider_action() {
 	var cmp = argument0
 	
 	// Logic
-	switch(cmp[?FFk.action]) {
+	switch(cmp[$"action"]) {
 		
 	    #region Main Data Sliders
 			
 	        case FF_action.vol_master: {
 				
 	            // Ensure Slider Paramaters Match Requested
-	            cmp[?FFk.str] = M.FF.main.vol_master.str
-	            cmp[?FFk.val_mn] = M.FF.main.vol_master.val_mn
-	            cmp[?FFk.val_mx] = M.FF.main.vol_master.val_mx
-	            cmp[?FFk.sym] = M.FF.main.vol_master.sym
+	            cmp[$"str"] = M.FF.main.vol_master.str
+	            cmp[$"val_mn"] = M.FF.main.vol_master.val_mn
+	            cmp[$"val_mx"] = M.FF.main.vol_master.val_mx
+	            cmp[$"sym"] = M.FF.main.vol_master.sym
 				
 	            // Ensure Clamp
-	            cmp[?FFk.val] = clamp(cmp[?FFk.val],M.FF.main.vol_master.val_mn,M.FF.main.vol_master.val_mx)
+	            cmp[$"val"] = clamp(cmp[$"val"],M.FF.main.vol_master.val_mn,M.FF.main.vol_master.val_mx)
 				
 	            // Apply
-	            M.FF.main.vol_master.val = cmp[?FFk.val]
+	            M.FF.main.vol_master.val = cmp[$"val"]
 				
 	            break
 				
@@ -858,16 +844,16 @@ function slider_action() {
 	        case FF_action.vol_sfx: {
 				
 	            // Ensure Slider Paramaters Match Requested
-	            cmp[?FFk.str] = M.FF.main.vol_sfx.str
-	            cmp[?FFk.val_mn] = M.FF.main.vol_sfx.val_mn
-	            cmp[?FFk.val_mx] = M.FF.main.vol_sfx.val_mx
-	            cmp[?FFk.sym] = M.FF.main.vol_sfx.sym
+	            cmp[$"str"] = M.FF.main.vol_sfx.str
+	            cmp[$"val_mn"] = M.FF.main.vol_sfx.val_mn
+	            cmp[$"val_mx"] = M.FF.main.vol_sfx.val_mx
+	            cmp[$"sym"] = M.FF.main.vol_sfx.sym
 				
 	            // Ensure Clamp
-	            cmp[?FFk.val] = clamp(cmp[?FFk.val],M.FF.main.vol_sfx.val_mn,M.FF.main.vol_sfx.val_mx)
+	            cmp[$"val"] = clamp(cmp[$"val"],M.FF.main.vol_sfx.val_mn,M.FF.main.vol_sfx.val_mx)
 				
 	            // Apply
-	            M.FF.main.vol_sfx.val = cmp[?FFk.val]
+	            M.FF.main.vol_sfx.val = cmp[$"val"]
 				
 	            break
 				
@@ -876,16 +862,16 @@ function slider_action() {
 	        case FF_action.vol_music: {
 				
 	            // Ensure Slider Paramaters Match Requested
-	            cmp[?FFk.str] = M.FF.main.vol_music.str
-	            cmp[?FFk.val_mn] = M.FF.main.vol_music.val_mn
-	            cmp[?FFk.val_mx] = M.FF.main.vol_music.val_mx
-	            cmp[?FFk.sym] = M.FF.main.vol_music.sym
+	            cmp[$"str"] = M.FF.main.vol_music.str
+	            cmp[$"val_mn"] = M.FF.main.vol_music.val_mn
+	            cmp[$"val_mx"] = M.FF.main.vol_music.val_mx
+	            cmp[$"sym"] = M.FF.main.vol_music.sym
 				
 	            // Ensure Clamp
-	            cmp[?FFk.val] = clamp(cmp[?FFk.val],M.FF.main.vol_music.val_mn,M.FF.main.vol_music.val_mx)
+	            cmp[$"val"] = clamp(cmp[$"val"],M.FF.main.vol_music.val_mn,M.FF.main.vol_music.val_mx)
 				
 	            // Apply
-	            M.FF.main.vol_music.val = cmp[?FFk.val]
+	            M.FF.main.vol_music.val = cmp[$"val"]
 				
 	            break
 				
@@ -894,16 +880,16 @@ function slider_action() {
 	        case FF_action.vol_voice: {
 				
 	            // Ensure Slider Paramaters Match Requested
-	            cmp[?FFk.str] = M.FF.main.vol_voice.str
-	            cmp[?FFk.val_mn] = M.FF.main.vol_voice.val_mn
-	            cmp[?FFk.val_mx] = M.FF.main.vol_voice.val_mx
-	            cmp[?FFk.sym] = M.FF.main.vol_voice.sym
+	            cmp[$"str"] = M.FF.main.vol_voice.str
+	            cmp[$"val_mn"] = M.FF.main.vol_voice.val_mn
+	            cmp[$"val_mx"] = M.FF.main.vol_voice.val_mx
+	            cmp[$"sym"] = M.FF.main.vol_voice.sym
 				
 	            // Ensure Clamp
-	            cmp[?FFk.val] = clamp(cmp[?FFk.val],M.FF.main.vol_voice.val_mn,M.FF.main.vol_voice.val_mx)
+	            cmp[$"val"] = clamp(cmp[$"val"],M.FF.main.vol_voice.val_mn,M.FF.main.vol_voice.val_mx)
 				
 	            // Apply
-	            M.FF.main.vol_voice.val = cmp[?FFk.val]
+	            M.FF.main.vol_voice.val = cmp[$"val"]
 				
 	            break
 				
@@ -912,16 +898,16 @@ function slider_action() {
 	        case FF_action.difficulty_scale: {
 				
 	            // Ensure Slider Paramaters Match Requested
-	            cmp[?FFk.str] = M.FF.main.difficulty_scale.str
-	            cmp[?FFk.val_mn] = M.FF.main.difficulty_scale.val_mn
-	            cmp[?FFk.val_mx] = M.FF.main.difficulty_scale.val_mx
-	            cmp[?FFk.sym] = M.FF.main.difficulty_scale.sym
+	            cmp[$"str"] = M.FF.main.difficulty_scale.str
+	            cmp[$"val_mn"] = M.FF.main.difficulty_scale.val_mn
+	            cmp[$"val_mx"] = M.FF.main.difficulty_scale.val_mx
+	            cmp[$"sym"] = M.FF.main.difficulty_scale.sym
 				
 	            // Ensure Clamp
-	            cmp[?FFk.val] = clamp(cmp[?FFk.val],M.FF.main.difficulty_scale.val_mn,M.FF.main.difficulty_scale.val_mx)
+	            cmp[$"val"] = clamp(cmp[$"val"],M.FF.main.difficulty_scale.val_mn,M.FF.main.difficulty_scale.val_mx)
 				
 	            // Apply
-	            M.FF.main.difficulty_scale.val = cmp[?FFk.val]
+	            M.FF.main.difficulty_scale.val = cmp[$"val"]
 				
 	            break
 				
@@ -957,7 +943,7 @@ function toggle_action() {
 	var cmp = argument0
 	
 	// Init
-	var action = cmp[?FFk.action]
+	var action = cmp[$"action"]
 	
 	// Do Logic
 	if(action != noone) {
@@ -972,16 +958,16 @@ function toggle_action() {
 						
 	                    for(var i = 1; i < array_length_1d(action); i++) {
 							
-	                        if(action[0][i] == FF_action.none) action[i][?FFk.active] = cmp[?FFk.state]         // Toggle Non-Inverse
-	                        else if(action[0][i] == FF_action.inv) action[i][?FFk.active] = !cmp[?FFk.state]  // Toggle Inverse
+	                        if(action[0][i] == FF_action.none) action[i][$"active"] = cmp[$"state"]         // Toggle Non-Inverse
+	                        else if(action[0][i] == FF_action.inv) action[i][$"active"] = !cmp[$"state"]  // Toggle Inverse
 	                        else if(action[0][i] == FF_action.win) {                                      // Toggle Display Mode Picker
 								
-	                            if(action[i][?FFk.cmpnt_type] == FF_component.pckr) {
+	                            if(action[i][$"cmpnt_type"] == FF_component.pckr) {
 									
-	                                action[i][?FFk.opt_cfg][?FFk.val] = 0                                       // Set to windowed mode
-	                                action[i][?FFk.active] = !cmp[?FFk.state]                           // Inverse Active of State
+	                                action[i][$"opt_cfg"][$"val"] = 0                                       // Set to windowed mode
+	                                action[i][$"active"] = !cmp[$"state"]                           // Inverse Active of State
 									
-	                            } else action[i][?FFk.active] = !cmp[?FFk.state]
+	                            } else action[i][$"active"] = !cmp[$"state"]
 								
 	                        }
 							
@@ -999,17 +985,17 @@ function toggle_action() {
 						
 	                    for(var i = 1; i < array_length_1d(action); i++) {
 							
-	                        if(action[0][i] == FF_action.none) action[i][?FFk.state] = true                      // Toggle Non-Inverse
-	                        else if(action[0][i] == FF_action.inv) action[i][?FFk.state] = false                // Toggle Inverse
+	                        if(action[0][i] == FF_action.none) action[i][$"state"] = true                      // Toggle Non-Inverse
+	                        else if(action[0][i] == FF_action.inv) action[i][$"state"] = false                // Toggle Inverse
 	                        else if(action[0][i] == FF_action.char_male and M.FF.player.focus != noone) {                 // Gender Toggle Male
 								
-	                            cmp[?FFk.state] = true
-	                            M.FF.player.map_list[|M.FF.player.focus][?FFk.gender] = FFv.male
+	                            cmp[$"state"] = true
+	                            M.FF.player.map_list[|M.FF.player.focus][$"gender"] = FFv.male
 								
 	                        } else if(action[0][i] == FF_action.char_female and M.FF.player.focus != noone) {             // Gender Toggle Female
 								
-	                            cmp[?FFk.state] = true
-	                            M.FF.player.map_list[|M.FF.player.focus][?FFk.gender] = FFv.female
+	                            cmp[$"state"] = true
+	                            M.FF.player.map_list[|M.FF.player.focus][$"gender"] = FFv.female
 								
 	                        }
 							
@@ -1031,21 +1017,21 @@ function toggle_action() {
 						
 	                    case FF_action.vsync: {
 							
-	                        M.FF.runtime_vertical_sync = cmp[?FFk.state]
+	                        M.FF.runtime_vertical_sync = cmp[$"state"]
 	                        break
 							
 	                    }
 						
 	                    case FF_action.tog_crouch: {
 							
-	                        M.FF.command.crouch.toggle = cmp[?FFk.state]
+	                        M.FF.command.crouch.toggle = cmp[$"state"]
 	                        break
 							
 	                    }
 						
 	                    case FF_action.tog_sprint: {
 							
-	                        M.FF.command.sprint.toggle = cmp[?FFk.state]
+	                        M.FF.command.sprint.toggle = cmp[$"state"]
 	                        break
 							
 	                    }
@@ -1055,7 +1041,7 @@ function toggle_action() {
 	                        if(M.FF.player.focus != noone) {
 								
 	                            var p = M.FF.player.map_list[|M.FF.player.focus]
-	                            p[?FFk.gender] = npt[?FFk.str]
+	                            p[$"gender"] = npt[$"str"]
 								
 	                        }
 							

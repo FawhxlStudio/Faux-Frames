@@ -70,15 +70,15 @@ if(FF.debug) trace("Begin Step")
     #endregion
     
     // Ensure FF.frame.focus is active
-    if(FF.frame.focus != noone and !FF.frame.map_list[|FF.frame.focus][?FFk.active]) FF.frame.focus = noone
+    if(FF.frame.focus != noone and !FF.frame.map_list[|FF.frame.focus][$"active"]) FF.frame.focus = noone
     
     if(keyboard_check_pressed(vk_f1)) {
         
-        FF.runtime_console[?FFk.active] = !FF.runtime_console[?FFk.active]
-        if(FF.runtime_console[?FFk.active]) {
+        FF.runtime_console[$"active"] = !FF.runtime_console[$"active"]
+        if(FF.runtime_console[$"active"]) {
             set_top_frame(get_frame(FF.UID.rt_console))
             FF.frame.focus = get_frame(FF.UID.rt_console)
-            keyboard_string = FF.runtime_console[?FFk.con_cfg][?FFk.inp_cfg][?FFk.str]
+            keyboard_string = FF.runtime_console[$"con_cfg"][$"inp_cfg"][$"str"]
         } else FF.frame.focus = noone
         
     } else if(FF.main.game.state != FF_game.none and FF.main.game.state != FF_game.pause and keyboard_check_pressed(FF.command.menu.ky)) {
@@ -86,7 +86,7 @@ if(FF.debug) trace("Begin Step")
         #region Toggle Main Menu n game state
             
             var mm = FF.frame.map_list[|get_frame(FF.UID.main_menu)]
-            mm[?FFk.active] = true
+            mm[$"active"] = true
             FF.main.game.state_prv = FF.main.game.state
             FF.main.game.state = FF_game.pause
             
@@ -94,12 +94,12 @@ if(FF.debug) trace("Begin Step")
         
         #region Insert resume button into menu
             
-            var varr = mm[?FFk.cmpnt_cfg][?FFk.varr]
+            var varr = mm[$"cmpnt_cfg"][$"varr"]
             var first_btn = cmpnt_find_type_first(varr,FF_component.btn)
-            var btn_h = varr[first_btn[0]][first_btn[1]][?FFk.h_pct]
+            var btn_h = varr[first_btn[0]][first_btn[1]][$"h_pct"]
             if(first_btn != noone) {
                 
-                if(varr[first_btn[0]][first_btn[1]][?FFk.action] != FF_action.resume) {
+                if(varr[first_btn[0]][first_btn[1]][$"action"] != FF_action.resume) {
                     
                     // Move everything up in the cmpnt array to fit resume button in
                     for(var iy = array_height_2d(varr)-1; iy >= first_btn[0]; iy--) 
@@ -107,15 +107,15 @@ if(FF.debug) trace("Begin Step")
                     
                     // Insert new button for resume
                     varr[first_btn[0]] = []
-                    varr[first_btn[0]][0] = button_create([0,0,0,0],invert_array(mm[?FFk.bgc]),mm[?FFk.bga],invert_array(mm[?FFk.fgc]),mm[?FFk.fga],"Resume",FF_action.resume,true)
-                    varr[first_btn[0]][0][?FFk.w_pct] = .5
-                    varr[first_btn[0]][0][?FFk.h_pct] = btn_h
-                    varr[first_btn[0]][0][?FFk.hvalign][0] = fa_middle
-                    varr[first_btn[0]][0][?FFk.hvalign][1] = fa_center
+                    varr[first_btn[0]][0] = button_create([0,0,0,0],invert_array(mm[$"bgc"]),mm[$"bga"],invert_array(mm[$"fgc"]),mm[$"fga"],"Resume",FF_action.resume,true)
+                    varr[first_btn[0]][0][$"w_pct"] = .5
+                    varr[first_btn[0]][0][$"h_pct"] = btn_h
+                    varr[first_btn[0]][0][$"hvalign"][0] = fa_middle
+                    varr[first_btn[0]][0][$"hvalign"][1] = fa_center
                         
                 }
                 
-            } else FF.runtime_console[?FFk.out_cfg][?FFk.arr][array_length_1d(FF.runtime_console[?FFk.out_cfg][?FFk.arr])] = "ERROR: COULDN'T FIND FIRST BUTTON IN MENU."
+            } else FF.runtime_console[$"out_cfg"][$"arr"][array_length_1d(FF.runtime_console[$"out_cfg"][$"arr"])] = "ERROR: COULDN'T FIND FIRST BUTTON IN MENU."
             
         #endregion
         
@@ -124,11 +124,11 @@ if(FF.debug) trace("Begin Step")
             for(var i = 0; i < ds_list_size(FF.frame.map_list); i++) {
                 
                 var frame = FF.frame.map_list[|i]
-                if(frame[?FFk.uid] == "Main") continue // Skip Main Menu
-                else if(frame[?FFk.active]) {
+                if(frame[$"uid"] == "Main") continue // Skip Main Menu
+                else if(frame[$"active"]) {
                     
                     ds_list_add(FF.frame.hold_list,frame)
-                    frame[?FFk.active] = false
+                    frame[$"active"] = false
                     
                 }
                 
