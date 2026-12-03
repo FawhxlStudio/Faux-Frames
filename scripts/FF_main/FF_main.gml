@@ -3646,7 +3646,7 @@ function prompt_player_creation() {
 	#region Create Query
 		
 	    // Get Player Data
-	    var p = M.FF.player.map_list[|pmli]
+	    var p = M.FF.player.map_list[pmli]
 	    M.FF.player.focus = pmli
 		
 	    #region Basic Info; Name - Gender Tab
@@ -4029,7 +4029,7 @@ function init_player_hud_stats() {
 	var pmli = argument0
 	
 	// Init Stat Vars
-	var p = M.FF.player.map_list[|pmli]
+	var p = M.FF.player.map_list[pmli]
 	var cfg = p[$"stat_cfg"]
 	var hea = cfg[$"hea_cfg"]
 	var man = cfg[$"man_cfg"]
@@ -4250,7 +4250,7 @@ function init_inv() {
 	    cmp[$"w_pct"] = .3
 	    cmp[$"h_pct"] = .4
 	    cmp[$"hvalign"] = [fa_left,fa_center]
-	    cmp[$"ref"] = M.FF.player.map_list[|pmli]
+	    cmp[$"ref"] = M.FF.player.map_list[pmli]
 		
 	    // Wear Slots
 	    cmpn[$"varr"][1][1] = slot_grid_create([0,0,0,0],e[$"bgc"],e[$"bga"],e[$"fgc"],e[$"fga"],3,4,"Wear",FF_action.none,true)

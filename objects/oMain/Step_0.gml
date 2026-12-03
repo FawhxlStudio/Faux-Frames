@@ -22,7 +22,7 @@ if(FF.debug) trace("Step")
             #region Dynamic Entities
                 
                 // Init
-                var ent_cnt = ds_list_size(FF.entity.dynamic.map_list)
+                var ent_cnt = array_length(FF.entity.dynamic.map_list)
                 
                 #region Spawn
                     
@@ -33,8 +33,8 @@ if(FF.debug) trace("Step")
                             
                         if(arr != noone) {
                             
-                            ds_list_add(FF.entity.dynamic.map_list,{})
-                            var ent = FF.entity.dynamic.map_list[|ds_list_size(FF.entity.dynamic.map_list)-1]
+                            array_push(FF.entity.dynamic.map_list,{})
+                            var ent = FF.entity.dynamic.map_list[array_length(FF.entity.dynamic.map_list)-1]
                             ent[$"xx"] = arr[0]
                             ent[$"yy"] = arr[1]
                             ent[$"scl"] = arr[3]
@@ -63,7 +63,7 @@ if(FF.debug) trace("Step")
             #region Player
                 
                 // Init Player Var (Single Player)
-                var p = FF.player.map_list[|0]
+                var p = FF.player.map_list[0]
                 var stat_cfg = p[$"stat_cfg"]
                 var att_cfg = p[$"att_cfg"]
                 

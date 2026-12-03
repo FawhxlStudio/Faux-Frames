@@ -356,7 +356,7 @@ function init_char() {
 	var pmli = argument0
 	
 	// Init
-	var p = M.FF.player.map_list[|pmli]
+	var p = M.FF.player.map_list[pmli]
 	
 	// Misc
 	p[$"type"] = FFv.player
@@ -458,7 +458,7 @@ function fini_char() {
 	var pmli = argument0
 	
 	// Init
-	var p = M.FF.player.map_list[|pmli]
+	var p = M.FF.player.map_list[pmli]
 	
 	// Position/Size Vars
 	p[$"xx"] = M.FF.margin.RW2
@@ -833,17 +833,17 @@ function spawn_entity() {
 	    scl = round2(random_range(.8,1.2),2)
 		
 	    // Make sure new entity isnt ontop/too close to another entity
-	    for(var i = 0; i < ds_list_size(M.FF.entity.map_list); i++) {
+	    for(var i = 0; i < array_length(M.FF.entity.map_list); i++) {
 			
-	        var e = M.FF.entity.map_list[|i]
+	        var e = M.FF.entity.map_list[i]
 			
 	        if(point_distance(e[$"xx"],e[$"yy"],xx,yy) <= 100)
 	            valid = false
 			
 	    }
-	    for(var i = 0; i < ds_list_size(M.FF.entity.dynamic.map_list); i++) {
+	    for(var i = 0; i < array_length(M.FF.entity.dynamic.map_list); i++) {
 			
-	        var e = M.FF.entity.dynamic.map_list[|i]
+	        var e = M.FF.entity.dynamic.map_list[i]
 			
 	        if(point_distance(e[$"xx"],e[$"yy"],xx,yy) <= 100)
 	            valid = false
@@ -1064,7 +1064,7 @@ function drop_entity() {
 		
 	}
 	
-	ds_list_add(M.FF.entity.dynamic.map_list,e)
+	array_push(M.FF.entity.dynamic.map_list,e)
 	
 	return noone
 	

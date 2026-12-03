@@ -1734,7 +1734,7 @@ randomize()
                 menu_override: false,
                 component_focus: noone,
                 draw_break: true,
-                hold_list: ds_list_create(),
+                hold_list: [],
                 ingame_override: false
                     
             },
@@ -1745,20 +1745,20 @@ randomize()
                 
             player: {
                     
-                map_list: ds_list_create(),
+                map_list: [],
                 focus: noone
                     
             },
                 
             entity: {
                     
-                map_list: ds_list_create(),
+                map_list: [],
                 focus: noone,
                 stack_pickup_multiplier: 3.0,           // Can hold 3x worth of slot stack in mouse_drag_list
                     
                 dynamic: {
                         
-                    map_list: ds_list_create(),
+                    map_list: [],
                     focus: noone
                         
                 },

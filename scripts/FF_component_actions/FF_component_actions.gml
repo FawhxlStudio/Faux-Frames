@@ -16,15 +16,15 @@ function button_action() {
 	            M.FF.runtime_console[$"active"] = false
 	            M.FF.main.game.state = M.FF.main.game.state_prv
 				
-	            for(var i = 0; i < ds_list_size(M.FF.frame.hold_list); i++) {
+	            for(var i = 0; i < array_length(M.FF.frame.hold_list); i++) {
 					
-	                var e = M.FF.frame.hold_list[|i]
+	                var e = M.FF.frame.hold_list[i]
 	                e[$"active"] = true
 	                M.FF.frame.focus = get_frame(e[$"uid"])
 					
 	            }
 				
-	            ds_list_clear(M.FF.frame.hold_list)
+	            M.FF.frame.hold_list = []
 				
 	            M.FF.frame.draw_break = true
 				
@@ -51,10 +51,10 @@ function button_action() {
 	                #region Init Players
 						
 	                    // Ensure M.FF.player.map_list is Empty
-	                    if(!ds_list_empty(M.FF.player.map_list)) {
+	                    if((array_length(M.FF.player.map_list) > 0)) {
 							
 							
-	                        ds_list_clear(M.FF.player.map_list)
+	                        M.FF.player.map_list = []
 	                        M.FF.player.focus = noone
 							
 	                    }
@@ -62,7 +62,7 @@ function button_action() {
 	                    #region Single Player
 							
 	                        // Init Player
-	                        M.FF.player.map_list[|0] = {}
+	                        M.FF.player.map_list[0] = {}
 	                        init_char(0)
 	                        // Create Player
 	                        var gfi = prompt_player_creation(M.FF.margin.RW2,M.FF.margin.RH2,
@@ -75,40 +75,40 @@ function button_action() {
 	                #region Init Entities
 						
 	                    // Ensure M.FF.entity.map_list is Empty
-	                    if(!ds_list_empty(M.FF.entity.map_list)) {
+	                    if((array_length(M.FF.entity.map_list) > 0)) {
 							
 							
-	                        ds_list_clear(M.FF.entity.map_list)
+	                        M.FF.entity.map_list = []
 	                        M.FF.entity.focus = noone
 							
 	                    }
 						
-	                    M.FF.entity.map_list[|0] = {}
-	                    var e = M.FF.entity.map_list[|0]
+	                    M.FF.entity.map_list[0] = {}
+	                    var e = M.FF.entity.map_list[0]
 						
 	                    e[$"xx"] = M.FF.margin.RW4
 	                    e[$"yy"] = M.FF.runtime_height-M.FF.margin.RH4
 	                    e[$"rsz"] = 50
 	                    e[$"type"] = FFv.food
 						
-	                    M.FF.entity.map_list[|1] = {}
-	                    var e = M.FF.entity.map_list[|1]
+	                    M.FF.entity.map_list[1] = {}
+	                    var e = M.FF.entity.map_list[1]
 						
 	                    e[$"xx"] = M.FF.margin.RW2
 	                    e[$"yy"] = M.FF.runtime_height-M.FF.margin.RH4
 	                    e[$"rsz"] = 50
 	                    e[$"type"] = FFv.water
 						
-	                    M.FF.entity.map_list[|2] = {}
-	                    var e = M.FF.entity.map_list[|2]
+	                    M.FF.entity.map_list[2] = {}
+	                    var e = M.FF.entity.map_list[2]
 						
 	                    e[$"xx"] = M.FF.runtime_width-M.FF.margin.RW4
 	                    e[$"yy"] = M.FF.runtime_height-M.FF.margin.RH4
 	                    e[$"rsz"] = 50
 	                    e[$"type"] = FFv.lava
 						
-	                    M.FF.entity.map_list[|3] = {}
-	                    var e = M.FF.entity.map_list[|3]
+	                    M.FF.entity.map_list[3] = {}
+	                    var e = M.FF.entity.map_list[3]
 						
 	                    e[$"xx"] = M.FF.runtime_width-M.FF.margin.RW4
 	                    e[$"yy"] = M.FF.margin.RH4
@@ -221,7 +221,7 @@ function button_action() {
 	            ds_list_delete(M.FF.frame.map_list,gfi)
 				
 	            var e = M.FF.frame.map_list[|get_frame(M.FF.command.inv.str + " : Player 0")]
-	            e[$"cmpnt_cfg"][$"varr"][1][0][$"ref"] = M.FF.player.map_list[|0]
+	            e[$"cmpnt_cfg"][$"varr"][1][0][$"ref"] = M.FF.player.map_list[0]
 				
 	            M.FF.frame.focus = noone
 	            M.FF.frame.menu_override = false
@@ -282,19 +282,19 @@ function button_action() {
 	            M.FF.player.focus = noone
 				
 	            // Ensure M.FF.player.map_list is Empty
-	            if(!ds_list_empty(M.FF.player.map_list)) {
+	            if((array_length(M.FF.player.map_list) > 0)) {
 					
 					
-	                ds_list_clear(M.FF.player.map_list)
+	                M.FF.player.map_list = []
 	                M.FF.player.focus = noone
 					
 	            }
 				
 	            // Ensure M.FF.entity.map_list is Empty
-	            if(!ds_list_empty(M.FF.entity.map_list)) {
+	            if((array_length(M.FF.entity.map_list) > 0)) {
 					
 					
-	                ds_list_clear(M.FF.entity.map_list)
+	                M.FF.entity.map_list = []
 	                M.FF.entity.focus = noone
 					
 	            }
@@ -366,7 +366,7 @@ function color_picker_action() {
 			
 	        if(M.FF.player.focus != noone) {
 				
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            p[$"col_hair"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
@@ -379,7 +379,7 @@ function color_picker_action() {
 			
 	        if(M.FF.player.focus != noone) {
 				
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            p[$"col_eye"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
@@ -393,7 +393,7 @@ function color_picker_action() {
 			
 	        if(M.FF.player.focus != noone) {
 				
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            p[$"col_skin"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
@@ -407,7 +407,7 @@ function color_picker_action() {
 			
 	        if(M.FF.player.focus != noone) {
 				
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            p[$"col_und"] = opt[$"arr"][opt[$"val"]]
 				
 	        }
@@ -649,7 +649,7 @@ function input_field_action() {
 			
 	        if(M.FF.player.focus != noone) {
 				
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            p[$"fname"] = npt[$"str"]
 				
 	        }
@@ -662,7 +662,7 @@ function input_field_action() {
 			
 	        if(M.FF.player.focus != noone) {
 				
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            p[$"lname"] = npt[$"str"]
 				
 	        }
@@ -711,7 +711,7 @@ function iterator_action() {
 	        if(M.FF.player.focus != noone) {
 				
 	            // Init
-	            var p = M.FF.player.map_list[|M.FF.player.focus]
+	            var p = M.FF.player.map_list[M.FF.player.focus]
 	            var stat = p[$"att_cfg"]
 				
 	            if(dlt == 1) { // Up Iter
@@ -990,12 +990,12 @@ function toggle_action() {
 	                        else if(action[0][i] == FF_action.char_male and M.FF.player.focus != noone) {                 // Gender Toggle Male
 								
 	                            cmp[$"state"] = true
-	                            M.FF.player.map_list[|M.FF.player.focus][$"gender"] = FFv.male
+	                            M.FF.player.map_list[M.FF.player.focus][$"gender"] = FFv.male
 								
 	                        } else if(action[0][i] == FF_action.char_female and M.FF.player.focus != noone) {             // Gender Toggle Female
 								
 	                            cmp[$"state"] = true
-	                            M.FF.player.map_list[|M.FF.player.focus][$"gender"] = FFv.female
+	                            M.FF.player.map_list[M.FF.player.focus][$"gender"] = FFv.female
 								
 	                        }
 							
@@ -1040,7 +1040,7 @@ function toggle_action() {
 							
 	                        if(M.FF.player.focus != noone) {
 								
-	                            var p = M.FF.player.map_list[|M.FF.player.focus]
+	                            var p = M.FF.player.map_list[M.FF.player.focus]
 	                            p[$"gender"] = npt[$"str"]
 								
 	                        }

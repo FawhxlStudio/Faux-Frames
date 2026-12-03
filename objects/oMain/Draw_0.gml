@@ -9,9 +9,9 @@ if(FF.debug) trace("Draw")
             
             #region Draw Entities
                 
-                for(var i = 0; i < ds_list_size(FF.entity.map_list); i++) {
+                for(var i = 0; i < array_length(FF.entity.map_list); i++) {
                     
-                    var e = FF.entity.map_list[|i]
+                    var e = FF.entity.map_list[i]
                     
                     draw_set_alpha(1)
                     if(e[$"type"] == FFv.food)
@@ -25,9 +25,9 @@ if(FF.debug) trace("Draw")
                     
                     #region Entity Logic
                         
-                        for(var i2 = 0; i2 < ds_list_size(FF.player.map_list); i2++) {
+                        for(var i2 = 0; i2 < array_length(FF.player.map_list); i2++) {
                             
-                            var p2 = FF.player.map_list[|i2]
+                            var p2 = FF.player.map_list[i2]
                             
                             if(p2[$"xx"] < e[$"xx"]+e[$"rsz"] and p2[$"xx"] > e[$"xx"]-e[$"rsz"]
                                 and p2[$"yy"] < e[$"yy"]+e[$"rsz"] and p2[$"yy"] > e[$"yy"]-e[$"rsz"]) {
@@ -57,9 +57,9 @@ if(FF.debug) trace("Draw")
             
             #region Draw Dynamic Entities
                 
-                for(var i = 0; i < ds_list_size(FF.entity.dynamic.map_list); i++) {
+                for(var i = 0; i < array_length(FF.entity.dynamic.map_list); i++) {
                     
-                    var e = FF.entity.dynamic.map_list[|i]
+                    var e = FF.entity.dynamic.map_list[i]
                     
                     // Init Draw Rules
                     draw_set_alpha(1)
@@ -85,9 +85,9 @@ if(FF.debug) trace("Draw")
             
             #region Draw Player
                 
-                if(!ds_list_empty(FF.player.map_list)) {
+                if((array_length(FF.player.map_list) > 0)) {
                 
-                    var p = FF.player.map_list[|0]
+                    var p = FF.player.map_list[0]
                     draw_set_alpha(1)
                     
                     // Draw Body

@@ -10,9 +10,9 @@ if(FF.debug) trace("Draw GUI")
         // We need to draw tooltips on the GUI layer
         #region Dynamic Entities
                 
-                for(var i = 0; i < ds_list_size(FF.entity.dynamic.map_list); i++) {
+                for(var i = 0; i < array_length(FF.entity.dynamic.map_list); i++) {
                     
-                    var e = FF.entity.dynamic.map_list[|i]
+                    var e = FF.entity.dynamic.map_list[i]
                     
                     #region Dynamic Entity Logic
                         
@@ -63,7 +63,7 @@ if(FF.debug) trace("Draw GUI")
                                 if(FF.MBLP) {
                                     
                                     // Using 0 for singleplayer
-                                    if(add_to_inv(0,e)) ds_list_delete(FF.entity.dynamic.map_list,i)
+                                    if(add_to_inv(0,e)) array_delete(FF.entity.dynamic.map_list,i,1)
                                     
                                 }
                                 

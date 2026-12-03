@@ -127,7 +127,7 @@ if(FF.debug) trace("Begin Step")
                 if(frame[$"uid"] == "Main") continue // Skip Main Menu
                 else if(frame[$"active"]) {
                     
-                    ds_list_add(FF.frame.hold_list,frame)
+                    array_push(FF.frame.hold_list,frame)
                     frame[$"active"] = false
                     
                 }
