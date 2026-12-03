@@ -4,169 +4,171 @@ randomize()
     
 #region Keys
         
-    enum FFk {
+    #macro FFk global.FF_keys
+    FFk = {
             
-        none,
-        xx,                 // X/Y
-        yy,
-        xy,
-        grid,
-        rowi,
-        rows,
-        columni,
-        columns,
-        w,                  // W/H
-        w_pct,
-        w_mult,
-        w_mn,
-        w_mx,
-        wo,
-        h,
-        h_pct,
-        h_mult,
-        h_mn,
-        h_mx,
-        ho,
-        sz,                 // Size
-        rsz,                // Radius Size
-        line_w,
-        offx,               // Offset
-        offy,
-        val,                // Value
-        val_arr,
-        val_mn,
-        val_mx,
-        val_map,
-        free,
-        used,
-        total,
-        bg,                 // BG/FG Colors and Alphas
-        fg,
-        bga,
-        fga,
-        bgc,                // Colors in this are arrays of 4 since we use draw_color
-        fgc,
-        bgc_o,                // Colors in this are arrays of 4 since we use draw_color
-        fgc_o,
-        str,                // String
-        str_arr,
-        sym,                // Symbol
-        desc,               // Description
-        hvalign,            // Horiz/Vertial fa align array
-        num_dec,            // Number's Decimal Place
-        marginx,            // Margin/Spacing
-        marginy,
-        sep,
-        uid,                // General Keys
-        hide_uid,
-        active,
-        action,
-        state,
-        limit,
-        time,
-        mode,
-        type,
-        fill,
-        arr,
-        arri,
-        varr,               // Variable Array (n-dim/multi dim)
-        scrollx,
-        scrollx_mn,
-        scrollx_mx,
-        scrolly,
-        scrolly_mn,
-        scrolly_mx,
-        scroll,             // Frame Control Keys (T/F)
-        drag,
-        drag_override,      // Button Override (Incase a button is clicked on and we dont want to drag frame)
-        autodrag,
-        init_autodrag,
-        focus,
-        focus_lock,         // If Frame is Active Focus is locked on it, whether or not it needs focus
-        resize,
-        resize_w,
-        resize_h,
-        autosize,
-        title,              // Title Bar
-        ttl_cfg,
-        xbtn,
-        pbtn,
-        mbtn,
-        tab_group,          // Tab Group Keys
-        tg_cfg,
-        output,             // Output Keys
-        out_cfg,
-        input,              // Input Keys
-        inp_cfg,
-        carot_cfg,
-        con_cfg,            // Console Keys
-        cmpnt_cfg,          // Component Keys
-        cmpnt_type,
-        opt_cfg,            // Option Keys
-        cell_cfg,           // Cell/Menu Keys (i.e. Dropdown Menu)
-        menu_cfg,
-        spacer_cfg,         // Spacer Keys
-        bound,
-        override,
-        fname,            // Char Keys
-        lname,
-        gender,
-        col_hair,
-        col_eye,
-        col_skin,
-        col_und,
-        att_cfg,
-        end_cfg,
-        str_cfg,
-        dex_cfg,
-        int_cfg,
-        cha_cfg,
-        fat_cfg,
-        stat_cfg,
-        hea_cfg,
-        man_cfg,
-        sta_cfg,
-        hun_cfg,
-        thi_cfg,
-        sle_cfg,
-        spe_cfg,
-        rate,
-        rate_type,
-        mod_varr,
-        pct,
-        need_pct,
-        condition_pct,
-        ref,
-        scl_w,
-        scl_h,
-        scl,
-        grid_nums,
-        owner,
-        parent,
-        cmp_list,
-        cmp_list_toAdd,
-        surf_id,
-        surf_wh,
-        surf_xy,
-        cmp_w,
-        cmp_h,
-        force_bounds,
-        content_ho,
-        color,
-        load,
-        map_xy,
-        del_btn,
-        i,
-        read,
-        write,
-        select_rng,
-        selected,
-        list_2d,
-        overwrite,
-        carot_end
+        none: "none",
+        xx: "xx",                 // X/Y
+        yy: "yy",
+        xy: "xy",
+        grid: "grid",
+        rowi: "rowi",
+        rows: "rows",
+        columni: "columni",
+        columns: "columns",
+        w: "w",                  // W/H
+        w_pct: "w_pct",
+        w_mult: "w_mult",
+        w_mn: "w_mn",
+        w_mx: "w_mx",
+        wo: "wo",
+        h: "h",
+        h_pct: "h_pct",
+        h_mult: "h_mult",
+        h_mn: "h_mn",
+        h_mx: "h_mx",
+        ho: "ho",
+        sz: "sz",                 // Size
+        rsz: "rsz",                // Radius Size
+        line_w: "line_w",
+        offx: "offx",               // Offset
+        offy: "offy",
+        val: "val",                // Value
+        val_arr: "val_arr",
+        val_mn: "val_mn",
+        val_mx: "val_mx",
+        val_map: "val_map",
+        free: "free",
+        used: "used",
+        total: "total",
+        bg: "bg",                 // BG/FG Colors and Alphas
+        fg: "fg",
+        bga: "bga",
+        fga: "fga",
+        bgc: "bgc",                // Colors in this are arrays of 4 since we use draw_color
+        fgc: "fgc",
+        bgc_o: "bgc_o",                // Colors in this are arrays of 4 since we use draw_color
+        fgc_o: "fgc_o",
+        str: "str",                // String
+        str_arr: "str_arr",
+        sym: "sym",                // Symbol
+        desc: "desc",               // Description
+        hvalign: "hvalign",            // Horiz/Vertial fa align array
+        num_dec: "num_dec",            // Number's Decimal Place
+        marginx: "marginx",            // Margin/Spacing
+        marginy: "marginy",
+        sep: "sep",
+        uid: "uid",                // General Keys
+        hide_uid: "hide_uid",
+        active: "active",
+        action: "action",
+        state: "state",
+        limit: "limit",
+        time: "time",
+        mode: "mode",
+        type: "type",
+        fill: "fill",
+        arr: "arr",
+        arri: "arri",
+        varr: "varr",               // Variable Array (n-dim/multi dim)
+        scrollx: "scrollx",
+        scrollx_mn: "scrollx_mn",
+        scrollx_mx: "scrollx_mx",
+        scrolly: "scrolly",
+        scrolly_mn: "scrolly_mn",
+        scrolly_mx: "scrolly_mx",
+        scroll: "scroll",             // Frame Control Keys (T/F)
+        drag: "drag",
+        drag_override: "drag_override",      // Button Override (Incase a button is clicked on and we dont want to drag frame)
+        autodrag: "autodrag",
+        init_autodrag: "init_autodrag",
+        focus: "focus",
+        focus_lock: "focus_lock",         // If Frame is Active Focus is locked on it, whether or not it needs focus
+        resize: "resize",
+        resize_w: "resize_w",
+        resize_h: "resize_h",
+        autosize: "autosize",
+        title: "title",              // Title Bar
+        ttl_cfg: "ttl_cfg",
+        xbtn: "xbtn",
+        pbtn: "pbtn",
+        mbtn: "mbtn",
+        tab_group: "tab_group",          // Tab Group Keys
+        tg_cfg: "tg_cfg",
+        output: "output",             // Output Keys
+        out_cfg: "out_cfg",
+        input: "input",              // Input Keys
+        inp_cfg: "inp_cfg",
+        carot_cfg: "carot_cfg",
+        con_cfg: "con_cfg",            // Console Keys
+        cmpnt_cfg: "cmpnt_cfg",          // Component Keys
+        cmpnt_type: "cmpnt_type",
+        opt_cfg: "opt_cfg",            // Option Keys
+        cell_cfg: "cell_cfg",           // Cell/Menu Keys (i.e. Dropdown Menu)
+        menu_cfg: "menu_cfg",
+        spacer_cfg: "spacer_cfg",         // Spacer Keys
+        bound: "bound",
+        override: "override",
+        fname: "fname",            // Char Keys
+        lname: "lname",
+        gender: "gender",
+        col_hair: "col_hair",
+        col_eye: "col_eye",
+        col_skin: "col_skin",
+        col_und: "col_und",
+        att_cfg: "att_cfg",
+        end_cfg: "end_cfg",
+        str_cfg: "str_cfg",
+        dex_cfg: "dex_cfg",
+        int_cfg: "int_cfg",
+        cha_cfg: "cha_cfg",
+        fat_cfg: "fat_cfg",
+        stat_cfg: "stat_cfg",
+        hea_cfg: "hea_cfg",
+        man_cfg: "man_cfg",
+        sta_cfg: "sta_cfg",
+        hun_cfg: "hun_cfg",
+        thi_cfg: "thi_cfg",
+        sle_cfg: "sle_cfg",
+        spe_cfg: "spe_cfg",
+        rate: "rate",
+        rate_type: "rate_type",
+        mod_varr: "mod_varr",
+        pct: "pct",
+        need_pct: "need_pct",
+        condition_pct: "condition_pct",
+        ref: "ref",
+        scl_w: "scl_w",
+        scl_h: "scl_h",
+        scl: "scl",
+        grid_nums: "grid_nums",
+        owner: "owner",
+        parent: "parent",
+        cmp_list: "cmp_list",
+        cmp_list_toAdd: "cmp_list_toAdd",
+        surf_id: "surf_id",
+        surf_wh: "surf_wh",
+        surf_xy: "surf_xy",
+        cmp_w: "cmp_w",
+        cmp_h: "cmp_h",
+        force_bounds: "force_bounds",
+        content_ho: "content_ho",
+        color: "color",
+        load: "load",
+        map_xy: "map_xy",
+        del_btn: "del_btn",
+        i: "i",
+        read: "read",
+        write: "write",
+        select_rng: "select_rng",
+        selected: "selected",
+        list_2d: "list_2d",
+        overwrite: "overwrite",
+        carot_end: "carot_end"
             
     }
         
+    // Fixed value identifiers; retain their original numeric values.
     enum FFv {
             
         none,
@@ -424,7 +426,7 @@ randomize()
             key_insert_p: keyboard_check_pressed(vk_insert),
                 
             // Surface
-            surface_map: ds_map_create(),
+            surface_map: {},
             surface_xy: [0,0],
                 
         #endregion
@@ -1730,11 +1732,11 @@ randomize()
                     
                 map_list: ds_list_create(),
                 focus: noone,
-                tab_array_map: ds_map_create(),
+                tab_array_map: {},
                 menu_override: false,
                 component_focus: noone,
                 draw_break: true,
-                hold_list: ds_list_create(),
+                hold_list: [],
                 ingame_override: false
                     
             },
@@ -1745,20 +1747,20 @@ randomize()
                 
             player: {
                     
-                map_list: ds_list_create(),
+                map_list: [],
                 focus: noone
                     
             },
                 
             entity: {
                     
-                map_list: ds_list_create(),
+                map_list: [],
                 focus: noone,
                 stack_pickup_multiplier: 3.0,           // Can hold 3x worth of slot stack in mouse_drag_list
                     
                 dynamic: {
                         
-                    map_list: ds_list_create(),
+                    map_list: [],
                     focus: noone
                         
                 },

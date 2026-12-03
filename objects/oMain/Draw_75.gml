@@ -13,9 +13,9 @@ if(FF.debug) trace("End Draw GUI")
             draw_set_halign(fa_middle)
             draw_set_valign(fa_bottom)
             var txt = "ERR"
-            if(ds_exists(FF.mouse_drag_list,ds_type_list)) {
-                txt = FF.mouse_drag_list[|0][?FFk.ref].str + " x" + ds_list_size(FF.mouse_drag_list)
-            } else txt = FF.mouse_drag_list[?FFk.ref].str
+            if((!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list))) {
+                txt = FF.mouse_drag_list[|0][$"ref"].str + " x" + ds_list_size(FF.mouse_drag_list)
+            } else txt = FF.mouse_drag_list[$"ref"].str
             var txtx = mouse_x
             var txty = mouse_y - FF.margin.SM
             var txtw = 200
@@ -32,18 +32,18 @@ if(FF.debug) trace("End Draw GUI")
                 var dest_slot = noone
                 
                 // Slot has type?
-                if(FF.mouse_drag_destination[?FFk.ref] != noone) {
+                if(FF.mouse_drag_destination[$"ref"] != noone) {
                     
                     // Get slot type
-                    dest_slot = FF.mouse_drag_destination[?FFk.ref].uid
+                    dest_slot = FF.mouse_drag_destination[$"ref"].uid
                     
                     // Get item type
                     var item_slots = noone
                     // Stack..
-                    if(ds_exists(FF.mouse_drag_list,ds_type_list))
-                        item_slots = FF.mouse_drag_list[|0][?FFk.ref].slots
+                    if((!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list)))
+                        item_slots = FF.mouse_drag_list[|0][$"ref"].slots
                     // Non-stack..
-                    else item_slots = FF.mouse_drag_list[?FFk.ref].slots
+                    else item_slots = FF.mouse_drag_list[$"ref"].slots
                     
                     // No Slots Defined for Item, anything can go in certain slots..
                     if(item_slots == noone and (dest_slot == FF_slot.r_hand
@@ -74,15 +74,15 @@ if(FF.debug) trace("End Draw GUI")
             if(FF.MBRP and FF.runtime_frame_delay == 0) {
                 
                 // Move to Empty Slot..
-                if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[?FFk.val] == noone
-                    and FF.mouse_drag_destination[?FFk.val_arr] == noone and slot_compat) {
+                if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[$"val"] == noone
+                    and FF.mouse_drag_destination[$"val_arr"] == noone and slot_compat) {
                     
-                    if(ds_exists(FF.mouse_drag_list,ds_type_list)) {
+                    if((!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list))) {
                         
                         var pop = list_pop(FF.mouse_drag_list)
                         
-                        FF.mouse_drag_destination[?FFk.val_arr] = []
-                        FF.mouse_drag_destination[?FFk.val_arr][0] = pop
+                        FF.mouse_drag_destination[$"val_arr"] = []
+                        FF.mouse_drag_destination[$"val_arr"][0] = pop
                         
                         // Is list only 1 size? Same as Releasing All.
                         if(ds_list_empty(FF.mouse_drag_list)) {
@@ -97,7 +97,7 @@ if(FF.debug) trace("End Draw GUI")
                     // Putting non-stackable? Same as Releasing All.
                     } else {
                         
-                        FF.mouse_drag_destination[?FFk.val] = FF.mouse_drag_list
+                        FF.mouse_drag_destination[$"val"] = FF.mouse_drag_list
                         
                         FF.mouse_drag_list = noone
                         FF.mouse_drag_destination = noone
@@ -106,29 +106,29 @@ if(FF.debug) trace("End Draw GUI")
                     }
                 
                 // Pick up More? (Control)
-                } else if(FF.key_control and FF.mouse_drag_destination[?FFk.val_arr] != noone
-                    and ds_exists(FF.mouse_drag_list,ds_type_list)) {
+                } else if(FF.key_control and FF.mouse_drag_destination[$"val_arr"] != noone
+                    and (!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list))) {
                     
                     // Pick up 1 more from stack..
-                    var e = array_pop(FF.mouse_drag_destination[?FFk.val_arr])
+                    var e = FF_array_pop_front(FF.mouse_drag_destination[$"val_arr"])
                     
                     if(e != noone) {
                         
                         ds_list_add(FF.mouse_drag_list,e[0])
-                        FF.mouse_drag_destination[?FFk.val_arr] = e[1]
+                        FF.mouse_drag_destination[$"val_arr"] = e[1]
                         
                     }
                     
                 // Try merging stacks if they match..
-                } else if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[?FFk.val_arr] != noone
-                    and ds_exists(FF.mouse_drag_list,ds_type_list) and slot_compat) {
+                } else if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[$"val_arr"] != noone
+                    and (!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list)) and slot_compat) {
                     
                     // Shorten Refs
-                    var DDr = FF.mouse_drag_destination[?FFk.val_arr][0][?FFk.ref]
-                    var DLr = FF.mouse_drag_list[|0][?FFk.ref]
+                    var DDr = FF.mouse_drag_destination[$"val_arr"][0][$"ref"]
+                    var DLr = FF.mouse_drag_list[|0][$"ref"]
                     
                     // Init Stack Sizes/Free
-                    var DD_sz = array_length_1d(FF.mouse_drag_destination[?FFk.val_arr])
+                    var DD_sz = array_length_1d(FF.mouse_drag_destination[$"val_arr"])
                     var DL_sz = ds_list_size(FF.mouse_drag_list)
                     var free = DDr.stack_lim - DD_sz
                     
@@ -137,7 +137,7 @@ if(FF.debug) trace("End Draw GUI")
                         
                         var pop = list_pop(FF.mouse_drag_list)
                         
-                        FF.mouse_drag_destination[?FFk.val_arr][DD_sz] = pop
+                        FF.mouse_drag_destination[$"val_arr"][DD_sz] = pop
                         
                         // Is list only 1 size? Same as Releasing All.
                         if(ds_list_empty(FF.mouse_drag_list)) {
@@ -161,30 +161,30 @@ if(FF.debug) trace("End Draw GUI")
             if(FF.MBLP and FF.runtime_frame_delay == 0) {
                 
                 // Move to Empty Slot..
-                if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[?FFk.val] == noone
-                    and FF.mouse_drag_destination[?FFk.val_arr] == noone and slot_compat) {
+                if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[$"val"] == noone
+                    and FF.mouse_drag_destination[$"val_arr"] == noone and slot_compat) {
                     
-                    if(ds_exists(FF.mouse_drag_list,ds_type_list)) {
+                    if((!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list))) {
                         
-                        FF.mouse_drag_destination[?FFk.val_arr] = list_to_array(FF.mouse_drag_list)
+                        FF.mouse_drag_destination[$"val_arr"] = list_to_array(FF.mouse_drag_list)
                         ds_list_destroy(FF.mouse_drag_list)
                         
-                    } else FF.mouse_drag_destination[?FFk.val] = FF.mouse_drag_list
+                    } else FF.mouse_drag_destination[$"val"] = FF.mouse_drag_list
                     
                     FF.mouse_drag_list = noone
                     FF.mouse_drag_destination = noone
                     FF.mouse_drag_source = noone
                     
                 // Try merging stacks if they match..
-                } else if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[?FFk.val_arr] != noone
-                    and ds_exists(FF.mouse_drag_list,ds_type_list) and slot_compat) {
+                } else if(FF.mouse_drag_destination != noone and FF.mouse_drag_destination[$"val_arr"] != noone
+                    and (!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list)) and slot_compat) {
                     
                     // Shorten Refs
-                    var DDr = FF.mouse_drag_destination[?FFk.val_arr][0][?FFk.ref]
-                    var DLr = FF.mouse_drag_list[|0][?FFk.ref]
+                    var DDr = FF.mouse_drag_destination[$"val_arr"][0][$"ref"]
+                    var DLr = FF.mouse_drag_list[|0][$"ref"]
                     
                     // Init Stack Sizes/Free
-                    var DD_sz = array_length_1d(FF.mouse_drag_destination[?FFk.val_arr])
+                    var DD_sz = array_length_1d(FF.mouse_drag_destination[$"val_arr"])
                     var DL_sz = ds_list_size(FF.mouse_drag_list)
                     var free = DDr.stack_lim - DD_sz
                     
@@ -194,7 +194,7 @@ if(FF.debug) trace("End Draw GUI")
                         for(var i = 0; i < free; i++) {
                             
                             // Add to destination, and remove from dragged
-                            FF.mouse_drag_destination[?FFk.val_arr][array_length_1d(FF.mouse_drag_destination[?FFk.val_arr])] = FF.mouse_drag_list[|0]
+                            FF.mouse_drag_destination[$"val_arr"][array_length_1d(FF.mouse_drag_destination[$"val_arr"])] = FF.mouse_drag_list[|0]
                             ds_list_delete(FF.mouse_drag_list,0)
                             
                             // If all have been added, cleanup and break
@@ -217,21 +217,21 @@ if(FF.debug) trace("End Draw GUI")
                 // Otherwise Remove Remainder to Old
                 if(FF.mouse_drag_list != noone and FF.mouse_drag_source != noone) {
                     
-                    if(ds_exists(FF.mouse_drag_list,ds_type_list)) {
+                    if((!is_struct(FF.mouse_drag_list) and ds_exists(FF.mouse_drag_list,ds_type_list))) {
                         
-                        if(FF.mouse_drag_source[?FFk.val_arr] == noone)
-                            FF.mouse_drag_source[?FFk.val_arr] = list_to_array(FF.mouse_drag_list)
+                        if(FF.mouse_drag_source[$"val_arr"] == noone)
+                            FF.mouse_drag_source[$"val_arr"] = list_to_array(FF.mouse_drag_list)
                         else {
                             
                             var arr = list_to_array(FF.mouse_drag_list)
-                            array_copy(FF.mouse_drag_source[?FFk.val_arr],array_length_1d(FF.mouse_drag_source[?FFk.val_arr]),
+                            array_copy(FF.mouse_drag_source[$"val_arr"],array_length_1d(FF.mouse_drag_source[$"val_arr"]),
                                 arr,0,array_length_1d(arr))
                             
                         }
                         
                         ds_list_destroy(FF.mouse_drag_list)
                         
-                    } else FF.mouse_drag_source[?FFk.val] = FF.mouse_drag_list
+                    } else FF.mouse_drag_source[$"val"] = FF.mouse_drag_list
                     
                     FF.mouse_drag_list = noone
                     FF.mouse_drag_destination = noone
@@ -276,6 +276,6 @@ if(FF.debug) trace("End Draw GUI")
     #endregion
     
     // Ensure FF.frame.focus is active
-    if(FF.frame.focus != noone and !FF.frame.map_list[|FF.frame.focus][?FFk.active]) FF.frame.focus = noone
+    if(FF.frame.focus != noone and !FF.frame.map_list[|FF.frame.focus][$"active"]) FF.frame.focus = noone
     
 #endregion
