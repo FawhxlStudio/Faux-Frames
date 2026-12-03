@@ -1,8 +1,4 @@
-function draw_player_at(_p, xx, yy, scl){
-	
-	var p = _p
-	
-	var p = M.FF.player.map_list[|0]
+function draw_player_at(p, xx, yy, scl) {
 	draw_set_alpha(1)
 	
 	// Draw Body
