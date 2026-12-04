@@ -228,7 +228,7 @@ function ET_frame_lab_action(cmp) {
             FF_modal_close("__FF Modal 2")
             break
         case "tabs":
-            FF_tab_open("__FF Tabs")
+            FF_tab_request("__FF Tabs")
             break
         case "remove_tab":
             var selected = FF_tab_active("__FF Tabs")

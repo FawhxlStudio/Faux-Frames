@@ -648,9 +648,10 @@ function FF_tab_select(group_uid, uid, take_focus = true) {
     return target
 }
 
-// UI tab clicks are committed at Begin Step, after the current GUI pass.
-function FF_tab_request(group_uid, uid) {
-    global.ff.FF.frame.tab_pending = {group_uid:group_uid,uid:uid}
+// UI tab opening and selection are committed at Begin Step, after the
+// current GUI pass. An omitted UID restores the group's selected member.
+function FF_tab_request(group_uid, uid = noone, take_focus = true) {
+    global.ff.FF.frame.tab_pending = {group_uid:group_uid,uid:uid,take_focus:take_focus}
 }
 
 function FF_tab_flush_request() {
@@ -658,7 +659,7 @@ function FF_tab_flush_request() {
     var pending = registry.tab_pending
     registry.tab_pending = noone
     if(!is_struct(pending)) return noone
-    return FF_tab_select(pending.group_uid,pending.uid,true)
+    return FF_tab_open(pending.group_uid,pending.uid,pending.take_focus)
 }
 
 function FF_tab_open(group_uid, uid = noone, take_focus = true) {

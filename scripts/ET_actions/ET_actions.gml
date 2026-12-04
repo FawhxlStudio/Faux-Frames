@@ -141,9 +141,8 @@ function ET_button_action(cmp) {
 	        if(!is_tab_group_active(M.ET.UID.tg_stg)) {
 				
 	            // Open Video frame since it is our first tab
-	            var gfi = get_frame(M.ET.UID.stg_video)
-	            gfi = set_top_frame(gfi)
-	            var e = M.FF.frame.map_list[|gfi]
+	            var e = FF_frame_get(M.ET.UID.stg_video)
+	            if(e == noone) break
 				
 	            // Re Centerish Position
 	            e[$"w"] = M.FF.runtime_width*.75
@@ -151,10 +150,8 @@ function ET_button_action(cmp) {
 	            e[$"xy"][0] = M.FF.runtime_width*.125
 	            e[$"xy"][1] = M.FF.runtime_height*.125
 				
-	            // Make active and set focus
-	            FF_tab_open(M.ET.UID.tg_stg,e.uid,e.focus)
-				
-	            M.FF.runtime_frame_delay = 1
+	            // Open and focus at Begin Step, not during the button's draw callback.
+	            FF_tab_request(M.ET.UID.tg_stg,e.uid,e.focus)
 				
 	        }
 			
