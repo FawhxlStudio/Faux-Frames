@@ -33,10 +33,11 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2024.2.0.132",
+    "IDEVersion":"2026.0.0.16",
   },
   "name":"Faux Frames",
   "resources":[
+<<<<<<< Updated upstream
     {"id":{"name":"FF_runtime","path":"scripts/FF_runtime/FF_runtime.yy",},},
     {"id":{"name":"ET_lifecycle","path":"scripts/ET_lifecycle/ET_lifecycle.yy",},},
     {"id":{"name":"ET_actions","path":"scripts/ET_actions/ET_actions.yy",},},
@@ -57,8 +58,20 @@
     {"id":{"name":"FF_rendering","path":"scripts/FF_rendering/FF_rendering.yy",},},
     {"id":{"name":"FF_utilities","path":"scripts/FF_utilities/FF_utilities.yy",},},
     {"id":{"name":"oFF","path":"objects/oFF/oFF.yy",},},
+=======
+>>>>>>> Stashed changes
     {"id":{"name":"oMain","path":"objects/oMain/oMain.yy",},},
     {"id":{"name":"rMain","path":"rooms/rMain/rMain.yy",},},
+    {"id":{"name":"FF_arrays","path":"scripts/FF_arrays/FF_arrays.yy",},},
+    {"id":{"name":"FF_component_actions","path":"scripts/FF_component_actions/FF_component_actions.yy",},},
+    {"id":{"name":"FF_component_creates","path":"scripts/FF_component_creates/FF_component_creates.yy",},},
+    {"id":{"name":"FF_component_draws","path":"scripts/FF_component_draws/FF_component_draws.yy",},},
+    {"id":{"name":"FF_component_utilities","path":"scripts/FF_component_utilities/FF_component_utilities.yy",},},
+    {"id":{"name":"FF_debugs","path":"scripts/FF_debugs/FF_debugs.yy",},},
+    {"id":{"name":"FF_draw_utilities","path":"scripts/FF_draw_utilities/FF_draw_utilities.yy",},},
+    {"id":{"name":"FF_init","path":"scripts/FF_init/FF_init.yy",},},
+    {"id":{"name":"FF_main","path":"scripts/FF_main/FF_main.yy",},},
+    {"id":{"name":"FF_scripts","path":"scripts/FF_scripts/FF_scripts.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
