@@ -57,7 +57,7 @@ function FF_entry_delete(cmp) {
     var par = cmp[$"parent"]
     if(!is_struct(par)) return false
     var list = par[$"cmp_list"]
-    if(!is_real(list) or !ds_exists(list, ds_type_list)) return false
+    if(is_undefined(list) or list == noone or is_struct(list) or !ds_exists(list, ds_type_list)) return false
     var i = list_find_self(cmp,list)
     if(i == noone) return false
     ds_list_delete(list,i)

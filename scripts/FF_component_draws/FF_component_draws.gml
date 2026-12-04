@@ -3174,16 +3174,20 @@ function slot_grid_draw(cmp) {
 	                    var a = 1
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    var txt = "ERR"
-	                    if(ge[$"val"] == noone) txt = ge[$"val_arr"][0][$"ref"].str
-	                    else txt = ge[$"val"][$"ref"].str
+	                    var ref = noone
+	                    if(ge[$"val"] == noone) ref = ge[$"val_arr"][0][$"ref"]
+	                    else ref = ge[$"val"][$"ref"]
+	                    var txt = string(ref[$"str"])
 	                    var txtx = lerp(xy[0],xy[2],0.5)
 	                    var txty = lerp(xy[1],xy[3],0.5)
 	                    var txtw = max(1,xy[2]-xy[0]-global.ff.FF.margin.SM*2)
                     // Fit long item names rather than silently hiding occupied slots.
-                    var scl = min(1,txtw/max(1,string_width(txt)),max(1,xy[3]-xy[1])/max(1,string_height(txt)))
-                    draw_text_transformed_color(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
-                        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+                    var txth = max(1,xy[3]-xy[1]-global.ff.FF.margin.SM*2)
+                    if(!FF_draw_item_sprite(ref,txtx,txty,txtw,txth,a)) {
+                        var scl = min(1,txtw/max(1,string_width(txt)),txth/max(1,string_height(txt)))
+                        draw_text_transformed_color(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
+                            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+                    }
 						
 	                    if(ge[$"val_arr"] != noone) {
 							
@@ -3197,9 +3201,9 @@ function slot_grid_draw(cmp) {
 	                        var txtx = xy[0]+global.ff.FF.margin.SM
 	                        var txty = xy[1]+global.ff.FF.margin.SM
 	                        var txtw = xy[2]-xy[0]
-	                        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
-	                            draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
-	                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	                        var scl = min(1,max(1,txtw-global.ff.FF.margin.SM*2)/max(1,string_width(txt)))
+                            draw_text_transformed_color(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
+                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 							
 	                    }
 						

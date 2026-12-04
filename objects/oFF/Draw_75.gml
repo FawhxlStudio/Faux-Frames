@@ -8,32 +8,50 @@ if(FF.debug) trace("End Draw GUI")
     #region Mouse Drag
         
         if(FF.mouse_drag_list != noone) {
-            
-            var a = 1
-            draw_set_halign(fa_middle)
-            draw_set_valign(fa_bottom)
             var drag = FF.mouse_drag_list
-            var txt = ""
+            var item = noone
+            var count = 0
+            var stacked = false
+
+            // DS lists are typed handles in modern GameMaker, not necessarily reals.
             if(is_struct(drag)) {
-                txt = string(drag[$"ref"].str)
-            } else if(is_real(drag) and ds_exists(drag,ds_type_list)) {
-                var count = ds_list_size(drag)
-                if(count > 0) txt = string(drag[|0][$"ref"].str) + " x" + string(count)
+                item = drag
+                count = 1
+            } else if(ds_exists(drag,ds_type_list)) {
+                count = ds_list_size(drag)
+                if(count > 0) {
+                    item = drag[|0]
+                    stacked = true
+                }
             }
-            var txtx = mouse_x
-            var txty = mouse_y - FF.margin.SM
-            var txtw = 200
-            if(txt != "") draw_text_ext_color(txtx,txty,txt,FF.margin.STR_H,txtw,c_white,c_white,
-                c_white,c_white,a)
-            
-            
-            
-            
-            
-            
-            
+
+            if(is_struct(item)) {
+                var ref = item[$"ref"]
+                if(is_struct(ref)) {
+                    var txtx = mouse_x
+                    var txty = mouse_y - FF.margin.SM
+                    var icon_size = max(16,FF.margin.STR_H*2)
+                    var has_sprite = FF_draw_item_sprite(ref,txtx,txty-icon_size/2,icon_size,icon_size)
+                    var txt = string(ref[$"str"])
+                    if(has_sprite) txt = ""
+                    if(stacked) {
+                        if(txt != "") txt += " "
+                        txt += "x" + string(count)
+                    }
+
+                    draw_set_alpha(1)
+                    draw_set_halign(fa_middle)
+                    draw_set_valign(fa_bottom)
+                    if(txt != "") {
+                        // Keep the count above the icon; text-only items retain the original label position.
+                        if(has_sprite) txty -= icon_size
+                        draw_text_ext_color(txtx,txty,txt,FF.margin.STR_H,200,
+                            c_white,c_white,c_white,c_white,1)
+                    }
+                }
+            }
         }
-        
+
     #endregion
     
     #region Debug Stuff
