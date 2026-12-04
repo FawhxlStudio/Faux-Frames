@@ -823,6 +823,7 @@ function set_top_frame(gfi) {
     if(focused != noone) registry.focus = focused.frame_index
     else registry.focus = noone
 
+    if(registry.drawing_frame != noone) registry.draw_break = true
     return last
 }
 

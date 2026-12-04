@@ -17,7 +17,6 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 
 	if(global.ff.FF.debug) trace("Begin Draw Frames 1")
 
-	var GFIF_nxt = global.ff.FF.frame.focus
 
 	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
@@ -30,11 +29,6 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	    if(!e[$"active"] or FF_frame_layer(e) != _layer) continue
 	    global.ff.FF.frame.drawing_frame = e
     
-	    // If a focus lock frame was closed and global.ff.FF.frame.focus is noone,
-	    // but there is another focus locked frame
-	    // switch global.ff.FF.frame.focus to top most focus lock
-	    if(FF_modal_top() == noone and global.ff.FF.frame.focus == noone and e[$"focus_lock"])
-	        GFIF_nxt = i
     
         if(_layer == FF_layer.modal and e.modal_dim > 0) {
             draw_set_alpha(clamp(e.modal_dim,0,1))
@@ -66,20 +60,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
             e.resize_gesture = false
         if(FF_frame_pointer_here() and (inside_frame or e.resize_gesture)) {
             
-	            #region Set Focus
-                
-	                if((e[$"focus"] or e[$"focus_lock"]) and (FF_pointer_input("MBLP"))) {
-                    
-	                    if(global.ff.FF.frame.focus != noone) {
-                        
-	                        if(!global.ff.FF.frame.map_list[|global.ff.FF.frame.focus][$"focus_lock"])
-	                            GFIF_nxt = i
-                        
-	                    } else GFIF_nxt = i
-                    
-	                }
-                
-	            #endregion
+	            
             
 	            #region Focused
                 
@@ -136,7 +117,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
                 
 	            #endregion
             
-	        } else if(global.ff.FF.frame.pointer_component == noone and global.ff.FF.frame.focus == i and FF_pointer_input("MBLR") and !global.ff.FF.frame.map_list[|global.ff.FF.frame.focus][$"focus_lock"]) GFIF_nxt = noone // Reset focus_active if clicked off
+	        }
         
 	    #endregion
     
@@ -678,7 +659,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                            if(FF_pointer_input("MBLR")) {
                                 
 	                                FF_frame_close(e.uid)
-	                                GFIF_nxt = global.ff.FF.frame.focus
+	                                return noone
                                 
 	                            }
                             
@@ -872,29 +853,6 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	// ABORT ABORT ABORT ABORT ABORT
 	if(global.ff.FF.frame.draw_break) return noone
 	// ABORT ABORT ABORT ABORT ABORT
-
-	if(FF_modal_top() == noone and GFIF_nxt != global.ff.FF.frame.focus and global.ff.FF.runtime_frame_delay == 0) {
-    
-	    if(GFIF_nxt != noone) {
-        
-	        // Move Next to End of List
-	        GFIF_nxt = set_top_frame(GFIF_nxt)
-        
-	        // Get Next's Input config & Update keyboard_string
-	        var next_frame = FF_frame_at(GFIF_nxt)
-	        if(next_frame != noone and next_frame[$"input"]) {
-            
-	            var npt_nxt = global.ff.FF.frame.map_list[|GFIF_nxt][$"con_cfg"][$"inp_cfg"]
-	            keyboard_string = npt_nxt[$"str"]
-            
-	        } else keyboard_string = "" // Otherwise clear keyboard_string
-        
-	    } else keyboard_string = ""
-    
-	    // Set new Focus
-	    global.ff.FF.frame.focus = GFIF_nxt
-    
-	}
 
 	if(global.ff.FF.debug) trace("End Draw Frames 1")
 
@@ -2794,7 +2752,6 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 
 	var GFMO_update = false
 
-	var GFIF_nxt = noone
 
 	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
@@ -2911,8 +2868,9 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
                                                     
 	                                                    opt[$"val"] = opt[$"scrolly"]+iz
 	                                                    cmp[$"state"] = false
-	                                                    global.ff.FF.frame.focus = i // Incase menu stretches outside frame, keep frame focused
+	                                                    FF_input_focus_frame(e)
 	                                                    dropwdown_action(cmp)
+                                                        if(global.ff.FF.frame.draw_break) return noone
                                                     
 	                                                }
                                                 

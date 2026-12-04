@@ -167,6 +167,13 @@ function FF_input_route() {
         }
     }
 
+    // Acquire fallback focus before rendering; never change focus between layers.
+    if(focused == noone and locked != noone and modal == noone) {
+        FF_input_focus_frame(locked)
+        focused = locked
+        component_owner = noone
+    }
+
     if(registry.component_focus != noone and component_owner == noone) FF_input_clear_component()
     if(locked != noone and component_owner != noone and locked != component_owner) {
         FF_input_clear_component()
