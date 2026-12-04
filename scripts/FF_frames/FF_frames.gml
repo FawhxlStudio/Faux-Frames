@@ -80,6 +80,7 @@ function gui_frame_create(w, h, uid) {
         FF_frame_reindex(i)
         if(focused != noone) registry.focus = focused.frame_index
         registry.by_uid[$string(uid)] = e
+        if(registry.drawing_frame != noone) registry.draw_break = true
 
     #endregion
 
@@ -283,11 +284,15 @@ function FF_frame_open(uid, take_focus = true) {
 // Internal activation bypasses group selection to avoid recursion.
 function FF_frame_activate(e, take_focus = true) {
     if(!is_struct(e) or !e.registered) return noone
+    var registry = global.ff.FF.frame
+    var prior_index = e.frame_index
+    var was_active = e.active
     e.active = true
     if(FF_frame_layer(e) == FF_layer.modal) {
         set_top_frame(e.frame_index)
         FF_modal_sync()
     } else if(take_focus) FF_input_focus_frame(e)
+    if(registry.drawing_frame != noone and (!was_active or prior_index != e.frame_index)) registry.draw_break = true
     return e
 }
 
@@ -305,6 +310,7 @@ function FF_frame_close(uid) {
         if(registry.component_focus == cmp) FF_input_clear_component()
     }
     e.active = false
+    if(registry.drawing_frame == e) registry.draw_break = true
     e.resize_gesture = false
     e.ttl_cfg.pbtn = false
     if(registry.focus == e.frame_index) {
@@ -381,8 +387,8 @@ function FF_frame_remove_at(i, select_next = true) {
     return true
 }
 
-function FF_frame_remove(uid) {
-    return FF_frame_remove_at(get_frame(uid))
+function FF_frame_remove(uid, select_next = true) {
+    return FF_frame_remove_at(get_frame(uid),select_next)
 }
 
 #endregion
@@ -892,7 +898,10 @@ function FF_modal_close(uid) {
 function FF_frame_raise(uid) {
     var e = FF_frame_get(uid)
     if(e == noone) return noone
-    set_top_frame(e.frame_index)
+    var prior_index = e.frame_index
+    set_top_frame(prior_index)
+    var registry = global.ff.FF.frame
+    if(registry.drawing_frame != noone and prior_index != e.frame_index) registry.draw_break = true
     return e
 }
 
