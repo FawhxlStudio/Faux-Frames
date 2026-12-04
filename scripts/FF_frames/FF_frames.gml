@@ -18,6 +18,7 @@ function FFFrame(_w, _h, _uid) constructor {
     pointer_enabled = true
     layer = FF_layer.normal
     modal_dim = 0.45
+    layout_cfg = new FFFrameLayout()
     scroll = false
     resize = false
     resize_w = true      // Resize_w and h are true 
@@ -648,3 +649,199 @@ function FF_frame_raise(uid) {
     set_top_frame(e.frame_index)
     return e
 }
+
+#region Frame layout
+
+// Anchor coordinates and frame pivots are normalized 0..1. Offsets are UI pixels.
+// Legacy positioning is the default until the host opts into an anchor.
+function FFFrameLayout() constructor {
+    enabled = false
+    anchor_x = 0.5
+    anchor_y = 0.5
+    pivot_x = 0.5
+    pivot_y = 0.5
+    offset_x = 0
+    offset_y = 0
+    target_uid = noone
+    keep_inside = false
+    resolved_target = noone
+    pass = -1
+    visiting = false
+    valid = true
+}
+
+function FF_frame_anchor(uid, ax, ay, px = noone, py = noone, dx = 0, dy = 0, keep_inside = false) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return false
+    if(!is_real(ax) or !is_real(ay) or !is_real(dx) or !is_real(dy)) return false
+    if(px == noone) px = ax
+    if(py == noone) py = ay
+    if(!is_real(px) or !is_real(py)) return false
+
+    var cfg = e.layout_cfg
+    cfg.enabled = true
+    cfg.anchor_x = clamp(ax,0,1)
+    cfg.anchor_y = clamp(ay,0,1)
+    cfg.pivot_x = clamp(px,0,1)
+    cfg.pivot_y = clamp(py,0,1)
+    cfg.offset_x = dx
+    cfg.offset_y = dy
+    cfg.target_uid = noone
+    cfg.resolved_target = noone
+    cfg.keep_inside = keep_inside
+    FF_layout_apply(e)
+    return true
+}
+
+// Anchor to a registered frame by UID, not by a volatile draw-list index.
+// Reject self-links and cycles before changing the current configuration.
+function FF_frame_anchor_to(uid, target_uid, ax, ay, px = noone, py = noone, dx = 0, dy = 0, keep_inside = false) {
+    var e = FF_frame_get(uid)
+    var target = FF_frame_get(target_uid)
+    if(e == noone or target == noone or e == target) return false
+
+    var registry = global.ff.FF.frame
+    var cursor = target
+    var limit = ds_list_size(registry.map_list)
+    for(var i = 0; i <= limit; i++) {
+        if(cursor == e) return false
+        if(!cursor.layout_cfg.enabled or cursor.layout_cfg.target_uid == noone) break
+        cursor = FF_frame_get(cursor.layout_cfg.target_uid)
+        if(cursor == noone) break
+        if(i == limit) return false
+    }
+
+    if(!FF_frame_anchor(uid,ax,ay,px,py,dx,dy,keep_inside)) return false
+    e.layout_cfg.target_uid = target.uid
+    if(target.active) e.layout_cfg.resolved_target = target
+    FF_layout_apply(e)
+    return true
+}
+
+function FF_frame_set_position(uid, xx, yy, keep_inside = false) {
+    return FF_frame_anchor(uid,0,0,0,0,xx,yy,keep_inside)
+}
+
+function FF_frame_set_offset(uid, dx, dy) {
+    var e = FF_frame_get(uid)
+    if(e == noone or !is_real(dx) or !is_real(dy)) return false
+    if(!e.layout_cfg.enabled) return false
+    e.layout_cfg.offset_x = dx
+    e.layout_cfg.offset_y = dy
+    FF_layout_apply(e)
+    return true
+}
+
+function FF_frame_reset_layout(uid) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return false
+    e.layout_cfg = new FFFrameLayout()
+    FF_layout_apply(e)
+    return true
+}
+
+// Autosized content is measured during rendering. Keep the design height
+// separate from that measured height so percentage-based rows stay stable.
+function FF_layout_visible_height(e) {
+    if(!e.resize and e.autosize and !e.ttl_cfg.mbtn and e.content_ho > 0)
+        return e.content_ho
+    return e.h
+}
+
+function FF_layout_apply(e) {
+    var runtime = global.ff.FF
+    var cfg = e.layout_cfg
+    var sw = max(1,runtime.runtime_width)
+    var sh = max(1,runtime.runtime_height)
+
+    // Respect existing full-width/full-height settings, except when minimized.
+    if(!e.ttl_cfg.mbtn) {
+        if(!e.resize_w) e.w = max(1,sw-e.marginx*2)
+        if(!e.resize_h) e.h = max(1,sh-e.marginy*2)
+    }
+
+    var vh = FF_layout_visible_height(e)
+    if(cfg.enabled) {
+        var rx = 0
+        var ry = 0
+        var rw = sw
+        var rh = sh
+        var target = cfg.resolved_target
+        if(FF_input_frame_live(target)) {
+            rx = target.xy[0]
+            ry = target.xy[1]
+            rw = target.w
+            rh = FF_layout_visible_height(target)
+        }
+        e.xy[0] = round(rx+rw*cfg.anchor_x-e.w*cfg.pivot_x+cfg.offset_x)
+        e.xy[1] = round(ry+rh*cfg.anchor_y-vh*cfg.pivot_y+cfg.offset_y)
+        if(cfg.keep_inside) {
+            e.xy[0] = clamp(e.xy[0],0,max(0,sw-e.w))
+            e.xy[1] = clamp(e.xy[1],0,max(0,sh-vh))
+        }
+    } else if(!e.drag and e.autodrag) {
+        // Compatibility: keep legacy alignment and margins.
+        switch(e.hvalign[0]) {
+            case fa_left: e.xy[0] = e.marginx; break
+            case fa_right: e.xy[0] = sw-e.w-e.marginx; break
+            default: e.xy[0] = round(sw/2)-round(e.w/2); break
+        }
+        switch(e.hvalign[1]) {
+            case fa_top: e.xy[1] = e.marginy; break
+            case fa_bottom: e.xy[1] = sh-vh-e.marginy; break
+            default: e.xy[1] = round(sh/2)-round(vh/2); break
+        }
+    }
+
+    e.xy[2] = e.xy[0]+e.w
+    e.xy[3] = e.xy[1]+e.h
+    e.xx = lerp(e.xy[0],e.xy[2],0.5)
+    e.yy = lerp(e.xy[1],e.xy[3],0.5)
+}
+
+// Resolve dependencies once per GUI pass. A missing or inactive target uses
+// the screen as its reference; malformed direct assignments cannot recurse forever.
+function FF_layout_resolve(e, pass) {
+    var cfg = e.layout_cfg
+    if(cfg.pass == pass) {
+        if(cfg.visiting) return false
+        return cfg.valid
+    }
+    cfg.pass = pass
+    cfg.visiting = true
+    cfg.valid = true
+    cfg.resolved_target = noone
+    if(cfg.enabled and cfg.target_uid != noone) {
+        var target = FF_frame_get(cfg.target_uid)
+        if(FF_input_frame_live(target)) {
+            if(FF_layout_resolve(target,pass)) cfg.resolved_target = target
+            else cfg.valid = false
+        }
+    }
+    FF_layout_apply(e)
+    cfg.visiting = false
+    return cfg.valid
+}
+
+function FF_layout_prepare() {
+    var registry = global.ff.FF.frame
+    registry.layout_pass += 1
+    for(var i = 0; i < ds_list_size(registry.map_list); i++) {
+        var e = registry.map_list[|i]
+        if(e.active) FF_layout_resolve(e,registry.layout_pass)
+    }
+}
+
+// A manually dragged anchored frame keeps its anchor, with a new pixel offset.
+function FF_layout_drag(e, dx, dy) {
+    if(e.layout_cfg.enabled) {
+        e.layout_cfg.offset_x += dx
+        e.layout_cfg.offset_y += dy
+    } else {
+        e.xy[0] += dx
+        e.xy[1] += dy
+    }
+    FF_layout_apply(e)
+}
+
+#endregion

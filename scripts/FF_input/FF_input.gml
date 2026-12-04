@@ -112,7 +112,7 @@ function FF_input_hit(e, xx, yy) {
     var margin = global.ff.FF.margin.SM
     var xy = e.xy
     return xx >= xy[0]-margin and xx <= xy[2]+margin
-        and yy >= xy[1]-margin and yy <= xy[3]+margin
+        and yy >= xy[1]-margin and yy <= xy[1]+FF_layout_visible_height(e)+margin
 }
 
 // One route per GUI pass. Ownership uses references, not mutable draw indices.

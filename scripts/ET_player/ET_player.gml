@@ -410,6 +410,7 @@ function init_player_hud_stats(pmli) {
 	e[$"hvalign"] = [fa_left,fa_top]
 	e[$"autodrag"] = true
 	e[$"autosize"] = true
+	FF_frame_anchor(e.uid,0,0,0,0,e.marginx,e.marginy)
 	     
 	#region Componet Config
 		
