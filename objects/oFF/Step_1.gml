@@ -5,6 +5,7 @@ if(FF.debug) trace("Begin Step")
     
     // The preceding frame has finished drawing; native resources can now be released.
     FF_frame_flush_disposals()
+    FF_tab_flush_request()
     
     #region Update Input Checks
         

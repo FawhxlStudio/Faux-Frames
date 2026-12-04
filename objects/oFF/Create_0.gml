@@ -765,6 +765,7 @@ global.ff = id
                 focus: noone,
                 tab_array_map: {}, // Legacy UID array view
                 tab_groups: {},
+                tab_pending: noone,
                 next_frame_serial: 0,
                 menu_override: false,
                 component_focus: noone,

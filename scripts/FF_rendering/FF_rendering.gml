@@ -512,11 +512,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
                     
 	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0) {
 
-                            var next_tab = FF_tab_select(tg.uid,uid,true)
-                            if(next_tab != noone) {
-                                global.ff.FF.runtime_frame_delay = 2
-                                break
-                            }
+                            FF_tab_request(tg.uid,uid)
                         
 	                    }
                     

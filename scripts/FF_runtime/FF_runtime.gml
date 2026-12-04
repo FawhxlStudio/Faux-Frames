@@ -68,6 +68,7 @@ function FF_release_resources() {
     }
     runtime.frame.by_uid = {}
     runtime.frame.tab_groups = {}
+    runtime.frame.tab_pending = noone
     runtime.frame.tab_array_map = {}
     runtime.frame.dispose_queue = []
     runtime.frame.pointer_owner = noone

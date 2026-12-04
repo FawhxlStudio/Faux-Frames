@@ -188,7 +188,7 @@ function ET_frame_lab_make(uid, w, h, ax, ay, dx, dy, _layer = FF_layer.normal) 
     return e
 }
 
-function ET_frame_lab_button(e, str, command, width_pct = 0.95, height_pct = 0.14) {
+function ET_frame_lab_button(e, str, command, width_pct = 0.95, height_pct = 0.10) {
     var cmp = button_create([0,0,0,0],invert_array(e.bgc),e.bga,invert_array(e.fgc),e.fga,str,noone,true)
     cmp.w_pct = width_pct
     cmp.h_pct = height_pct
@@ -275,7 +275,7 @@ function ET_frame_lab_open() {
     }
     FF_input_clear_component()
     registry.focus = noone
-    var lab = ET_frame_lab_make("__FF Lab",370,360,0,0,12,12,FF_layer.overlay)
+    var lab = ET_frame_lab_make("__FF Lab",370,420,0,0,12,12,FF_layer.overlay)
     lab.lab_held = held
     lab.lab_prior_focus = prior
     lab.smoke_pending = false
@@ -336,7 +336,10 @@ function ET_frame_lab_record(report, passed, description) {
     if(passed) {
         report.passed += 1
         show_debug_message("[FF-03] PASS: " + description)
-    } else show_debug_message("[FF-03] FAIL: " + description)
+    } else {
+        array_push(report.failed,description)
+        show_debug_message("[FF-03] FAIL: " + description)
+    }
 }
 
 // Runs in Begin Step only. Temporary frames are removed before any draw.
@@ -344,7 +347,7 @@ function ET_frame_lab_record(report, passed, description) {
 function ET_frame_lab_smoke() {
     var registry = global.ff.FF.frame
     var prior = FF_frame_at(registry.focus)
-    var report = {passed:0,total:0}
+    var report = {passed:0,total:0,failed:[]}
     var uid_a = "__FF Smoke A"
     var uid_b = "__FF Smoke B"
     var uid_c = "__FF Smoke C"
@@ -440,6 +443,10 @@ function ET_frame_lab_smoke() {
     var str = "API checks: " + string(report.passed) + "/" + string(report.total)
     if(lab != noone) lab.cmpnt_cfg.varr[4][0].str = str
     show_debug_message("[FF-03] " + str)
+    if(array_length(report.failed) > 0) {
+        show_debug_message("[FF-03] Failed checks:")
+        for(var i = 0; i < array_length(report.failed); i++) show_debug_message("  - " + report.failed[i])
+    }
 }
 
 #endregion

@@ -257,7 +257,7 @@ function FF_frame_create(w, h, uid) {
 
 function FF_frame_at(i) {
     var registry = global.ff.FF.frame
-    if(!is_real(i) or i == noone) return noone
+    if(!is_numeric(i) or i == noone) return noone
     if(i < 0 or i >= ds_list_size(registry.map_list) or floor(i) != i) return noone
     return registry.map_list[|i]
 }
@@ -461,7 +461,7 @@ function FF_tab_group_get(group_uid) {
 }
 
 function FF_tab_member_order(e) {
-    if(is_real(e.tab_order) and e.tab_order != noone) return e.tab_order
+    if(is_numeric(e.tab_order) and e.tab_order != noone) return e.tab_order
     return e.creation_serial
 }
 
@@ -532,7 +532,7 @@ function FF_tab_active(group_uid) {
 function FF_tab_join(uid, group_uid, order = noone) {
     var e = FF_frame_get(uid)
     if(e == noone or group_uid == noone) return false
-    if(order != noone and !is_real(order)) return false
+    if(order != noone and !is_numeric(order)) return false
     e.tab_group = true
     e.tg_cfg.uid = group_uid
     e.tab_order = order
@@ -643,6 +643,19 @@ function FF_tab_select(group_uid, uid, take_focus = true) {
     FF_layout_prepare()
     if(source != target and registry.drawing_frame != noone) registry.draw_break = true
     return target
+}
+
+// UI tab clicks are committed at Begin Step, after the current GUI pass.
+function FF_tab_request(group_uid, uid) {
+    global.ff.FF.frame.tab_pending = {group_uid:group_uid,uid:uid}
+}
+
+function FF_tab_flush_request() {
+    var registry = global.ff.FF.frame
+    var pending = registry.tab_pending
+    registry.tab_pending = noone
+    if(!is_struct(pending)) return noone
+    return FF_tab_select(pending.group_uid,pending.uid,true)
 }
 
 function FF_tab_open(group_uid, uid = noone, take_focus = true) {
@@ -776,7 +789,7 @@ function cmpnt_find_type_last(varr, toFind) {
 
 function FF_frame_layer(e) {
     var value = e.layer
-    if(!is_real(value)) return FF_layer.normal
+    if(!is_numeric(value)) return FF_layer.normal
     return clamp(floor(value),FF_layer.background,FF_layer.modal)
 }
 
@@ -833,7 +846,7 @@ function set_top_frame(gfi) {
 
 function FF_frame_set_layer(uid, _layer) {
     var e = FF_frame_get(uid)
-    if(e == noone or !is_real(_layer)) return false
+    if(e == noone or !is_numeric(_layer)) return false
     if(_layer < FF_layer.background or _layer > FF_layer.modal or floor(_layer) != _layer) return false
     e.layer = _layer
     FF_frame_sort_layers()
@@ -944,10 +957,10 @@ function FFFrameLayout() constructor {
 function FF_frame_anchor(uid, ax, ay, px = noone, py = noone, dx = 0, dy = 0, keep_inside = false) {
     var e = FF_frame_get(uid)
     if(e == noone) return false
-    if(!is_real(ax) or !is_real(ay) or !is_real(dx) or !is_real(dy)) return false
+    if(!is_numeric(ax) or !is_numeric(ay) or !is_numeric(dx) or !is_numeric(dy)) return false
     if(px == noone) px = ax
     if(py == noone) py = ay
-    if(!is_real(px) or !is_real(py)) return false
+    if(!is_numeric(px) or !is_numeric(py)) return false
 
     var cfg = e.layout_cfg
     cfg.enabled = true
@@ -995,7 +1008,7 @@ function FF_frame_set_position(uid, xx, yy, keep_inside = false) {
 
 function FF_frame_set_offset(uid, dx, dy) {
     var e = FF_frame_get(uid)
-    if(e == noone or !is_real(dx) or !is_real(dy)) return false
+    if(e == noone or !is_numeric(dx) or !is_numeric(dy)) return false
     if(!e.layout_cfg.enabled) return false
     e.layout_cfg.offset_x = dx
     e.layout_cfg.offset_y = dy
@@ -1101,14 +1114,22 @@ function FF_layout_prepare() {
 
 // A manually dragged anchored frame keeps its anchor, with a new pixel offset.
 function FF_layout_drag(e, dx, dy) {
-    if(e.layout_cfg.enabled) {
-        e.layout_cfg.offset_x += dx
-        e.layout_cfg.offset_y += dy
+    var cfg = e.layout_cfg
+    var old_x = e.xy[0]
+    var old_y = e.xy[1]
+    if(cfg.enabled) {
+        cfg.offset_x += dx
+        cfg.offset_y += dy
     } else {
         e.xy[0] += dx
         e.xy[1] += dy
     }
     FF_layout_apply(e)
+    // Discard excess motion at a viewport boundary so reversal moves immediately.
+    if(cfg.enabled and cfg.keep_inside) {
+        cfg.offset_x += e.xy[0] - (old_x + dx)
+        cfg.offset_y += e.xy[1] - (old_y + dy)
+    }
 }
 
 #endregion
@@ -1133,7 +1154,7 @@ function FFFrameSize(_w,_h) constructor {
 }
 
 function FF_size_mode_valid(mode) {
-    return is_real(mode) and floor(mode) == mode and mode >= FF_size_mode.legacy and mode <= FF_size_mode.fill
+    return is_numeric(mode) and floor(mode) == mode and mode >= FF_size_mode.legacy and mode <= FF_size_mode.fill
 }
 
 // Configure both axes atomically. Fill uses existing frame margins.
@@ -1141,7 +1162,7 @@ function FF_size_mode_valid(mode) {
 function FF_frame_set_size(uid, width, height, mode_w = FF_size_mode.fixed, mode_h = FF_size_mode.fixed) {
     var e = FF_frame_get(uid)
     if(e == noone or !FF_size_mode_valid(mode_w) or !FF_size_mode_valid(mode_h)) return false
-    if(!is_real(width) or !is_real(height) or width < 0 or height < 0) return false
+    if(!is_numeric(width) or !is_numeric(height) or width < 0 or height < 0) return false
     if((mode_w == FF_size_mode.fixed or mode_w == FF_size_mode.relative) and width <= 0) return false
     if((mode_h == FF_size_mode.fixed or mode_h == FF_size_mode.relative) and height <= 0) return false
     var cfg = e.size_cfg
@@ -1156,10 +1177,10 @@ function FF_frame_set_size(uid, width, height, mode_w = FF_size_mode.fixed, mode
 
 function FF_frame_set_constraints(uid, min_w = 1, min_h = 1, max_w = noone, max_h = noone, fit_viewport = true) {
     var e = FF_frame_get(uid)
-    if(e == noone or !is_real(min_w) or !is_real(min_h)) return false
+    if(e == noone or !is_numeric(min_w) or !is_numeric(min_h)) return false
     if(min_w < 1 or min_h < 1) return false
-    if(max_w != noone and (!is_real(max_w) or max_w < min_w)) return false
-    if(max_h != noone and (!is_real(max_h) or max_h < min_h)) return false
+    if(max_w != noone and (!is_numeric(max_w) or max_w < min_w)) return false
+    if(max_h != noone and (!is_numeric(max_h) or max_h < min_h)) return false
     var cfg = e.size_cfg
     cfg.enabled = true
     cfg.min_w = min_w
@@ -1175,7 +1196,7 @@ function FF_frame_set_constraints(uid, min_w = 1, min_h = 1, max_w = noone, max_
 // is incompatible with an exact visible aspect ratio; reject that combination.
 function FF_frame_set_aspect(uid, ratio = 0) {
     var e = FF_frame_get(uid)
-    if(e == noone or !is_real(ratio) or ratio < 0) return false
+    if(e == noone or !is_numeric(ratio) or ratio < 0) return false
     if(ratio > 0 and !e.resize and e.autosize) return false
     var cfg = e.size_cfg
     cfg.enabled = true
@@ -1210,15 +1231,15 @@ function FF_size_axis(mode, requested, current, viewport, margin, legacy_resize)
 
 // Resolve constraints in one place. Viewport/max bounds win if a minimum
 // cannot fit. When aspect and bounds conflict, use legal independent dimensions.
-function FF_size_constrain(e, width, height, preferred_axis = -1) {
+function FF_size_constrain(e, width, height, preferred_axis = -1, limit_w = infinity, limit_h = infinity) {
     var cfg = e.size_cfg
     var runtime = global.ff.FF
     var sw = max(1,runtime.runtime_width)
     var sh = max(1,runtime.runtime_height)
-    var hi_w = infinity
-    var hi_h = infinity
-    if(cfg.max_w != noone) hi_w = cfg.max_w
-    if(cfg.max_h != noone) hi_h = cfg.max_h
+    var hi_w = limit_w
+    var hi_h = limit_h
+    if(cfg.max_w != noone) hi_w = min(hi_w,cfg.max_w)
+    if(cfg.max_h != noone) hi_h = min(hi_h,cfg.max_h)
     if(cfg.fit_viewport) {
         hi_w = min(hi_w,sw)
         hi_h = min(hi_h,sh)
@@ -1281,6 +1302,14 @@ function FF_size_drag(e, dx, dy) {
     var can_h = e.resize_h and (!cfg.enabled or cfg.mode_h != FF_size_mode.fill)
     var width = e.w
     var height = e.h
+    var old_x = e.xy[0]
+    var old_y = e.xy[1]
+    var limit_w = infinity
+    var limit_h = infinity
+    if(cfg.enabled and cfg.fit_viewport and e.layout_cfg.keep_inside) {
+        limit_w = max(1,sw-old_x)
+        limit_h = max(1,sh-old_y)
+    }
     if(!can_w and !can_h) return false
     if(can_w) width += dx
     if(can_h) height += dy
@@ -1300,7 +1329,7 @@ function FF_size_drag(e, dx, dy) {
             if(!can_w) axis = 0
             else if(!can_h) axis = 1
         }
-        var size = FF_size_constrain(e,width,height,axis)
+        var size = FF_size_constrain(e,width,height,axis,limit_w,limit_h)
         e.w = size[0]
         e.h = size[1]
         if(can_w) {
@@ -1311,6 +1340,27 @@ function FF_size_drag(e, dx, dy) {
             if(cfg.mode_h == FF_size_mode.relative) cfg.requested_h = e.h/sh
             else if(cfg.mode_h == FF_size_mode.fixed) cfg.requested_h = e.h
         }
+    }
+    // A user resize is a bottom-right gesture, not an anchor-centred scale.
+    // Retain the declarative anchor; compensate its offset for the new size.
+    if(e.layout_cfg.enabled) {
+        var layout = e.layout_cfg
+        var pivot_w = e.w
+        var pivot_h = FF_layout_visible_height(e)
+        var target = layout.resolved_target
+        var rx = 0, ry = 0, rw = sw, rh = sh
+        if(FF_input_frame_live(target)) {
+            rx = target.xy[0]
+            ry = target.xy[1]
+            rw = target.w
+            rh = FF_layout_visible_height(target)
+        }
+        layout.offset_x = old_x - rx - rw*layout.anchor_x + pivot_w*layout.pivot_x
+        layout.offset_y = old_y - ry - rh*layout.anchor_y + pivot_h*layout.pivot_y
+    } else {
+        e.xy[0] = old_x
+        e.xy[1] = old_y
+        if(!e.drag) e.autodrag = false
     }
     FF_layout_apply(e)
     return true
