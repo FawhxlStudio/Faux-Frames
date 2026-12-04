@@ -67,6 +67,8 @@ function FF_release_resources() {
         ds_list_destroy(runtime.frame.map_list)
     }
     runtime.frame.by_uid = {}
+    runtime.frame.tab_groups = {}
+    runtime.frame.tab_array_map = {}
     runtime.frame.dispose_queue = []
     runtime.frame.pointer_owner = noone
     runtime.frame.pointer_capture = noone

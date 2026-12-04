@@ -762,7 +762,9 @@ global.ff = id
                 overlay_open: false,
                 layout_pass: 0,
                 focus: noone,
-                tab_array_map: {},
+                tab_array_map: {}, // Legacy UID array view
+                tab_groups: {},
+                next_frame_serial: 0,
                 menu_override: false,
                 component_focus: noone,
                 draw_break: true,

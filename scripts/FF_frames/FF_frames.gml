@@ -8,6 +8,8 @@ function FFFrame(_w, _h, _uid) constructor {
     uid = _uid
     frame_index = noone
     registered = false
+    creation_serial = -1
+    tab_order = noone
     bg = false
     fg = false
     active = false
@@ -16,7 +18,7 @@ function FFFrame(_w, _h, _uid) constructor {
     focus = false
     focus_lock = false
     pointer_enabled = true
-    layer = FF_layer.normal
+    self.layer = FF_layer.normal
     modal_dim = 0.45
     layout_cfg = new FFFrameLayout()
     size_cfg = new FFFrameSize(_w,_h)
@@ -54,7 +56,7 @@ function gui_frame_create(w, h, uid) {
     
 	    // Replace a matching UID through the registry so focus and indexes remain valid.
         var gfi = get_frame(uid)
-        if(gfi != noone) FF_frame_remove_at(gfi)
+        if(gfi != noone) FF_frame_remove_at(gfi,false)
 
         // The DS list owns draw order; the struct registry owns stable UID lookup.
         var registry = global.ff.FF.frame
@@ -63,10 +65,12 @@ function gui_frame_create(w, h, uid) {
         var e = new FFFrame(w, h, uid)
         e.frame_index = i
         e.registered = true
+        e.creation_serial = registry.next_frame_serial
+        registry.next_frame_serial += 1
         // New normal frames are inserted below overlay and modal layers.
         for(var ix = 0; ix < i; ix++) {
-            var other = registry.map_list[|ix]
-            if(FF_frame_layer(other) > e.layer) {
+            var other_frame = registry.map_list[|ix]
+            if(FF_frame_layer(other_frame) > e.layer) {
                 i = ix
                 break
             }
@@ -271,6 +275,14 @@ function FF_frame_reindex(start_index = 0) {
 function FF_frame_open(uid, take_focus = true) {
     var e = FF_frame_get(uid)
     if(e == noone) return noone
+    if(e.tab_group and e.tg_cfg.uid != noone)
+        return FF_tab_select(e.tg_cfg.uid,uid,take_focus)
+    return FF_frame_activate(e,take_focus)
+}
+
+// Internal activation bypasses group selection to avoid recursion.
+function FF_frame_activate(e, take_focus = true) {
+    if(!is_struct(e) or !e.registered) return noone
     e.active = true
     if(FF_frame_layer(e) == FF_layer.modal) {
         set_top_frame(e.frame_index)
@@ -318,11 +330,31 @@ function FF_frame_toggle(uid, take_focus = true) {
 
 // Permanent removal invalidates the frame immediately. Native resources are
 // released at the next safe Begin Step, after current draw callbacks return.
-function FF_frame_remove_at(i) {
+function FF_frame_remove_at(i, select_next = true) {
     var registry = global.ff.FF.frame
     var e = FF_frame_at(i)
     if(e == noone) return false
 
+    var was_active = e.active
+    var was_focused = registry.focus == i
+    var group_uid = noone
+    if(e.tab_group) group_uid = e.tg_cfg.uid
+    var next_uid = noone
+    if(select_next and was_active and group_uid != noone) {
+        update_tabs()
+        var group = FF_tab_group_get(group_uid)
+        if(is_struct(group)) {
+            var members = group.members
+            for(var ix = 0; ix < array_length(members); ix++) {
+                if(members[ix] != e.uid) continue
+                if(ix+1 < array_length(members)) next_uid = members[ix+1]
+                else if(ix > 0) next_uid = members[ix-1]
+                break
+            }
+        }
+    }
+
+    var was_pinned = e.ttl_cfg.pbtn
     FF_frame_close(e.uid)
     if(registry.focus != noone and registry.focus > i) registry.focus -= 1
 
@@ -333,6 +365,16 @@ function FF_frame_remove_at(i) {
     FF_frame_reindex(i)
     update_tabs()
     array_push(registry.dispose_queue,e)
+    if(next_uid != noone) {
+        var next_frame = FF_frame_get(next_uid)
+        var next_group = FF_tab_group_get(group_uid)
+        if(next_frame != noone and is_struct(next_group)) {
+            if(next_group.share_geometry) FF_tab_copy_geometry(e,next_frame)
+            next_frame.layer = FF_frame_layer(e)
+            if(next_group.share_geometry) next_frame.ttl_cfg.pbtn = was_pinned
+            FF_tab_select(group_uid,next_uid,was_focused)
+        }
+    }
 
     // A callback may remove the currently rendered frame. Abort that pass.
     registry.draw_break = true
@@ -390,28 +432,238 @@ function frame_minimize(e) {
 	
 }
 
-function update_tabs() {
-	
-	// Clear tab data
-	global.ff.FF.frame.tab_array_map = {}
-	
-	// Iterate and repopulat tab data
-	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
-		
-	    var e = global.ff.FF.frame.map_list[|i]
-	    if(!e[$"tab_group"]) continue // Skip if tab_group_active disabled
-		
-	    var tg = e[$"tg_cfg"]           // Tag Group
-		
-	    if(variable_struct_exists(global.ff.FF.frame.tab_array_map,string(tg[$"uid"])))
-	        global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])][array_length_1d(global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])])] = e[$"uid"]
-	    else global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])] = [e[$"uid"]]
-		
-	}
-	
-	return noone
-	
+#region Tab group management
+
+function FF_tab_group_get(group_uid) {
+    var group = global.ff.FF.frame.tab_groups[$string(group_uid)]
+    if(!is_struct(group)) return noone
+    return group
 }
+
+function FF_tab_member_order(e) {
+    if(is_real(e.tab_order) and e.tab_order != noone) return e.tab_order
+    return e.creation_serial
+}
+
+// Preserve creation order independently of focus and draw order.
+// Rebuild from registered members so legacy direct field assignments still work.
+function update_tabs() {
+    var registry = global.ff.FF.frame
+    var previous = registry.tab_groups
+    var groups = {}
+    for(var i = 0; i < ds_list_size(registry.map_list); i++) {
+        var e = registry.map_list[|i]
+        if(!e.tab_group or e.tg_cfg.uid == noone) continue
+        var key = string(e.tg_cfg.uid)
+        var group = groups[$key]
+        if(!is_struct(group)) {
+            var old = previous[$key]
+            group = {uid:e.tg_cfg.uid,members:[],selected_uid:noone,share_geometry:true}
+            if(is_struct(old)) {
+                group.selected_uid = old.selected_uid
+                group.share_geometry = old.share_geometry
+            }
+            groups[$key] = group
+        }
+        var members = group.members
+        var pos = array_length(members)
+        for(var ix = 0; ix < array_length(members); ix++) {
+            var other_frame = FF_frame_get(members[ix])
+            var order = FF_tab_member_order(e)
+            var other_order = FF_tab_member_order(other_frame)
+            if(order < other_order or (order == other_order and e.creation_serial < other_frame.creation_serial)) {
+                pos = ix
+                break
+            }
+        }
+        array_insert(members,pos,e.uid)
+        group.members = members
+    }
+    registry.tab_groups = groups
+    registry.tab_array_map = {}
+    var keys = variable_struct_get_names(groups)
+    for(var i = 0; i < array_length(keys); i++) {
+        var key = keys[i]
+        var group = groups[$key]
+        var selected = FF_frame_get(group.selected_uid)
+        if(selected == noone or !selected.tab_group or string(selected.tg_cfg.uid) != key)
+            group.selected_uid = group.members[0]
+        registry.tab_array_map[$key] = group.members
+    }
+    return noone
+}
+
+function FF_tab_active(group_uid) {
+    var group = FF_tab_group_get(group_uid)
+    if(group == noone) return noone
+    var focused = FF_frame_at(global.ff.FF.frame.focus)
+    if(FF_input_frame_live(focused) and focused.tab_group and string(focused.tg_cfg.uid) == string(group_uid)) return focused
+    var selected = FF_frame_get(group.selected_uid)
+    if(FF_input_frame_live(selected) and selected.tab_group and string(selected.tg_cfg.uid) == string(group_uid)) return selected
+    var result = noone
+    for(var i = 0; i < array_length(group.members); i++) {
+        var e = FF_frame_get(group.members[i])
+        if(!FF_input_frame_live(e)) continue
+        if(result == noone or e.frame_index > result.frame_index) result = e
+    }
+    return result
+}
+
+function FF_tab_join(uid, group_uid, order = noone) {
+    var e = FF_frame_get(uid)
+    if(e == noone or group_uid == noone) return false
+    if(order != noone and !is_real(order)) return false
+    e.tab_group = true
+    e.tg_cfg.uid = group_uid
+    e.tab_order = order
+    update_tabs()
+    return true
+}
+
+function FF_tab_leave(uid) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return false
+    e.tab_group = false
+    e.tg_cfg.uid = noone
+    e.tab_order = noone
+    update_tabs()
+    return true
+}
+
+function FF_tab_share_geometry(group_uid, enabled = true) {
+    update_tabs()
+    var group = FF_tab_group_get(group_uid)
+    if(group == noone) return false
+    group.share_geometry = enabled
+    return true
+}
+
+// Copy declarative geometry, not component data or mutable layout caches.
+// Per-tab content measurement and scroll state remain independent.
+function FF_tab_copy_geometry(source, target) {
+    var old = source.layout_cfg
+    var cfg = new FFFrameLayout()
+    cfg.enabled = old.enabled
+    cfg.anchor_x = old.anchor_x
+    cfg.anchor_y = old.anchor_y
+    cfg.pivot_x = old.pivot_x
+    cfg.pivot_y = old.pivot_y
+    cfg.offset_x = old.offset_x
+    cfg.offset_y = old.offset_y
+    cfg.target_uid = old.target_uid
+    // Do not turn a relative anchor into a self-anchor on tab switch.
+    if(string(cfg.target_uid) == string(target.uid)) {
+        cfg.target_uid = noone
+        cfg.anchor_x = 0
+        cfg.anchor_y = 0
+        cfg.pivot_x = 0
+        cfg.pivot_y = 0
+        cfg.offset_x = source.xy[0]
+        cfg.offset_y = source.xy[1]
+    }
+    cfg.keep_inside = old.keep_inside
+    target.layout_cfg = cfg
+    var size = source.size_cfg
+    var sc = new FFFrameSize(source.w,source.h)
+    sc.enabled = size.enabled
+    sc.mode_w = size.mode_w
+    sc.mode_h = size.mode_h
+    sc.requested_w = size.requested_w
+    sc.requested_h = size.requested_h
+    sc.min_w = size.min_w
+    sc.min_h = size.min_h
+    sc.max_w = size.max_w
+    sc.max_h = size.max_h
+    sc.fit_viewport = size.fit_viewport
+    sc.aspect = size.aspect
+    if(!target.resize and target.autosize) sc.aspect = 0
+    target.size_cfg = sc
+    target.w = source.w
+    target.h = source.h
+    if(source.ttl_cfg.mbtn) {
+        target.w = source.wo
+        target.h = source.ho
+    }
+    target.wo = target.w
+    target.ho = target.h
+    target.xy = [source.xy[0],source.xy[1],source.xy[0]+target.w,source.xy[1]+target.h]
+    target.ttl_cfg.mbtn = false
+    target.ttl_cfg.pbtn = source.ttl_cfg.pbtn
+    if(!cfg.enabled and target.drag) {
+        target.autodrag = source.autodrag
+    }
+}
+
+function FF_tab_select(group_uid, uid, take_focus = true) {
+    update_tabs()
+    var registry = global.ff.FF.frame
+    var group = FF_tab_group_get(group_uid)
+    var target = FF_frame_get(uid)
+    if(group == noone or target == noone or !target.tab_group or string(target.tg_cfg.uid) != string(group_uid)) return noone
+
+    var source = FF_tab_active(group_uid)
+    var modal = FF_modal_top()
+    if(modal != noone and modal != source and modal != target) {
+        if(FF_frame_layer(target) != FF_layer.modal) return noone
+    }
+    if(source != noone and source != target) {
+        if(group.share_geometry) FF_tab_copy_geometry(source,target)
+        // A group behaves as one window at the active member's layer.
+        target.layer = FF_frame_layer(source)
+    }
+    for(var i = 0; i < array_length(group.members); i++) {
+        var e = FF_frame_get(group.members[i])
+        if(e == noone or e == target or !e.active) continue
+        FF_frame_close(e.uid)
+    }
+    group.selected_uid = target.uid
+    FF_frame_sort_layers()
+    FF_frame_activate(target,take_focus)
+    // Refresh target anchors using its own measured content and current viewport.
+    FF_layout_prepare()
+    if(source != target and registry.drawing_frame != noone) registry.draw_break = true
+    return target
+}
+
+function FF_tab_open(group_uid, uid = noone, take_focus = true) {
+    update_tabs()
+    var group = FF_tab_group_get(group_uid)
+    if(group == noone) return noone
+    if(uid == noone) uid = group.selected_uid
+    return FF_tab_select(group_uid,uid,take_focus)
+}
+
+function FF_tab_close(group_uid) {
+    update_tabs()
+    var group = FF_tab_group_get(group_uid)
+    if(group == noone) return false
+    var active = FF_tab_active(group_uid)
+    if(active != noone) group.selected_uid = active.uid
+    for(var i = 0; i < array_length(group.members); i++) {
+        var e = FF_frame_get(group.members[i])
+        if(e != noone and e.active) FF_frame_close(e.uid)
+    }
+    return true
+}
+
+// Synchronize legacy direct active assignments without changing tab order.
+function FF_tabs_prepare() {
+    update_tabs()
+    var registry = global.ff.FF.frame
+    var keys = variable_struct_get_names(registry.tab_groups)
+    for(var i = 0; i < array_length(keys); i++) {
+        var group = registry.tab_groups[$keys[i]]
+        var active = FF_tab_active(group.uid)
+        if(active == noone) continue
+        group.selected_uid = active.uid
+        for(var ix = 0; ix < array_length(group.members); ix++) {
+            var e = FF_frame_get(group.members[ix])
+            if(e != noone and e != active and e.active) FF_frame_close(e.uid)
+        }
+    }
+}
+
+#endregion
 
 function enable_title_buttons(e) {
 	
@@ -440,19 +692,8 @@ function disable_title_buttons(e) {
 }
 
 function is_tab_group_active(tab_group_uid) {
-	
-	// Arg
-	
-	// Iterate and repopulat tab data
-	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
-		
-	    var e = global.ff.FF.frame.map_list[|i]
-	    if(e[$"tg_cfg"][$"uid"] == tab_group_uid and e[$"tab_group"] and e[$"active"]) return true
-		
-	}
-	
-	return false
-	
+    update_tabs()
+    return FF_tab_active(tab_group_uid) != noone
 }
 
 function cmpnt_find_type_first(varr, toFind) {
@@ -548,11 +789,11 @@ function set_top_frame(gfi) {
     var e = FF_frame_at(gfi)
     if(e == noone) return noone
 
-    var layer = FF_frame_layer(e)
+    var frame_layer = FF_frame_layer(e)
     var last = gfi
     for(var i = gfi+1; i < ds_list_size(registry.map_list); i++) {
-        var other = registry.map_list[|i]
-        if(FF_frame_layer(other) > layer) break
+        var other_frame = registry.map_list[|i]
+        if(FF_frame_layer(other_frame) > frame_layer) break
         last = i
     }
     if(last == gfi) return gfi
@@ -568,11 +809,11 @@ function set_top_frame(gfi) {
     return last
 }
 
-function FF_frame_set_layer(uid, layer) {
+function FF_frame_set_layer(uid, _layer) {
     var e = FF_frame_get(uid)
-    if(e == noone or !is_real(layer)) return false
-    if(layer < FF_layer.background or layer > FF_layer.modal or floor(layer) != layer) return false
-    e.layer = layer
+    if(e == noone or !is_real(_layer)) return false
+    if(_layer < FF_layer.background or _layer > FF_layer.modal or floor(_layer) != _layer) return false
+    e.layer = _layer
     FF_frame_sort_layers()
     if(global.ff.FF.frame.drawing_frame != noone) global.ff.FF.frame.draw_break = true
     return true
