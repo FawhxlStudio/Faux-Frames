@@ -75,3 +75,177 @@ function kb_hold_iter() {
 	}
 
 }
+
+#region Input routing
+
+function FF_input_clear_component() {
+    var registry = global.ff.FF.frame
+    var cmp = registry.component_focus
+    if(is_struct(cmp)) {
+        switch(cmp[$"cmpnt_type"]) {
+            case FF_component.inpf: cmp.state = false; break
+            case FF_component.multf: cmp.selected = false; break
+        }
+    }
+    registry.component_focus = noone
+    registry.menu_override = false
+    keyboard_string = ""
+}
+
+function FF_input_focus_frame(e) {
+    if(!is_struct(e) or !e.registered or !e.active) return false
+    var registry = global.ff.FF.frame
+    if(FF_frame_at(registry.focus) == e) return true
+    FF_input_clear_component()
+    registry.focus = set_top_frame(e.frame_index)
+    if(e.input) keyboard_string = e.con_cfg.inp_cfg.str
+    return true
+}
+
+function FF_input_frame_live(e) {
+    return is_struct(e) and e.registered and e.active
+}
+
+function FF_input_hit(e, xx, yy) {
+    var margin = global.ff.FF.margin.SM
+    var xy = e.xy
+    return xx >= xy[0]-margin and xx <= xy[2]+margin
+        and yy >= xy[1]-margin and yy <= xy[3]+margin
+}
+
+// One route per GUI pass. Ownership uses references, not mutable draw indices.
+function FF_input_route() {
+    var runtime = global.ff.FF
+    var registry = runtime.frame
+    FF_validate_focus()
+    var focused = FF_frame_at(registry.focus)
+    if(FF_input_frame_live(focused)) set_top_frame(focused.frame_index)
+
+    var locked = noone
+    if(FF_input_frame_live(focused) and focused.focus_lock) locked = focused
+    var hovered = noone
+    var component_owner = noone
+    var popup_owner = noone
+    var popup = noone
+
+    for(var i = ds_list_size(registry.map_list)-1; i >= 0; i--) {
+        var e = registry.map_list[|i]
+        if(!e.active) continue
+        if(focused == noone and locked == noone and e.focus_lock) locked = e
+        if(hovered == noone and e.pointer_enabled and FF_input_hit(e,mouse_x,mouse_y)) hovered = e
+        if(e.ttl_cfg.mbtn) continue
+        // Active component focus can be nested; dropdown overlays currently use root rows.
+        if(registry.component_focus != noone and component_owner == noone) {
+            var nodes = FF_component_tree_collect(e,[])
+            if(FF_component_tree_contains(nodes,registry.component_focus)) {
+                if(registry.component_focus[$"active"]) component_owner = e
+            }
+        }
+        if(popup_owner == noone) {
+            var rows = e.cmpnt_cfg.varr
+            if(is_array(rows)) {
+                for(var iy = 0; iy < array_length(rows); iy++) {
+                    if(!is_array(rows[iy])) continue
+                    for(var ix = 0; ix < array_length(rows[iy]); ix++) {
+                        var cmp = rows[iy][ix]
+                        if(!is_struct(cmp)) continue
+                        if(cmp[$"cmpnt_type"] == FF_component.drop and cmp[$"active"] and cmp[$"state"]) {
+                            popup_owner = e
+                            popup = cmp
+                            break
+                        }
+                    }
+                    if(popup_owner != noone) break
+                }
+            }
+        }
+    }
+
+    if(registry.component_focus != noone and component_owner == noone) FF_input_clear_component()
+    if(locked != noone and component_owner != noone and locked != component_owner) {
+        FF_input_clear_component()
+        component_owner = noone
+    }
+
+    // A popup under a different locked frame cannot retain the menu override.
+    if(popup_owner != noone and locked != noone and popup_owner != locked) {
+        popup.state = false
+        popup = noone
+        popup_owner = noone
+    }
+
+    var owner = hovered
+    registry.pointer_component = noone
+    if(locked != noone) owner = locked
+    if(component_owner != noone) {
+        owner = component_owner
+        registry.pointer_component = registry.component_focus
+    } else if(popup_owner != noone and (locked == noone or locked == popup_owner)) {
+        owner = popup_owner
+        registry.pointer_component = popup
+    }
+    registry.menu_override = (registry.component_focus != noone or popup_owner != noone)
+
+    // Keep ownership from press through release, even if a callback closes the
+    // frame. A gesture starting over the world cannot end on an unrelated UI.
+    var pressed = runtime.MBLP or runtime.MBRP or runtime.MBMP
+    if(pressed and !registry.pointer_captured) {
+        registry.pointer_capture = owner
+        registry.pointer_captured = true
+        if(registry.pointer_component == noone and runtime.MBLP) {
+            if(FF_input_frame_live(owner) and (owner.focus or owner.focus_lock)) FF_input_focus_frame(owner)
+            else if(owner == noone and locked == noone) {
+                FF_input_clear_component()
+                registry.focus = noone
+            }
+        }
+    }
+    if(registry.pointer_captured) owner = registry.pointer_capture
+    registry.pointer_owner = owner
+    registry.pointer_blocked = (owner != noone or locked != noone or registry.pointer_component != noone)
+    registry.drawing_frame = noone
+}
+
+// Only the routed root frame receives pointer activity. Nested components use
+// the same root, and drawing without input ownership remains possible.
+function FF_pointer_here() {
+    var registry = global.ff.FF.frame
+    return FF_input_frame_live(registry.drawing_frame) and registry.drawing_frame == registry.pointer_owner
+}
+
+function FF_component_pointer_here(cmp) {
+    var registry = global.ff.FF.frame
+    return FF_pointer_here() and (registry.pointer_component == noone or registry.pointer_component == cmp)
+}
+
+function FF_frame_pointer_here() {
+    return FF_pointer_here() and global.ff.FF.frame.pointer_component == noone
+}
+
+function FF_pointer_input(key) {
+    if(!FF_pointer_here()) return false
+    return global.ff.FF[$key]
+}
+
+function FF_pointer_blocked() {
+    return global.ff.FF.frame.pointer_blocked
+}
+
+function FF_keyboard_blocked() {
+    var registry = global.ff.FF.frame
+    if(registry.component_focus != noone) return true
+    var e = FF_frame_at(registry.focus)
+    return FF_input_frame_live(e) and (e.input or e.focus_lock)
+}
+
+function FF_input_finish() {
+    var runtime = global.ff.FF
+    var registry = runtime.frame
+    registry.drawing_frame = noone
+    if(!runtime.MBL and !runtime.MBR and !runtime.MBM) {
+        registry.pointer_captured = false
+        registry.pointer_capture = noone
+    }
+}
+
+#endregion

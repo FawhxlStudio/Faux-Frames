@@ -14,6 +14,8 @@ function FFFrame(_w, _h, _uid) constructor {
     drag = false
     autodrag = false
     focus = false
+    focus_lock = false
+    pointer_enabled = true
     scroll = false
     resize = false
     resize_w = true      // Resize_w and h are true 
@@ -253,7 +255,7 @@ function FF_frame_open(uid, take_focus = true) {
     var e = FF_frame_get(uid)
     if(e == noone) return noone
     e.active = true
-    if(take_focus) global.ff.FF.frame.focus = set_top_frame(e.frame_index)
+    if(take_focus) FF_input_focus_frame(e)
     return e
 }
 
@@ -263,13 +265,18 @@ function FF_frame_close(uid) {
     var e = FF_frame_get(uid)
     if(e == noone) return false
 
+    // Reset transient interaction state, not persistent component values.
+    var nodes = FF_component_tree_collect(e,[])
+    for(var i = 0; i < array_length(nodes); i++) {
+        var cmp = nodes[i]
+        if(cmp[$"cmpnt_type"] == FF_component.drop) cmp.state = false
+        if(registry.component_focus == cmp) FF_input_clear_component()
+    }
     e.active = false
     e.ttl_cfg.pbtn = false
     if(registry.focus == e.frame_index) {
         registry.focus = noone
-        registry.component_focus = noone
-        registry.menu_override = false
-        keyboard_string = ""
+        FF_input_clear_component()
     }
     for(var i = array_length(registry.hold_list)-1; i >= 0; i--) {
         if(registry.hold_list[i] == e) array_delete(registry.hold_list,i,1)

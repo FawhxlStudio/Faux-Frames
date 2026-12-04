@@ -75,7 +75,7 @@ function ET_draw_gui_before() {
     var ET = M.ET
     #region In-Game GUI Stuff/Logic
         
-        if(!FF.frame.ingame_override) {
+        if(!FF.frame.ingame_override and !FF_pointer_blocked()) {
         
         // We are doing Dynamic Entities here because
         // We need to draw tooltips on the GUI layer
