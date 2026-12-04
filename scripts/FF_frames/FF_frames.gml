@@ -16,6 +16,8 @@ function FFFrame(_w, _h, _uid) constructor {
     focus = false
     focus_lock = false
     pointer_enabled = true
+    layer = FF_layer.normal
+    modal_dim = 0.45
     scroll = false
     resize = false
     resize_w = true      // Resize_w and h are true 
@@ -53,11 +55,23 @@ function gui_frame_create(w, h, uid) {
 
         // The DS list owns draw order; the struct registry owns stable UID lookup.
         var registry = global.ff.FF.frame
+        var focused = FF_frame_at(registry.focus)
         var i = ds_list_size(registry.map_list)
         var e = new FFFrame(w, h, uid)
         e.frame_index = i
         e.registered = true
-        ds_list_add(registry.map_list,e)
+        // New normal frames are inserted below overlay and modal layers.
+        for(var ix = 0; ix < i; ix++) {
+            var other = registry.map_list[|ix]
+            if(FF_frame_layer(other) > e.layer) {
+                i = ix
+                break
+            }
+        }
+        if(i == ds_list_size(registry.map_list)) ds_list_add(registry.map_list,e)
+        else ds_list_insert(registry.map_list,i,e)
+        FF_frame_reindex(i)
+        if(focused != noone) registry.focus = focused.frame_index
         registry.by_uid[$string(uid)] = e
 
     #endregion
@@ -255,7 +269,10 @@ function FF_frame_open(uid, take_focus = true) {
     var e = FF_frame_get(uid)
     if(e == noone) return noone
     e.active = true
-    if(take_focus) FF_input_focus_frame(e)
+    if(FF_frame_layer(e) == FF_layer.modal) {
+        set_top_frame(e.frame_index)
+        FF_modal_sync()
+    } else if(take_focus) FF_input_focus_frame(e)
     return e
 }
 
@@ -488,26 +505,141 @@ function cmpnt_find_type_last(varr, toFind) {
 	
 }
 
-function set_top_frame(gfi) {
+#region Layer ordering
 
+function FF_frame_layer(e) {
+    var value = e.layer
+    if(!is_real(value)) return FF_layer.normal
+    return clamp(floor(value),FF_layer.background,FF_layer.modal)
+}
+
+// Stable sort by layer. Preserve relative order within each layer.
+function FF_frame_sort_layers() {
+    var registry = global.ff.FF.frame
+    var focused = FF_frame_at(registry.focus)
+    var list = registry.map_list
+    for(var i = 1; i < ds_list_size(list); i++) {
+        var e = list[|i]
+        var pos = i
+        while(pos > 0) {
+            var prev = list[|pos-1]
+            if(FF_frame_layer(prev) <= FF_frame_layer(e)) break
+            pos--
+        }
+        if(pos != i) {
+            ds_list_delete(list,i)
+            ds_list_insert(list,pos,e)
+        }
+    }
+    FF_frame_reindex()
+    if(focused != noone) registry.focus = focused.frame_index
+    else registry.focus = noone
+}
+
+// Raise within the frame's own layer; never leap over higher layers.
+function set_top_frame(gfi) {
     var registry = global.ff.FF.frame
     var e = FF_frame_at(gfi)
     if(e == noone) return noone
 
-    var last = ds_list_size(registry.map_list)-1
-    if(gfi == last) return last
+    var layer = FF_frame_layer(e)
+    var last = gfi
+    for(var i = gfi+1; i < ds_list_size(registry.map_list); i++) {
+        var other = registry.map_list[|i]
+        if(FF_frame_layer(other) > layer) break
+        last = i
+    }
+    if(last == gfi) return gfi
 
-    // Focus belongs to a frame, not its former list position.
     var focused = FF_frame_at(registry.focus)
     ds_list_delete(registry.map_list,gfi)
-    ds_list_add(registry.map_list,e)
+    if(last == ds_list_size(registry.map_list)) ds_list_add(registry.map_list,e)
+    else ds_list_insert(registry.map_list,last,e)
     FF_frame_reindex(gfi)
     if(focused != noone) registry.focus = focused.frame_index
     else registry.focus = noone
 
     return last
-
 }
+
+function FF_frame_set_layer(uid, layer) {
+    var e = FF_frame_get(uid)
+    if(e == noone or !is_real(layer)) return false
+    if(layer < FF_layer.background or layer > FF_layer.modal or floor(layer) != layer) return false
+    e.layer = layer
+    FF_frame_sort_layers()
+    if(global.ff.FF.frame.drawing_frame != noone) global.ff.FF.frame.draw_break = true
+    return true
+}
+
+function FF_modal_top() {
+    var list = global.ff.FF.frame.map_list
+    for(var i = ds_list_size(list)-1; i >= 0; i--) {
+        var e = list[|i]
+        if(e.active and FF_frame_layer(e) == FF_layer.modal) return e
+    }
+    return noone
+}
+
+// Store the pre-modal focus once. Nested modals restore the highest remaining
+// active modal; the last modal restores the original frame if still alive.
+function FF_modal_sync() {
+    var registry = global.ff.FF.frame
+    var top = FF_modal_top()
+    var old = registry.modal_owner
+
+    if(top != noone) {
+        if(old == noone) {
+            var focused = FF_frame_at(registry.focus)
+            if(focused != top) registry.modal_base_focus = focused
+        }
+        if(old != top or FF_frame_at(registry.focus) != top) {
+            FF_input_clear_component()
+            registry.pointer_component = noone
+            // Dismiss lower popups, but preserve their selected values.
+            for(var i = 0; i < ds_list_size(registry.map_list); i++) {
+                var frame = registry.map_list[|i]
+                if(frame == top or !frame.active) continue
+                var nodes = FF_component_tree_collect(frame,[])
+                for(var ix = 0; ix < array_length(nodes); ix++) {
+                    var cmp = nodes[ix]
+                    if(cmp[$"cmpnt_type"] == FF_component.drop) cmp.state = false
+                }
+            }
+            registry.focus = top.frame_index
+            if(top.input) keyboard_string = top.con_cfg.inp_cfg.str
+        }
+        // A gesture captured before the modal appeared cannot activate it.
+        if(registry.pointer_captured and registry.pointer_capture != top)
+            registry.pointer_capture = noone
+    } else if(old != noone) {
+        FF_input_clear_component()
+        var restore = registry.modal_base_focus
+        registry.focus = noone
+        registry.modal_base_focus = noone
+        if(FF_input_frame_live(restore)) FF_input_focus_frame(restore)
+    }
+    registry.modal_owner = top
+    return top
+}
+
+function FF_modal_open(uid, dim = 0.45) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return noone
+    e.modal_dim = clamp(dim,0,1)
+    FF_frame_set_layer(uid,FF_layer.modal)
+    return FF_frame_open(uid,true)
+}
+
+function FF_modal_close(uid) {
+    var e = FF_frame_get(uid)
+    if(e == noone or FF_frame_layer(e) != FF_layer.modal) return false
+    var result = FF_frame_close(uid)
+    FF_modal_sync()
+    return result
+}
+
+#endregion
 
 // Raise a stable frame UID without invalidating the caller's frame reference.
 function FF_frame_raise(uid) {

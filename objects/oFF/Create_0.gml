@@ -173,6 +173,14 @@ global.ff = id
 
 #region Library identifiers
 
+    enum FF_layer {
+        background,
+        hud,
+        normal,
+        overlay,
+        modal
+    }
+
     enum FF_content {
             
         none,
@@ -742,6 +750,9 @@ global.ff = id
                 pointer_component: noone,
                 pointer_blocked: false,
                 drawing_frame: noone,
+                modal_owner: noone,
+                modal_base_focus: noone,
+                overlay_open: false,
                 focus: noone,
                 tab_array_map: {},
                 menu_override: false,

@@ -2,8 +2,7 @@
 if(FF.debug) trace("End Draw GUI")
 #region End Draw GUI
     
-    if(!FF.frame.draw_break) draw_gui_frames2()
-    else if(FF.debug) trace("FF.frame.draw_break GUI Frames2")
+    // Layer overlays are rendered alongside their layer in Draw GUI.
     
     #region Mouse Drag
         

@@ -74,6 +74,9 @@ function FF_release_resources() {
     runtime.frame.pointer_component = noone
     runtime.frame.pointer_blocked = false
     runtime.frame.drawing_frame = noone
+    runtime.frame.modal_owner = noone
+    runtime.frame.modal_base_focus = noone
+    runtime.frame.overlay_open = false
     runtime.frame.map_list = noone
     runtime.frame.hold_list = []
     runtime.frame.focus = noone

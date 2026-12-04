@@ -95,6 +95,8 @@ function FF_input_clear_component() {
 function FF_input_focus_frame(e) {
     if(!is_struct(e) or !e.registered or !e.active) return false
     var registry = global.ff.FF.frame
+    var modal = FF_modal_top()
+    if(modal != noone and modal != e) return false
     if(FF_frame_at(registry.focus) == e) return true
     FF_input_clear_component()
     registry.focus = set_top_frame(e.frame_index)
@@ -117,12 +119,15 @@ function FF_input_hit(e, xx, yy) {
 function FF_input_route() {
     var runtime = global.ff.FF
     var registry = runtime.frame
+    FF_frame_sort_layers()
     FF_validate_focus()
+    var modal = FF_modal_sync()
     var focused = FF_frame_at(registry.focus)
     if(FF_input_frame_live(focused)) set_top_frame(focused.frame_index)
 
     var locked = noone
-    if(FF_input_frame_live(focused) and focused.focus_lock) locked = focused
+    if(modal != noone) locked = modal
+    else if(FF_input_frame_live(focused) and focused.focus_lock) locked = focused
     var hovered = noone
     var component_owner = noone
     var popup_owner = noone
@@ -131,6 +136,7 @@ function FF_input_route() {
     for(var i = ds_list_size(registry.map_list)-1; i >= 0; i--) {
         var e = registry.map_list[|i]
         if(!e.active) continue
+        if(modal != noone and e != modal) continue
         if(focused == noone and locked == noone and e.focus_lock) locked = e
         if(hovered == noone and e.pointer_enabled and FF_input_hit(e,mouse_x,mouse_y)) hovered = e
         if(e.ttl_cfg.mbtn) continue
@@ -201,6 +207,7 @@ function FF_input_route() {
         }
     }
     if(registry.pointer_captured) owner = registry.pointer_capture
+    if(modal != noone and owner != modal) owner = noone
     registry.pointer_owner = owner
     registry.pointer_blocked = (owner != noone or locked != noone or registry.pointer_component != noone)
     registry.drawing_frame = noone
@@ -210,7 +217,9 @@ function FF_input_route() {
 // the same root, and drawing without input ownership remains possible.
 function FF_pointer_here() {
     var registry = global.ff.FF.frame
-    return FF_input_frame_live(registry.drawing_frame) and registry.drawing_frame == registry.pointer_owner
+    if(!FF_input_frame_live(registry.drawing_frame) or registry.drawing_frame != registry.pointer_owner) return false
+    var modal = FF_modal_top()
+    return modal == noone or modal == registry.drawing_frame
 }
 
 function FF_component_pointer_here(cmp) {
@@ -228,12 +237,12 @@ function FF_pointer_input(key) {
 }
 
 function FF_pointer_blocked() {
-    return global.ff.FF.frame.pointer_blocked
+    return FF_modal_top() != noone or global.ff.FF.frame.pointer_blocked
 }
 
 function FF_keyboard_blocked() {
     var registry = global.ff.FF.frame
-    if(registry.component_focus != noone) return true
+    if(FF_modal_top() != noone or registry.component_focus != noone) return true
     var e = FF_frame_at(registry.focus)
     return FF_input_frame_live(e) and (e.input or e.focus_lock)
 }

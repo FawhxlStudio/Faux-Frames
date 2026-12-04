@@ -1,10 +1,22 @@
-function draw_gui_frames() {
+// Draw primary and secondary content together per layer, so a lower popup or
+// scrollbar cannot paint over a higher layer. Cursor/debug remain global overlays.
+function FF_draw_layers() {
+    var registry = global.ff.FF.frame
+    registry.overlay_open = false
+    for(var i = FF_layer.background; i <= FF_layer.modal; i++) {
+        if(registry.draw_break) break
+        draw_gui_frames(i)
+        if(registry.draw_break) break
+        draw_gui_frames2(i)
+    }
+    registry.drawing_frame = noone
+    if(!registry.draw_break) registry.menu_override = registry.overlay_open or registry.component_focus != noone
+}
+
+function draw_gui_frames(layer = FF_layer.normal) {
 
 	if(global.ff.FF.debug) trace("Begin Draw Frames 1")
 
-	// Ensure global.ff.FF.frame.focus is Top
-	FF_validate_focus()
-	if(global.ff.FF.frame.focus != noone) set_top_frame(global.ff.FF.frame.focus)
 	var GFIF_nxt = global.ff.FF.frame.focus
 
 	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
@@ -13,17 +25,24 @@ function draw_gui_frames() {
     
 	    // Init
 	    var e = global.ff.FF.frame.map_list[|i]
-	    global.ff.FF.frame.drawing_frame = e
-    
+	        
 	    // Skip Inactive Frames
-	    if(!e[$"active"]) continue
+	    if(!e[$"active"] or FF_frame_layer(e) != layer) continue
+	    global.ff.FF.frame.drawing_frame = e
     
 	    // If a focus lock frame was closed and global.ff.FF.frame.focus is noone,
 	    // but there is another focus locked frame
 	    // switch global.ff.FF.frame.focus to top most focus lock
-	    if(global.ff.FF.frame.focus == noone and e[$"focus_lock"])
+	    if(FF_modal_top() == noone and global.ff.FF.frame.focus == noone and e[$"focus_lock"])
 	        GFIF_nxt = i
     
+        if(layer == FF_layer.modal and e.modal_dim > 0) {
+            draw_set_alpha(clamp(e.modal_dim,0,1))
+            draw_rectangle_color(0,0,global.ff.FF.runtime_width,global.ff.FF.runtime_height,
+                c_black,c_black,c_black,c_black,false)
+            draw_set_alpha(1)
+        }
+
 	    #region Init CFG Vars
         
 	        var ttl = e[$"ttl_cfg"]         // Title
@@ -920,7 +939,7 @@ function draw_gui_frames() {
 	if(global.ff.FF.frame.draw_break) return noone
 	// ABORT ABORT ABORT ABORT ABORT
 
-	if(GFIF_nxt != global.ff.FF.frame.focus and global.ff.FF.runtime_frame_delay == 0) {
+	if(FF_modal_top() == noone and GFIF_nxt != global.ff.FF.frame.focus and global.ff.FF.runtime_frame_delay == 0) {
     
 	    if(GFIF_nxt != noone) {
         
@@ -2835,24 +2854,21 @@ function draw_components(e, var_arr) {
 
 }
 
-function draw_gui_frames2() {
+function draw_gui_frames2(layer = FF_layer.normal) {
 
 	if(global.ff.FF.debug) trace("Begin Draw Frames 2")
 
 	var GFMO_update = false
 
-	// Ensure global.ff.FF.frame.focus is Top
-	FF_validate_focus()
-	if(global.ff.FF.frame.focus != noone) set_top_frame(global.ff.FF.frame.focus)
 	var GFIF_nxt = noone
 
 	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
 	    var e = global.ff.FF.frame.map_list[|i]
-	    global.ff.FF.frame.drawing_frame = e
-    
+	        
 	    // Skip Inactive
-	    if(!e[$"active"]) continue
+	    if(!e[$"active"] or FF_frame_layer(e) != layer) continue
+	    global.ff.FF.frame.drawing_frame = e
 
 	    #region Init CFG Vars
         
@@ -2895,7 +2911,7 @@ function draw_gui_frames2() {
 	                            var opt = cmp[$"opt_cfg"]
                             
 	                            // If dropbox state is active, draw and perform dropbox menu logic
-	                            if(cmp[$"state"] and cmp[$"active"]) {
+	                            if(cmp[$"state"] and cmp[$"active"] and (FF_modal_top() == noone or FF_modal_top() == e)) {
                                 
 	                                GFMO_update = true
                                 
@@ -3190,7 +3206,7 @@ function draw_gui_frames2() {
 
 	}
 
-	global.ff.FF.frame.menu_override = GFMO_update or global.ff.FF.frame.component_focus != noone
+	global.ff.FF.frame.overlay_open = global.ff.FF.frame.overlay_open or GFMO_update
 
 	if(global.ff.FF.debug) trace("End Draw Frames 2")
 
