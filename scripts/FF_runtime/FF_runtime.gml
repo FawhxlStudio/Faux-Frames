@@ -136,6 +136,9 @@ function FF_component_tree_collect(node, nodes) {
             nodes = FF_component_tree_collect(list[|i],nodes)
         }
     }
+    // A component can be queued for insertion but not yet present in its list.
+    var pending = node[$"cmp_list_toAdd"]
+    if(is_struct(pending)) nodes = FF_component_tree_collect(pending,nodes)
     return nodes
 }
 
