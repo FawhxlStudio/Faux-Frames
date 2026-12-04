@@ -70,3 +70,11 @@ function FF_release_resources() {
     runtime.on_begin_draw = noone
     runtime.on_draw_gui_before = noone
 }
+
+// Use only for dedicated callback fields, never for mixed enum/function IDs.
+function FF_has_callback(callback) {
+    if(is_undefined(callback)) return false
+    if(is_method(callback)) return true
+    if(callback == noone) return false
+    return is_callable(callback)
+}

@@ -21,6 +21,7 @@ function FFComponent(_type, _xy, _bgc, _bga, _fgc, _fga, _active) constructor {
     #region State
     
     active = _active
+    on_action = noone
     
     #endregion
     

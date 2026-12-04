@@ -129,20 +129,21 @@ function vert_space_action(action) {
 	
 }
 
-// A callable component action takes precedence over the optional host adapter.
-// The host adapter preserves numeric action IDs for existing projects.
+// Numeric legacy action IDs can overlap built-in function indices.
+// Never use is_callable() to distinguish an enum ID from a callback.
+// Use a method in action, or an explicit on_action callback (including named scripts).
 function FF_dispatch_action(cmp, delta = 0) {
-    var action = cmp[$"action"]
-    if(is_callable(action)) {
-        if(cmp.cmpnt_type == FF_component.iter) return action(cmp, delta)
-        return action(cmp)
+    var callback = cmp[$"on_action"]
+    if(!FF_has_callback(callback)) {
+        var action = cmp[$"action"]
+        if(is_method(action)) callback = action
+        else callback = global.ff.FF.action_handlers[$string(cmp.cmpnt_type)]
     }
-    var handler = global.ff.FF.action_handlers[$string(cmp.cmpnt_type)]
-    if(is_callable(handler)) {
-        if(cmp.cmpnt_type == FF_component.iter) return handler(cmp, delta)
-        return handler(cmp)
-    }
-    return noone
+
+    if(!FF_has_callback(callback)) return noone
+
+    if(cmp.cmpnt_type == FF_component.iter) return callback(cmp, delta)
+    return callback(cmp)
 }
 
 function button_action(cmp) {
