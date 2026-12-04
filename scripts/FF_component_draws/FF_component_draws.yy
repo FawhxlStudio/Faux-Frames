@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"FF_component_draws",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Scripts.yy",
+    "name":"Faux-Frames",
+    "path":"folders/Faux-Frames.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

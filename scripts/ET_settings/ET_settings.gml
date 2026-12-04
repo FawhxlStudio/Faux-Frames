@@ -2,28 +2,28 @@
 // https://help.yoyogames.com/hc/en-us/articles/360005277377 for more information
 function display_mode_arr() {
 	
-	return [M.FF.option.windowed,M.FF.option.fullscreen,M.FF.option.borderless]
+	return [M.ET.option.windowed,M.ET.option.fullscreen,M.ET.option.borderless]
 	
 }
 
 function resolution_arr() {
 	
-	return [M.FF.display.a,M.FF.display.b,M.FF.display.c,M.FF.display.d,M.FF.display.e,M.FF.display.f,M.FF.display.g,M.FF.display.h,M.FF.display.i,
-		M.FF.display.j,M.FF.display.k,M.FF.display.l,M.FF.display.m,M.FF.display.n,M.FF.display.o,M.FF.display.p,M.FF.display.q]
+	return [M.ET.display.a,M.ET.display.b,M.ET.display.c,M.ET.display.d,M.ET.display.e,M.ET.display.f,M.ET.display.g,M.ET.display.h,M.ET.display.i,
+		M.ET.display.j,M.ET.display.k,M.ET.display.l,M.ET.display.m,M.ET.display.n,M.ET.display.o,M.ET.display.p,M.ET.display.q]
 	
 }
 
 function gfx_arr() {
 	
-	var r = [M.FF.anti_alias.low]
+	var r = [M.ET.anti_alias.low]
 	
-	if(display_aa == 2) r = [M.FF.anti_alias.low,M.FF.anti_alias.medium]
-	else if(display_aa == 4) r = [M.FF.anti_alias.low,M.FF.anti_alias.high]
-	else if(display_aa == 6) r = [M.FF.anti_alias.low,M.FF.anti_alias.medium,M.FF.anti_alias.high]
-	else if(display_aa == 8) r = [M.FF.anti_alias.low,M.FF.anti_alias.highest]
-	else if(display_aa == 10) r = [M.FF.anti_alias.low,M.FF.anti_alias.medium,M.FF.anti_alias.highest]
-	else if(display_aa == 12) r = [M.FF.anti_alias.low,M.FF.anti_alias.high,M.FF.anti_alias.highest]
-	else if(display_aa == 14) r = [M.FF.anti_alias.low,M.FF.anti_alias.medium,M.FF.anti_alias.high,M.FF.anti_alias.highest]
+	if(display_aa == 2) r = [M.ET.anti_alias.low,M.ET.anti_alias.medium]
+	else if(display_aa == 4) r = [M.ET.anti_alias.low,M.ET.anti_alias.high]
+	else if(display_aa == 6) r = [M.ET.anti_alias.low,M.ET.anti_alias.medium,M.ET.anti_alias.high]
+	else if(display_aa == 8) r = [M.ET.anti_alias.low,M.ET.anti_alias.highest]
+	else if(display_aa == 10) r = [M.ET.anti_alias.low,M.ET.anti_alias.medium,M.ET.anti_alias.highest]
+	else if(display_aa == 12) r = [M.ET.anti_alias.low,M.ET.anti_alias.high,M.ET.anti_alias.highest]
+	else if(display_aa == 14) r = [M.ET.anti_alias.low,M.ET.anti_alias.medium,M.ET.anti_alias.high,M.ET.anti_alias.highest]
 	
 	return r
 	

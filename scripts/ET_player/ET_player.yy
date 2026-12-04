@@ -1,12 +1,12 @@
 {
   "$GMScript":"v1",
-  "%Name":"FF_main",
+  "%Name":"ET_player",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"FF_main",
+  "name":"ET_player",
   "parent":{
-    "name":"Scripts",
-    "path":"folders/Scripts.yy",
+    "name":"Everything Template",
+    "path":"folders/Everything Template.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
