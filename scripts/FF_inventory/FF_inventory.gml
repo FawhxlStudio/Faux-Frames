@@ -141,3 +141,24 @@ function slot_drag_type_check(drag_ref, slot_type) {
 	return false
 	
 }
+
+// Optional item presentation: a host-owned sprite asset, with text fallback if absent.
+function FF_draw_item_sprite(ref, xx, yy, max_w, max_h, alpha = 1) {
+    if(!is_struct(ref)) return false
+    var spr = ref[$"ui_sprite"]
+    if(is_undefined(spr) or spr == noone) return false
+    if(!sprite_exists(spr)) return false
+
+    var subimg = ref[$"ui_subimg"]
+    if(is_undefined(subimg)) subimg = 0
+    var sw = max(1,sprite_get_width(spr))
+    var sh = max(1,sprite_get_height(spr))
+    var scl = min(max_w/sw,max_h/sh)
+    if(scl <= 0) return false
+
+    // Center the actual image rather than assuming its asset origin is centered.
+    var dx = xx + (sprite_get_xoffset(spr)-sw/2)*scl
+    var dy = yy + (sprite_get_yoffset(spr)-sh/2)*scl
+    draw_sprite_ext(spr,subimg,dx,dy,scl,scl,0,c_white,alpha)
+    return true
+}
