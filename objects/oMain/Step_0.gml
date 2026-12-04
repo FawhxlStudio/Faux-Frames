@@ -165,7 +165,7 @@ if(FF.debug) trace("Step")
                             
                             var gfi = get_frame(ET.command.inv.str + ET.command.menu_infix + "0")
                             gfi = set_top_frame(gfi)
-                            var frame = FF.frame.map_list[|gfi]
+                            var frame = FF_frame_at(gfi)
                             frame[$"active"] = !frame[$"active"]
                             FF.frame.focus = gfi
                             
