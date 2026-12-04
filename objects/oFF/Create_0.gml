@@ -267,10 +267,10 @@ global.ff = id
             debug_slot_grid_types: false,
                 
             // Runtime
-            runtime_width: 1024,
-            runtime_height: 768,
-            runtime_width_next: 1024,
-            runtime_height_next: 768,
+            runtime_width: max(1,room_width),
+            runtime_height: max(1,room_height),
+            runtime_width_next: max(1,room_width),
+            runtime_height_next: max(1,room_height),
             runtime_anti_alias: 0,
             runtime_vertical_sync: false,
 
@@ -288,8 +288,10 @@ global.ff = id
             runtime_hour_delay: 0,
                 
             // Mouse
-            mouse_x_old: mouse_x,
-            mouse_y_old: mouse_y,
+            mouse_gui_x: device_mouse_x_to_gui(0),
+            mouse_gui_y: device_mouse_y_to_gui(0),
+            mouse_x_old: device_mouse_x_to_gui(0),
+            mouse_y_old: device_mouse_y_to_gui(0),
             mouse_x_delta: 0,
             mouse_y_delta: 0,
             // Buttons/Wheel (COMPRESSED) (NEEDS TO BE UPDATED IN BEGIN STEP)
@@ -780,6 +782,17 @@ global.ff = id
     }
 
     #region Initial GUI dimensions
+
+        // Layout bounds are the actual GUI coordinate space, not an arbitrary
+        // resolution or the physical size of a possibly scaled window.
+        var gui_w = display_get_gui_width()
+        var gui_h = display_get_gui_height()
+        if(gui_w > 0 and gui_h > 0) {
+            FF.runtime_width = gui_w
+            FF.runtime_height = gui_h
+        }
+        FF.runtime_width_next = FF.runtime_width
+        FF.runtime_height_next = FF.runtime_height
 
         // Window
         FF.scroll_spd = FF.margin.STR_H

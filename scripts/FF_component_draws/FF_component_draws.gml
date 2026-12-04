@@ -25,8 +25,8 @@ function button_draw(cmp){
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
@@ -121,8 +121,8 @@ function bind_button_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw
@@ -432,8 +432,8 @@ function color_picker_draw(cmp) {
 	        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
 		
 	    // Left (Depress Check)
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
@@ -461,8 +461,8 @@ function color_picker_draw(cmp) {
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress Check)
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
@@ -496,8 +496,8 @@ function color_picker_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -523,8 +523,8 @@ function color_picker_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -602,8 +602,8 @@ function cmp_list_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        if(cmp[$"scroll"]) {
@@ -713,8 +713,8 @@ function container_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 			// UNUSED
@@ -788,8 +788,8 @@ function dropdown_draw(cmp) {
 		
 	    // Right
 	    // BG
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or cmp[$"state"])
 	        and !cmp[$"override"]) {
 			
@@ -824,8 +824,8 @@ function dropdown_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Drop arrow
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or cmp[$"state"])
 	         and !cmp[$"override"]) {
 			
@@ -851,8 +851,8 @@ function dropdown_draw(cmp) {
             }
         }
 			
-	    } else if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < menu[$"xy"][3]+global.ff.FF.margin.SM
+	    } else if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < menu[$"xy"][3]+global.ff.FF.margin.SM
 	        and cmp[$"state"]) in_cmp = true // In Menu?
 	    else if(cmp[$"state"] and FF_pointer_input("MBLR")) cmp[$"state"] = false // Click off menu
 		
@@ -913,8 +913,8 @@ function entry_button_draw(cmp) {
 	#region Interaction/Hilight Logic
     
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // Draw X
@@ -926,8 +926,8 @@ function entry_button_draw(cmp) {
 	        var xy2 = [cmp.xy[2]-(h-m),cmp.xy[3]-m,cmp.xy[2]-m,cmp.xy[1]+m]
 	        var w = global.ff.FF.margin.SM
             
-	        if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xy1[0] and mouse_x-global.ff.FF.surface_xy[0] < xy1[2]
-	            and mouse_y-global.ff.FF.surface_xy[1] > xy1[1] and mouse_y-global.ff.FF.surface_xy[1] < xy1[3]
+	        if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xy1[0] and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xy1[2]
+	            and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xy1[1] and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xy1[3]
 	            and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]
 	            and cmp[$"del_btn"]) {
                 
@@ -1319,8 +1319,8 @@ function input_field_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw Hilight (If not active)
@@ -1557,8 +1557,8 @@ function iterator_draw(cmp) {
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress Check)
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
@@ -1612,8 +1612,8 @@ function iterator_draw(cmp) {
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	    // Right (Depress Check)
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
@@ -1647,8 +1647,8 @@ function iterator_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -1670,8 +1670,8 @@ function iterator_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -2424,8 +2424,8 @@ function multi_field_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Set Beam Cursor
@@ -2680,8 +2680,8 @@ function picker_draw(cmp) {
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress/Unpress Check)
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
@@ -2708,8 +2708,8 @@ function picker_draw(cmp) {
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress/Unpress Check)
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
@@ -2742,8 +2742,8 @@ function picker_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -2770,8 +2770,8 @@ function picker_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -2847,8 +2847,8 @@ function preview_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 			// UNUSED
@@ -2914,8 +2914,8 @@ function slider_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.MD and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.MD
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.MD and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.MD
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
@@ -2927,7 +2927,7 @@ function slider_draw(cmp) {
 	        // Update Val
 	        if(FF_pointer_input("MBL")) {
 				
-	            var xpct = round2((mouse_x-cmp.xy[0]+adj)/(cmp.xy[2]-cmp.xy[0]+adj),cmp[$"num_dec"])
+	            var xpct = round2((global.ff.FF.mouse_gui_x-cmp.xy[0]+adj)/(cmp.xy[2]-cmp.xy[0]+adj),cmp[$"num_dec"])
 	            cmp[$"val"] = clamp(round2(cmp[$"val_mx"]*xpct,cmp[$"num_dec"]),cmp[$"val_mn"],cmp[$"val_mx"])
 	            if(abs(cmp[$"val"] - round(cmp[$"val"])) <= 0.05) cmp[$"val"] = clamp(round(cmp[$"val"]),cmp[$"val_mn"],cmp[$"val_mx"])
 				
@@ -3122,8 +3122,8 @@ function slot_grid_draw(cmp) {
 					
 	                if(cmp[$"bg"]) {
 						
-	                    if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
-	                        and mouse_y-global.ff.FF.surface_xy[1] >= xy[1] and mouse_y-global.ff.FF.surface_xy[1] <= xy[3]) {
+	                    if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] >= xy[0] and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] <= xy[2]
+	                        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] >= xy[1] and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 							
 	                        if(((FF_pointer_input("MBL") and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
 	                            or (FF_pointer_input("MBR") and global.ff.FF.mouse_drag_list != noone))
@@ -3237,8 +3237,8 @@ function slot_grid_draw(cmp) {
 	            #endregion
 				
 	            // Mouse Inside Slot?
-	            if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
-	                and mouse_y-global.ff.FF.surface_xy[1] >= xy[1] and mouse_y-global.ff.FF.surface_xy[1] <= xy[3]) {
+	            if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] >= xy[0] and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] <= xy[2]
+	                and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] >= xy[1] and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 					
 	                #region Init Bools
 						
@@ -3458,8 +3458,8 @@ function slot_grid_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        if(cmp[$"scroll"]) {
@@ -3526,8 +3526,8 @@ function toggle_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
@@ -3666,8 +3666,8 @@ function vert_bar_draw(cmp) {
 	    }
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
-	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // BG

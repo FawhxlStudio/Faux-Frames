@@ -5,6 +5,19 @@ if(FF.debug) trace("Begin Step")
     
     // The preceding frame has finished drawing; native resources can now be released.
     FF_frame_flush_disposals()
+
+    // Sample the same coordinate space used by Draw GUI and all UI hit tests.
+    FF.mouse_gui_x = device_mouse_x_to_gui(0)
+    FF.mouse_gui_y = device_mouse_y_to_gui(0)
+    var gui_w = display_get_gui_width()
+    var gui_h = display_get_gui_height()
+    if(gui_w > 0 and gui_h > 0 and (gui_w != FF.runtime_width or gui_h != FF.runtime_height)) {
+        FF.runtime_width = gui_w
+        FF.runtime_height = gui_h
+        // A GUI scale change must not manufacture a mouse drag delta.
+        FF.mouse_x_old = FF.mouse_gui_x
+        FF.mouse_y_old = FF.mouse_gui_y
+    }
     FF_tab_flush_request()
     
     #region Update Input Checks

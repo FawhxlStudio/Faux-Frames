@@ -7,10 +7,10 @@ if(FF.debug) trace("End Step")
         #region Mouse
             
             // Mouse
-            FF.mouse_x_delta = mouse_x-FF.mouse_x_old
-            FF.mouse_y_delta = mouse_y-FF.mouse_y_old
-            FF.mouse_x_old = mouse_x
-            FF.mouse_y_old = mouse_y
+            FF.mouse_x_delta = FF.mouse_gui_x-FF.mouse_x_old
+            FF.mouse_y_delta = FF.mouse_gui_y-FF.mouse_y_old
+            FF.mouse_x_old = FF.mouse_gui_x
+            FF.mouse_y_old = FF.mouse_gui_y
             
         #endregion
         

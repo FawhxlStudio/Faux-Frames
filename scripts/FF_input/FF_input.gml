@@ -156,7 +156,7 @@ function FF_input_route() {
         if(!e.active) continue
         if(modal != noone and e != modal) continue
         if(focused == noone and locked == noone and e.focus_lock) locked = e
-        if(hovered == noone and e.pointer_enabled and FF_input_hit(e,mouse_x-runtime.surface_xy[0],mouse_y-runtime.surface_xy[1])) hovered = e
+        if(hovered == noone and e.pointer_enabled and FF_input_hit(e,runtime.mouse_gui_x-runtime.surface_xy[0],runtime.mouse_gui_y-runtime.surface_xy[1])) hovered = e
         if(e.ttl_cfg.mbtn) continue
         // Active component focus can be nested; dropdown overlays currently use root rows.
         if(registry.component_focus != noone and component_owner == noone) {

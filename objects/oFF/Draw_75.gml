@@ -27,8 +27,8 @@ if(FF.debug) trace("End Draw GUI")
             if(is_struct(item)) {
                 var ref = item[$"ref"]
                 if(is_struct(ref)) {
-                    var txtx = mouse_x
-                    var txty = mouse_y - FF.margin.SM
+                    var txtx = FF.mouse_gui_x
+                    var txty = FF.mouse_gui_y - FF.margin.SM
                     var icon_size = max(16,FF.margin.STR_H*2)
                     var has_sprite = FF_draw_item_sprite(ref,txtx,txty-icon_size/2,icon_size,icon_size)
                     var txt = string(ref[$"str"])

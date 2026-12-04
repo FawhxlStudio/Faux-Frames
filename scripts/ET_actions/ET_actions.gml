@@ -174,8 +174,15 @@ function ET_button_action(cmp) {
 			
 	        #region Resolution Update
 				
+	            display_set_gui_size(max(1,M.FF.runtime_width_next),max(1,M.FF.runtime_height_next))
 	            M.FF.runtime_width = M.FF.runtime_width_next
 	            M.FF.runtime_height = M.FF.runtime_height_next
+                M.FF.mouse_gui_x = device_mouse_x_to_gui(0)
+                M.FF.mouse_gui_y = device_mouse_y_to_gui(0)
+                M.FF.mouse_x_old = M.FF.mouse_gui_x
+                M.FF.mouse_y_old = M.FF.mouse_gui_y
+                M.FF.mouse_x_delta = 0
+                M.FF.mouse_y_delta = 0
 	            M.FF.margin.RW2 = round(M.FF.runtime_width/2)
 	            M.FF.margin.RW4 = round(M.FF.runtime_width/4)
 	            M.FF.margin.RW8 = round(M.FF.runtime_width/8)
