@@ -19,7 +19,7 @@ function ET_button_action(cmp) {
 					
 	                var e = M.FF.frame.hold_list[i]
 	                e[$"active"] = true
-	                M.FF.frame.focus = get_frame(e[$"uid"])
+	                FF_input_focus_frame(e)
 					
 	            }
 				

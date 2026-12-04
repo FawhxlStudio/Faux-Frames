@@ -97,7 +97,11 @@ function FF_input_focus_frame(e) {
     var registry = global.ff.FF.frame
     var modal = FF_modal_top()
     if(modal != noone and modal != e) return false
-    if(FF_frame_at(registry.focus) == e) return true
+    // An explicit focus request also raises an already-focused frame.
+    if(FF_frame_at(registry.focus) == e) {
+        set_top_frame(e.frame_index)
+        return true
+    }
     FF_input_clear_component()
     registry.focus = set_top_frame(e.frame_index)
     if(e.input) keyboard_string = e.con_cfg.inp_cfg.str
@@ -136,7 +140,8 @@ function FF_input_route() {
     FF_validate_focus()
     var modal = FF_modal_sync()
     var focused = FF_frame_at(registry.focus)
-    if(FF_input_frame_live(focused)) set_top_frame(focused.frame_index)
+    // Do not continuously raise the focused frame. Explicit raises must persist
+    // independently of keyboard focus until another explicit focus request.
 
     var locked = noone
     if(modal != noone) locked = modal

@@ -796,6 +796,7 @@ function FF_frame_sort_layers() {
         if(pos != i) {
             ds_list_delete(list,i)
             ds_list_insert(list,pos,e)
+            if(registry.drawing_frame != noone) registry.draw_break = true
         }
     }
     FF_frame_reindex()
