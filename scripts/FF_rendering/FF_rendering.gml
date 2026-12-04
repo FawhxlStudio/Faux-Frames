@@ -13,7 +13,7 @@ function FF_draw_layers() {
     if(!registry.draw_break) registry.menu_override = registry.overlay_open or registry.component_focus != noone
 }
 
-function draw_gui_frames(layer = FF_layer.normal) {
+function draw_gui_frames(_layer = FF_layer.normal) {
 
 	if(global.ff.FF.debug) trace("Begin Draw Frames 1")
 
@@ -27,7 +27,7 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	    var e = global.ff.FF.frame.map_list[|i]
 	        
 	    // Skip Inactive Frames
-	    if(!e[$"active"] or FF_frame_layer(e) != layer) continue
+	    if(!e[$"active"] or FF_frame_layer(e) != _layer) continue
 	    global.ff.FF.frame.drawing_frame = e
     
 	    // If a focus lock frame was closed and global.ff.FF.frame.focus is noone,
@@ -36,7 +36,7 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	    if(FF_modal_top() == noone and global.ff.FF.frame.focus == noone and e[$"focus_lock"])
 	        GFIF_nxt = i
     
-        if(layer == FF_layer.modal and e.modal_dim > 0) {
+        if(_layer == FF_layer.modal and e.modal_dim > 0) {
             draw_set_alpha(clamp(e.modal_dim,0,1))
             draw_rectangle_color(0,0,global.ff.FF.runtime_width,global.ff.FF.runtime_height,
                 c_black,c_black,c_black,c_black,false)
@@ -180,7 +180,7 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	            tg[$"w"] = tg[$"xy"][2]-tg[$"xy"][0]                    // Updatee
 	            tg[$"h"] = tg[$"xy"][3]-tg[$"xy"][1]                    // Updatee
 	            tg[$"xx"] = lerp(tg[$"xy"][0],tg[$"xy"][2],0.5)         // Updatee
-	            tg[$"yy"] = lerp(tg[$"xy"][0],tg[$"xy"][2],0.5)         // Updatee
+	            tg[$"yy"] = lerp(tg[$"xy"][1],tg[$"xy"][3],0.5)         // Updatee
             
 	            // Used later in label_active drawing incase tab_group_active width is greater than label_active
 	            var t_min_w = 0
@@ -473,10 +473,12 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	        if(e[$"tab_group"] and !ttl[$"mbtn"]) {
             
 	            var tar = global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])]
-	            var sz = array_length_1d(tar)
-	            var tw = (tg[$"xy"][2]-tg[$"xy"][0])/sz
+	            var sz = 0
+                if(is_array(tar)) sz = array_length(tar)
+	            var tw = (tg[$"xy"][2]-tg[$"xy"][0])/max(1,sz)
 	            var totw = 0
 	            var in_t = false
+                var over_tab = false
             
 	            for(var tari = 0; tari < sz; tari++) {
                 
@@ -485,7 +487,10 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	                var tmy = tg[$"xy"][1]+((tg[$"xy"][3]-tg[$"xy"][1])/2)
 	                var xy = [tg[$"xy"][0]+totw,tg[$"xy"][1],tg[$"xy"][0]+tw+totw,tg[$"xy"][3]]
 	                in_t = FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > xy[0] and mouse_x-global.ff.FF.surface_xy[0] < xy[2] and mouse_y-global.ff.FF.surface_xy[1] > xy[1] and mouse_y-global.ff.FF.surface_xy[1] < xy[3]
-	                if(in_t) e[$"drag_override"] = true
+	                if(in_t) {
+                    over_tab = true
+                    e.drag_override = true
+                }
                 
 	                if(e[$"uid"] != uid) { // Unselected Tab
                     
@@ -521,37 +526,16 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    draw_text_color(tmx+totw,tmy,uid,ttl[$"fgc"][0],ttl[$"fgc"][1],
+	                    draw_text_color(tmx+totw,tmy,string(uid),ttl[$"fgc"][0],ttl[$"fgc"][1],
 	                        ttl[$"fgc"][2],ttl[$"fgc"][3],a)
                     
 	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0) {
-                        
-	                        var gfi = get_frame(uid)
-	                        gfi = set_top_frame(gfi)
-	                        var e2 = global.ff.FF.frame.map_list[|gfi]
-	                        global.ff.FF.frame.focus = gfi
-	                        GFIF_nxt = gfi
-                        
-	                        // Set up opening tab
-	                        e2[$"xy"] = e[$"xy"]
-	                        e2[$"ttl_cfg"][$"pbtn"] = ttl[$"pbtn"]
-	                        // If going to changing between different modes
-	                        if(e2[$"resize"] != e[$"resize"]) {
-                            
-	                            e2[$"xy"][2] = e2[$"xy"][0] + e[$"ttl_cfg"][$"w_mn"]
-	                            e2[$"xy"][3] = e2[$"xy"][1] + global.ff.FF.runtime_height*.5
-                            
-	                        }
-                        
-	                        // Clear Keyboard String
-	                        keyboard_string = ""
-                        
-	                        // Close previous tab
-	                        e[$"active"] = false
-	                        e2[$"active"] = true
-                        
-	                        // Set short frame delay (prevent double clicking)
-	                        global.ff.FF.runtime_frame_delay = 2
+
+                            var next_tab = FF_tab_select(tg.uid,uid,true)
+                            if(next_tab != noone) {
+                                global.ff.FF.runtime_frame_delay = 2
+                                break
+                            }
                         
 	                    }
                     
@@ -576,14 +560,14 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    draw_text_color(tmx+totw,tmy,uid,ttl[$"bgc"][0],ttl[$"bgc"][1],
+	                    draw_text_color(tmx+totw,tmy,string(uid),ttl[$"bgc"][0],ttl[$"bgc"][1],
 	                        ttl[$"bgc"][2],ttl[$"bgc"][3],a)
                     
 	                }
                 
 	                // Update Vars
 	                totw += tw
-	                t_min_w += string_width(uid)*2+(global.ff.FF.margin.SM*2)
+	                t_min_w += string_width(string(uid))*2+(global.ff.FF.margin.SM*2)
                 
 	            }
             
@@ -593,12 +577,15 @@ function draw_gui_frames(layer = FF_layer.normal) {
             
 	            // Update drag_override; Unless mouse is being clicked
 	            // Avoids dragging again after moving out if mouse is still clicked
-	            if(in_t or !FF_pointer_input("MBL")) e[$"drag_override"] = in_t
+	            if(over_tab) e.drag_override = true
+                else if(e.mode != FF_content.cmpnt and !FF_pointer_input("MBL")) e.drag_override = false
             
 	        }
         
 	    #endregion
     
+	    if(global.ff.FF.frame.draw_break) break
+
 	    #region Title; Drawn last so it always on top
         
 	        if(e[$"title"]) {
@@ -2801,7 +2788,7 @@ function draw_components(e, var_arr) {
 
 }
 
-function draw_gui_frames2(layer = FF_layer.normal) {
+function draw_gui_frames2(_layer = FF_layer.normal) {
 
 	if(global.ff.FF.debug) trace("Begin Draw Frames 2")
 
@@ -2814,7 +2801,7 @@ function draw_gui_frames2(layer = FF_layer.normal) {
 	    var e = global.ff.FF.frame.map_list[|i]
 	        
 	    // Skip Inactive
-	    if(!e[$"active"] or FF_frame_layer(e) != layer) continue
+	    if(!e[$"active"] or FF_frame_layer(e) != _layer) continue
 	    global.ff.FF.frame.drawing_frame = e
 
 	    #region Init CFG Vars

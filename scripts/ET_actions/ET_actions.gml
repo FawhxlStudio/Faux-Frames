@@ -152,8 +152,7 @@ function ET_button_action(cmp) {
 	            e[$"xy"][1] = M.FF.runtime_height*.125
 				
 	            // Make active and set focus
-	            e[$"active"] = true
-	            if(e[$"focus"]) M.FF.frame.focus = gfi
+	            FF_tab_open(M.ET.UID.tg_stg,e.uid,e.focus)
 				
 	            M.FF.runtime_frame_delay = 1
 				
@@ -206,17 +205,17 @@ function ET_button_action(cmp) {
 	            var gfi = get_frame(M.ET.UID.char_basic)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            FF_frame_remove_at(gfi)
+	            FF_frame_remove_at(gfi,false)
 				
 	            var gfi = get_frame(M.ET.UID.char_appear)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            FF_frame_remove_at(gfi)
+	            FF_frame_remove_at(gfi,false)
 				
 	            var gfi = get_frame(M.ET.UID.char_att)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            FF_frame_remove_at(gfi)
+	            FF_frame_remove_at(gfi,false)
 				
 	            var e = M.FF.frame.map_list[|get_frame(M.ET.command.inv.str + " : Player 0")]
 	            e[$"cmpnt_cfg"][$"varr"][1][0][$"ref"] = M.ET.player.map_list[0]
@@ -258,17 +257,17 @@ function ET_button_action(cmp) {
 	            var gfi = get_frame(M.ET.UID.char_basic)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            FF_frame_remove_at(gfi)
+	            FF_frame_remove_at(gfi,false)
 				
 	            var gfi = get_frame(M.ET.UID.char_appear)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            FF_frame_remove_at(gfi)
+	            FF_frame_remove_at(gfi,false)
 				
 	            var gfi = get_frame(M.ET.UID.char_att)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            FF_frame_remove_at(gfi)
+	            FF_frame_remove_at(gfi,false)
 				
 	            M.FF.frame.focus = noone
 	            M.FF.frame.menu_override = false
