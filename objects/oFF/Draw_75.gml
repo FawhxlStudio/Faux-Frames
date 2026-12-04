@@ -85,5 +85,6 @@ if(FF.debug) trace("End Draw GUI")
     
     // Ensure FF.frame.focus is active
     FF_validate_focus()
+    FF_input_finish()
     
 #endregion

@@ -68,6 +68,12 @@ function FF_release_resources() {
     }
     runtime.frame.by_uid = {}
     runtime.frame.dispose_queue = []
+    runtime.frame.pointer_owner = noone
+    runtime.frame.pointer_capture = noone
+    runtime.frame.pointer_captured = false
+    runtime.frame.pointer_component = noone
+    runtime.frame.pointer_blocked = false
+    runtime.frame.drawing_frame = noone
     runtime.frame.map_list = noone
     runtime.frame.hold_list = []
     runtime.frame.focus = noone

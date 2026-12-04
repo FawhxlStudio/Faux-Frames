@@ -25,18 +25,18 @@ function button_draw(cmp){
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*0)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Do Action if Clicked on
-	        if(global.ff.FF.MBLR) {
+	        if(FF_pointer_input("MBLR")) {
 				
 	            // Undepress look
 	            cmp[$"bgc"] = []
@@ -45,7 +45,7 @@ function button_draw(cmp){
 	            // Do Action
 	            button_action(cmp)
 				
-	        } else if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        } else if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
@@ -121,18 +121,18 @@ function bind_button_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*0)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Do Action if Clicked on
-	        if(global.ff.FF.MBLR and global.ff.FF.frame.component_focus != cmp) {
+	        if(FF_pointer_input("MBLR") and global.ff.FF.frame.component_focus != cmp) {
 				
 	            // Undepress look
 	            cmp[$"bgc"] = []
@@ -142,7 +142,7 @@ function bind_button_draw(cmp) {
 	            bind_button_action(cmp)
 	            global.ff.FF.runtime_frame_delay = 2
 				
-	        } else if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        } else if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
@@ -432,10 +432,10 @@ function color_picker_draw(cmp) {
 	        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
 		
 	    // Left (Depress Check)
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
@@ -461,10 +461,10 @@ function color_picker_draw(cmp) {
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress Check)
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
@@ -496,24 +496,24 @@ function color_picker_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(global.ff.FF.MBLR) {
+	        if(FF_pointer_input("MBLR")) {
 				
 	            if(opt[$"val"] > 0) opt[$"val"] -= 1
 	            else opt[$"val"] = array_length_1d(opt[$"arr"])-1
@@ -523,24 +523,24 @@ function color_picker_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(global.ff.FF.MBLR) {
+	        if(FF_pointer_input("MBLR")) {
 				
 	            if(opt[$"val"] < array_length_1d(opt[$"arr"])-1)
 	                opt[$"val"] += 1
@@ -602,16 +602,16 @@ function cmp_list_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        if(cmp[$"scroll"]) {
 				
-	            if(global.ff.FF.MWU)
+	            if(FF_pointer_input("MWU"))
 	                if(global.ff.FF.key_shift) cmp[$"scrolly"] += global.ff.FF.margin.STR_H*2
 	                else cmp[$"scrolly"] += global.ff.FF.margin.STR_H
-	            else if(global.ff.FF.MWD)
+	            else if(FF_pointer_input("MWD"))
 	                if(global.ff.FF.key_shift) cmp[$"scrolly"] -= global.ff.FF.margin.STR_H*2
 	                else cmp[$"scrolly"] -= global.ff.FF.margin.STR_H
 	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],cmp[$"scrolly_mn"],cmp[$"scrolly_mx"])
@@ -713,7 +713,7 @@ function container_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
@@ -788,14 +788,14 @@ function dropdown_draw(cmp) {
 		
 	    // Right
 	    // BG
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or cmp[$"state"])
 	        and !cmp[$"override"]) {
 			
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
-	        else if(!global.ff.FF.MBL and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        else if(!FF_pointer_input("MBL") and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
 	    } else if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -824,7 +824,7 @@ function dropdown_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Drop arrow
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or cmp[$"state"])
 	         and !cmp[$"override"]) {
@@ -832,23 +832,29 @@ function dropdown_draw(cmp) {
 	        in_cmp = true
 			
 	        // Draw Button Highlight
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow Filling
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx,ry+asz,rx-asz,ry-asz,rx+asz,ry-asz,false)
 			
-	        if(global.ff.FF.MBLR) cmp[$"state"] = !cmp[$"state"] // Toggle dropdown
+	        if(FF_pointer_input("MBLR")) {
+            cmp[$"state"] = !cmp[$"state"]
+            if(cmp[$"state"]) {
+                global.ff.FF.frame.pointer_component = cmp
+                global.ff.FF.frame.menu_override = true
+            }
+        }
 			
-	    } else if(mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
+	    } else if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < menu[$"xy"][3]+global.ff.FF.margin.SM
 	        and cmp[$"state"]) in_cmp = true // In Menu?
-	    else if(cmp[$"state"] and global.ff.FF.MBLR) cmp[$"state"] = false // Click off menu
+	    else if(cmp[$"state"] and FF_pointer_input("MBLR")) cmp[$"state"] = false // Click off menu
 		
 	    // Update Drowdown menu vars if needed
 	    dropdown_update(cmp)
@@ -907,12 +913,12 @@ function entry_button_draw(cmp) {
 	#region Interaction/Hilight Logic
     
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
             
 	        // Draw X
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.4)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.4)
 	        else draw_set_alpha(cmp.fga*.8)
 	        var h = cmp[$"h"]
 	        var m = cmp[$"h"]*.2
@@ -920,17 +926,17 @@ function entry_button_draw(cmp) {
 	        var xy2 = [cmp.xy[2]-(h-m),cmp.xy[3]-m,cmp.xy[2]-m,cmp.xy[1]+m]
 	        var w = global.ff.FF.margin.SM
             
-	        if(mouse_x-global.ff.FF.surface_xy[0] > xy1[0] and mouse_x-global.ff.FF.surface_xy[0] < xy1[2]
+	        if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xy1[0] and mouse_x-global.ff.FF.surface_xy[0] < xy1[2]
 	            and mouse_y-global.ff.FF.surface_xy[1] > xy1[1] and mouse_y-global.ff.FF.surface_xy[1] < xy1[3]
 	            and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]
 	            and cmp[$"del_btn"]) {
                 
-	            if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.34)
+	            if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.34)
 	            else draw_set_alpha(cmp.fga*.5)
 	            draw_rectangle_color(xy1[0]-global.ff.FF.margin.SM,xy1[1]-global.ff.FF.margin.SM,xy1[2]+global.ff.FF.margin.SM,xy1[3]+global.ff.FF.margin.SM,
 	                cmp.fgc[3],cmp.fgc[2],cmp.fgc[1],cmp.fgc[0],false)
             
-	            if(global.ff.FF.MBLR) {
+	            if(FF_pointer_input("MBLR")) {
                 
 	                if(FF_has_callback(cmp[$"on_delete"])) cmp.on_delete(cmp)
                 else FF_entry_delete(cmp)
@@ -944,13 +950,13 @@ function entry_button_draw(cmp) {
 	        } else {
             
 	            // Draw Hilight
-	            if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*0)
+	            if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
 	            else draw_set_alpha(cmp.fga*.125)
 	            draw_rectangle_color(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
             
 	            // Do Action if Clicked on
-	            if(global.ff.FF.MBLR) {
+	            if(FF_pointer_input("MBLR")) {
                 
 	                // Undepress look
 	                cmp[$"bgc"] = []
@@ -959,7 +965,7 @@ function entry_button_draw(cmp) {
 	                // Button Action
 	                entry_button_action(cmp)
                 
-	            } else if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	            } else if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
             
 	            // Set Alpha for X
@@ -1313,14 +1319,14 @@ function input_field_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
-	        and cmp[$"active"] and !cmp[$"override"]) {
+	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw Hilight (If not active)
 	        if(!cmp[$"state"]) {
 				
-	            if(global.ff.FF.MBL) {
+	            if(FF_pointer_input("MBL")) {
 					
 	                // Clicking..
 	                draw_set_alpha(cmp.fga*.05)
@@ -1346,7 +1352,7 @@ function input_field_draw(cmp) {
 	        }
 			
 	        // Do Action if Clicked on
-	        if(global.ff.FF.MBLR and global.ff.FF.runtime_frame_delay = 0) {
+	        if(FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay = 0) {
 				
 	            cmp[$"state"] = true
 	            keyboard_string = npt[$"str"] // So we don'true overwrite what we had on component
@@ -1357,7 +1363,7 @@ function input_field_draw(cmp) {
 				
 	        }
 			
-	    } else if(cmp[$"state"] and global.ff.FF.MBLR) {
+	    } else if(cmp[$"state"] and FF_pointer_input("MBLR")) {
 			
 	        cmp[$"state"] = false
 	        keyboard_string = ""
@@ -1551,10 +1557,10 @@ function iterator_draw(cmp) {
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress Check)
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
@@ -1606,10 +1612,10 @@ function iterator_draw(cmp) {
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	    // Right (Depress Check)
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
@@ -1641,47 +1647,47 @@ function iterator_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw Hilight 
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(global.ff.FF.MBLR and opt[$"val"] > opt[$"val_mn"])
+	        if(FF_pointer_input("MBLR") and opt[$"val"] > opt[$"val_mn"])
 	            iterator_action(cmp,-1)
 			
 	    }
 		
 	    // Right
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 	        // Draw Hilight
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(global.ff.FF.MBLR and opt[$"val"] < opt[$"val_mx"])
+	        if(FF_pointer_input("MBLR") and opt[$"val"] < opt[$"val_mx"])
 	            iterator_action(cmp,1)
 			
 	    }
@@ -2418,15 +2424,15 @@ function multi_field_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
-	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
+	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Set Beam Cursor
 	        window_set_cursor(cr_beam)
 			
 	        // Draw Hilight
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.0625)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.0625)
 	        else draw_set_alpha(cmp.fga*.125)
 	        if(!cmp[$"selected"]) draw_rectangle_color(cmp.xy[0],cmp.xy[1],
 	            cmp.xy[2],cmp.xy[3],cmp.fgc[0],cmp.fgc[1],
@@ -2434,10 +2440,10 @@ function multi_field_draw(cmp) {
 			
 	        if(cmp[$"scroll"]) {
 				
-	            if(global.ff.FF.MWU)
+	            if(FF_pointer_input("MWU"))
 	                if(global.ff.FF.key_shift) cmp[$"scrolly"] += global.ff.FF.margin.STR_H*2
 	                else cmp[$"scrolly"] += global.ff.FF.margin.STR_H
-	            else if(global.ff.FF.MWD)
+	            else if(FF_pointer_input("MWD"))
 	                if(global.ff.FF.key_shift) cmp[$"scrolly"] -= global.ff.FF.margin.STR_H*2
 	                else cmp[$"scrolly"] -= global.ff.FF.margin.STR_H
 	            cmp[$"scrolly_mn"] = -(string_height(line_all))
@@ -2445,7 +2451,7 @@ function multi_field_draw(cmp) {
 				
 	        }
 			
-	        if(global.ff.FF.MBLR and global.ff.FF.runtime_frame_delay == 0) {
+	        if(FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0) {
 				
 	            cmp[$"selected"] = true
 	            keyboard_string = ""
@@ -2464,7 +2470,7 @@ function multi_field_draw(cmp) {
 			
 	        in_cmp = false
 			
-	        if(global.ff.FF.MBLR and cmp[$"selected"]) {
+	        if(FF_pointer_input("MBLR") and cmp[$"selected"]) {
 				
 	            cmp[$"selected"] = false
 	            keyboard_string = ""
@@ -2674,10 +2680,10 @@ function picker_draw(cmp) {
 	    var ry = xyr[1]+((xyr[3]-xyr[1])/2)
 		
 	    // Left (Depress/Unpress Check)
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Left
@@ -2702,10 +2708,10 @@ function picker_draw(cmp) {
 	    draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,true)
 		
 	    // Right (Depress/Unpress Check)
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
-	        if(global.ff.FF.MBL and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 		
 	    // Right
@@ -2736,25 +2742,25 @@ function picker_draw(cmp) {
 	    var in_cmp = false // Used to return if mouse is inside button
 		
 	    // Left
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyl[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyl[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyl[0],xyl[1],xyl[2],xyl[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(lx-asz,ly,lx+asz,ly+asz,lx+asz,ly-asz,false)
 			
-	        if(global.ff.FF.MBLR) {
+	        if(FF_pointer_input("MBLR")) {
 				
 	            if(opt[$"val"] > 0) opt[$"val"] -= 1
 	            else opt[$"val"] = array_length_1d(opt[$"arr"])-1
@@ -2764,25 +2770,25 @@ function picker_draw(cmp) {
 	    }
 		
 	    // Right
-	    if(mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > xyr[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < xyr[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
 			
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.05)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        draw_rectangle_color(xyr[0],xyr[1],xyr[2],xyr[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Arrow
 	        draw_set_colour(cmp.fgc[0])
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.5)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.5)
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx+asz,ry,rx-asz,ry+asz,rx-asz,ry-asz,false)
 			
-	        if(global.ff.FF.MBLR) {
+	        if(FF_pointer_input("MBLR")) {
 				
 	            if(opt[$"val"] < array_length_1d(opt[$"arr"])-1)
 	                opt[$"val"] += 1
@@ -2841,7 +2847,7 @@ function preview_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
@@ -2908,18 +2914,18 @@ function slider_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.MD and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.MD
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.MD and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.MD
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(global.ff.FF.MBL) draw_set_alpha(cmp.fga*.34)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.34)
 	        else draw_set_alpha(cmp.fga*.5)
 	        draw_rectangle_color(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Update Val
-	        if(global.ff.FF.MBL) {
+	        if(FF_pointer_input("MBL")) {
 				
 	            var xpct = round2((mouse_x-cmp.xy[0]+adj)/(cmp.xy[2]-cmp.xy[0]+adj),cmp[$"num_dec"])
 	            cmp[$"val"] = clamp(round2(cmp[$"val_mx"]*xpct,cmp[$"num_dec"]),cmp[$"val_mn"],cmp[$"val_mx"])
@@ -3116,11 +3122,11 @@ function slot_grid_draw(cmp) {
 					
 	                if(cmp[$"bg"]) {
 						
-	                    if(mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
+	                    if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
 	                        and mouse_y-global.ff.FF.surface_xy[1] >= xy[1] and mouse_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 							
-	                        if(((global.ff.FF.MBL and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
-	                            or (global.ff.FF.MBR and global.ff.FF.mouse_drag_list != noone))
+	                        if(((FF_pointer_input("MBL") and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
+	                            or (FF_pointer_input("MBR") and global.ff.FF.mouse_drag_list != noone))
 	                            and array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
 	                            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
 							
@@ -3231,7 +3237,7 @@ function slot_grid_draw(cmp) {
 	            #endregion
 				
 	            // Mouse Inside Slot?
-	            if(mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
+	            if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and mouse_x-global.ff.FF.surface_xy[0] >= xy[0] and mouse_x-global.ff.FF.surface_xy[0] <= xy[2]
 	                and mouse_y-global.ff.FF.surface_xy[1] >= xy[1] and mouse_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 					
 	                #region Init Bools
@@ -3280,7 +3286,7 @@ function slot_grid_draw(cmp) {
 					
 	                #region Draw Slot Hover Highlight
 						
-	                    if(global.ff.FF.MBL or global.ff.FF.MBR) draw_set_alpha(0.05)
+	                    if(FF_pointer_input("MBL") or FF_pointer_input("MBR")) draw_set_alpha(0.05)
 	                    else draw_set_alpha(.125)
 	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],cmp.fgc[3],cmp.fgc[2],
 	                        cmp.fgc[1],cmp.fgc[0],false)
@@ -3290,7 +3296,7 @@ function slot_grid_draw(cmp) {
 	                #region Controls
 						
 	                    // Left click release, pick up
-	                    if(global.ff.FF.MBLR and !slot_is_empty and slot_drag_match
+	                    if(FF_pointer_input("MBLR") and !slot_is_empty and slot_drag_match
 	                        and slot_type_match) {
 							
 	                        #region Left Click (Pick Up/Add to Drag)
@@ -3368,7 +3374,7 @@ function slot_grid_draw(cmp) {
 	                        #endregion
 						
 	                    // Right click, put down
-	                    } else if(global.ff.FF.MBRR and !drag_is_empty and slot_drag_match
+	                    } else if(FF_pointer_input("MBRR") and !drag_is_empty and slot_drag_match
 	                        and slot_type_match) {
 							
 	                        #region Right Click (Add to slot/Put down)
@@ -3452,15 +3458,15 @@ function slot_grid_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        if(cmp[$"scroll"]) {
 				
 	            // Do Scroll (Wheel up/down)
-	            if(global.ff.FF.MWU ) cmp[$"scrolly"] += 1
-	            else if(global.ff.FF.MWD) cmp[$"scrolly"] -= 1
+	            if(FF_pointer_input("MWU") ) cmp[$"scrolly"] += 1
+	            else if(FF_pointer_input("MWD")) cmp[$"scrolly"] -= 1
 	            cmp[$"scrolly"] = clamp(cmp[$"scrolly"],-rows+1,0)
 				
 	        }
@@ -3520,7 +3526,7 @@ function toggle_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
@@ -3529,7 +3535,7 @@ function toggle_draw(cmp) {
 	        // Draw
 	        if(!cmp[$"state"]) {
 				
-	            if(global.ff.FF.MBL) {
+	            if(FF_pointer_input("MBL")) {
 					
 	                // If Clicking..
 	                draw_set_alpha(cmp.fga*.05)
@@ -3556,7 +3562,7 @@ function toggle_draw(cmp) {
 	        } else {
 				
 	            draw_set_alpha(cmp.fga)
-	            if(global.ff.FF.MBL) {
+	            if(FF_pointer_input("MBL")) {
 					
 	                // If Clicking..
 	                // Depress..
@@ -3578,7 +3584,7 @@ function toggle_draw(cmp) {
 	        }
 			
 	        // Do Action if Clicked on
-	        if(global.ff.FF.MBLR) { 
+	        if(FF_pointer_input("MBLR")) { 
 	            cmp[$"state"] = !cmp[$"state"]
 	            toggle_action(cmp)
 	        }
@@ -3660,7 +3666,7 @@ function vert_bar_draw(cmp) {
 	    }
 		
 	    var in_cmp = true // Used to return if mouse is inside button
-	    if(mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
+	    if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and mouse_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
             

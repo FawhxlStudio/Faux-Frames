@@ -71,7 +71,7 @@ if(FF.debug) trace("Step")
                         
                         #region Toggles
                             
-                            if(!FF.frame.ingame_override) {
+                            if(!FF.frame.ingame_override and !FF_keyboard_blocked()) {
                                 
                                 // Sprint Toggle Control
                                 if(ET.command.sprint.toggle and keyboard_check_pressed(ET.command.sprint.ky))
@@ -107,7 +107,7 @@ if(FF.debug) trace("Step")
                             
                             if((keyboard_check(ET.command.up.ky) or keyboard_check(ET.command.down.ky)
                                 or keyboard_check(ET.command.left.ky) or keyboard_check(ET.command.right.ky))
-                                and !FF.frame.ingame_override) {
+                                and !FF.frame.ingame_override and !FF_keyboard_blocked()) {
                                 
                                 spd = round2(stat_cfg[$"spe_cfg"][$"val"]-(round2(stat_cfg[$"spe_cfg"][$"val"]/2,1)*stat_cfg[$"need_pct"]),1)
                                 if(ET.command.crouch.toggle_on or (!ET.command.crouch.toggle and keyboard_check(ET.command.crouch.ky))) {

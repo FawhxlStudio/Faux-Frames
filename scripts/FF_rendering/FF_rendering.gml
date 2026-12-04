@@ -13,6 +13,7 @@ function draw_gui_frames() {
     
 	    // Init
 	    var e = global.ff.FF.frame.map_list[|i]
+	    global.ff.FF.frame.drawing_frame = e
     
 	    // Skip Inactive Frames
 	    if(!e[$"active"]) continue
@@ -41,12 +42,12 @@ function draw_gui_frames() {
     
 	    #region Mouse Control Logic; First so changes can be applied before drawing
         
-	        if(mouse_x-global.ff.FF.surface_xy[0] > e[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < e[$"xy"][2]+global.ff.FF.margin.SM
+	        if(FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > e[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < e[$"xy"][2]+global.ff.FF.margin.SM
 	            and mouse_y-global.ff.FF.surface_xy[1] > e[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < e[$"xy"][3]+global.ff.FF.margin.SM) {
             
 	            #region Set Focus
                 
-	                if((e[$"focus"] or e[$"focus_lock"]) and (global.ff.FF.MBLP)) {
+	                if((e[$"focus"] or e[$"focus_lock"]) and (FF_pointer_input("MBLP"))) {
                     
 	                    if(global.ff.FF.frame.focus != noone) {
                         
@@ -70,7 +71,7 @@ function draw_gui_frames() {
                         
 	                        // drag_override is true if mouse is inside a button in the frame
 	                        // So that way if user is clicking a button it doesn'true drag_active/resize_active the frame
-	                        if(global.ff.FF.MBL and !ttl[$"pbtn"] and !e[$"drag_override"]) {
+	                        if(FF_pointer_input("MBL") and !ttl[$"pbtn"] and !e[$"drag_override"]) {
                             
 	                            if(e[$"resize"] and !ttl[$"mbtn"] and global.ff.FF.key_control) {
                                 
@@ -110,13 +111,13 @@ function draw_gui_frames() {
                         
 	                        if(e[$"scroll"]) {
                             
-	                            if(global.ff.FF.MWU) {
+	                            if(FF_pointer_input("MWU")) {
                                 
 	                                // Scroll wheel up; +Shift for faster
 	                                if(global.ff.FF.key_shift) con[$"offy"] += global.ff.FF.scroll_spd*2
 	                                else con[$"offy"] += global.ff.FF.scroll_spd
                                 
-	                            } else if(global.ff.FF.MWD) {
+	                            } else if(FF_pointer_input("MWD")) {
                                 
 	                                // Scroll wheel down; +Shift for faster
 	                                if(global.ff.FF.key_shift) con[$"offy"] -= global.ff.FF.scroll_spd*2
@@ -132,7 +133,7 @@ function draw_gui_frames() {
                 
 	            #endregion
             
-	        } else if(global.ff.FF.frame.focus == i and global.ff.FF.MBLR and !global.ff.FF.frame.map_list[|global.ff.FF.frame.focus][$"focus_lock"]) GFIF_nxt = noone // Reset focus_active if clicked off
+	        } else if(global.ff.FF.frame.pointer_component == noone and global.ff.FF.frame.focus == i and FF_pointer_input("MBLR") and !global.ff.FF.frame.map_list[|global.ff.FF.frame.focus][$"focus_lock"]) GFIF_nxt = noone // Reset focus_active if clicked off
         
 	    #endregion
     
@@ -341,7 +342,8 @@ function draw_gui_frames() {
                         
 	                        #region Input Logic
                             
-	                            // Trim whitespace
+	                            if(global.ff.FF.frame.focus == i and global.ff.FF.frame.component_focus == noone) {
+                            // Trim whitespace
 	                            keyboard_string = string_trim2(keyboard_string,true,true,false)
                             
 	                            // Trim inp_str if bigger than frame
@@ -407,6 +409,7 @@ function draw_gui_frames() {
                                 
 	                            }
                             
+	                            }
 	                        #endregion
                         
 	                        // Carot
@@ -483,7 +486,7 @@ function draw_gui_frames() {
 	                }
 	                */
                 
-	                if(in_cmp or !global.ff.FF.MBL) e[$"drag_override"] = in_cmp
+	                if(in_cmp or !FF_pointer_input("MBL")) e[$"drag_override"] = in_cmp
                 
 	            }
             
@@ -515,7 +518,7 @@ function draw_gui_frames() {
 	                var tmx = tg[$"xy"][0]+(((tg[$"xy"][0]+tw)-tg[$"xy"][0])/2)
 	                var tmy = tg[$"xy"][1]+((tg[$"xy"][3]-tg[$"xy"][1])/2)
 	                var xy = [tg[$"xy"][0]+totw,tg[$"xy"][1],tg[$"xy"][0]+tw+totw,tg[$"xy"][3]]
-	                in_t = mouse_x-global.ff.FF.surface_xy[0] > xy[0] and mouse_x-global.ff.FF.surface_xy[0] < xy[2] and mouse_y-global.ff.FF.surface_xy[1] > xy[1] and mouse_y-global.ff.FF.surface_xy[1] < xy[3]
+	                in_t = FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > xy[0] and mouse_x-global.ff.FF.surface_xy[0] < xy[2] and mouse_y-global.ff.FF.surface_xy[1] > xy[1] and mouse_y-global.ff.FF.surface_xy[1] < xy[3]
 	                if(in_t) e[$"drag_override"] = true
                 
 	                if(e[$"uid"] != uid) { // Unselected Tab
@@ -524,7 +527,7 @@ function draw_gui_frames() {
 	                    draw_set_alpha(ttl[$"bga"])
 	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) {
                         
-	                        if(in_t and global.ff.FF.MBL) {
+	                        if(in_t and FF_pointer_input("MBL")) {
                             
 	                            if(array_equals(ttl[$"bgc"],ttl[$"bgc_o"]))
 	                                ttl[$"bgc"] = invert_array(ttl[$"bgc"])
@@ -555,7 +558,7 @@ function draw_gui_frames() {
 	                    draw_text_color(tmx+totw,tmy,uid,ttl[$"fgc"][0],ttl[$"fgc"][1],
 	                        ttl[$"fgc"][2],ttl[$"fgc"][3],a)
                     
-	                    if(in_t and global.ff.FF.MBLR and global.ff.FF.runtime_frame_delay == 0) {
+	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0) {
                         
 	                        var gfi = get_frame(uid)
 	                        gfi = set_top_frame(gfi)
@@ -624,7 +627,7 @@ function draw_gui_frames() {
             
 	            // Update drag_override; Unless mouse is being clicked
 	            // Avoids dragging again after moving out if mouse is still clicked
-	            if(in_t or !global.ff.FF.MBL) e[$"drag_override"] = in_t
+	            if(in_t or !FF_pointer_input("MBL")) e[$"drag_override"] = in_t
             
 	        }
         
@@ -697,14 +700,14 @@ function draw_gui_frames() {
 	                    #region X Button
                         
 	                        // Mouse In Logic
-	                        if(mouse_x-global.ff.FF.surface_xy[0] > xbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < xbtn_xy[0]
+	                        if(FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > xbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < xbtn_xy[0]
 	                            and mouse_y-global.ff.FF.surface_xy[1] > xbtn_xy[3] and mouse_y-global.ff.FF.surface_xy[1] < xbtn_xy[1]
 	                            and (global.ff.FF.frame.focus == i or !e[$"focus"])
 	                            and e[$"xbtn"]) {
                             
 	                            // Highlight/Fill
 	                            draw_set_alpha(ttl[$"fga"])
-	                            if(global.ff.FF.MBL) {
+	                            if(FF_pointer_input("MBL")) {
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
 	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
@@ -719,7 +722,7 @@ function draw_gui_frames() {
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                            // Close out Frame
-	                            if(global.ff.FF.MBLR) {
+	                            if(FF_pointer_input("MBLR")) {
                                 
 	                                FF_frame_close(e.uid)
 	                                GFIF_nxt = global.ff.FF.frame.focus
@@ -764,14 +767,14 @@ function draw_gui_frames() {
 	                    #region Pin Button
                         
 	                        // Mouse In Logic
-	                        if(mouse_x-global.ff.FF.surface_xy[0] > pbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < pbtn_xy[0]
+	                        if(FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > pbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < pbtn_xy[0]
 	                            and mouse_y-global.ff.FF.surface_xy[1] > pbtn_xy[3] and mouse_y-global.ff.FF.surface_xy[1] < pbtn_xy[1]
 	                            and (global.ff.FF.frame.focus == i or !e[$"focus"])
 	                            and e[$"pbtn"]) {
                             
 	                            // Highlight/Fill
 	                            draw_set_alpha(ttl[$"fga"])
-	                            if(global.ff.FF.MBL) {
+	                            if(FF_pointer_input("MBL")) {
                                 
 	                                if(!ttl[$"pbtn"]) draw_set_alpha(ttl[$"fga"]*.5)
                                 
@@ -792,7 +795,7 @@ function draw_gui_frames() {
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                             
 	                            // Toggle on release
-	                            if(global.ff.FF.MBLR) ttl[$"pbtn"] = !ttl[$"pbtn"]
+	                            if(FF_pointer_input("MBLR")) ttl[$"pbtn"] = !ttl[$"pbtn"]
                             
 	                        } else { // Mouse out Logic
                             
@@ -815,14 +818,14 @@ function draw_gui_frames() {
 	                    #region Min Button
                         
 	                        // Mouse In Logic
-	                        if(mouse_x-global.ff.FF.surface_xy[0] > mbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < mbtn_xy[0]
+	                        if(FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > mbtn_xy[2] and mouse_x-global.ff.FF.surface_xy[0] < mbtn_xy[0]
 	                            and mouse_y-global.ff.FF.surface_xy[1] > mbtn_xy[3] and mouse_y-global.ff.FF.surface_xy[1] < mbtn_xy[1]
 	                            and (global.ff.FF.frame.focus == i or !e[$"focus"])
 	                            and e[$"mbtn"]) {
                             
 	                            // Highlight/Fill
 	                            draw_set_alpha(ttl[$"fga"])
-	                            if(global.ff.FF.MBL) {
+	                            if(FF_pointer_input("MBL")) {
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
 	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
@@ -837,7 +840,7 @@ function draw_gui_frames() {
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                            // Toggle Minimize
-	                            if(global.ff.FF.MBLR) frame_minimize(e)
+	                            if(FF_pointer_input("MBLR")) frame_minimize(e)
                             
 	                        } else { // Mouse Out Logic
                             
@@ -1022,7 +1025,7 @@ function draw_components(e, var_arr) {
                 
 	                #region Set Override
                     
-	                    if((global.ff.FF.frame.focus != noone and global.ff.FF.frame.focus != i)
+	                    if(!FF_pointer_here() or (global.ff.FF.frame.pointer_component != noone and global.ff.FF.frame.pointer_component != cmp)
 	                        or (e[$"focus"] and global.ff.FF.frame.focus != i)) cmp[$"override"] = true
 	                    else cmp[$"override"] = false
                     
@@ -2846,6 +2849,7 @@ function draw_gui_frames2() {
 	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
     
 	    var e = global.ff.FF.frame.map_list[|i]
+	    global.ff.FF.frame.drawing_frame = e
     
 	    // Skip Inactive
 	    if(!e[$"active"]) continue
@@ -2891,7 +2895,7 @@ function draw_gui_frames2() {
 	                            var opt = cmp[$"opt_cfg"]
                             
 	                            // If dropbox state is active, draw and perform dropbox menu logic
-	                            if(cmp[$"state"]) {
+	                            if(cmp[$"state"] and cmp[$"active"]) {
                                 
 	                                GFMO_update = true
                                 
@@ -2926,16 +2930,16 @@ function draw_gui_frames2() {
                                         
 	                                        var cy = cell[$"h"]*iz
                                         
-	                                        if(mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
+	                                        if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > menu[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < menu[$"xy"][2]+global.ff.FF.margin.SM
 	                                            and mouse_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < menu[$"xy"][3]+global.ff.FF.margin.SM) {
                                             
 	                                            // Menu Scroll
-	                                            if(global.ff.FF.MWU and !scrolled) {           // Up
+	                                            if(FF_pointer_input("MWU") and !scrolled) {           // Up
                                                 
 	                                                opt[$"scrolly"] = clamp(opt[$"scrolly"]-1,0,array_length_1d(opt[$"arr"])-c_cnt)
 	                                                scrolled = true
                                                 
-	                                            } else if(global.ff.FF.MWD and !scrolled) {    // Down
+	                                            } else if(FF_pointer_input("MWD") and !scrolled) {    // Down
                                                 
 	                                                opt[$"scrolly"] = clamp(opt[$"scrolly"]+1,0,array_length_1d(opt[$"arr"])-c_cnt)
 	                                                scrolled = true
@@ -2946,14 +2950,14 @@ function draw_gui_frames2() {
 	                                                and mouse_y < menu[$"xy"][1]+(cy+cell[$"h"])) { // In Menu Cell
                                                 
 	                                                draw_set_alpha(cmp[$"fga"]) 
-	                                                if(global.ff.FF.MBL and !array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
+	                                                if(FF_pointer_input("MBL") and !array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
 	                                                    cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"]) // Un-invert when clicking
 	                                                else if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
 	                                                    cmp[$"fgc"] = invert_array(cmp[$"fgc"]) // When not clicking.. Reinvert
 	                                                draw_rectangle_color(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
 	                                                    menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1], cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                                 
-	                                                if(global.ff.FF.MBLR) {
+	                                                if(FF_pointer_input("MBLR")) {
                                                     
 	                                                    opt[$"val"] = opt[$"scrolly"]+iz
 	                                                    cmp[$"state"] = false
@@ -3008,7 +3012,7 @@ function draw_gui_frames2() {
 	                        case FF_component.vbar: {
                             
 	                            // Draw Tool Tip if Inside Bar
-	                            if(mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
+	                            if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
 	                                and mouse_y-global.ff.FF.surface_xy[1] > cmp[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp[$"xy"][3]+global.ff.FF.margin.SM
 	                                and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
                                     
@@ -3038,7 +3042,7 @@ function draw_gui_frames2() {
 	                                if(cmp[$"scl_h"]) sw = sh
 	                                var h_cnt = round(cmp[$"h"]/sh)
                                 
-	                                if(mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
+	                                if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
 	                                    and mouse_y-global.ff.FF.surface_xy[1] > cmp[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp[$"xy"][3]+global.ff.FF.margin.SM
 	                                    and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
                                     
@@ -3109,7 +3113,7 @@ function draw_gui_frames2() {
                                 
 	                                // Init
 	                                var l_sz = ds_list_size(cmp[$"cmp_list"])
-	                                if(mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
+	                                if(FF_component_pointer_here(cmp) and mouse_x-global.ff.FF.surface_xy[0] > cmp[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < cmp[$"xy"][2]+global.ff.FF.margin.SM
 	                                    and mouse_y-global.ff.FF.surface_xy[1] > cmp[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < cmp[$"xy"][3]+global.ff.FF.margin.SM
 	                                    and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
                                     
@@ -3186,7 +3190,7 @@ function draw_gui_frames2() {
 
 	}
 
-	global.ff.FF.frame.menu_override = GFMO_update
+	global.ff.FF.frame.menu_override = GFMO_update or global.ff.FF.frame.component_focus != noone
 
 	if(global.ff.FF.debug) trace("End Draw Frames 2")
 
