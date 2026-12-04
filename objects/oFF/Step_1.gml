@@ -71,6 +71,6 @@ if(FF.debug) trace("Begin Step")
     // Ensure FF.frame.focus is active
     FF_validate_focus()
     
-    if(is_callable(FF.on_begin_step)) FF.on_begin_step()
+    if(FF_has_callback(FF.on_begin_step)) FF.on_begin_step()
 
 #endregion

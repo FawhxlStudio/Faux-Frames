@@ -886,7 +886,7 @@ function entry_button_draw(cmp) {
 	#endregion
 
 	#region Ref Action
-        if(is_callable(cmp[$"on_update"])) cmp.on_update(cmp)
+        if(FF_has_callback(cmp[$"on_update"])) cmp.on_update(cmp)
     #endregion
 
 	#region Draw Body
@@ -932,7 +932,7 @@ function entry_button_draw(cmp) {
             
 	            if(global.ff.FF.MBLR) {
                 
-	                if(is_callable(cmp[$"on_delete"])) cmp.on_delete(cmp)
+	                if(FF_has_callback(cmp[$"on_delete"])) cmp.on_delete(cmp)
                 else FF_entry_delete(cmp)
 	                return noone
                 
@@ -2853,7 +2853,7 @@ function preview_draw(cmp) {
 	
 	#region Reference
         var ref = cmp[$"ref"]
-        if(ref != noone and is_callable(cmp[$"on_draw"])) {
+        if(ref != noone and FF_has_callback(cmp[$"on_draw"])) {
             var xx = lerp(cmp.xy[0],cmp.xy[2],0.5)
             var yy = lerp(cmp.xy[1],cmp.xy[3],0.5)
             cmp.on_draw(cmp,ref,xx,yy)
