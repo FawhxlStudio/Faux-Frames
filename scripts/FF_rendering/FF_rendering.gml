@@ -3,6 +3,7 @@ function draw_gui_frames() {
 	if(global.ff.FF.debug) trace("Begin Draw Frames 1")
 
 	// Ensure global.ff.FF.frame.focus is Top
+	FF_validate_focus()
 	if(global.ff.FF.frame.focus != noone) set_top_frame(global.ff.FF.frame.focus)
 	var GFIF_nxt = global.ff.FF.frame.focus
 
@@ -926,7 +927,8 @@ function draw_gui_frames() {
 	        GFIF_nxt = set_top_frame(GFIF_nxt)
         
 	        // Get Next's Input config & Update keyboard_string
-	        if(GFIF_nxt[$"input"]) {
+	        var next_frame = FF_frame_at(GFIF_nxt)
+	        if(next_frame != noone and next_frame[$"input"]) {
             
 	            var npt_nxt = global.ff.FF.frame.map_list[|GFIF_nxt][$"con_cfg"][$"inp_cfg"]
 	            keyboard_string = npt_nxt[$"str"]
@@ -2839,6 +2841,7 @@ function draw_gui_frames2() {
 	var GFMO_update = false
 
 	// Ensure global.ff.FF.frame.focus is Top
+	FF_validate_focus()
 	if(global.ff.FF.frame.focus != noone) set_top_frame(global.ff.FF.frame.focus)
 	var GFIF_nxt = noone
 

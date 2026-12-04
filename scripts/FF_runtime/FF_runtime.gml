@@ -37,8 +37,8 @@ function FF_validate_focus() {
     var frame = global.ff.FF.frame
     var focus = frame.focus
     if(focus != noone) {
-        if(focus < 0 or focus >= ds_list_size(frame.map_list)) frame.focus = noone
-        else if(!frame.map_list[|focus][$"active"]) frame.focus = noone
+        var e = FF_frame_at(focus)
+        if(e == noone or !e.active) frame.focus = noone
     }
 }
 
@@ -57,7 +57,16 @@ function FF_release_resources() {
         if(ds_exists(grid, ds_type_grid)) ds_grid_destroy(grid)
     }
     runtime.owned_grids = {}
-    if(runtime.frame.map_list != noone and ds_exists(runtime.frame.map_list, ds_type_list)) ds_list_destroy(runtime.frame.map_list)
+    if(runtime.frame.map_list != noone and ds_exists(runtime.frame.map_list, ds_type_list)) {
+        for(var i = 0; i < ds_list_size(runtime.frame.map_list); i++) {
+            var e = runtime.frame.map_list[|i]
+            e.registered = false
+            e.frame_index = noone
+            e.active = false
+        }
+        ds_list_destroy(runtime.frame.map_list)
+    }
+    runtime.frame.by_uid = {}
     runtime.frame.map_list = noone
     runtime.frame.hold_list = []
     runtime.frame.focus = noone

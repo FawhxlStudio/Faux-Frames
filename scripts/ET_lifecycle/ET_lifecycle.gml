@@ -7,8 +7,7 @@ function ET_begin_step() {
         
         ET.runtime_console[$"active"] = !ET.runtime_console[$"active"]
         if(ET.runtime_console[$"active"]) {
-            set_top_frame(get_frame(ET.UID.rt_console))
-            FF.frame.focus = get_frame(ET.UID.rt_console)
+            FF.frame.focus = set_top_frame(get_frame(ET.UID.rt_console))
             keyboard_string = ET.runtime_console[$"con_cfg"][$"inp_cfg"][$"str"]
         } else FF.frame.focus = noone
         

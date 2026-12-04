@@ -6,6 +6,8 @@ function FFFrame(_w, _h, _uid) constructor {
     w = _w
     h = _h
     uid = _uid
+    frame_index = noone
+    registered = false
     bg = false
     fg = false
     active = false
@@ -43,16 +45,20 @@ function gui_frame_create(w, h, uid) {
 
 	    if(global.ff.FF.debug) trace("Begin Create Frame: " + uid)
     
-	    // Delete old frame w/ matching UID
-	    var gfi = get_frame(uid)
-	    if(gfi != noone) ds_list_delete(global.ff.FF.frame.map_list,gfi)
-    
-	    // Add to global.ff.FF.frame.map_list, get element to init
-	    var i = ds_list_size(global.ff.FF.frame.map_list)
-	    global.ff.FF.frame.map_list[|i] = new FFFrame(w, h, uid)
-	    var e = global.ff.FF.frame.map_list[|i]
-    
-	#endregion
+	    // Replace a matching UID through the registry so focus and indexes remain valid.
+        var gfi = get_frame(uid)
+        if(gfi != noone) FF_frame_remove_at(gfi)
+
+        // The DS list owns draw order; the struct registry owns stable UID lookup.
+        var registry = global.ff.FF.frame
+        var i = ds_list_size(registry.map_list)
+        var e = new FFFrame(w, h, uid)
+        e.frame_index = i
+        e.registered = true
+        ds_list_add(registry.map_list,e)
+        registry.by_uid[$string(uid)] = e
+
+    #endregion
 
 	#region Init XX/YY/W/H // Updatees
     
@@ -204,22 +210,74 @@ function gui_frame_create(w, h, uid) {
 
 }
 
+// Stable frame reference by UID. A deleted/replaced frame is no longer registered.
+function FF_frame_get(uid) {
+    var e = global.ff.FF.frame.by_uid[$string(uid)]
+    if(!is_struct(e)) return noone
+    if(!e.registered) return noone
+    return e
+}
+
+// Compatibility API: the returned index is valid until the next order change.
 function get_frame(uid) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return noone
+    return e.frame_index
+}
 
-	// Args
+// Reference-returning API for new host code.
+function FF_frame_create(w, h, uid) {
+    var i = gui_frame_create(w,h,uid)
+    return global.ff.FF.frame.map_list[|i]
+}
 
-	// Find Frame by UID; Return index in list
-	for(var i = 0; i < ds_list_size(global.ff.FF.frame.map_list); i++) {
-    
-	    var e = global.ff.FF.frame.map_list[|i]
-    
-	    if(e[$"uid"] == uid) return i
-    
-	}
+function FF_frame_at(i) {
+    var registry = global.ff.FF.frame
+    if(!is_real(i) or i == noone) return noone
+    if(i < 0 or i >= ds_list_size(registry.map_list) or floor(i) != i) return noone
+    return registry.map_list[|i]
+}
 
-	// If not found return noone
-	return noone
+function FF_frame_reindex(start_index = 0) {
+    var registry = global.ff.FF.frame
+    for(var i = max(0,start_index); i < ds_list_size(registry.map_list); i++) {
+        var e = registry.map_list[|i]
+        e.frame_index = i
+    }
+}
 
+// Remove a frame from both lookup and draw order. Native component disposal is
+// deliberately separate; existing resource ownership remains with the manager.
+function FF_frame_remove_at(i) {
+    var registry = global.ff.FF.frame
+    var e = FF_frame_at(i)
+    if(e == noone) return false
+
+    if(registry.focus == i) {
+        registry.focus = noone
+        registry.component_focus = noone
+        registry.menu_override = false
+        keyboard_string = ""
+    } else if(registry.focus != noone and registry.focus > i) {
+        registry.focus -= 1
+    }
+
+    for(var ix = array_length(registry.hold_list)-1; ix >= 0; ix--) {
+        if(registry.hold_list[ix] == e) array_delete(registry.hold_list,ix,1)
+    }
+
+    e.active = false
+    e.registered = false
+    e.frame_index = noone
+    variable_struct_remove(registry.by_uid,string(e.uid))
+    ds_list_delete(registry.map_list,i)
+    FF_frame_reindex(i)
+    update_tabs()
+    return true
+}
+
+function FF_frame_remove(uid) {
+    return FF_frame_remove_at(get_frame(uid))
 }
 
 function frame_minimize(e) {
@@ -387,17 +445,30 @@ function cmpnt_find_type_last(varr, toFind) {
 }
 
 function set_top_frame(gfi) {
-	
-	// Params
-	
-	if(!is_undefined(global.ff.FF.frame.map_list[|gfi]) and global.ff.FF.frame.map_list[|gfi] != noone) {
-		
-	    var e = global.ff.FF.frame.map_list[|gfi]
-	    ds_list_delete(global.ff.FF.frame.map_list,gfi)
-	    ds_list_add(global.ff.FF.frame.map_list,e)
-		
-	}
-	
-	return ds_list_size(global.ff.FF.frame.map_list)-1
-	
+
+    var registry = global.ff.FF.frame
+    var e = FF_frame_at(gfi)
+    if(e == noone) return noone
+
+    var last = ds_list_size(registry.map_list)-1
+    if(gfi == last) return last
+
+    // Focus belongs to a frame, not its former list position.
+    var focused = FF_frame_at(registry.focus)
+    ds_list_delete(registry.map_list,gfi)
+    ds_list_add(registry.map_list,e)
+    FF_frame_reindex(gfi)
+    if(focused != noone) registry.focus = focused.frame_index
+    else registry.focus = noone
+
+    return last
+
+}
+
+// Raise a stable frame UID without invalidating the caller's frame reference.
+function FF_frame_raise(uid) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return noone
+    set_top_frame(e.frame_index)
+    return e
 }

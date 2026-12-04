@@ -733,7 +733,8 @@ global.ff = id
                 
             frame: {
                     
-                map_list: ds_list_create(),
+                map_list: ds_list_create(), // Back-to-front draw order
+                by_uid: {},
                 focus: noone,
                 tab_array_map: {},
                 menu_override: false,

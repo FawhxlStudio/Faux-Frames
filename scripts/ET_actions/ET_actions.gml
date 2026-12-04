@@ -206,17 +206,17 @@ function ET_button_action(cmp) {
 	            var gfi = get_frame(M.ET.UID.char_basic)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            ds_list_delete(M.FF.frame.map_list,gfi)
+	            FF_frame_remove_at(gfi)
 				
 	            var gfi = get_frame(M.ET.UID.char_appear)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            ds_list_delete(M.FF.frame.map_list,gfi)
+	            FF_frame_remove_at(gfi)
 				
 	            var gfi = get_frame(M.ET.UID.char_att)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            ds_list_delete(M.FF.frame.map_list,gfi)
+	            FF_frame_remove_at(gfi)
 				
 	            var e = M.FF.frame.map_list[|get_frame(M.ET.command.inv.str + " : Player 0")]
 	            e[$"cmpnt_cfg"][$"varr"][1][0][$"ref"] = M.ET.player.map_list[0]
@@ -258,17 +258,17 @@ function ET_button_action(cmp) {
 	            var gfi = get_frame(M.ET.UID.char_basic)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            ds_list_delete(M.FF.frame.map_list,gfi)
+	            FF_frame_remove_at(gfi)
 				
 	            var gfi = get_frame(M.ET.UID.char_appear)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            ds_list_delete(M.FF.frame.map_list,gfi)
+	            FF_frame_remove_at(gfi)
 				
 	            var gfi = get_frame(M.ET.UID.char_att)
 	            var e = M.FF.frame.map_list[|gfi]
 	            e[$"active"] = false
-	            ds_list_delete(M.FF.frame.map_list,gfi)
+	            FF_frame_remove_at(gfi)
 				
 	            M.FF.frame.focus = noone
 	            M.FF.frame.menu_override = false
