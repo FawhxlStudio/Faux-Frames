@@ -753,6 +753,7 @@ global.ff = id
                 modal_owner: noone,
                 modal_base_focus: noone,
                 overlay_open: false,
+                layout_pass: 0,
                 focus: noone,
                 tab_array_map: {},
                 menu_override: false,

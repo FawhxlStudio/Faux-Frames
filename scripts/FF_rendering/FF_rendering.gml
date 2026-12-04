@@ -115,10 +115,7 @@ function draw_gui_frames(layer = FF_layer.normal) {
 	                            } else if(e[$"drag"]) {
                                 
 	                                // Add Deltas to XY
-	                                e[$"xy"][0] += global.ff.FF.mouse_x_delta              // Updatee
-	                                e[$"xy"][1] += global.ff.FF.mouse_y_delta              // Updatee
-	                                e[$"xy"][2] += global.ff.FF.mouse_x_delta              // Updatee
-	                                e[$"xy"][3] += global.ff.FF.mouse_y_delta              // Updatee
+	                                FF_layout_drag(e,global.ff.FF.mouse_x_delta,global.ff.FF.mouse_y_delta)
                                 
 	                            }
                             
@@ -158,45 +155,10 @@ function draw_gui_frames(layer = FF_layer.normal) {
     
 	    #region General Inits/ Updatees
         
-	        // Commonly Used
-	        var w2 = round(e[$"w"]/2)
-	        var h2 = round(e[$"h"]/2)
-	        var ho2 = round(e[$"content_ho"]/2)
-        
-	        // XX/YY/W/H
-	        // X
-	        if(!e[$"resize_w"]) e[$"w"] = global.ff.FF.runtime_width - (e[$"marginx"]*2)
-	        if(!e[$"drag"] and e[$"autodrag"] and (e[$"hvalign"][0] == fa_middle
-	            or e[$"hvalign"][0] == fa_center)) e[$"xy"][0] = global.ff.FF.margin.RW2-w2                 // Updatee
-	        else if(!e[$"drag"] and e[$"autodrag"]
-	            and e[$"hvalign"][0] == fa_left) e[$"xy"][0] = e[$"marginx"]                // Updatee
-	        else if(!e[$"drag"] and e[$"autodrag"]
-	            and e[$"hvalign"][0] == fa_right) e[$"xy"][0] = global.ff.FF.runtime_width-(e[$"w"]+e[$"marginx"])  // Updatee
-        
-	        // Y
-	        if(!e[$"resize_h"]) e[$"h"] = global.ff.FF.runtime_height - (e[$"marginy"]*2)
-	        if(!e[$"drag"] and e[$"autodrag"] and (e[$"hvalign"][1] == fa_center
-	            or e[$"hvalign"][1] == fa_middle) and !(!e[$"resize"] and e[$"autosize"]))
-	            e[$"xy"][1] = global.ff.FF.margin.RH2-h2                                                        // Updatee
-	        else if(!e[$"drag"] and e[$"autodrag"] and (e[$"hvalign"][1] == fa_center
-	            or e[$"hvalign"][1] == fa_middle) and (!e[$"resize"] and e[$"autosize"]))
-	            e[$"xy"][1] = global.ff.FF.margin.RH2-ho2                                                       // Updatee
-	        else if(!e[$"drag"] and e[$"autodrag"]
-	            and e[$"hvalign"][1] == fa_top) e[$"xy"][1] = e[$"marginy"]                     // Updatee
-	        else if(!e[$"drag"] and e[$"autodrag"]
-	            and e[$"hvalign"][1] == fa_bottom) {
-                
-	                e[$"xy"][1] = global.ff.FF.runtime_height-(e[$"h"]+e[$"marginy"])    // Updatee
-	                e[$"xy"][1] += e[$"h"]-e[$"content_ho"]     // Incase Frame is additionally resized from components
-                
-	        }
-        
-	        e[$"xy"][2] = e[$"xy"][0] + e[$"w"]                 // Updatee
-	        e[$"xy"][3] = e[$"xy"][1] + e[$"h"]                 // Updatee
-	        e[$"xx"] = lerp(e[$"xy"][0],e[$"xy"][2],0.5)        // Updatee
-	        e[$"yy"] = lerp(e[$"xy"][1],e[$"xy"][3],0.5)        // Updatee
-        
-	        #region Console Updates
+	        // Positioning was resolved before input routing. Reapply after drag/resize.
+        FF_layout_apply(e)
+
+        #region Console Updates
             
 	            con[$"xy"][0] = e[$"xy"][0] + con[$"marginx"]       // Updatee
 	            con[$"xy"][1] = e[$"xy"][1] + con[$"marginy"]       // Updatee
