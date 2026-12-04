@@ -721,10 +721,8 @@ function draw_gui_frames() {
 	                            // Close out Frame
 	                            if(global.ff.FF.MBLR) {
                                 
-	                                e[$"active"] = false
-	                                ttl[$"pbtn"] = false
-	                                global.ff.FF.frame.focus = noone
-	                                GFIF_nxt = noone
+	                                FF_frame_close(e.uid)
+	                                GFIF_nxt = global.ff.FF.frame.focus
                                 
 	                            }
                             
