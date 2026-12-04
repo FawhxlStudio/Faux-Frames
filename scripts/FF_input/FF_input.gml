@@ -254,7 +254,10 @@ function FF_pointer_here() {
 
 function FF_component_pointer_here(cmp) {
     var registry = global.ff.FF.frame
-    return FF_pointer_here() and (registry.pointer_component == noone or registry.pointer_component == cmp)
+    if(!FF_pointer_here()) return false
+    var e = registry.drawing_frame
+    if(e.resize_gesture or e.drag_gesture) return false
+    return registry.pointer_component == noone or registry.pointer_component == cmp
 }
 
 function FF_frame_pointer_here() {
@@ -263,7 +266,10 @@ function FF_frame_pointer_here() {
 
 function FF_pointer_input(key) {
     if(!FF_pointer_here()) return false
-    return global.ff.FF[$key]
+    var runtime = global.ff.FF
+    var e = runtime.frame.drawing_frame
+    if(key == "MBLR" and (e.resize_gesture or e.drag_gesture)) return false
+    return runtime[$key]
 }
 
 function FF_pointer_blocked() {
@@ -281,6 +287,13 @@ function FF_input_finish() {
     var runtime = global.ff.FF
     var registry = runtime.frame
     registry.drawing_frame = noone
+    if(!runtime.MBL) {
+        for(var i = 0; i < ds_list_size(registry.map_list); i++) {
+            var e = registry.map_list[|i]
+            e.resize_gesture = false
+            e.drag_gesture = false
+        }
+    }
     if(!runtime.MBL and !runtime.MBR and !runtime.MBM) {
         registry.pointer_captured = false
         registry.pointer_capture = noone

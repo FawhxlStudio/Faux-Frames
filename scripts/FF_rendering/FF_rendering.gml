@@ -56,9 +56,15 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	    #region Mouse Control Logic; First so changes can be applied before drawing
         
 	        var inside_frame = FF_input_hit(e,global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0],global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1])
-        if(!global.ff.FF.MBL or !FF_frame_pointer_here() or ttl.pbtn or ttl.mbtn)
+        var runtime = global.ff.FF
+        // Retain gesture ownership through the release pass so a drag cannot
+        // release-click a button under the cursor.
+        if((!runtime.MBL and !runtime.MBLR) or !FF_frame_pointer_here() or ttl.pbtn) {
             e.resize_gesture = false
-        if(FF_frame_pointer_here() and (inside_frame or e.resize_gesture)) {
+            e.drag_gesture = false
+        }
+        if(ttl.mbtn) e.resize_gesture = false
+        if(FF_frame_pointer_here() and (inside_frame or e.resize_gesture or e.drag_gesture)) {
             
 	            
             
@@ -69,26 +75,25 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    #region Drag and Resize
                         
 	                        
-	                        // Capture a resize only when its initial press was accepted.
+	                        // Capture a resize only on its accepted press. Ordinary dragging
+                        // becomes a gesture once movement actually starts; a click
+                        // on a title or control without motion is not a drag.
                         if(inside_frame and FF_pointer_input("MBLP") and e.resize and !ttl.mbtn
-                            and !ttl.pbtn and !e.drag_override and global.ff.FF.key_control)
+                            and !ttl.pbtn and !e.drag_override and runtime.key_control)
                             e.resize_gesture = true
 
-                        if(e.resize_gesture) {
-                            FF_size_drag(e,global.ff.FF.mouse_x_delta,global.ff.FF.mouse_y_delta)
-                        } else if(FF_pointer_input("MBL") and !ttl.pbtn and !e.drag_override) {
-                            if(e.resize and !ttl.mbtn and global.ff.FF.key_control) {
-                                // Ctrl held without an accepted resize press: do not start a new gesture.
-                                
-                            } else if(e[$"drag"]) {
-                                
-	                                // Add Deltas to XY
-	                                FF_layout_drag(e,global.ff.FF.mouse_x_delta,global.ff.FF.mouse_y_delta)
-                                
-	                            }
-                            
-	                        }
-                        
+                        if(runtime.MBL and !runtime.MBLP) {
+                            if(e.resize_gesture) {
+                                FF_size_drag(e,runtime.mouse_x_delta,runtime.mouse_y_delta)
+                            } else if(e.drag_gesture or (inside_frame and !ttl.pbtn and !e.drag_override
+                                and e.drag and !(e.resize and !ttl.mbtn and runtime.key_control))) {
+                                if(runtime.mouse_x_delta != 0 or runtime.mouse_y_delta != 0) {
+                                    e.drag_gesture = true
+                                    FF_layout_drag(e,runtime.mouse_x_delta,runtime.mouse_y_delta)
+                                }
+                            }
+                        }
+
 	                    #endregion
                     
 	                    #region Scroll

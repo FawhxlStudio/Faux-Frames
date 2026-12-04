@@ -23,6 +23,7 @@ function FFFrame(_w, _h, _uid) constructor {
     layout_cfg = new FFFrameLayout()
     size_cfg = new FFFrameSize(_w,_h)
     resize_gesture = false
+    drag_gesture = false
     scroll = false
     resize = false
     resize_w = true      // Resize_w and h are true 
@@ -314,6 +315,7 @@ function FF_frame_close(uid) {
     if(registry.pointer_owner == e) registry.pointer_owner = noone
     if(registry.drawing_frame == e) registry.draw_break = true
     e.resize_gesture = false
+    e.drag_gesture = false
     e.ttl_cfg.pbtn = false
     if(registry.focus == e.frame_index) {
         registry.focus = noone
@@ -414,6 +416,7 @@ function frame_minimize(e) {
 	
 	ttl[$"mbtn"] = !ttl[$"mbtn"]
 	e.resize_gesture = false
+	e.drag_gesture = false
 
     // Hidden components cannot retain keyboard focus or an open popup.
     if(ttl.mbtn) {
@@ -1112,24 +1115,39 @@ function FF_layout_prepare() {
     }
 }
 
+// Convert a desired GUI top-left position into the current anchor's offsets.
+// Start from resolved geometry, never from a possibly clamped requested offset.
+function FF_layout_rebase(e, xx, yy) {
+    var cfg = e.layout_cfg
+    var runtime = global.ff.FF
+    var rx = 0
+    var ry = 0
+    var rw = max(1,runtime.runtime_width)
+    var rh = max(1,runtime.runtime_height)
+    var target = cfg.resolved_target
+    if(FF_input_frame_live(target)) {
+        rx = target.xy[0]
+        ry = target.xy[1]
+        rw = target.w
+        rh = FF_layout_visible_height(target)
+    }
+    cfg.offset_x = xx - rx - rw*cfg.anchor_x + e.w*cfg.pivot_x
+    cfg.offset_y = yy - ry - rh*cfg.anchor_y + FF_layout_visible_height(e)*cfg.pivot_y
+}
+
 // A manually dragged anchored frame keeps its anchor, with a new pixel offset.
 function FF_layout_drag(e, dx, dy) {
     var cfg = e.layout_cfg
-    var old_x = e.xy[0]
-    var old_y = e.xy[1]
-    if(cfg.enabled) {
-        cfg.offset_x += dx
-        cfg.offset_y += dy
-    } else {
-        e.xy[0] += dx
-        e.xy[1] += dy
+    var xx = e.xy[0] + dx
+    var yy = e.xy[1] + dy
+    if(cfg.enabled) FF_layout_rebase(e,xx,yy)
+    else {
+        e.xy[0] = xx
+        e.xy[1] = yy
     }
     FF_layout_apply(e)
-    // Discard excess motion at a viewport boundary so reversal moves immediately.
-    if(cfg.enabled and cfg.keep_inside) {
-        cfg.offset_x += e.xy[0] - (old_x + dx)
-        cfg.offset_y += e.xy[1] - (old_y + dy)
-    }
+    // Discard excess motion, including offsets clamped by a viewport change.
+    if(cfg.enabled and cfg.keep_inside) FF_layout_rebase(e,e.xy[0],e.xy[1])
 }
 
 #endregion
@@ -1343,21 +1361,8 @@ function FF_size_drag(e, dx, dy) {
     }
     // A user resize is a bottom-right gesture, not an anchor-centred scale.
     // Retain the declarative anchor; compensate its offset for the new size.
-    if(e.layout_cfg.enabled) {
-        var layout = e.layout_cfg
-        var pivot_w = e.w
-        var pivot_h = FF_layout_visible_height(e)
-        var target = layout.resolved_target
-        var rx = 0, ry = 0, rw = sw, rh = sh
-        if(FF_input_frame_live(target)) {
-            rx = target.xy[0]
-            ry = target.xy[1]
-            rw = target.w
-            rh = FF_layout_visible_height(target)
-        }
-        layout.offset_x = old_x - rx - rw*layout.anchor_x + pivot_w*layout.pivot_x
-        layout.offset_y = old_y - ry - rh*layout.anchor_y + pivot_h*layout.pivot_y
-    } else {
+    if(e.layout_cfg.enabled) FF_layout_rebase(e,old_x,old_y)
+    else {
         e.xy[0] = old_x
         e.xy[1] = old_y
         if(!e.drag) e.autodrag = false
