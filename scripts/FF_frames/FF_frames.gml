@@ -246,39 +246,76 @@ function FF_frame_reindex(start_index = 0) {
     }
 }
 
-// Remove a frame from both lookup and draw order. Native component disposal is
-// deliberately separate; existing resource ownership remains with the manager.
+#region Frame lifecycle
+
+// Opening preserves the existing frame contents. Optional focus raises it.
+function FF_frame_open(uid, take_focus = true) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return noone
+    e.active = true
+    if(take_focus) global.ff.FF.frame.focus = set_top_frame(e.frame_index)
+    return e
+}
+
+// Closing hides a frame without destroying its components or native resources.
+function FF_frame_close(uid) {
+    var registry = global.ff.FF.frame
+    var e = FF_frame_get(uid)
+    if(e == noone) return false
+
+    e.active = false
+    e.ttl_cfg.pbtn = false
+    if(registry.focus == e.frame_index) {
+        registry.focus = noone
+        registry.component_focus = noone
+        registry.menu_override = false
+        keyboard_string = ""
+    }
+    for(var i = array_length(registry.hold_list)-1; i >= 0; i--) {
+        if(registry.hold_list[i] == e) array_delete(registry.hold_list,i,1)
+    }
+    return true
+}
+
+function FF_frame_toggle(uid, take_focus = true) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return noone
+    if(e.active) {
+        FF_frame_close(uid)
+        return false
+    }
+    FF_frame_open(uid,take_focus)
+    return true
+}
+
+// Permanent removal invalidates the frame immediately. Native resources are
+// released at the next safe Begin Step, after current draw callbacks return.
 function FF_frame_remove_at(i) {
     var registry = global.ff.FF.frame
     var e = FF_frame_at(i)
     if(e == noone) return false
 
-    if(registry.focus == i) {
-        registry.focus = noone
-        registry.component_focus = noone
-        registry.menu_override = false
-        keyboard_string = ""
-    } else if(registry.focus != noone and registry.focus > i) {
-        registry.focus -= 1
-    }
+    FF_frame_close(e.uid)
+    if(registry.focus != noone and registry.focus > i) registry.focus -= 1
 
-    for(var ix = array_length(registry.hold_list)-1; ix >= 0; ix--) {
-        if(registry.hold_list[ix] == e) array_delete(registry.hold_list,ix,1)
-    }
-
-    e.active = false
     e.registered = false
     e.frame_index = noone
     variable_struct_remove(registry.by_uid,string(e.uid))
     ds_list_delete(registry.map_list,i)
     FF_frame_reindex(i)
     update_tabs()
+    array_push(registry.dispose_queue,e)
+
+    // A callback may remove the currently rendered frame. Abort that pass.
+    registry.draw_break = true
     return true
 }
 
 function FF_frame_remove(uid) {
     return FF_frame_remove_at(get_frame(uid))
 }
+
+#endregion
 
 function frame_minimize(e) {
 	

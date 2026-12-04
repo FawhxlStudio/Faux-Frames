@@ -735,6 +735,7 @@ global.ff = id
                     
                 map_list: ds_list_create(), // Back-to-front draw order
                 by_uid: {},
+                dispose_queue: [],
                 focus: noone,
                 tab_array_map: {},
                 menu_override: false,

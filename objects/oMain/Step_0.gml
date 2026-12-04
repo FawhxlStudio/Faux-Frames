@@ -163,11 +163,7 @@ if(FF.debug) trace("Step")
                             and ((FF.frame.ingame_override and FF.frame.map_list[|inv_i][$"active"]) or !FF.frame.ingame_override)
                             and FF.frame.component_focus == noone and !FF.frame.menu_override) {
                             
-                            var gfi = get_frame(ET.command.inv.str + ET.command.menu_infix + "0")
-                            gfi = set_top_frame(gfi)
-                            var frame = FF_frame_at(gfi)
-                            frame[$"active"] = !frame[$"active"]
-                            FF.frame.focus = gfi
+                            FF_frame_toggle(ET.command.inv.str + ET.command.menu_infix + "0")
                             
                         }
 

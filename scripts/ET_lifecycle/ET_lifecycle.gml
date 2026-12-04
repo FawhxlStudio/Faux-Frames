@@ -5,11 +5,9 @@ function ET_begin_step() {
     ET.main.scroll_spd = FF.scroll_spd
     if(keyboard_check_pressed(vk_f1)) {
         
-        ET.runtime_console[$"active"] = !ET.runtime_console[$"active"]
-        if(ET.runtime_console[$"active"]) {
-            FF.frame.focus = set_top_frame(get_frame(ET.UID.rt_console))
+        if(FF_frame_toggle(ET.UID.rt_console) == true) {
             keyboard_string = ET.runtime_console[$"con_cfg"][$"inp_cfg"][$"str"]
-        } else FF.frame.focus = noone
+        }
         
     } else if(ET.main.game.state != FF_game.none and ET.main.game.state != FF_game.pause and keyboard_check_pressed(ET.command.menu.ky)) {
         
