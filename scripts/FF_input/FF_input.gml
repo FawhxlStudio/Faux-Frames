@@ -97,7 +97,11 @@ function FF_input_focus_frame(e) {
     var registry = global.ff.FF.frame
     var modal = FF_modal_top()
     if(modal != noone and modal != e) return false
-    if(FF_frame_at(registry.focus) == e) return true
+    // An explicit focus request also raises an already-focused frame.
+    if(FF_frame_at(registry.focus) == e) {
+        set_top_frame(e.frame_index)
+        return true
+    }
     FF_input_clear_component()
     registry.focus = set_top_frame(e.frame_index)
     if(e.input) keyboard_string = e.con_cfg.inp_cfg.str
@@ -115,6 +119,19 @@ function FF_input_hit(e, xx, yy) {
         and yy >= xy[1]-margin and yy <= xy[1]+FF_layout_visible_height(e)+margin
 }
 
+// Cancel a captured gesture without allowing its release to reach the world
+// or another frame. Keep the UI block until all buttons have been released.
+function FF_input_cancel_capture() {
+    var registry = global.ff.FF.frame
+    if(!registry.pointer_captured) return false
+    registry.pointer_capture = noone
+    registry.pointer_capture_ui = true
+    registry.pointer_owner = noone
+    registry.pointer_component = noone
+    registry.pointer_blocked = true
+    return true
+}
+
 // One route per GUI pass. Ownership uses references, not mutable draw indices.
 function FF_input_route() {
     var runtime = global.ff.FF
@@ -123,7 +140,8 @@ function FF_input_route() {
     FF_validate_focus()
     var modal = FF_modal_sync()
     var focused = FF_frame_at(registry.focus)
-    if(FF_input_frame_live(focused)) set_top_frame(focused.frame_index)
+    // Do not continuously raise the focused frame. Explicit raises must persist
+    // independently of keyboard focus until another explicit focus request.
 
     var locked = noone
     if(modal != noone) locked = modal
@@ -138,7 +156,7 @@ function FF_input_route() {
         if(!e.active) continue
         if(modal != noone and e != modal) continue
         if(focused == noone and locked == noone and e.focus_lock) locked = e
-        if(hovered == noone and e.pointer_enabled and FF_input_hit(e,mouse_x,mouse_y)) hovered = e
+        if(hovered == noone and e.pointer_enabled and FF_input_hit(e,mouse_x-runtime.surface_xy[0],mouse_y-runtime.surface_xy[1])) hovered = e
         if(e.ttl_cfg.mbtn) continue
         // Active component focus can be nested; dropdown overlays currently use root rows.
         if(registry.component_focus != noone and component_owner == noone) {
@@ -165,6 +183,13 @@ function FF_input_route() {
                 }
             }
         }
+    }
+
+    // Acquire fallback focus before rendering; never change focus between layers.
+    if(focused == noone and locked != noone and modal == noone) {
+        FF_input_focus_frame(locked)
+        focused = locked
+        component_owner = noone
     }
 
     if(registry.component_focus != noone and component_owner == noone) FF_input_clear_component()
@@ -198,6 +223,7 @@ function FF_input_route() {
     if(pressed and !registry.pointer_captured) {
         registry.pointer_capture = owner
         registry.pointer_captured = true
+        registry.pointer_capture_ui = (owner != noone)
         if(registry.pointer_component == noone and runtime.MBLP) {
             if(FF_input_frame_live(owner) and (owner.focus or owner.focus_lock)) FF_input_focus_frame(owner)
             else if(owner == noone and locked == noone) {
@@ -206,10 +232,14 @@ function FF_input_route() {
             }
         }
     }
-    if(registry.pointer_captured) owner = registry.pointer_capture
+    if(registry.pointer_captured) {
+        if(registry.pointer_capture != noone and !FF_input_frame_live(registry.pointer_capture))
+            FF_input_cancel_capture()
+        owner = registry.pointer_capture
+    }
     if(modal != noone and owner != modal) owner = noone
     registry.pointer_owner = owner
-    registry.pointer_blocked = (owner != noone or locked != noone or registry.pointer_component != noone)
+    registry.pointer_blocked = (owner != noone or locked != noone or registry.pointer_component != noone or (registry.pointer_captured and registry.pointer_capture_ui))
     registry.drawing_frame = noone
 }
 
@@ -254,6 +284,7 @@ function FF_input_finish() {
     if(!runtime.MBL and !runtime.MBR and !runtime.MBM) {
         registry.pointer_captured = false
         registry.pointer_capture = noone
+        registry.pointer_capture_ui = false
     }
 }
 

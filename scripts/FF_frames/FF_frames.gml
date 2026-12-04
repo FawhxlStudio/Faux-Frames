@@ -310,6 +310,8 @@ function FF_frame_close(uid) {
         if(registry.component_focus == cmp) FF_input_clear_component()
     }
     e.active = false
+    if(registry.pointer_captured and registry.pointer_capture == e) FF_input_cancel_capture()
+    if(registry.pointer_owner == e) registry.pointer_owner = noone
     if(registry.drawing_frame == e) registry.draw_break = true
     e.resize_gesture = false
     e.ttl_cfg.pbtn = false
@@ -412,6 +414,18 @@ function frame_minimize(e) {
 	
 	ttl[$"mbtn"] = !ttl[$"mbtn"]
 	e.resize_gesture = false
+
+    // Hidden components cannot retain keyboard focus or an open popup.
+    if(ttl.mbtn) {
+        var registry = global.ff.FF.frame
+        if(registry.pointer_captured and registry.pointer_capture == e) FF_input_cancel_capture()
+        var nodes = FF_component_tree_collect(e,[])
+        for(var i = 0; i < array_length(nodes); i++) {
+            var cmp = nodes[i]
+            if(cmp[$"cmpnt_type"] == FF_component.drop) cmp.state = false
+            if(registry.component_focus == cmp) FF_input_clear_component()
+        }
+    }
 	
 	// Set new width/height; Made sloppy xx/yy adjustements
 	// inorder to stop window from moving around when (un)minimizing
@@ -782,6 +796,7 @@ function FF_frame_sort_layers() {
         if(pos != i) {
             ds_list_delete(list,i)
             ds_list_insert(list,pos,e)
+            if(registry.drawing_frame != noone) registry.draw_break = true
         }
     }
     FF_frame_reindex()
@@ -812,6 +827,7 @@ function set_top_frame(gfi) {
     if(focused != noone) registry.focus = focused.frame_index
     else registry.focus = noone
 
+    if(registry.drawing_frame != noone) registry.draw_break = true
     return last
 }
 
@@ -864,7 +880,7 @@ function FF_modal_sync() {
         }
         // A gesture captured before the modal appeared cannot activate it.
         if(registry.pointer_captured and registry.pointer_capture != top)
-            registry.pointer_capture = noone
+            FF_input_cancel_capture()
     } else if(old != noone) {
         FF_input_clear_component()
         var restore = registry.modal_base_focus

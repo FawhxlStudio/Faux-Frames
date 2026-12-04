@@ -754,6 +754,7 @@ global.ff = id
                 pointer_owner: noone,
                 pointer_capture: noone,
                 pointer_captured: false,
+                pointer_capture_ui: false,
                 pointer_component: noone,
                 pointer_blocked: false,
                 drawing_frame: noone,

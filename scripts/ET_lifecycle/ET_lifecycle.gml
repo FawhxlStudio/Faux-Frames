@@ -241,6 +241,19 @@ function ET_frame_lab_action(cmp) {
             var lab = FF_frame_get("__FF Lab")
             if(lab != noone) lab.smoke_pending = true
             break
+        case "dropdown_mutation":
+            switch(cmp.opt_cfg.val) {
+                case 1:
+                    // Reversible callback-driven close; Open overlapping A/B restores it.
+                    FF_frame_close("__FF B")
+                    break
+                case 2:
+                    // Permanent removal exercises index invalidation in the overlay pass.
+                    // Close/reopen the lab to recreate the removed frame.
+                    FF_frame_remove("__FF B")
+                    break
+            }
+            break
         case "input":
             break
         case "exit":
@@ -279,7 +292,13 @@ function ET_frame_lab_open() {
     var a = ET_frame_lab_make("__FF A",420,250,0.65,0.55,-35,-35)
     var b = ET_frame_lab_make("__FF B",420,250,0.65,0.55,65,35,FF_layer.overlay)
     a.cmpnt_cfg.varr = [[ET_frame_lab_button(a,"Hits: 0","hits",0.95,0.22)],[ET_frame_lab_input(a)]]
-    b.cmpnt_cfg.varr = [[ET_frame_lab_button(b,"Hits: 0","hits",0.95,0.22)],[ET_frame_lab_input(b)]]
+    var drop = dropdown_create([0,0,0,0],b.bgc,b.bga,b.fgc,b.fga,
+        [{str:"Keep B open"},{str:"Close B"},{str:"Remove B (reset F8)"}],noone,true)
+    drop.w_pct = 0.95
+    drop.h_pct = 0.22
+    drop.on_action = ET_frame_lab_action
+    drop.lab_command = "dropdown_mutation"
+    b.cmpnt_cfg.varr = [[ET_frame_lab_button(b,"Hits: 0","hits",0.95,0.22)],[ET_frame_lab_input(b)],[drop]]
 
     var m1 = ET_frame_lab_make("__FF Modal 1",400,230,0.5,0.5,-25,-20,FF_layer.modal)
     var m2 = ET_frame_lab_make("__FF Modal 2",330,180,0.5,0.5,30,25,FF_layer.modal)
@@ -337,6 +356,12 @@ function ET_frame_lab_smoke() {
     FF_frame_open(uid_a,true)
     FF_frame_raise(uid_a)
     ET_frame_lab_record(report,a.frame_index < b.frame_index and FF_frame_at(registry.focus) == a,"Layer raise preserves focus")
+    FF_frame_open(uid_c,false)
+    FF_frame_raise(uid_c)
+    ET_frame_lab_record(report,c.frame_index > a.frame_index and c.frame_index < b.frame_index and FF_frame_at(registry.focus) == a,"Same-layer raise without changing focus")
+    FF_input_focus_frame(a)
+    ET_frame_lab_record(report,a.frame_index > c.frame_index and FF_frame_at(registry.focus) == a,"Explicit refocus raises already-focused frame")
+    FF_frame_close(uid_c)
     FF_frame_set_size(uid_a,0.5,0.25,FF_size_mode.relative,FF_size_mode.relative)
     ET_frame_lab_record(report,abs(a.w-global.ff.FF.runtime_width*0.5) < 0.01,"Relative width")
     FF_frame_set_constraints(uid_a,1,1,150,100,true)
@@ -360,6 +385,35 @@ function ET_frame_lab_smoke() {
     ET_frame_lab_record(report,FF_modal_top() == c and FF_keyboard_blocked() and FF_pointer_blocked(),"Modal ownership and input block")
     FF_modal_close(uid_c)
     ET_frame_lab_record(report,FF_frame_at(registry.focus) == b,"Restore focus after modal")
+
+    // Hidden content must release focus and popups without discarding values.
+    var inp = ET_frame_lab_input(b)
+    var drop = dropdown_create([0,0,0,0],b.bgc,b.bga,b.fgc,b.fga,[{str:"Test"}],noone,true)
+    b.cmpnt_cfg.varr = [[inp],[drop]]
+    inp.state = true
+    drop.state = true
+    registry.component_focus = inp
+    registry.menu_override = true
+    frame_minimize(b)
+    ET_frame_lab_record(report,b.ttl_cfg.mbtn and !inp.state and !drop.state and registry.component_focus == noone and !registry.menu_override,"Minimize releases hidden interactions")
+    frame_minimize(b)
+    ET_frame_lab_record(report,!b.ttl_cfg.mbtn and b.cmpnt_cfg.varr[0][0] == inp,"Restore minimized frame preserves component")
+
+    // Test registry transitions directly, not by synthesizing OS input.
+    var saved_capture = [registry.pointer_captured,registry.pointer_capture,registry.pointer_capture_ui,registry.pointer_owner,registry.pointer_blocked,registry.pointer_component]
+    registry.pointer_captured = true
+    registry.pointer_capture = b
+    registry.pointer_capture_ui = true
+    registry.pointer_owner = b
+    FF_frame_close(uid_b)
+    FF_frame_open(uid_b,true)
+    ET_frame_lab_record(report,registry.pointer_captured and registry.pointer_capture == noone and registry.pointer_owner == noone and FF_pointer_blocked(),"Close/reopen cancels gesture and blocks release")
+    registry.pointer_captured = saved_capture[0]
+    registry.pointer_capture = saved_capture[1]
+    registry.pointer_capture_ui = saved_capture[2]
+    registry.pointer_owner = saved_capture[3]
+    registry.pointer_blocked = saved_capture[4]
+    registry.pointer_component = saved_capture[5]
     FF_frame_close(uid_b)
 
     // A shared component must survive until its final registered owner is removed.
@@ -367,15 +421,20 @@ function ET_frame_lab_smoke() {
     var list = cmp.cmp_list
     var grid_cmp = slot_grid_create([0,0,0,0],a.bgc,a.bga,a.fgc,a.fga,2,2,"",noone,true)
     var grid = grid_cmp.grid
+    var pending_cmp = slot_grid_create([0,0,0,0],a.bgc,a.bga,a.fgc,a.fga,1,1,"",noone,true)
+    var pending_grid = pending_cmp.grid
+    cmp.cmp_list_toAdd = pending_cmp
     a.cmpnt_cfg.varr = [[cmp]]
     b.cmpnt_cfg.varr = [[cmp,grid_cmp]]
     FF_frame_remove(uid_a,false)
     FF_frame_flush_disposals()
     ET_frame_lab_record(report,!a.registered and FF_frame_get(uid_a) == noone and FF_owns_list(list),"Unregister frame; preserve shared native list")
+    ET_frame_lab_record(report,FF_owns_grid(pending_grid),"Preserve pending child under shared owner")
     FF_frame_remove(uid_b,false)
     FF_frame_remove(uid_c,false)
     FF_frame_flush_disposals()
     ET_frame_lab_record(report,!FF_owns_list(list) and !FF_owns_grid(grid),"Release final native list and grid")
+    ET_frame_lab_record(report,!FF_owns_grid(pending_grid),"Release pending child with final owner")
     if(FF_input_frame_live(prior)) FF_input_focus_frame(prior)
     var lab = FF_frame_get("__FF Lab")
     var str = "API checks: " + string(report.passed) + "/" + string(report.total)

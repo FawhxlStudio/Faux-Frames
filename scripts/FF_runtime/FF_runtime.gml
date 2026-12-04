@@ -73,6 +73,7 @@ function FF_release_resources() {
     runtime.frame.pointer_owner = noone
     runtime.frame.pointer_capture = noone
     runtime.frame.pointer_captured = false
+    runtime.frame.pointer_capture_ui = false
     runtime.frame.pointer_component = noone
     runtime.frame.pointer_blocked = false
     runtime.frame.drawing_frame = noone
