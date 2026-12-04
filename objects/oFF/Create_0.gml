@@ -173,6 +173,13 @@ global.ff = id
 
 #region Library identifiers
 
+    enum FF_size_mode {
+        legacy,
+        fixed,
+        relative,
+        fill
+    }
+
     enum FF_layer {
         background,
         hud,
