@@ -310,6 +310,8 @@ function FF_frame_close(uid) {
         if(registry.component_focus == cmp) FF_input_clear_component()
     }
     e.active = false
+    if(registry.pointer_captured and registry.pointer_capture == e) FF_input_cancel_capture()
+    if(registry.pointer_owner == e) registry.pointer_owner = noone
     if(registry.drawing_frame == e) registry.draw_break = true
     e.resize_gesture = false
     e.ttl_cfg.pbtn = false
@@ -416,6 +418,7 @@ function frame_minimize(e) {
     // Hidden components cannot retain keyboard focus or an open popup.
     if(ttl.mbtn) {
         var registry = global.ff.FF.frame
+        if(registry.pointer_captured and registry.pointer_capture == e) FF_input_cancel_capture()
         var nodes = FF_component_tree_collect(e,[])
         for(var i = 0; i < array_length(nodes); i++) {
             var cmp = nodes[i]
@@ -876,7 +879,7 @@ function FF_modal_sync() {
         }
         // A gesture captured before the modal appeared cannot activate it.
         if(registry.pointer_captured and registry.pointer_capture != top)
-            registry.pointer_capture = noone
+            FF_input_cancel_capture()
     } else if(old != noone) {
         FF_input_clear_component()
         var restore = registry.modal_base_focus
