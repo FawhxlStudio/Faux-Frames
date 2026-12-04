@@ -241,6 +241,19 @@ function ET_frame_lab_action(cmp) {
             var lab = FF_frame_get("__FF Lab")
             if(lab != noone) lab.smoke_pending = true
             break
+        case "dropdown_mutation":
+            switch(cmp.opt_cfg.val) {
+                case 1:
+                    // Reversible callback-driven close; Open overlapping A/B restores it.
+                    FF_frame_close("__FF B")
+                    break
+                case 2:
+                    // Permanent removal exercises index invalidation in the overlay pass.
+                    // Close/reopen the lab to recreate the removed frame.
+                    FF_frame_remove("__FF B")
+                    break
+            }
+            break
         case "input":
             break
         case "exit":
@@ -279,7 +292,13 @@ function ET_frame_lab_open() {
     var a = ET_frame_lab_make("__FF A",420,250,0.65,0.55,-35,-35)
     var b = ET_frame_lab_make("__FF B",420,250,0.65,0.55,65,35,FF_layer.overlay)
     a.cmpnt_cfg.varr = [[ET_frame_lab_button(a,"Hits: 0","hits",0.95,0.22)],[ET_frame_lab_input(a)]]
-    b.cmpnt_cfg.varr = [[ET_frame_lab_button(b,"Hits: 0","hits",0.95,0.22)],[ET_frame_lab_input(b)]]
+    var drop = dropdown_create([0,0,0,0],b.bgc,b.bga,b.fgc,b.fga,
+        [{str:"Keep B open"},{str:"Close B"},{str:"Remove B (reset F8)"}],noone,true)
+    drop.w_pct = 0.95
+    drop.h_pct = 0.22
+    drop.on_action = ET_frame_lab_action
+    drop.lab_command = "dropdown_mutation"
+    b.cmpnt_cfg.varr = [[ET_frame_lab_button(b,"Hits: 0","hits",0.95,0.22)],[ET_frame_lab_input(b)],[drop]]
 
     var m1 = ET_frame_lab_make("__FF Modal 1",400,230,0.5,0.5,-25,-20,FF_layer.modal)
     var m2 = ET_frame_lab_make("__FF Modal 2",330,180,0.5,0.5,30,25,FF_layer.modal)
