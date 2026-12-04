@@ -61,8 +61,10 @@ function draw_gui_frames(layer = FF_layer.normal) {
     
 	    #region Mouse Control Logic; First so changes can be applied before drawing
         
-	        if(FF_frame_pointer_here() and mouse_x-global.ff.FF.surface_xy[0] > e[$"xy"][0]-global.ff.FF.margin.SM and mouse_x-global.ff.FF.surface_xy[0] < e[$"xy"][2]+global.ff.FF.margin.SM
-	            and mouse_y-global.ff.FF.surface_xy[1] > e[$"xy"][1]-global.ff.FF.margin.SM and mouse_y-global.ff.FF.surface_xy[1] < e[$"xy"][3]+global.ff.FF.margin.SM) {
+	        var inside_frame = FF_input_hit(e,mouse_x-global.ff.FF.surface_xy[0],mouse_y-global.ff.FF.surface_xy[1])
+        if(!global.ff.FF.MBL or !FF_frame_pointer_here() or ttl.pbtn or ttl.mbtn)
+            e.resize_gesture = false
+        if(FF_frame_pointer_here() and (inside_frame or e.resize_gesture)) {
             
 	            #region Set Focus
                 
@@ -85,34 +87,19 @@ function draw_gui_frames(layer = FF_layer.normal) {
                     
 	                    #region Drag and Resize
                         
-	                        // Ensure Minimum Width if title
-	                        if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],global.ff.FF.runtime_width)
-                        
-	                        // drag_override is true if mouse is inside a button in the frame
-	                        // So that way if user is clicking a button it doesn'true drag_active/resize_active the frame
-	                        if(FF_pointer_input("MBL") and !ttl[$"pbtn"] and !e[$"drag_override"]) {
-                            
-	                            if(e[$"resize"] and !ttl[$"mbtn"] and global.ff.FF.key_control) {
+	                        
+	                        // Capture a resize only when its initial press was accepted.
+                        if(inside_frame and FF_pointer_input("MBLP") and e.resize and !ttl.mbtn
+                            and !ttl.pbtn and !e.drag_override and global.ff.FF.key_control)
+                            e.resize_gesture = true
+
+                        if(e.resize_gesture) {
+                            FF_size_drag(e,global.ff.FF.mouse_x_delta,global.ff.FF.mouse_y_delta)
+                        } else if(FF_pointer_input("MBL") and !ttl.pbtn and !e.drag_override) {
+                            if(e.resize and !ttl.mbtn and global.ff.FF.key_control) {
+                                // Ctrl held without an accepted resize press: do not start a new gesture.
                                 
-	                                var wo = e[$"w"]
-	                                var ho = e[$"h"]
-                                
-	                                // Ensure min frame width/height; if label_active, width is min label_active size + btns
-	                                // Otherwise min is just 1/8th window size
-	                                if(e[$"title"] and e[$"resize_w"]) e[$"w"] = clamp(e[$"w"]+global.ff.FF.mouse_x_delta,ttl[$"w_mn"],global.ff.FF.runtime_width)
-	                                else if(e[$"resize_w"]) e[$"w"] = clamp(e[$"w"]+global.ff.FF.mouse_x_delta,global.ff.FF.margin.RW8,global.ff.FF.runtime_width)
-	                                if(e[$"resize_h"]) e[$"h"] = clamp(e[$"h"]+global.ff.FF.mouse_y_delta,global.ff.FF.margin.RH8,global.ff.FF.runtime_height)
-                                
-	                                if(e[$"w"] != wo)
-	                                    e[$"xy"][2] = e[$"xy"][0] + e[$"w"]     // Updatee
-                                    
-	                                if(e[$"h"] != ho)
-	                                    e[$"xy"][3] = e[$"xy"][1] + e[$"h"]     // Updatee
-                                
-	                                e[$"wo"] = wo                   // Updatee
-	                                e[$"ho"] = ho                   // Updatee
-                                
-	                            } else if(e[$"drag"]) {
+                            } else if(e[$"drag"]) {
                                 
 	                                // Add Deltas to XY
 	                                FF_layout_drag(e,global.ff.FF.mouse_x_delta,global.ff.FF.mouse_y_delta)
@@ -239,7 +226,7 @@ function draw_gui_frames(layer = FF_layer.normal) {
             
 	            // Init y2 (if autosizing use old content_h)
 	            var y2 = e[$"xy"][3]
-	            if(!e[$"resize"] and e[$"autosize"]) y2 = e[$"xy"][1] + e[$"content_ho"]
+	            if(!e[$"resize"] and e[$"autosize"]) y2 = e[$"xy"][1] + FF_layout_visible_height(e)
             
 	            // Draw Background
 	            draw_set_alpha(e[$"bga"])
@@ -441,13 +428,11 @@ function draw_gui_frames(layer = FF_layer.normal) {
                     
 	                if(!e[$"resize"] and e[$"autosize"]) {
                     
-	                    // Init Width to Set
-	                    if(e[$"title"]) e[$"w"] = clamp(e[$"w"],ttl[$"w_mn"],global.ff.FF.runtime_width)
-	                    else e[$"w"] = clamp(e[$"w"],global.ff.FF.margin.RW8,global.ff.FF.runtime_width)
-                    
-	                    // Apply New Height + Width
-	                    e[$"xy"][2] = e[$"xy"][0] + e[$"w"]
-	                    e[$"xy"][3] = e[$"xy"][1] + e[$"content_ho"]
+	                    // Preserve design dimensions; only the visible extent follows measurement.
+	                    if(!e.size_cfg.enabled and !e.title)
+	                        e.w = clamp(e.w,min(global.ff.FF.margin.RW8,global.ff.FF.runtime_width),global.ff.FF.runtime_width)
+	                    e.xy[2] = e.xy[0] + e.w
+	                    e.xy[3] = e.xy[1] + FF_layout_visible_height(e)
                     
 	                }
                 

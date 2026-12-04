@@ -19,6 +19,8 @@ function FFFrame(_w, _h, _uid) constructor {
     layer = FF_layer.normal
     modal_dim = 0.45
     layout_cfg = new FFFrameLayout()
+    size_cfg = new FFFrameSize(_w,_h)
+    resize_gesture = false
     scroll = false
     resize = false
     resize_w = true      // Resize_w and h are true 
@@ -291,6 +293,7 @@ function FF_frame_close(uid) {
         if(registry.component_focus == cmp) FF_input_clear_component()
     }
     e.active = false
+    e.resize_gesture = false
     e.ttl_cfg.pbtn = false
     if(registry.focus == e.frame_index) {
         registry.focus = noone
@@ -360,6 +363,7 @@ function frame_minimize(e) {
 	#endregion
 	
 	ttl[$"mbtn"] = !ttl[$"mbtn"]
+	e.resize_gesture = false
 	
 	// Set new width/height; Made sloppy xx/yy adjustements
 	// inorder to stop window from moving around when (un)minimizing
@@ -367,7 +371,7 @@ function frame_minimize(e) {
 		
 	    e[$"wo"] = e[$"w"]
 	    e[$"ho"] = e[$"h"]
-	    e[$"xy"][2] = e[$"xy"][0] + ttl[$"w_mn"]
+	    e[$"xy"][2] = e[$"xy"][0] + max(1,ttl[$"w_mn"])
 	    e[$"xy"][3] = e[$"xy"][1] + ttl[$"h"]
 	    e[$"w"] = e[$"xy"][2] - e[$"xy"][0]
 	    e[$"h"] = e[$"xy"][3] - e[$"xy"][1]
@@ -381,6 +385,7 @@ function frame_minimize(e) {
 		
 	}
 	
+	FF_layout_apply(e)
 	return noone
 	
 }
@@ -754,11 +759,7 @@ function FF_layout_apply(e) {
     var sw = max(1,runtime.runtime_width)
     var sh = max(1,runtime.runtime_height)
 
-    // Respect existing full-width/full-height settings, except when minimized.
-    if(!e.ttl_cfg.mbtn) {
-        if(!e.resize_w) e.w = max(1,sw-e.marginx*2)
-        if(!e.resize_h) e.h = max(1,sh-e.marginy*2)
-    }
+    FF_size_apply(e)
 
     var vh = FF_layout_visible_height(e)
     if(cfg.enabled) {
@@ -842,6 +843,211 @@ function FF_layout_drag(e, dx, dy) {
         e.xy[1] += dy
     }
     FF_layout_apply(e)
+}
+
+#endregion
+
+#region Frame sizing
+
+// Requested dimensions are independent of the resolved dimensions.
+// Relative values are fractions of the UI viewport, not the game room.
+function FFFrameSize(_w,_h) constructor {
+    enabled = false
+    mode_w = FF_size_mode.legacy
+    mode_h = FF_size_mode.legacy
+    requested_w = _w
+    requested_h = _h
+    min_w = 1
+    min_h = 1
+    max_w = noone
+    max_h = noone
+    fit_viewport = true
+    aspect = 0
+    aspect_satisfied = true
+}
+
+function FF_size_mode_valid(mode) {
+    return is_real(mode) and floor(mode) == mode and mode >= FF_size_mode.legacy and mode <= FF_size_mode.fill
+}
+
+// Configure both axes atomically. Fill uses existing frame margins.
+// Relative sizes use nonnegative fractions (1 = full viewport).
+function FF_frame_set_size(uid, width, height, mode_w = FF_size_mode.fixed, mode_h = FF_size_mode.fixed) {
+    var e = FF_frame_get(uid)
+    if(e == noone or !FF_size_mode_valid(mode_w) or !FF_size_mode_valid(mode_h)) return false
+    if(!is_real(width) or !is_real(height) or width < 0 or height < 0) return false
+    if((mode_w == FF_size_mode.fixed or mode_w == FF_size_mode.relative) and width <= 0) return false
+    if((mode_h == FF_size_mode.fixed or mode_h == FF_size_mode.relative) and height <= 0) return false
+    var cfg = e.size_cfg
+    cfg.enabled = true
+    cfg.mode_w = mode_w
+    cfg.mode_h = mode_h
+    cfg.requested_w = width
+    cfg.requested_h = height
+    FF_layout_apply(e)
+    return true
+}
+
+function FF_frame_set_constraints(uid, min_w = 1, min_h = 1, max_w = noone, max_h = noone, fit_viewport = true) {
+    var e = FF_frame_get(uid)
+    if(e == noone or !is_real(min_w) or !is_real(min_h)) return false
+    if(min_w < 1 or min_h < 1) return false
+    if(max_w != noone and (!is_real(max_w) or max_w < min_w)) return false
+    if(max_h != noone and (!is_real(max_h) or max_h < min_h)) return false
+    var cfg = e.size_cfg
+    cfg.enabled = true
+    cfg.min_w = min_w
+    cfg.min_h = min_h
+    cfg.max_w = max_w
+    cfg.max_h = max_h
+    cfg.fit_viewport = fit_viewport
+    FF_layout_apply(e)
+    return true
+}
+
+// Aspect ratios apply to design dimensions. A naturally autosized height
+// is incompatible with an exact visible aspect ratio; reject that combination.
+function FF_frame_set_aspect(uid, ratio = 0) {
+    var e = FF_frame_get(uid)
+    if(e == noone or !is_real(ratio) or ratio < 0) return false
+    if(ratio > 0 and !e.resize and e.autosize) return false
+    var cfg = e.size_cfg
+    cfg.enabled = true
+    cfg.aspect = ratio
+    FF_layout_apply(e)
+    return true
+}
+
+function FF_frame_reset_size(uid) {
+    var e = FF_frame_get(uid)
+    if(e == noone) return false
+    var width = e.w
+    var height = e.h
+    if(e.ttl_cfg.mbtn) {
+        width = e.wo
+        height = e.ho
+    }
+    e.size_cfg = new FFFrameSize(width,height)
+    FF_layout_apply(e)
+    return true
+}
+
+function FF_size_axis(mode, requested, current, viewport, margin, legacy_resize) {
+    switch(mode) {
+        case FF_size_mode.fixed: return requested
+        case FF_size_mode.relative: return requested*viewport
+        case FF_size_mode.fill: return viewport-margin*2
+    }
+    if(!legacy_resize) return viewport-margin*2
+    return current
+}
+
+// Resolve constraints in one place. Viewport/max bounds win if a minimum
+// cannot fit. When aspect and bounds conflict, use legal independent dimensions.
+function FF_size_constrain(e, width, height, preferred_axis = -1) {
+    var cfg = e.size_cfg
+    var runtime = global.ff.FF
+    var sw = max(1,runtime.runtime_width)
+    var sh = max(1,runtime.runtime_height)
+    var hi_w = infinity
+    var hi_h = infinity
+    if(cfg.max_w != noone) hi_w = cfg.max_w
+    if(cfg.max_h != noone) hi_h = cfg.max_h
+    if(cfg.fit_viewport) {
+        hi_w = min(hi_w,sw)
+        hi_h = min(hi_h,sh)
+    }
+    var lo_w = cfg.min_w
+    if(e.title) lo_w = max(lo_w,e.ttl_cfg.w_mn)
+    var lo_h = cfg.min_h
+    if(e.title) lo_h = max(lo_h,runtime.margin.STR_H*1.5)
+    if(e.tab_group) lo_h = max(lo_h,runtime.margin.STR_H*3)
+    lo_w = min(lo_w,hi_w)
+    lo_h = min(lo_h,hi_h)
+
+    cfg.aspect_satisfied = true
+    var ratio = cfg.aspect
+    if(ratio > 0 and !(!e.resize and e.autosize)) {
+        var lo = max(lo_w,lo_h*ratio)
+        var hi = min(hi_w,hi_h*ratio)
+        if(lo <= hi) {
+            var desired = min(width,height*ratio)
+            if(preferred_axis == 0) desired = width
+            else if(preferred_axis == 1) desired = height*ratio
+            width = clamp(desired,lo,hi)
+            height = width/ratio
+            return [width,height]
+        }
+        cfg.aspect_satisfied = false
+    } else if(ratio > 0) cfg.aspect_satisfied = false
+    return [clamp(width,lo_w,hi_w),clamp(height,lo_h,hi_h)]
+}
+
+function FF_size_apply(e) {
+    if(e.ttl_cfg.mbtn) return noone
+    var runtime = global.ff.FF
+    var sw = max(1,runtime.runtime_width)
+    var sh = max(1,runtime.runtime_height)
+    var cfg = e.size_cfg
+    if(!cfg.enabled) {
+        if(!e.resize_w) e.w = max(1,sw-e.marginx*2)
+        if(!e.resize_h) e.h = max(1,sh-e.marginy*2)
+        if(e.title) e.w = clamp(e.w,min(e.ttl_cfg.w_mn,sw),sw)
+        return noone
+    }
+    var width = FF_size_axis(cfg.mode_w,cfg.requested_w,e.w,sw,e.marginx,e.resize_w)
+    var height = FF_size_axis(cfg.mode_h,cfg.requested_h,e.h,sh,e.marginy,e.resize_h)
+    var size = FF_size_constrain(e,width,height)
+    e.w = max(1,size[0])
+    e.h = max(1,size[1])
+    return noone
+}
+
+// Resize the requested dimensions, not just the temporary resolved size.
+// Fill axes are not manually resizable; legacy axes retain their old flags.
+function FF_size_drag(e, dx, dy) {
+    if(e.ttl_cfg.mbtn or !e.resize) return false
+    var runtime = global.ff.FF
+    var sw = max(1,runtime.runtime_width)
+    var sh = max(1,runtime.runtime_height)
+    var cfg = e.size_cfg
+    var can_w = e.resize_w and (!cfg.enabled or cfg.mode_w != FF_size_mode.fill)
+    var can_h = e.resize_h and (!cfg.enabled or cfg.mode_h != FF_size_mode.fill)
+    var width = e.w
+    var height = e.h
+    if(!can_w and !can_h) return false
+    if(can_w) width += dx
+    if(can_h) height += dy
+    e.wo = e.w
+    e.ho = e.h
+
+    if(!cfg.enabled) {
+        var min_w = runtime.margin.RW8
+        if(e.title) min_w = e.ttl_cfg.w_mn
+        if(can_w) e.w = clamp(width,min(min_w,sw),sw)
+        if(can_h) e.h = clamp(height,min(runtime.margin.RH8,sh),sh)
+    } else {
+        var axis = 0
+        if(!can_w or (can_h and abs(dy)/max(1,e.h) > abs(dx)/max(1,e.w))) axis = 1
+        // With one locked axis, preserve it as the aspect driver.
+        if(cfg.aspect > 0) {
+            if(!can_w) axis = 0
+            else if(!can_h) axis = 1
+        }
+        var size = FF_size_constrain(e,width,height,axis)
+        e.w = size[0]
+        e.h = size[1]
+        if(can_w) {
+            if(cfg.mode_w == FF_size_mode.relative) cfg.requested_w = e.w/sw
+            else if(cfg.mode_w == FF_size_mode.fixed) cfg.requested_w = e.w
+        }
+        if(can_h) {
+            if(cfg.mode_h == FF_size_mode.relative) cfg.requested_h = e.h/sh
+            else if(cfg.mode_h == FF_size_mode.fixed) cfg.requested_h = e.h
+        }
+    }
+    FF_layout_apply(e)
+    return true
 }
 
 #endregion
