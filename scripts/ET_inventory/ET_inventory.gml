@@ -109,70 +109,65 @@ function init_inv(pmli) {
 }
 
 function add_to_inv(pmli, e) {
-	
-	// Params
-	// Extract
-	var inv = get_p_inv(pmli)
-	
-	var stack = e[$"ref"].stack
-	var no_stack = !stack
-	var cmp = inv[$"cmpnt_cfg"][$"varr"][3][0]
-	var g = cmp[$"grid"]
-	var gw = ds_grid_width(g)
-	var gh = ds_grid_height(g)
-	for(var iy = 0; iy < gh; iy++) {
-		
-	    for(var ix = 0; ix < gw; ix++) {
-			
-	        if(stack and !no_stack and g[#ix,iy][$"val_arr"] != noone) {
-				
-	            // UID Match
-	            if(g[#ix,iy][$"val_arr"][0][$"ref"].uid == e[$"ref"].uid) {
-					
-	                // Fit in stack?
-	                var sz = array_length_1d(g[#ix,iy][$"val_arr"])
-	                if(sz < e[$"ref"].stack_lim) {
-						
-	                    // Add to Stack and Return True
-	                    g[#ix,iy][$"val_arr"][sz] = e
-	                    return true
-						
-	                }
-					
-	            }
-				
-	        // Get Next Empty Slot
-	        } else if(g[#ix,iy][$"val"] == noone and g[#ix,iy][$"val_arr"] == noone
-	            and no_stack) {
-				
-	            // If Stack, add to val_arr, if not add to val
-	            // Then return True
-	            if(stack) {
-					
-	                g[#ix,iy][$"val_arr"] = []
-	                g[#ix,iy][$"val_arr"][0] = e
-					
-	            } else g[#ix,iy][$"val"] = e
-				
-	            return true
-				
-	        }
-        
-	        // If No Stack found, restart and get next open inv
-	        if(stack and !no_stack and iy >= gh-1 and ix >= gw-1) {
-				
-	            no_stack = true
-	            iy = -1
-				
-	        }
-        
-	    }
-		
-	}
-	
-	// If no open ever found return false
-	return false
-	
+    
+    #region Inventory reference
+    
+    var inv = get_p_inv(pmli)
+    if(!is_struct(inv) or !is_struct(e)) return false
+    var ref = e[$"ref"]
+    if(!is_struct(ref)) return false
+    var g = inv[$"cmpnt_cfg"][$"varr"][3][0][$"grid"]
+    var gw = ds_grid_width(g)
+    var gh = ds_grid_height(g)
+    
+    #endregion
+    
+    #region Find existing compatible stack
+    
+    if(ref.stack) {
+        for(var iy = 0; iy < gh; iy++) {
+            for(var ix = 0; ix < gw; ix++) {
+                var slot = g[#ix,iy]
+                var stack = slot[$"val_arr"]
+                if(!is_array(stack)) continue
+                var count = array_length(stack)
+                if(count == 0 or count >= ref.stack_lim) continue
+                if(stack[0][$"ref"].uid != ref.uid) continue
+                if(!slot_drag_type_check(ref,slot[$"type"])) continue
+                array_push(stack,e)
+                slot.val_arr = stack
+                return true
+            }
+        }
+    }
+    
+    #endregion
+    
+    #region Find free compatible slot
+    
+    for(var iy = 0; iy < gh; iy++) {
+        for(var ix = 0; ix < gw; ix++) {
+            var slot = g[#ix,iy]
+            if(slot[$"val"] != noone) continue
+            var stack = slot[$"val_arr"]
+            if(is_array(stack) and array_length(stack) > 0) continue
+            if(!slot_drag_type_check(ref,slot[$"type"])) continue
+            if(ref.stack) {
+                slot.val = noone
+                slot.val_arr = [e]
+            } else {
+                slot.val = e
+                slot.val_arr = noone
+            }
+            return true
+        }
+    }
+    
+    #endregion
+    
+    // Keep the world item if no inventory slot can accept it.
+    return false
+    
 }
 
 function get_p_inv(pmli) {

@@ -3179,10 +3179,11 @@ function slot_grid_draw(cmp) {
 	                    else txt = ge[$"val"][$"ref"].str
 	                    var txtx = lerp(xy[0],xy[2],0.5)
 	                    var txty = lerp(xy[1],xy[3],0.5)
-	                    var txtw = xy[2]-xy[0]
-	                    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
-	                        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
-	                            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	                    var txtw = max(1,xy[2]-xy[0]-global.ff.FF.margin.SM*2)
+                    // Fit long item names rather than silently hiding occupied slots.
+                    var scl = min(1,txtw/max(1,string_width(txt)),max(1,xy[3]-xy[1])/max(1,string_height(txt)))
+                    draw_text_transformed_color(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
+                        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 						
 	                    if(ge[$"val_arr"] != noone) {
 							
@@ -3310,9 +3311,9 @@ function slot_grid_draw(cmp) {
 	                                    var limit = ge[$"val_arr"][0][$"ref"].stack_lim*global.ff.FF.stack_pickup_multiplier
 	                                    var sz = array_length_1d(ge[$"val_arr"])
 										
-	                                    repeat(max(1,round(slot_stack_take/2))) {
+	                                    repeat(max(1,round(slot_stack_give/2))) {
 											
-	                                        if(ge[$"val_arr"] != [] and ds_list_size(global.ff.FF.mouse_drag_list) < limit) {
+	                                        if(is_array(ge[$"val_arr"]) and array_length(ge[$"val_arr"]) > 0 and ds_list_size(global.ff.FF.mouse_drag_list) < limit) {
 	                                            var pop_arr = FF_array_pop_front(ge[$"val_arr"])
 	                                            ds_list_add(global.ff.FF.mouse_drag_list,pop_arr[0])
 	                                            ge[$"val_arr"] = pop_arr[1]
@@ -3328,7 +3329,7 @@ function slot_grid_draw(cmp) {
 										
 										repeat(sz) {
 											
-	                                        if(ge[$"val_arr"] != [] and ds_list_size(global.ff.FF.mouse_drag_list) < limit) {
+	                                        if(is_array(ge[$"val_arr"]) and array_length(ge[$"val_arr"]) > 0 and ds_list_size(global.ff.FF.mouse_drag_list) < limit) {
 	                                            var pop_arr = FF_array_pop_front(ge[$"val_arr"])
 	                                            ds_list_add(global.ff.FF.mouse_drag_list,pop_arr[0])
 	                                            ge[$"val_arr"] = pop_arr[1]
@@ -3343,7 +3344,7 @@ function slot_grid_draw(cmp) {
 	                                    ds_list_add(global.ff.FF.mouse_drag_list, pop_arr[0])
 	                                    ge[$"val_arr"] = pop_arr[1]
 										
-	                                    if(ge[$"val_arr"] == [])
+	                                    if(is_array(ge[$"val_arr"]) and array_length(ge[$"val_arr"]) == 0)
 	                                        ge[$"val_arr"] = noone
 										
 	                                }
@@ -3411,7 +3412,7 @@ function slot_grid_draw(cmp) {
 	                                // No key, put one
 	                                } else ge[$"val_arr"][array_length_1d(ge[$"val_arr"])] = list_pop(global.ff.FF.mouse_drag_list)
 									
-	                                if(ge[$"val_arr"] == []) ge[$"val_arr"] = noone
+	                                if(is_array(ge[$"val_arr"]) and array_length(ge[$"val_arr"]) == 0) ge[$"val_arr"] = noone
 									
 	                                // Destroy Drag List if empty; Set to noone
 	                                if(ds_list_empty(global.ff.FF.mouse_drag_list)) {
@@ -3608,9 +3609,12 @@ function toggle_draw(cmp) {
 	    var txtx = cmp.xy[2] + global.ff.FF.margin.MD
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
 	    var txtw = cmp[$"bound"][2]-txtx
-	    if(txtx+string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < cmp[$"bound"][2])
-	        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
+	    // Long labels must remain visible within their allocated layout width.
+	    if(!is_undefined(txt) and txt != noone and txt != "" and txtw > 0) {
+	        var scl = min(1,txtw/max(1,string_width(txt)),max(1,cmp.xy[3]-cmp.xy[1])/max(1,string_height(txt)))
+	        draw_text_transformed_color(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	    }
 		
 	#endregion
 	
