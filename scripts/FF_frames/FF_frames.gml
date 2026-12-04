@@ -412,6 +412,17 @@ function frame_minimize(e) {
 	
 	ttl[$"mbtn"] = !ttl[$"mbtn"]
 	e.resize_gesture = false
+
+    // Hidden components cannot retain keyboard focus or an open popup.
+    if(ttl.mbtn) {
+        var registry = global.ff.FF.frame
+        var nodes = FF_component_tree_collect(e,[])
+        for(var i = 0; i < array_length(nodes); i++) {
+            var cmp = nodes[i]
+            if(cmp[$"cmpnt_type"] == FF_component.drop) cmp.state = false
+            if(registry.component_focus == cmp) FF_input_clear_component()
+        }
+    }
 	
 	// Set new width/height; Made sloppy xx/yy adjustements
 	// inorder to stop window from moving around when (un)minimizing
