@@ -958,6 +958,7 @@ function FF_init_frames() {
         M.ET.runtime_console[$"fg"] = true
         M.ET.runtime_console[$"focus"] = true
         M.ET.runtime_console[$"focus_lock"] = true
+        M.ET.runtime_console.layer = FF_layer.overlay
         M.ET.runtime_console[$"mode"] = FF_content.con
         M.ET.runtime_console[$"resize"] = true
         M.ET.runtime_console[$"resize_w"] = false

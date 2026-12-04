@@ -405,6 +405,7 @@ function init_player_hud_stats(pmli) {
 	var gfi = gui_frame_create(M.FF.margin.RW4,M.FF.margin.RH4,string("{0}{1}{2}",M.ET.UID.hud_stat[0],pmli,M.ET.UID.hud_stat[1]))
 	var e = M.FF.frame.map_list[|gfi]
 	e[$"fg"] = true
+	e.layer = FF_layer.hud
 	e[$"mode"] = FF_content.cmpnt
 	e[$"hvalign"] = [fa_left,fa_top]
 	e[$"autodrag"] = true
