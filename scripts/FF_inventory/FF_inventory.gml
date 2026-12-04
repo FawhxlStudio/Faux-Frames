@@ -121,8 +121,8 @@ function slot_drag_type_check(drag_ref, slot_type) {
 	                if(drag_ref.slots[i] == slot_type.uid) {
 						
 	                    if(global.ff.FF.debug_slot_grid_types)
-	                        trace("slot type match?: " + drag_ref.slots[i]
-	                            + " matches " + slot_type + " (match found; true)")
+	                        trace("slot type match?: " + string(drag_ref.slots[i])
+	                            + " matches " + string(slot_type.uid) + " (match found; true)")
 	                    return true
 						
 	                }
