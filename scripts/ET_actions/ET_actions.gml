@@ -199,7 +199,6 @@ function ET_button_action(cmp) {
 			
 	        #region Single Player
 				
-	            init_log(0)
 	            init_inv(0)
 	            fini_char(0)
 				
@@ -306,32 +305,6 @@ function ET_button_action(cmp) {
 			
 	    }
 		
-	    case FF_action.journal_add: {
-			
-	        // If parent set..
-	        if(!is_undefined(cmp[$"parent"]) or cmp[$"parent"] != noone) {
-				
-	            var l = cmp[$"parent"][$"cmp_list"]
-	            var btn = entry_button_create([],cmp[$"bgc"],cmp[$"bga"],cmp[$"fgc"],cmp[$"fga"],"Entry "+string(cmp[$"i"]),FF_action.journal_entry,true)
-            btn.on_update = ET_journal_entry_update
-            btn.on_delete = delete_entry
-	            btn[$"w_pct"] = 1
-	            btn[$"h_pct"] = .1
-	            btn[$"hvalign"] = [fa_left,fa_center]
-	            btn[$"parent"] = cmp[$"parent"]
-	            btn[$"ref"] = {}
-	            var ref = btn[$"ref"]
-	            ref[$"uid"] = "Entry "+string(cmp[$"i"])
-	            ref[$"map_xy"] = noone
-	            ref[$"color"] = cloth_color_arr()[0]
-	            ref[$"str_arr"] = noone
-	            ds_list_add(l,btn)
-				
-	        }
-			
-	        break
-			
-	    }
 		
 	    default: break
 		
@@ -413,82 +386,6 @@ function ET_color_picker_action(cmp) {
 	
 }
 
-function ET_container_action(cmp) { // ISSUE HERE
-	
-	// Params
-	
-	// Action Logic
-	/*
-	switch(cmp[$"action"]) {
-		
-	    #region Journal Container
-			
-	        case FF_action.journal_entry: {
-                
-	            #region Component Gets
-					
-	                var varr = cmp[$"cmpnt_cfg"][$"varr"]
-	                var title_inpf = varr[0][0]
-	                var pin_btn = varr[1][0]        // TODO : Need Map
-	                var color_pick = varr[1][1]     
-	                var note_multf = varr[3][0]     // TODO : Need Multiline
-					
-	            #endregion
-				
-	            if(cmp[$"ref"] != noone) {
-					
-	                title_inpf[$"active"] = true
-	                pin_btn[$"active"] = true
-	                color_pick[$"active"] = true
-	                note_multf[$"active"] = true
-					
-	                if(cmp[$"load"]) {
-						
-	                    title_inpf[$"inp_cfg"][$"str"] = cmp[$"ref"][$"uid"]
-	                    // TODO Pin
-	                    goto_color(color_pick,cmp[$"ref"][$"color"])
-	                    // TODO Notes
-	                    cmp[$"load"] = false
-						
-	                } else {
-						
-	                    cmp[$"ref"][$"uid"] = title_inpf[$"inp_cfg"][$"str"]
-	                    // TODO Pin
-	                    cmp[$"ref"][$"color"] = cloth_color_arr()[color_pick[$"opt_cfg"][$"val"]]
-	                    // TODO Notes
-						
-	                }
-					
-	            } else {
-					
-	                title_inpf[$"inp_cfg"][$"str"] = ""
-	                // TODO Pin
-	                goto_color(color_pick,cloth_color_arr()[0])
-	                // TODO Notes
-	                cmp[$"load"] = false
-					
-	                title_inpf[$"active"] = false
-	                pin_btn[$"active"] = false
-	                color_pick[$"active"] = false
-	                note_multf[$"active"] = false
-					
-	            }
-				
-	            break
-				
-	        }
-			
-	    #endregion
-		
-	    default: break
-		
-	}
-	*/
-	
-	// Return
-	return noone
-	
-}
 
 function ET_dropwdown_action(cmp) {
 	
@@ -528,40 +425,6 @@ function ET_dropwdown_action(cmp) {
 	
 }
 
-function ET_entry_button_action(cmp) {
-	
-	
-	switch(cmp[$"action"]) {
-		
-	    case FF_action.journal_entry: {
-			
-	        // If ref set..
-	        if(!is_undefined(cmp[$"ref"]) or cmp[$"ref"] != noone) {
-				
-	            var ref = cmp[$"ref"]
-	            var varr = cmp[$"parent"][$"parent"][$"cmpnt_cfg"][$"varr"]
-	            var contain = varr[1][2]
-				
-	            if(ref != contain[$"ref"]) {
-					
-	                contain[$"ref"] = ref
-	                contain[$"load"] = true
-					
-	            } else contain[$"ref"] = noone
-				
-	        }
-			
-	        break
-			
-	    }
-		
-	    default: break
-		
-	}
-	
-	return noone
-	
-}
 
 function ET_input_field_action(cmp) {
 	
@@ -628,17 +491,6 @@ function ET_input_field_action(cmp) {
 			
 	    }
 		
-	    case FF_action.journal_uid: {
-			
-	        if(!is_undefined(cmp[$"ref"]) and cmp[$"ref"] != noone) {
-				
-	            cmp[$"ref"][$"uid"] = npt[$"str"]
-				
-	        }
-			
-	        break
-			
-	    }
 		
 	    default: break
 		
@@ -949,47 +801,8 @@ function ET_toggle_action(cmp) {
 	
 }
 
-// From Color Picker
-function goto_color(cmp, goto) {
-	
-	// Params
-	
-	// Init & Loop
-	var found = false
-	for(var i = 0; i < array_length_1d(cloth_color_arr()); i++) {
-		
-	    var c = cloth_color_arr()[i]
-	    if(c == goto) {
-			
-	        found = true
-	        cmp[$"opt_cfg"][$"val"] = i
-	        break
-			
-	    }
-		
-	}
-	
-	return found
-	
-}
 
 
-// Temporary journal-specific hooks; removed during FF-02f.
-function ET_journal_entry_update(cmp) {
-    if(cmp[$"ref"] != noone) {
-                
-	                cmp[$"str"] = cmp[$"ref"][$"uid"]
-	                // TODO Pin
-	                var c = get_color_rgb(cmp[$"ref"][$"color"].rgb)
-	                cmp[$"bgc"] = []
-	                cmp[$"bgc"][0] = cmp[$"ref"][$"color"].rgb
-	                cmp[$"bgc"][1] = cmp[$"ref"][$"color"].rgb
-	                cmp[$"bgc"][2] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
-	                cmp[$"bgc"][3] = make_color_rgb(c[0]/2,c[1]/2,c[2]/2)
-	                // TODO Notes
-                
-	            }
-}
 
 function ET_preview_draw(cmp, ref, xx, yy) {
     if(ref[$"type"] != FFv.player) return noone
@@ -1001,9 +814,7 @@ function ET_register_ui_actions() {
     var handlers = global.ff.FF.action_handlers
     handlers[$string(FF_component.btn)] = ET_button_action
     handlers[$string(FF_component.col_pckr)] = ET_color_picker_action
-    handlers[$string(FF_component.contain)] = ET_container_action
     handlers[$string(FF_component.drop)] = ET_dropwdown_action
-    handlers[$string(FF_component.ent_btn)] = ET_entry_button_action
     handlers[$string(FF_component.inpf)] = ET_input_field_action
     handlers[$string(FF_component.iter)] = ET_iterator_action
     handlers[$string(FF_component.sldr)] = ET_slider_action

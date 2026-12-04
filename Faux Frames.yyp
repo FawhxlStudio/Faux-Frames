@@ -43,7 +43,6 @@
     {"id":{"name":"ET_draws","path":"scripts/ET_draws/ET_draws.yy",},},
     {"id":{"name":"ET_entities","path":"scripts/ET_entities/ET_entities.yy",},},
     {"id":{"name":"ET_inventory","path":"scripts/ET_inventory/ET_inventory.yy",},},
-    {"id":{"name":"ET_journal","path":"scripts/ET_journal/ET_journal.yy",},},
     {"id":{"name":"ET_menus","path":"scripts/ET_menus/ET_menus.yy",},},
     {"id":{"name":"ET_player","path":"scripts/ET_player/ET_player.yy",},},
     {"id":{"name":"ET_settings","path":"scripts/ET_settings/ET_settings.yy",},},

@@ -643,31 +643,28 @@ function FF_init_frames() {
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        cmp_cfg[$"varr"][11][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.log.str + " : ",[fa_right,fa_center])
+                        cmp_cfg[$"varr"][11][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.map.str + " : ",[fa_right,fa_center])
                         cmp = cmp_cfg[$"varr"][11][2]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][11][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.log,true)
+                        cmp_cfg[$"varr"][11][3] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.map,true)
                         cmp = cmp_cfg[$"varr"][11][3]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
                         cmp[$"hvalign"] = []
                         cmp[$"hvalign"][0] = fa_middle
                         cmp[$"hvalign"][1] = fa_center
-                        
-                        // Next Row
-                        cmp_cfg[$"varr"][12][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],M.ET.command.map.str + " : ",[fa_right,fa_center])
+                        // White Space Components (Empty Labels)
+                        cmp_cfg[$"varr"][12][0] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],"",[fa_middle,fa_center])
                         cmp = cmp_cfg[$"varr"][12][0]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp_cfg[$"varr"][12][1] = bind_button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],M.ET.command.map,true)
+                        cmp_cfg[$"varr"][12][1] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],"",[fa_middle,fa_center])
                         cmp = cmp_cfg[$"varr"][12][1]
                         cmp[$"w_pct"] = .2
                         cmp[$"h_pct"] = .1
-                        cmp[$"hvalign"] = []
-                        cmp[$"hvalign"][0] = fa_middle
-                        cmp[$"hvalign"][1] = fa_center
-                        // White Space Components (Empty Labels)
+                        
+                    // White Space Components (Empty Labels)
                         cmp_cfg[$"varr"][12][2] = label_create([0,0,0,0],frame[$"fgc"],frame[$"fga"],"",[fa_middle,fa_center])
                         cmp = cmp_cfg[$"varr"][12][2]
                         cmp[$"w_pct"] = .2

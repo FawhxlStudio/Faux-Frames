@@ -76,14 +76,7 @@ randomize()
         iter_cha,
         iter_fat,
         char_done,
-        char_cancel,
-        journal_add,
-        journal_entry,
-        journal_uid,
-        journal_pin,
-        journal_color,
-        journal_notes
-            
+        char_cancel
     }
         
     enum FF_game {
@@ -454,13 +447,6 @@ randomize()
                             
                     },
                         
-                    log: {
-                            
-                        str:"Journal",
-                        ky:ord("J"),
-                        val:12
-                            
-                    },
                         
                     map: {
                             

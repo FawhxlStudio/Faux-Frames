@@ -10,11 +10,9 @@ if(FF.debug) trace("Step")
             #region In-Game Menu Override Update
                 
                 var inv_i = get_frame(ET.command.inv.str + " : Player 0")
-                var log_i = get_frame(ET.command.log.str + " : Player 0")
                 FF.frame.ingame_override = false
                 
-                if((inv_i != noone and FF.frame.map_list[|inv_i][$"active"])
-                    or (log_i != noone and FF.frame.map_list[|log_i][$"active"]))
+                if(inv_i != noone and FF.frame.map_list[|inv_i][$"active"])
                     FF.frame.ingame_override = true
                 
             #endregion
@@ -171,19 +169,8 @@ if(FF.debug) trace("Step")
                             frame[$"active"] = !frame[$"active"]
                             FF.frame.focus = gfi
                             
-                        // Toggle Journal
-                        } else if(keyboard_check_pressed(ET.command.log.ky)
-                            and ((FF.frame.ingame_override and FF.frame.map_list[|log_i][$"active"]) or !FF.frame.ingame_override)
-                            and FF.frame.component_focus == noone and !FF.frame.menu_override) {
-                            
-                            var gfi = get_frame(ET.command.log.str + ET.command.menu_infix + "0")
-                            gfi = set_top_frame(gfi)
-                            var frame = FF.frame.map_list[|gfi]
-                            frame[$"active"] = !frame[$"active"]
-                            FF.frame.focus = gfi
-                            
                         }
-                        
+
                     #endregion
                     
                 #endregion
