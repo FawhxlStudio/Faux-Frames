@@ -24,9 +24,20 @@ function dropdown_update(cmp) {
 	
 	// Keep menu inline with the dropdown field
 	menu[$"xy"][0] = cmp[$"xy"][0]
-	menu[$"xy"][1] = cmp[$"xy"][3]
+	var _top=cmp.xy[3]
+    if(menu[$"keep_in_frame"] == true) {
+        var _rt=global.ff.FF
+        var _frame=_rt.frame.drawing_frame
+        if(is_struct(_frame)) {
+            var _bottom=_frame.xy[3]-_rt.surface_xy[1]
+            var _ceiling=_frame.xy[1]-_rt.surface_xy[1]
+            if(_top+menu.h>_bottom and cmp.xy[1]-menu.h>=_ceiling)
+                _top=cmp.xy[1]-menu.h
+        }
+    }
+    menu[$"xy"][1] = _top
 	menu[$"xy"][2] = cmp[$"xy"][2]-menu[$"offx"]
-	menu[$"xy"][3] = cmp[$"xy"][3]+menu[$"h"]
+	menu[$"xy"][3] = _top+menu.h
 	
 	return noone
 	
@@ -95,7 +106,7 @@ function FF_input_field_sync(cmp) {
         value = string_copy(value,1,max(0,npt.limit))
     var margin = global.ff.FF.margin
     var available = max(0,cmp.xy[2]-cmp.xy[0]-margin.SM-margin.STR_H-1)
-    while(string_length(value)>0 and string_width(value)>available)
+    while(cmp[$"allow_long_text"]!=true and string_length(value)>0 and string_width(value)>available)
         value = string_copy(value,1,string_length(value)-1)
 
     npt.str = value

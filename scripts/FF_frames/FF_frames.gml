@@ -307,7 +307,11 @@ function FF_frame_close(uid) {
     var nodes = FF_component_tree_collect(e,[])
     for(var i = 0; i < array_length(nodes); i++) {
         var cmp = nodes[i]
-        if(cmp[$"cmpnt_type"] == FF_component.drop) cmp.state = false
+        if(cmp[$"cmpnt_type"] == FF_component.drop) {
+            cmp.state = false
+            if(cmp[$"require_press"] == true) { cmp.press_owned=false; cmp.option_press=noone; }
+        }
+        if(cmp[$"require_press"] == true) cmp.press_owned=false
         if(registry.component_focus == cmp) FF_input_clear_component()
     }
     e.active = false

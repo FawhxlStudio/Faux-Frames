@@ -1,6 +1,6 @@
 // Draw primary and secondary content together per layer, so a lower popup or
 // scrollbar cannot paint over a higher layer. Cursor/debug remain global overlays.
-function FF_draw_layers() {
+function FF_draw_layers(after_layer = noone) {
     var registry = global.ff.FF.frame
     registry.overlay_open = false
     for(var i = FF_layer.background; i <= FF_layer.modal; i++) {
@@ -8,6 +8,7 @@ function FF_draw_layers() {
         draw_gui_frames(i)
         if(registry.draw_break) break
         draw_gui_frames2(i)
+        if(!registry.draw_break and FF_has_callback(after_layer)) after_layer(i)
     }
     registry.drawing_frame = noone
     if(!registry.draw_break) registry.menu_override = registry.overlay_open or registry.component_focus != noone
@@ -460,6 +461,8 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	        if(e[$"tab_group"] and !ttl[$"mbtn"]) {
             
 	            var tar = global.ff.FF.frame.tab_array_map[$string(tg[$"uid"])]
+                var strict_tab_press = (tg[$"require_press"] == true)
+                if(strict_tab_press and (global.ff.FF.MBLP or !global.ff.FF.MBL and !global.ff.FF.MBLR)) tg.press_uid = noone
 	            var sz = 0
                 if(is_array(tar)) sz = array_length(tar)
 	            var tw = (tg[$"xy"][2]-tg[$"xy"][0])/max(1,sz)
@@ -475,6 +478,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                var xy = [tg[$"xy"][0]+totw,tg[$"xy"][1],tg[$"xy"][0]+tw+totw,tg[$"xy"][3]]
 	                in_t = FF_frame_pointer_here() and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > xy[0] and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < xy[2] and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xy[1] and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xy[3]
 	                if(in_t) {
+                    if(strict_tab_press and FF_pointer_input("MBLP")) tg.press_uid = uid
                     over_tab = true
                     e.drag_override = true
                 }
@@ -516,7 +520,8 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    FF_theme_text(tmx+totw,tmy,string(uid),ttl[$"fgc"][0],ttl[$"fgc"][1],
 	                        ttl[$"fgc"][2],ttl[$"fgc"][3],a)
                     
-	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0) {
+	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0
+                        and (!strict_tab_press or tg.press_uid == uid)) {
 
                             FF_tab_request(tg.uid,uid)
                         
@@ -883,6 +888,13 @@ function draw_components(e, var_arr) {
 	var marx = e[$"cmpnt_cfg"][$"marginx"]
 	var mary = e[$"cmpnt_cfg"][$"marginy"]
 	var hv   = e[$"cmpnt_cfg"][$"hvalign"]
+    var space_evenly = e.cmpnt_cfg[$"space_evenly"] == true and !scroll and !re_sz and !auto_sz
+    var row_group_size = 1
+    if(space_evenly and is_real(e.cmpnt_cfg[$"row_group_size"]))
+        row_group_size = max(1,floor(e.cmpnt_cfg.row_group_size))
+    var column_group_size = 1
+    if(space_evenly and is_real(e.cmpnt_cfg[$"column_group_size"]))
+        column_group_size = max(1,floor(e.cmpnt_cfg.column_group_size))
 	var x1 = (e[$"xy"][0] + marx) - global.ff.FF.surface_xy[0]
 	var y1 = (e[$"xy"][1] + content_h + mary) - global.ff.FF.surface_xy[1]
 	var x2 = (e[$"xy"][2] - marx) - global.ff.FF.surface_xy[0]
@@ -894,7 +906,7 @@ function draw_components(e, var_arr) {
     
 	    // Init Y Loop
 	    var varrh = array_height_2d(varr)
-	    var remh = e[$"h"]
+	    var remh = e[$"h"] - (space_evenly ? content_h : 0)
 	    var realigny = false
 	    var do_draw = false
 	    var remh_div = 0
@@ -1382,10 +1394,13 @@ function draw_components(e, var_arr) {
 	                                    else cmp[$"xy"][1] = prvy[$"bound"][3]          // If not first on Y-Axis..
                                     
 	                                    // Init x2/y
-	                                    var avg_pct = (cmp[$"w_pct"]+cmp[$"h_pct"])/2
+	                                    var slot_square = cmp[$"square_in_slot"] == true
+                                    var slot_w = max(1,round(cmp.w_pct*ew))
+                                    var slot_side = max(1,min(slot_w,round(cmp.h_pct*eh)))
+                                    var avg_pct = (cmp[$"w_pct"]+cmp[$"h_pct"])/2
 	                                    var avg_wh = (eh+ew)/2
-	                                    cmp[$"xy"][2] = cmp[$"xy"][0] + round(avg_pct*avg_wh)
-	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + round(avg_pct*avg_wh)
+	                                    cmp[$"xy"][2] = cmp[$"xy"][0] + (slot_square ? slot_side : round(avg_pct*avg_wh))
+	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + (slot_square ? slot_side : round(avg_pct*avg_wh))
                                     
 	                                    cmp[$"w"] = cmp[$"xy"][2]-cmp[$"xy"][0]
 	                                    cmp[$"h"] = cmp[$"xy"][3]-cmp[$"xy"][1]
@@ -1411,7 +1426,7 @@ function draw_components(e, var_arr) {
                                     
 	                                    // Space for Text
 	                                    var txt_adj = 0
-	                                    if(cmp[$"str"] != noone or cmp[$"str"] != "")
+	                                    if(!slot_square and cmp[$"str"] != noone and cmp[$"str"] != "")
 	                                        txt_adj = (cmp[$"w"]*2)
                                     
 	                                    // Bounds
@@ -1420,7 +1435,12 @@ function draw_components(e, var_arr) {
 	                                    else cmp[$"bound"][0] = cmp[$"xy"][0]
 	                                    if(prvy == noone) cmp[$"bound"][1] = cmp[$"xy"][1]-mary
 	                                    else cmp[$"bound"][1] = cmp[$"xy"][1]
-	                                    cmp[$"bound"][2] = cmp[$"xy"][2]+marx+txt_adj
+	                                    cmp[$"bound"][2] = cmp[$"xy"][0]+(slot_square ? slot_w : cmp.w)+marx+txt_adj
+                                    if(slot_square) {
+                                        var slot_dx = round((slot_w-slot_side)/2)
+                                        cmp.xy[0] += slot_dx
+                                        cmp.xy[2] += slot_dx
+                                    }
 	                                    cmp[$"bound"][3] = cmp[$"xy"][3]+mary
                                     
 	                                    // Tally Used
@@ -1714,7 +1734,8 @@ function draw_components(e, var_arr) {
 	                                    cmp[$"xy"][3] = cmp[$"xy"][1] + round(cmp[$"h_pct"]*eh)
                                     
 	                                    // Text Width 
-	                                    cmp[$"w_mx"] = cmp[$"xy"][2]-cmp[$"xy"][0]
+	                                    cmp[$"h"] = cmp[$"xy"][3]-cmp[$"xy"][1]
+                                    cmp[$"w_mx"] = cmp[$"xy"][2]-cmp[$"xy"][0]
 	                                    cmp[$"w"] = string_width_ext(cmp[$"str"],global.ff.FF.margin.STR_H,cmp[$"w_mx"])
                                     
 	                                    /* Legacy
@@ -2066,7 +2087,7 @@ function draw_components(e, var_arr) {
 	                            if(hv[0] == fa_middle
 	                                or hv[0] == fa_center) {
                                 
-	                                var addx = floor((remw/varrw)*(ix+(ix+1)))
+	                                var addx = space_evenly ? 2*round(remw*ceil((ix+1)/column_group_size)/(ceil(varrw/column_group_size)+1)) : floor((remw/varrw)*(ix+(ix+1)))
 	                                cmp[$"xy"][0] += ceil(addx*0.5)
 	                                cmp[$"xy"][2] += floor(addx*0.5)
 	                                cmp[$"bound"][0] += ceil(addx*0.5)
@@ -2106,10 +2127,11 @@ function draw_components(e, var_arr) {
 	                        if(hv[1] == fa_middle
 	                            or hv[1] == fa_center) {
                             
-	                            cmp[$"xy"][1] += remh_div
-	                            cmp[$"xy"][3] += remh_div
-	                            cmp[$"bound"][1] += remh_div
-	                            cmp[$"bound"][3] += remh_div
+	                            var addy = space_evenly ? round(remh_div*ceil((iy+1)/row_group_size)) : remh_div
+                                cmp[$"xy"][1] += addy
+                                cmp[$"xy"][3] += addy
+                                cmp[$"bound"][1] += addy
+                                cmp[$"bound"][3] += addy
                             
 	                        }
                             
@@ -2135,8 +2157,10 @@ function draw_components(e, var_arr) {
                                     
 	                                    if(global.ff.FF.debug_components) trace("Draw Button..")
                                     
-	                                    if(button_draw(cmp))
-	                                        in_cmp = true
+	                                    var old_font = draw_get_font()
+	                                    if(!is_undefined(cmp[$"font"])) draw_set_font(cmp.font)
+	                                    if(button_draw(cmp)) in_cmp = true
+	                                    draw_set_font(old_font)
                                     
 	                                    #region Debug Bounds
                                         
@@ -2701,7 +2725,7 @@ function draw_components(e, var_arr) {
                 
 	                // Reset X+Y Loops for Realigning w/ remh or Drawing
 	                if(iy == varrh-1 and ix == varrw-1 and !realigny and !do_draw
-	                    and remh > 0 and varrh > 1 and !e[$"resize"] and !e[$"autosize"]) {
+	                    and remh > 0 and (varrh > 1 or space_evenly) and !e[$"resize"] and !e[$"autosize"]) {
                     
 	                    // Init realigny Stage
 	                    realigny = true
@@ -2714,7 +2738,8 @@ function draw_components(e, var_arr) {
                     
 	                    // Init remh_div
 	                    remh_div = remh
-	                    if(varrh > 1) remh_div = remh/(varrh)
+	                    if(space_evenly) remh_div = max(0,remh)/(ceil(varrh/row_group_size)+1)
+                        else if(varrh > 1) remh_div = remh/(varrh)
 	                    remh = 0
                     
 	                    // Break to realigny stage
@@ -2836,6 +2861,8 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                // Init Menu Stuff
 	                                var c_cnt = round(menu[$"h"]/cell[$"h"])
 	                                var scrolled = false // To make sure we only scroll one at a time.
+                                var strict_press = cmp[$"require_press"] == true
+                                if(strict_press and global.ff.FF.MBLP) cmp.option_press=noone
                                 
 	                                #region Draw Dropdown Menu & Logic
                                     
@@ -2863,8 +2890,8 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
                                                 
 	                                            }
                                             
-	                                            if(global.ff.FF.mouse_gui_y > menu[$"xy"][1]+cy
-	                                                and global.ff.FF.mouse_gui_y < menu[$"xy"][1]+(cy+cell[$"h"])) { // In Menu Cell
+	                                            if(global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]+cy
+                                                    and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < menu[$"xy"][1]+(cy+cell[$"h"])) { // In Menu Cell
                                                 
 	                                                draw_set_alpha(cmp[$"fga"]) 
 	                                                if(FF_pointer_input("MBL") and !array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
@@ -2874,9 +2901,9 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                                FF_theme_rect(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
 	                                                    menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1], cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                                 
-	                                                if(FF_pointer_input("MBLR")) {
-                                                    
-	                                                    opt[$"val"] = opt[$"scrolly"]+iz
+	                                                if(strict_press and FF_pointer_input("MBLP")) cmp.option_press=opt[$"scrolly"]+iz
+                                                if(FF_pointer_input("MBLR") and (!strict_press or cmp.option_press==opt[$"scrolly"]+iz)) {
+                                                    opt[$"val"] = opt[$"scrolly"]+iz
 	                                                    cmp[$"state"] = false
 	                                                    FF_input_focus_frame(e)
 	                                                    dropwdown_action(cmp)
@@ -2906,12 +2933,16 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                        var txty = menu[$"xy"][1]+cy+(cell[$"h"]/2)
 	                                        draw_set_halign(fa_middle)
 	                                        draw_set_valign(fa_center)
-	                                        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,menu[$"w"],cmp[$"bgc"][0],
+	                                        if(cmp[$"fit_text"] == true) {
+                                            var scl=min(1,max(1,menu.w-2*global.ff.FF.margin.SM)/max(1,string_width(txt)),max(1,cell.h-2*global.ff.FF.margin.SM)/max(1,string_height(txt)))
+                                            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.bgc[0],cmp.bgc[1],cmp.bgc[2],cmp.bgc[3],cmp.fga)
+                                        } else FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,menu[$"w"],cmp[$"bgc"][0],
 	                                            cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],cmp[$"fga"])
                                         
 	                                    }
                                     
-	                                    // Un-invert FGC, we're done drawing buttons.
+	                                    if(strict_press and global.ff.FF.MBLR) cmp.option_press=noone
+                                    // Un-invert FGC, we're done drawing buttons.
 	                                    if(!array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
 	                                        cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"])
                                     

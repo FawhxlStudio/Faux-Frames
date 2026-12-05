@@ -430,6 +430,7 @@ function FF_theme_editor_store(_ed,_value) {
     var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
     var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
     if(FF_theme_role_set(_role,_field,_value)) _ed.value=variable_clone(_value);
+    FF_theme_editor_readouts(_ed);
 }
 
 function FF_theme_ui_norm(_rgb) {
@@ -500,6 +501,7 @@ function FF_theme_editor_sync() {
     array_push(_rows,[_ed.status]);
     _e.cmpnt_cfg.varr=_rows;
     _ed.status.str=_rt.theme_status;
+    FF_theme_editor_readouts(_ed);
 }
 
 function FF_theme_ui_sample_draw(_cmp,_ref,_x,_y) {
@@ -624,7 +626,9 @@ function FF_theme_ui_apply_pending() {
 function FF_theme_export_directory() {
     var _home=environment_get_variable(os_type==os_windows ? "USERPROFILE" : "HOME");
     if(!is_string(_home) or _home=="") return game_save_id;
-    return _home+(os_type==os_windows ? "\\" : "/")+"Desktop";
+    var _desktop=_home+(os_type==os_windows ? "\\" : "/")+"Desktop";
+    // If the OS has redirected Desktop, the native picker may choose another folder.
+    return _desktop;
 }
 
 function FF_theme_export_filename(_raw) {
@@ -667,6 +671,7 @@ function FF_theme_export_open(_filename,_back=false) {
     _ex.stage=_filename ? 1 : 0;
     _ex.field=FF_theme_ui_field(_filename ? "File Name: (.json)" : "Save in:",_filename ? "export_name" : "export_dir",0.93,FF_input.none);
     _ex.field.inp_cfg.str=_filename ? _ex.filename : _ex.directory;
+    _ex.field.allow_long_text=true;
     // No callback for editing path text; read the final field at the button.
     _ex.field.on_action=FF_theme_export_field_noop;
     _ex.status=FF_theme_ui_label(_filename ? "Confirm the location in the system Save As dialog." : "Desktop by default. The final Save As dialog can choose another folder.",0.93,0.10);
@@ -753,7 +758,7 @@ function FF_theme_help_tick() {
     FF_theme_display_sync();
     if(!is_struct(_ed)) return;
     var _active=FF_tab_active(_ed.group);
-    var _focused=(os_type==os_windows or os_type==os_macosx or os_type==os_gxgames) ? window_has_focus() : !os_is_paused();
+    var _focused=window_has_focus() and !os_is_paused();
     if(!is_struct(_active) or FF_modal_top()!=noone or !_focused) {
         FF_theme_help_hide();
         if(!is_struct(_active) and is_struct(_rt[$"theme_export"])) FF_theme_export_close();
@@ -816,3 +821,10 @@ function FF_theme_help_tick() {
 
 #endregion
 
+
+// Always-visible values, including while the mouse is not over the sliders.
+function FF_theme_editor_readouts(_ed) {
+    _ed.alpha_label.str="Opacity: "+string(round(_ed.value[0]*100))+"%";
+    _ed.color_a_label.str="Color 1: "+string(round(_ed.brightness_a.val));
+    _ed.color_b_label.str="Color 2: "+string(round(_ed.brightness_b.val));
+}

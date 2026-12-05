@@ -565,3 +565,12 @@ function vert_space_create(xy, bgc_arr, bga, fgc_arr, fga, spcr_w, spcr_h, spcr_
 	return cmp
 	
 }
+
+// Host-controlled native bind button. The callback owns capture, validation and persistence.
+function FF_host_bind_button_create(_xy,_bgc,_bga,_fgc,_fga,_key,_callback) {
+    var _cmp=bind_button_create(_xy,_bgc,_bga,_fgc,_fga,{ky:_key},true);
+    _cmp.host_binding=true; _cmp.on_action=_callback;
+    _cmp.i=0; _cmp.str=""; _cmp.hvalign=[fa_center,fa_middle];
+    _cmp.fit_text=true; _cmp.require_press=true; _cmp.press_owned=false;
+    return _cmp;
+}

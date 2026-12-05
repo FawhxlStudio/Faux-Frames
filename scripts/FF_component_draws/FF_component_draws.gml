@@ -25,10 +25,14 @@ function button_draw(cmp){
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = true // Used to return if mouse is inside button
+	    var strict_press = (cmp[$"require_press"] == true)
+	    var runtime = global.ff.FF
+	    if(strict_press and (runtime.MBLP or !runtime.MBL and !runtime.MBLR)) cmp.press_owned = false
 	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
+	        if(strict_press and FF_pointer_input("MBLP")) cmp.press_owned = true
 	        // Draw
 	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
 	        else draw_set_alpha(cmp.fga*.125)
@@ -36,7 +40,7 @@ function button_draw(cmp){
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 			
 	        // Do Action if Clicked on
-	        if(FF_pointer_input("MBLR")) {
+	        if(FF_pointer_input("MBLR") and (!strict_press or cmp.press_owned)) {
 				
 	            // Undepress look
 	            cmp[$"bgc"] = []
@@ -45,7 +49,7 @@ function button_draw(cmp){
 	            // Do Action
 	            button_action(cmp)
 				
-	        } else if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
+	        } else if(FF_pointer_input("MBL") and (!strict_press or cmp.press_owned) and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
 			
 	    } else {
@@ -64,6 +68,7 @@ function button_draw(cmp){
 	
 	#endregion
 	
+	if(strict_press and runtime.MBLR) cmp.press_owned = false
 	#region Text
 		
 	    var a
@@ -84,7 +89,13 @@ function button_draw(cmp){
 	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]-global.ff.FF.margin.MD
 		
 	    var txtw = cmp.xy[2]-cmp.xy[0]
-	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	    if(cmp[$"fit_text"] == true) {
+	        var available_w = max(1,txtw-2*global.ff.FF.margin.SM)
+	        var available_h = max(1,cmp.xy[3]-cmp.xy[1]-2*global.ff.FF.margin.SM)
+	        var scale = min(1,available_w/max(1,string_width(txt)),available_h/max(1,string_height(txt)))
+	        FF_theme_text_transformed(txtx,txty,txt,scale,scale,0,cmp.fgc[0],
+	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	    } else if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
 	        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
@@ -96,6 +107,8 @@ function button_draw(cmp){
 }
 
 function bind_button_draw(cmp) {
+    // Optional host-owned binding transaction; no direct mutation of a key struct.
+    if(cmp[$"host_binding"]==true) return button_draw(cmp);
 	
 	#region Params
 		
@@ -749,7 +762,9 @@ function dropdown_draw(cmp) {
 	    var opt = cmp[$"opt_cfg"]
 	    var menu = cmp[$"menu_cfg"]
 	    var cell = cmp[$"cell_cfg"]
-		
+        var strict_press = cmp[$"require_press"] == true
+        if(strict_press and (global.ff.FF.MBLP or !global.ff.FF.MBL and !global.ff.FF.MBLR)) cmp.press_owned=false
+	
 	#endregion
 	
 	// Calc Inits
@@ -843,8 +858,10 @@ function dropdown_draw(cmp) {
 	        else draw_set_alpha(cmp.fga)
 	        draw_triangle(rx,ry+asz,rx-asz,ry-asz,rx+asz,ry-asz,false)
 			
-	        if(FF_pointer_input("MBLR")) {
+	        if(strict_press and FF_pointer_input("MBLP")) cmp.press_owned=true
+        if(FF_pointer_input("MBLR") and (!strict_press or cmp.press_owned)) {
             cmp[$"state"] = !cmp[$"state"]
+            if(strict_press) cmp.option_press=noone
             if(cmp[$"state"]) {
                 global.ff.FF.frame.pointer_component = cmp
                 global.ff.FF.frame.menu_override = true
@@ -856,7 +873,8 @@ function dropdown_draw(cmp) {
 	        and cmp[$"state"]) in_cmp = true // In Menu?
 	    else if(cmp[$"state"] and FF_pointer_input("MBLR")) cmp[$"state"] = false // Click off menu
 		
-	    // Update Drowdown menu vars if needed
+	    if(strict_press and global.ff.FF.MBLR) cmp.press_owned=false
+        // Update Drowdown menu vars if needed
 	    dropdown_update(cmp)
 		
 	#endregion
@@ -872,8 +890,11 @@ function dropdown_draw(cmp) {
 	    var txt = opt[$"arr"][opt[$"val"]].str
 	    var txtx = ((((cmp.xy[2]-menu[$"offx"])-cmp.xy[0])/2)+cmp.xy[0])
 	    var txty = (((cmp.xy[3]-cmp.xy[1])/2)+cmp.xy[1])
-	    var txtw = (cmp.xy[2]-menu[$"offx"])-(cmp.xy[0]+menu[$"offx"])
-	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
+	    var txtw = max(1,cmp.xy[2]-menu[$"offx"]-cmp.xy[0]-2*global.ff.FF.margin.SM)
+	    if(cmp[$"fit_text"] == true) {
+            var scl=min(1,txtw/max(1,string_width(txt)),max(1,cmp.xy[3]-cmp.xy[1]-2*global.ff.FF.margin.SM)/max(1,string_height(txt)))
+            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+        } else if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
 	        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
@@ -1415,8 +1436,10 @@ function input_field_draw(cmp) {
 	                // Synchronize once from GameMaker's complete printable text buffer.
                 // Caret geometry must reflect this frame's accepted text.
                 FF_input_field_sync(cmp)
-                crt.xy[0] = cmp.xy[0]+global.ff.FF.margin.SM*1.5+string_width(npt.str)
-                crt.xy[2] = cmp.xy[0]+global.ff.FF.margin.STR_H+string_width(npt.str)
+                var _input_width=string_width(npt.str)
+                if(cmp[$"allow_long_text"]==true) _input_width=min(_input_width,max(1,cmp.w-3*global.ff.FF.margin.SM-global.ff.FF.margin.STR_H))
+                crt.xy[0] = cmp.xy[0]+global.ff.FF.margin.SM*1.5+_input_width
+                crt.xy[2] = cmp.xy[0]+global.ff.FF.margin.STR_H+_input_width
 
 				                // Enter Input
 	                if(global.ff.FF.key_enter_p) {
@@ -1453,8 +1476,11 @@ function input_field_draw(cmp) {
 	    var txth = string_height(txt)
 	    draw_set_halign(fa_left)
 	    draw_set_valign(fa_top)
-	    FF_theme_text(cmp.xy[0]+global.ff.FF.margin.SM,cmp.xy[1]+global.ff.FF.margin.SM,npt[$"str"],
-	        cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	    if(cmp[$"allow_long_text"]==true) {
+            var _available=max(1,cmp.w-3*global.ff.FF.margin.SM-global.ff.FF.margin.STR_H)
+            var _scale=min(1,_available/max(1,txtw))
+            FF_theme_text_transformed(txtx,txty,txt,_scale,1,0,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+        } else FF_theme_text(txtx,txty,npt.str,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 		
 	#endregion
 	
@@ -1720,7 +1746,10 @@ function label_draw(cmp) {
 	    if(cmp[$"hvalign"][1] == fa_top) txty = cmp.xy[1]
 	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]
 		
-	    if(string_width_ext(txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
+	    if(cmp[$"fit_text"] == true) {
+            var scl = min(1,max(1,cmp.w_mx)/max(1,string_width(txt)),max(1,cmp.xy[3]-cmp.xy[1])/max(1,string_height(txt)))
+            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
+        } else if(string_width_ext(txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
 	        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
 		
@@ -2884,57 +2913,46 @@ function slider_draw(cmp) {
 		
 	#endregion
 	
-	// Init
-	var pct = cmp[$"val"]/cmp[$"val_mx"]
-	var pct_min = cmp[$"val_mn"]/cmp[$"val_mx"]
-	var adj = round2(((cmp.xy[2]-cmp.xy[0])*pct_min)-(((cmp.xy[2]-cmp.xy[0])*pct_min)*pct),1)
-	var x2 = (cmp.xy[0]+((cmp.xy[2]-cmp.xy[0])*pct))-adj
-	
-	#region Interaction/Hilight Logic
-		
-	    var in_cmp = true // Used to return if mouse is inside button
-	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.MD and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.MD
-	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
-	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
-			
-	        // Draw
-	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.34)
-	        else draw_set_alpha(cmp.fga*.5)
-	        FF_theme_rect(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
-	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
-			
-	        // Update Val
-	        if(FF_pointer_input("MBL")) {
-				
-	            var xpct = round2((global.ff.FF.mouse_gui_x-cmp.xy[0]+adj)/(cmp.xy[2]-cmp.xy[0]+adj),cmp[$"num_dec"])
-	            cmp[$"val"] = clamp(round2(cmp[$"val_mx"]*xpct,cmp[$"num_dec"]),cmp[$"val_mn"],cmp[$"val_mx"])
-	            if(abs(cmp[$"val"] - round(cmp[$"val"])) <= 0.05) cmp[$"val"] = clamp(round(cmp[$"val"]),cmp[$"val_mn"],cmp[$"val_mx"])
-				
-	        }
-			
-	        // Current Value; (Displayed under bar only when hovering)
-	        if(!cmp[$"active"]) a = cmp.fga/2
-	        else a = cmp.fga
-	        draw_set_halign(fa_middle)
-	        draw_set_valign(fa_top)
-	        FF_theme_text(x2,cmp.xy[3],string("{0}{1}",cmp[$"val"],cmp[$"sym"]),cmp.fgc[0],
-	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
-			
-	    } else {
-			
-	        in_cmp = false
-			
-	        draw_set_alpha(cmp.fga*.75)
-	        FF_theme_rect(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
-	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
-			
-	    }
-		
-	    // Apply Changes
-	    slider_action(cmp)
-		
-	#endregion
-	
+	// Map the raw normalized position to the value range BEFORE rounding.
+	// Rounding a 0..1 fraction to zero decimals made integer sliders binary.
+	var runtime = global.ff.FF
+	var span = cmp.val_mx-cmp.val_mn
+	var width = max(1,cmp.xy[2]-cmp.xy[0])
+	var mx = runtime.mouse_gui_x-runtime.surface_xy[0]
+	var my = runtime.mouse_gui_y-runtime.surface_xy[1]
+	var strict_press = (cmp[$"require_press"] == true)
+	if(strict_press and (runtime.MBLP or !runtime.MBL and !runtime.MBLR)) cmp.press_owned = false
+	var allowed = FF_component_pointer_here(cmp) and cmp.active and !runtime.frame.menu_override and !cmp.override
+	var in_cmp = allowed and mx > cmp.xy[0]-runtime.margin.MD and mx < cmp.xy[2]+runtime.margin.MD
+	    and my > cmp.xy[1]-runtime.margin.SM and my < cmp.xy[3]+runtime.margin.SM
+	if(strict_press and in_cmp and FF_pointer_input("MBLP")) cmp.press_owned = true
+	var editing = strict_press
+	    ? (allowed and cmp.press_owned and (FF_pointer_input("MBL") or FF_pointer_input("MBLR")))
+	    : (in_cmp and FF_pointer_input("MBL"))
+	if(editing and span > 0) {
+	    var ratio = clamp((mx-cmp.xy[0])/width,0,1)
+	    var next_val = round2(cmp.val_mn+span*ratio,cmp.num_dec)
+	    var snap = cmp[$"endpoint_snap"]
+	    if(is_numeric(snap) and snap > 0) {
+	        if(ratio <= snap) next_val = cmp.val_mn
+	        else if(ratio >= 1-snap) next_val = cmp.val_mx
+	    } else if(abs(next_val-round(next_val)) <= 0.05) next_val = round(next_val)
+	    cmp.val = clamp(next_val,cmp.val_mn,cmp.val_mx)
+	}
+	var pct = span > 0 ? clamp((cmp.val-cmp.val_mn)/span,0,1) : 0
+	var x2 = cmp.xy[0]+(cmp.xy[2]-cmp.xy[0])*pct
+	draw_set_alpha(cmp.fga*(editing ? 0.34 : (in_cmp ? 0.5 : 0.75)))
+	FF_theme_rect(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
+	    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
+	if(in_cmp or editing) {
+	    draw_set_halign(fa_middle)
+	    draw_set_valign(fa_top)
+	    FF_theme_text(x2,cmp.xy[3],string("{0}{1}",cmp.val,cmp.sym),
+	        cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
+	}
+	if(strict_press and runtime.MBLR) cmp.press_owned = false
+	slider_action(cmp)
+
 	#region Ticks
 		
 	    // 1/5s
@@ -3505,11 +3523,15 @@ function toggle_draw(cmp) {
 	#region Interaction/Hilight Logic
 		
 	    var in_cmp = false // Used to return if mouse is inside button
+        var runtime = global.ff.FF
+        var strict_press = cmp[$"require_press"] == true
+        if(strict_press and (runtime.MBLP or !runtime.MBL and !runtime.MBLR)) cmp.press_owned=false
 	    if(FF_component_pointer_here(cmp) and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] > cmp.xy[0]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] < cmp.xy[2]+global.ff.FF.margin.SM
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > cmp.xy[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < cmp.xy[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"]) {
 			
 	        in_cmp = true
+            if(strict_press and FF_pointer_input("MBLP")) cmp.press_owned=true
 			
 	        // Draw
 	        if(!cmp[$"state"]) {
@@ -3563,7 +3585,7 @@ function toggle_draw(cmp) {
 	        }
 			
 	        // Do Action if Clicked on
-	        if(FF_pointer_input("MBLR")) { 
+	        if(FF_pointer_input("MBLR") and (!strict_press or cmp.press_owned)) { 
 	            cmp[$"state"] = !cmp[$"state"]
 	            toggle_action(cmp)
 	        }
@@ -3581,7 +3603,8 @@ function toggle_draw(cmp) {
 	    } else if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"])) // Undepress..
 	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
-	    // Undepress.. (FGC)
+	    if(strict_press and runtime.MBLR) cmp.press_owned=false
+        // Undepress.. (FGC)
 	    if(!array_equals(cmp.fgc,cmp[$"fgc_o"]))
 	        cmp.fgc = array_dupe(cmp.fgc,cmp[$"fgc_o"])
 		
