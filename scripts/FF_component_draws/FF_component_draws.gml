@@ -383,6 +383,8 @@ function color_picker_draw(cmp) {
 		
 	    var opt = cmp[$"opt_cfg"]
 	    var col = opt[$"arr"][opt[$"val"]].rgb
+        var _actual=cmp[$"theme_swatch_rgb"];
+        if(is_real(_actual)) col=_actual;
 		
 	#endregion
 	
@@ -435,7 +437,7 @@ function color_picker_draw(cmp) {
 		
 	    // Color Demo
 	    // BG
-	    draw_set_alpha(cmp[$"bga"])
+	    draw_set_alpha(is_real(_actual) ? 1 : cmp[$"bga"])
 	    FF_theme_rect(xyc[0],xyc[1],xyc[2],xyc[3],col,col,col,col,false)
 		
 	    // Outline

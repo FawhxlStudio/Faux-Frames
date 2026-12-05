@@ -231,13 +231,17 @@ function FF_theme_apply_node(_node,_role) {
         var _override=is_struct(_config) ? _config[$(_key+"5")] : undefined;
         if(_key=="bgc" and (_role=="label" or _role=="title_text")) _override=undefined;
         var _old=_node[$_saved_key];
-        if(!is_array(_old) and !_flat and !is_array(_override)) continue;
+        var _simple_default=_rt.theme.mode!="gradient_custom" and !is_array(_override)
+            and !(_key=="bgc" and (_role=="label" or _role=="title_text"));
+        if(!is_array(_old) and !_flat and !is_array(_override) and !_simple_default) continue;
         if(!is_array(_old)) {
             var _rest=_node[$(_key+"_o")];
             _old=FF_theme_pack5(_node[$_ak],is_array(_rest) and array_length(_rest)==4 ? _rest : _colors);
             _node[$_saved_key]=_old;
         }
-        var _chosen=is_array(_override) ? _override : _old;
+        // Default Simple colors are universal; retain authored alpha until the
+        // user explicitly overrides that field. Custom restores authored roles.
+        var _chosen=is_array(_override) ? _override : (_simple_default ? FF_theme_simple_default(_key+"5",_old[0]) : _old);
         _node[$_key]=FF_theme_unpack(_chosen,_flat);
         _node[$_ak]=_chosen[0];
         if(is_array(_node[$(_key+"_o")])) _node[$(_key+"_o")]=FF_theme_unpack(_chosen,_flat);
@@ -329,6 +333,14 @@ function FF_theme_self_test() {
     array_push(_tests,FF_theme_effective_record(_d,"button")==_d.roles.button);
     _d.universal.bgc5=[-1,_a,_b,_a,_b];
     array_push(_tests,!FF_theme_validate(_d));
+    var _default_bg=FF_theme_simple_default("bgc5",0.66);
+    var _default_fg=FF_theme_simple_default("fgc5",1);
+    array_push(_tests,FF_theme_valid_color5(_default_bg));
+    array_push(_tests,array_equals(_default_bg[1],[0,0,0]) and array_equals(_default_bg[3],[64,64,64]));
+    array_push(_tests,array_equals(_default_fg[1],[255,255,255]) and array_equals(_default_fg[3],[192,192,192]));
+    array_push(_tests,FF_theme_ui_direction(_default_bg)==1 and FF_theme_ui_direction(_default_fg)==1);
+    array_push(_tests,array_equals(FF_theme_ui_scaled(FF_theme_ui_norm(_default_bg[3]),64),_default_bg[3]));
+    array_push(_tests,array_equals(FF_theme_ui_scaled(FF_theme_ui_norm(_default_fg[3]),192),_default_fg[3]));
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
@@ -452,13 +464,32 @@ function FF_theme_default_role_value(_role,_field) {
     return [1,_rgb,_rgb,_rgb,_rgb];
 }
 
+// Native Everything Template frame palette. Unlike a scanned first button,
+ // this is deterministic even when a host authors solid-black menu buttons.
+function FF_theme_simple_default(_field,_alpha=1) {
+    var _colors=global.ff.FF.color;
+    var _a=_field=="bgc5" ? FF_theme_rgb(_colors.black.rgb) : FF_theme_rgb(_colors.white.rgb);
+    var _b=_field=="bgc5" ? FF_theme_rgb(_colors.gray.darker.rgb) : FF_theme_rgb(_colors.gray.lighter.rgb);
+    return FF_theme_gradient(_alpha,_a,_b,1);
+}
+
 function FF_theme_editor_value(_ed) {
     var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
     var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
     var _theme=global.ff.FF.theme;
     var _data=FF_theme_effective_record(_theme,_role);
     var _v=is_struct(_data) ? _data[$_field] : undefined;
-    return is_array(_v) ? variable_clone(_v) : FF_theme_default_role_value(_theme.mode=="gradient_custom" ? _role : "button",_field);
+    if(is_array(_v)) return variable_clone(_v);
+    if(_theme.mode=="gradient_custom") return FF_theme_default_role_value(_role,_field);
+    var _frame=FF_frame_get(_ed.uid),_alpha=1;
+    if(is_struct(_frame)) {
+        var _key=_field=="bgc5" ? "bgc" : "fgc";
+        var _original=_frame[$("theme_original_"+_key)];
+        var _authored=_frame[$(_key=="bgc" ? "bga" : "fga")];
+        if(is_array(_original)) _alpha=_original[0];
+        else if(is_real(_authored)) _alpha=_authored;
+    }
+    return FF_theme_simple_default(_field,_alpha);
 }
 
 function FF_theme_editor_store(_ed,_value) {
@@ -496,8 +527,8 @@ function FF_theme_ui_palette_index(_cmp,_rgb) {
 }
 
 function FF_theme_ui_direction(_v) {
-    if(array_equals(_v[1],_v[4]) and array_equals(_v[2],_v[3])) return 0;
     if(array_equals(_v[1],_v[2]) and array_equals(_v[3],_v[4])) return 1;
+    if(array_equals(_v[1],_v[4]) and array_equals(_v[2],_v[3])) return 0;
     if(array_equals(_v[2],_v[4])) return 2;
     if(array_equals(_v[1],_v[3])) return 3;
     return 1;
@@ -525,6 +556,7 @@ function FF_theme_editor_sync() {
     FF_theme_ui_select(_ed.palette_b,FF_theme_ui_palette_index(_ed.palette_b,_ed.base_b));
     FF_theme_ui_number(_ed.brightness_a,max(_aa[0],_aa[1],_aa[2]));
     FF_theme_ui_number(_ed.brightness_b,max(_bb[0],_bb[1],_bb[2]));
+    FF_theme_editor_swatches(_ed);
     FF_theme_ui_number(_ed.alpha,_v[0]*100);
     var _rgb=_v[_ed.corner.opt_cfg.val+1];
     for(var i=0;i<3;i++) FF_theme_ui_rgb_field(_ed.rgb[i],_rgb[i]);
@@ -775,6 +807,16 @@ function FF_theme_ui_apply_pending() {
         default: return;
     }
     FF_theme_editor_store(_ed,_v);
+    FF_theme_editor_swatches(_ed);
+}
+
+// Only editor hue pickers use this optional display value. Their option RGB
+// remains the full-brightness hue for selection and persistence.
+function FF_theme_editor_swatches(_ed) {
+    var _a=FF_theme_ui_scaled(_ed.base_a,_ed.brightness_a.val);
+    var _b=FF_theme_ui_scaled(_ed.base_b,_ed.brightness_b.val);
+    _ed.palette_a.theme_swatch_rgb=make_color_rgb(_a[0],_a[1],_a[2]);
+    _ed.palette_b.theme_swatch_rgb=make_color_rgb(_b[0],_b[1],_b[2]);
 }
 
 #endregion
