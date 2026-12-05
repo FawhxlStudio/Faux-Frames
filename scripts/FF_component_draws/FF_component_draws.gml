@@ -2944,7 +2944,7 @@ function slider_draw(cmp) {
 	draw_set_alpha(cmp.fga*(editing ? 0.34 : (in_cmp ? 0.5 : 0.75)))
 	FF_theme_rect(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
 	    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
-	if(in_cmp or editing) {
+	if((in_cmp or editing) and cmp[$"show_hover_value"]!=false) {
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_top)
 	    FF_theme_text(x2,cmp.xy[3],string("{0}{1}",cmp.val,cmp.sym),

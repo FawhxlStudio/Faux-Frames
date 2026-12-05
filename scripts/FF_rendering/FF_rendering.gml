@@ -974,7 +974,11 @@ function draw_components(e, var_arr) {
                 
 	            }
             
-	            #region Out of Frame/Container Skip (When Drawing/Not autosizing)
+	            // Optional shared theme-editor row track; resolve before clipping and drawing.
+            if(do_draw and e.cmpnt_cfg[$"theme_aligned_fill"]==true)
+                FF_theme_layout_item(varr,iy,ix,x1,y1,x2,y2);
+
+            #region Out of Frame/Container Skip (When Drawing/Not autosizing)
                 
 	                if(do_draw and !auto_sz) {
                     

@@ -42,7 +42,7 @@ function FF_theme_modes() {
 }
 
 function FF_theme_defaults() {
-    return {format:"faux-frames-ui-theme",version:1,mode:"gradient_simple",roles:{}};
+    return {format:"faux-frames-ui-theme",version:1,mode:"gradient_simple",universal:{},roles:{}};
 }
 
 function FF_theme_valid_color5(_value) {
@@ -62,6 +62,8 @@ function FF_theme_validate(_data) {
     if(!is_struct(_data) or _data[$"format"]!="faux-frames-ui-theme" or _data[$"version"]!=1) return false;
     if(_data[$"mode"]!="gradient_simple" and _data[$"mode"]!="gradient_custom" and _data[$"mode"]!="efficient_simple") return false;
     if(!is_struct(_data[$"roles"])) return false;
+    var _universal=_data[$"universal"];
+    if(!is_undefined(_universal) and !FF_theme_valid_record(_universal)) return false;
     var _gm=_data[$"gradient_mode"];
     if(!is_undefined(_gm) and _gm!="gradient_simple" and _gm!="gradient_custom") return false;
     var _keys=variable_struct_get_names(_data.roles), _allowed=FF_theme_role_names();
@@ -70,15 +72,26 @@ function FF_theme_validate(_data) {
         for(var ix=0;ix<array_length(_allowed);ix++) if(_allowed[ix]==_key) { _known=true; break; }
         if(!_known) return false;
         var _role=_data.roles[$_key];
-        if(!is_struct(_role)) return false;
-        var _fields=variable_struct_get_names(_role);
-        for(var ix=0;ix<array_length(_fields);ix++) {
-            var _field=_fields[ix];
-            if(_field!="bgc5" and _field!="fgc5") return false;
-            if(!FF_theme_valid_color5(_role[$_field])) return false;
-        }
+        if(!FF_theme_valid_record(_role)) return false;
     }
     return true;
+}
+
+// Optional universal record extends v1 without invalidating existing files.
+function FF_theme_valid_record(_record) {
+    if(!is_struct(_record)) return false;
+    var _fields=variable_struct_get_names(_record);
+    for(var i=0;i<array_length(_fields);i++) {
+        var _field=_fields[i];
+        if(_field!="bgc5" and _field!="fgc5") return false;
+        if(!FF_theme_valid_color5(_record[$_field])) return false;
+    }
+    return true;
+}
+
+function FF_theme_effective_record(_data,_role) {
+    if(_data.mode=="gradient_custom") return _data.roles[$_role];
+    return _data[$"universal"];
 }
 
 function FF_theme_path() {
@@ -204,13 +217,14 @@ function FF_theme_apply_node(_node,_role) {
     var _rt=global.ff.FF;
     if(_node[$"theme_revision"]==_rt.theme_revision) return;
     _node.theme_revision=_rt.theme_revision;
-    var _config=_rt.theme.roles[$_role], _flat=_rt.theme_flat;
+    var _config=FF_theme_effective_record(_rt.theme,_role), _flat=_rt.theme_flat;
     var _fields=["bgc","fgc"], _alphas=["bga","fga"];
     for(var i=0;i<2;i++) {
         var _key=_fields[i], _ak=_alphas[i], _saved_key="theme_original_"+_key;
         var _colors=_node[$_key];
         if(!is_array(_colors) or array_length(_colors)!=4 or !is_real(_node[$_ak])) continue;
         var _override=is_struct(_config) ? _config[$(_key+"5")] : undefined;
+        if(_key=="bgc" and (_role=="label" or _role=="title_text")) _override=undefined;
         var _old=_node[$_saved_key];
         if(!is_array(_old) and !_flat and !is_array(_override)) continue;
         if(!is_array(_old)) {
@@ -295,6 +309,14 @@ function FF_theme_self_test() {
         array_equals(FF_theme_unpack(_c,true),array_create(4,c_white))];
     _d.roles.button={bgc5:[0.67,_a,_b,_b,_b]};
     array_push(_tests,FF_theme_validate(json_parse(json_stringify(_d))));
+    _d.universal={bgc5:_c};
+    array_push(_tests,FF_theme_validate(_d));
+    array_push(_tests,FF_theme_effective_record(_d,"button")==_d.universal);
+    array_push(_tests,FF_theme_effective_record(_d,"title")==_d.universal);
+    _d.mode="gradient_custom";
+    array_push(_tests,FF_theme_effective_record(_d,"button")==_d.roles.button);
+    _d.universal.bgc5=[-1,_a,_b,_a,_b];
+    array_push(_tests,!FF_theme_validate(_d));
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
@@ -308,7 +330,7 @@ function FF_theme_self_test() {
 function FF_theme_options(_names) {
     var _out=[];
     for(var i=0;i<array_length(_names);i++)
-        array_push(_out,{val:_names[i],str:string_replace_all(_names[i],"_"," ")});
+        array_push(_out,{val:_names[i],str:string_capital_all(string_replace_all(_names[i],"_"," "))});
     return _out;
 }
 
@@ -342,10 +364,10 @@ function FF_theme_ui_dropdown(_options,_key,_w=0.45) {
     return FF_theme_ui_style(_cmp,_w,0.075,_key);
 }
 
-function FF_theme_ui_slider(_key,_max,_w=0.44) {
+function FF_theme_ui_slider(_key,_max,_w=0.44,_label="",_suffix="") {
     var _cmp=slider_create([0,0,0,0],array_create(4,c_black),0.85,
-        array_create(4,c_white),1,"","",_max,0,_max,noone,true);
-    _cmp.num_dec=0; _cmp.endpoint_snap=0;
+        array_create(4,c_white),1,_label,_suffix,_max,0,_max,noone,true);
+    _cmp.num_dec=0; _cmp.endpoint_snap=0; _cmp.show_hover_value=false;
     return FF_theme_ui_style(_cmp,_w,0.07,_key);
 }
 
@@ -421,16 +443,24 @@ function FF_theme_default_role_value(_role,_field) {
 function FF_theme_editor_value(_ed) {
     var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
     var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
-    var _data=global.ff.FF.theme.roles[$_role];
+    var _theme=global.ff.FF.theme;
+    var _data=FF_theme_effective_record(_theme,_role);
     var _v=is_struct(_data) ? _data[$_field] : undefined;
-    return is_array(_v) ? variable_clone(_v) : FF_theme_default_role_value(_role,_field);
+    return is_array(_v) ? variable_clone(_v) : FF_theme_default_role_value(_theme.mode=="gradient_custom" ? _role : "button",_field);
 }
 
 function FF_theme_editor_store(_ed,_value) {
     var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
     var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
-    if(FF_theme_role_set(_role,_field,_value)) _ed.value=variable_clone(_value);
-    FF_theme_editor_readouts(_ed);
+    var _theme=global.ff.FF.theme;
+    if(_theme.mode=="gradient_custom") {
+        if(FF_theme_role_set(_role,_field,_value)) _ed.value=variable_clone(_value);
+    } else if(FF_theme_valid_color5(_value)) {
+        if(!is_struct(_theme[$"universal"])) _theme.universal={};
+        _theme.universal[$_field]=variable_clone(_value);
+        _ed.value=variable_clone(_value);
+        FF_theme_touch();
+    }
 }
 
 function FF_theme_ui_norm(_rgb) {
@@ -470,7 +500,7 @@ function FF_theme_editor_sync() {
     for(var i=0;i<array_length(_modes);i++) if(_modes[i].val==_rt.theme.mode) _mode=i;
     FF_theme_ui_select(_ed.mode,_mode);
     var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
-    if(_role=="label" or _role=="title_text") {
+    if(_mode==1 and (_role=="label" or _role=="title_text")) {
         FF_theme_ui_select(_ed.element,1); _ed.element.active=false;
     } else _ed.element.active=true;
     _ed.value=FF_theme_editor_value(_ed);
@@ -486,22 +516,25 @@ function FF_theme_editor_sync() {
     FF_theme_ui_number(_ed.alpha,_v[0]*100);
     var _rgb=_v[_ed.corner.opt_cfg.val+1];
     for(var i=0;i<3;i++) FF_theme_ui_rgb_field(_ed.rgb[i],_rgb[i]);
-    var _rows=[[_ed.mode],[_ed.role_label,_ed.role,_ed.element],
-        [_ed.alpha_label,_ed.alpha]];
+    var _rows=[[_ed.mode]];
+    if(_mode==1) array_push(_rows,[_ed.role_label,_ed.role,_ed.element]);
+    else array_push(_rows,[_ed.field_label,_ed.element]);
+    array_push(_rows,[_ed.alpha]);
     if(_mode==1) {
         array_push(_rows,[_ed.corner_label,_ed.corner]);
         array_push(_rows,_ed.rgb);
     } else {
         if(_mode==0) array_push(_rows,[_ed.direction_label,_ed.direction]);
-        array_push(_rows,[_ed.color_a_label,_ed.palette_a,_ed.brightness_a]);
-        if(_mode==0) array_push(_rows,[_ed.color_b_label,_ed.palette_b,_ed.brightness_b]);
+        array_push(_rows,[_ed.palette_a,_ed.brightness_a]);
+        if(_mode==0) array_push(_rows,[_ed.palette_b,_ed.brightness_b]);
     }
+    _ed.brightness_a.str=_mode==2 ? "Brightness" : "Color 1 Brightness";
+    _ed.reset_button.str=_mode==1 ? "Reset Component" : "Reset Palette";
     array_push(_rows,[_ed.sample_label,_ed.sample]);
     array_push(_rows,_ed.buttons);
-    array_push(_rows,[_ed.status]);
-    _e.cmpnt_cfg.varr=_rows;
     _ed.status.str=_rt.theme_status;
-    FF_theme_editor_readouts(_ed);
+    if(_ed.status.str!="") array_push(_rows,[_ed.status]);
+    _e.cmpnt_cfg.varr=_rows;
 }
 
 function FF_theme_ui_sample_draw(_cmp,_ref,_x,_y) {
@@ -522,27 +555,27 @@ function FF_theme_ui_build(_e,_standalone=false) {
     _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
     _e.cmpnt_cfg.marginx=4; _e.cmpnt_cfg.marginy=2;
     _e.cmpnt_cfg.hvalign=[fa_center,fa_middle]; _e.cmpnt_cfg.space_evenly=true;
+    _e.cmpnt_cfg.theme_aligned_fill=true;
     _ed.mode=FF_theme_ui_dropdown(FF_theme_modes(),"mode",0.55);
-    _ed.role_label=FF_theme_ui_label("Element:",0.13);
+    _ed.role_label=FF_theme_ui_side_label("Component:");
+    _ed.field_label=FF_theme_ui_side_label("Palette:");
     _ed.role=FF_theme_ui_dropdown(FF_theme_options(FF_theme_role_names()),"role",0.40);
     _ed.element=FF_theme_ui_dropdown([{val:"bgc5",str:"Background"},{val:"fgc5",str:"Foreground"}],"element",0.37);
-    _ed.alpha_label=FF_theme_ui_label("Opacity:",0.18);
-    _ed.alpha=FF_theme_ui_slider("alpha",100,0.66);
-    _ed.direction_label=FF_theme_ui_label("Direction:",0.18);
-    _ed.direction=FF_theme_ui_dropdown([{val:0,str:"Horizontal"},{val:1,str:"Vertical"},{val:2,str:"Diagonal forward"},{val:3,str:"Diagonal backward"}],"direction",0.56);
-    _ed.corner_label=FF_theme_ui_label("Corner:",0.18);
-    _ed.corner=FF_theme_ui_dropdown([{val:0,str:"1 - Top left"},{val:1,str:"2 - Top right"},{val:2,str:"3 - Bottom right"},{val:3,str:"4 - Bottom left"}],"corner",0.56);
+    _ed.alpha=FF_theme_ui_slider("alpha",100,0.66,"Opacity","%");
+    _ed.direction_label=FF_theme_ui_side_label("Direction:");
+    _ed.direction=FF_theme_ui_dropdown([{val:0,str:"Horizontal"},{val:1,str:"Vertical"},{val:2,str:"Diagonal Forward"},{val:3,str:"Diagonal Backward"}],"direction",0.56);
+    _ed.corner_label=FF_theme_ui_side_label("Corner:");
+    _ed.corner=FF_theme_ui_dropdown([{val:0,str:"1 - Top Left"},{val:1,str:"2 - Top Right"},{val:2,str:"3 - Bottom Right"},{val:3,str:"4 - Bottom Left"}],"corner",0.56);
     _ed.rgb=[FF_theme_ui_field("R (0-255):","red"),FF_theme_ui_field("G (0-255):","green"),FF_theme_ui_field("B (0-255):","blue")];
-    _ed.color_a_label=FF_theme_ui_label("Color 1:",0.15);
-    _ed.color_b_label=FF_theme_ui_label("Color 2:",0.15);
     _ed.palette_a=FF_theme_ui_picker("palette_a"); _ed.palette_b=FF_theme_ui_picker("palette_b");
-    _ed.brightness_a=FF_theme_ui_slider("brightness_a",255,0.39);
-    _ed.brightness_b=FF_theme_ui_slider("brightness_b",255,0.39);
-    _ed.sample_label=FF_theme_ui_label("Preview:",0.18);
+    _ed.brightness_a=FF_theme_ui_slider("brightness_a",255,0.39,"Color 1 Brightness");
+    _ed.brightness_b=FF_theme_ui_slider("brightness_b",255,0.39,"Color 2 Brightness");
+    _ed.sample_label=FF_theme_ui_side_label("Preview:");
     _ed.sample=preview_create([0,0,0,0],array_create(4,c_black),1,array_create(4,c_white),1,"",noone,true);
     _ed.sample.w_pct=0.58; _ed.sample.h_pct=0.075; _ed.sample.on_draw=FF_theme_ui_sample_draw; _ed.sample.ref={};
     _ed.export_button=FF_theme_ui_button("Export JSON","export",0.26);
-    _ed.buttons=[FF_theme_ui_button("Reset element","reset_role",0.23),_ed.export_button];
+    _ed.reset_button=FF_theme_ui_button("Reset Palette","reset_role",0.26);
+    _ed.buttons=[_ed.reset_button,_ed.export_button];
     if(_standalone) {
         array_push(_ed.buttons,FF_theme_ui_button("Save theme","save",0.19));
         array_push(_ed.buttons,FF_theme_ui_button("Revert","revert",0.19));
@@ -580,7 +613,7 @@ function FF_theme_ui_apply_pending() {
         case "reset_role":
             var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
             var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
-            var _record=_rt.theme.roles[$_role];
+            var _record=FF_theme_effective_record(_rt.theme,_role);
             if(is_struct(_record)) variable_struct_remove(_record,_field);
             FF_theme_touch(); FF_theme_editor_sync(); return;
         case "save":
@@ -822,9 +855,52 @@ function FF_theme_help_tick() {
 #endregion
 
 
-// Always-visible values, including while the mouse is not over the sliders.
-function FF_theme_editor_readouts(_ed) {
-    _ed.alpha_label.str="Opacity: "+string(round(_ed.value[0]*100))+"%";
-    _ed.color_a_label.str="Color 1: "+string(round(_ed.brightness_a.val));
-    _ed.color_b_label.str="Color 2: "+string(round(_ed.brightness_b.val));
+// Prefab-specific aligned rows: common centered track, side labels justified
+// against its left edge, and enough room for slider ranges and native captions.
+function FF_theme_ui_side_label(_text) {
+    var _cmp=FF_theme_ui_label(_text,0.13);
+    _cmp.theme_side_label=true;
+    _cmp.hvalign=[fa_right,fa_middle];
+    return _cmp;
+}
+
+function FF_theme_layout_item(_rows,_iy,_ix,_x1,_y1,_x2,_y2) {
+    var _row=_rows[_iy],_cmp=_row[_ix],_rt=global.ff.FF;
+    var _fw=max(1,_x2-_x1),_fh=max(1,_y2-_y1),_font=max(1,_rt.margin.STR_H);
+    var _range=string_width("255")+_font+4;
+    var _side=min(_fw*0.24,max(_fw*0.12,_range,string_width("Component:")+12));
+    var _left=_x1+_side,_right=_x2-_side,_track=max(1,_right-_left);
+    var _gap=max(6,_font*0.65),_count=0,_total=0,_extra=0,_caption=false;
+    var _has_label=_row[0][$"theme_side_label"]==true;
+    var _first=_has_label ? 1 : 0;
+    for(var i=_first;i<array_length(_row);i++) {
+        var _item=_row[i];
+        _count+=1; _total+=max(0.01,_item.w_pct);
+        if(_item.cmpnt_type==FF_component.sldr or _item.cmpnt_type==FF_component.inpf) _caption=true;
+        if(i>_first and _item.cmpnt_type==FF_component.sldr) _extra+=_range;
+    }
+    // Divide full available height across visible rows, not authored nominal heights.
+    var _row_h=_fh/max(1,array_length(_rows));
+    var _pad=min(_row_h*0.10,max(2,_font*0.25));
+    var _label_h=_caption ? min(round(_font*1.34),_row_h*0.44) : 0;
+    var _body=max(1,min(_font*2.4,_row_h-2*_pad-_label_h));
+    var _top=_y1+_iy*_row_h+(_row_h-_body-_label_h)*0.5+_label_h;
+    var _xx1,_xx2;
+    if(_has_label and _ix==0) {
+        _xx1=_x1; _xx2=max(_xx1+1,_left-_gap);
+    } else {
+        var _usable=max(1,_track-max(0,_count-1)*_gap-_extra);
+        var _cursor=_left;
+        for(var i=_first;i<=_ix;i++) {
+            var _item=_row[i];
+            if(i>_first) _cursor+=_gap+(_item.cmpnt_type==FF_component.sldr ? _range : 0);
+            var _width=_usable*max(0.01,_item.w_pct)/max(0.01,_total);
+            if(i==_ix) { _xx1=_cursor; _xx2=i==array_length(_row)-1 ? _right : _cursor+_width; }
+            _cursor+=_width;
+        }
+    }
+    _cmp.xy=[round(_xx1),round(_top),max(round(_xx1)+1,round(_xx2)),max(round(_top)+1,round(_top+_body))];
+    _cmp.bound=[_cmp.xy[0],_cmp.xy[1]-_label_h,_cmp.xy[2],_cmp.xy[3]];
+    _cmp.w=_cmp.xy[2]-_cmp.xy[0]; _cmp.h=_cmp.xy[3]-_cmp.xy[1];
+    if(_cmp.cmpnt_type==FF_component.lbl) _cmp.w_mx=_cmp.w;
 }
