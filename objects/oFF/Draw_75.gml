@@ -69,13 +69,19 @@ if(FF.debug) trace("End Draw GUI")
             str += string(FF.runtime_frame)
             draw_set_halign(fa_left)
             draw_set_valign(fa_top)
-            draw_text_ext_color(FF.margin.SM,FF.margin.SM,str,FF.margin.STR_H,FF.margin.RW4,
-                FF.runtime_foreground_color,FF.runtime_foreground_color,FF.runtime_foreground_color,FF.runtime_foreground_color,FF.runtime_foreground_alpha)
+            var _meta_color=FF_theme_meta_color(),_meta_a=draw_get_alpha(),_meta_c=draw_get_color();
+            draw_set_alpha(0.8); draw_set_color(c_black);
+            draw_rectangle(0,0,string_width(str)+2*FF.margin.SM,string_height(str)+2*FF.margin.SM,false);
+            draw_set_alpha(1); draw_set_color(_meta_color);
+            draw_text(FF.margin.SM,FF.margin.SM,str);
+            draw_set_alpha(_meta_a); draw_set_color(_meta_c);
                 
         }
         
     #endregion
     
+    FF_theme_recovery_notice_draw();
+
     #region Break Ends
     
         if(FF.runtime_frame_delay <= 0) FF.frame.draw_break = false

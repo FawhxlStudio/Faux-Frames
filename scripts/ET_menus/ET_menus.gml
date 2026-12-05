@@ -114,6 +114,7 @@ function FF_init_frames() {
                 cmp[$"hvalign"][0] = fa_middle
                 cmp[$"hvalign"][1] = fa_center
                 cmp_cfg[$"varr"][5][0] = button_create([0,0,0,0],invert_array(frame[$"bgc"]),frame[$"bga"],invert_array(frame[$"fgc"]),frame[$"fga"],"Settings",FF_action.settings,true)
+                cmp_cfg[$"varr"][5][0].theme_recovery=true
                 cmp = cmp_cfg[$"varr"][5][0]
                 cmp[$"w_pct"] = .5
                 cmp[$"h_pct"] = btn_h_pct
@@ -972,6 +973,7 @@ function FF_init_frames() {
         M.ET.runtime_console[$"hvalign"][1] = fa_top
         M.ET.runtime_console[$"marginy"] = 0
         M.ET.runtime_console[$"marginx"] = 0
+        FF_theme_meta_console(M.ET.runtime_console);
         
     #endregion
     

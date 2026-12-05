@@ -553,6 +553,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
                     
 	                }
                 
+	                FF_theme_recovery_tab_draw(e,uid,xy,tmx+totw,tmy,ttl);
 	                // Update Vars
 	                totw += tw
 	                t_min_w += string_width(string(uid))*2+(global.ff.FF.margin.SM*2)
@@ -577,6 +578,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	    #region Title; Drawn last so it always on top
         
 	        if(e[$"title"]) {
+                var _recovery_title=FF_theme_recovery_title_begin(e,ttl);
             
 	            // Init Button coordinates
 	            // Exit Button
@@ -665,7 +667,8 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                            // Close out Frame
 	                            if(FF_pointer_input("MBLR")) {
                                 
-	                                FF_frame_close(e.uid)
+	                                FF_theme_recovery_title_end(ttl,_recovery_title);
+                                    FF_frame_close(e.uid)
 	                                return noone
                                 
 	                            }
@@ -812,6 +815,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
                 
 	            #endregion
             
+            FF_theme_recovery_title_end(ttl,_recovery_title);
 	        }
         
 	        // Update Label Min Width if tab_group_active width is greater; Whether there is label_active or not
