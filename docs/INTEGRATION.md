@@ -53,3 +53,7 @@ GameMaker macros and global function names are shared across scripts. Audit all 
 3. Runtime: single persistent instance; correct GUI bounds and mouse scaling; clean room transitions; no shared draw-state contamination; no UI click-through or keyboard conflicts.
 4. Migration: main/settings, HUD, inventory/equipment, toolbar, crafting and city interfaces in stages. Keep host gameplay and custom presentation authoritative.
 5. Consolidated host regression: menu/audio/fullscreen, save/load, cinematics, player controls, inventory transactions and city interactions. No claim of host runtime success before GameMaker validation.
+
+## Post-baseline single-line input correction
+
+The Manhwa RPG integration probe and rapid-typing correction were accepted by the developer. The generic correction is ported here without RPG-specific input gates or renamed mouse-button fields. Single-line input consumes the complete native keyboard_string, seeds it only when acquiring focus, preserves unrestricted whitespace, and synchronizes before blur/submit. Existing validation limits apply to the current candidate. Legacy multiline repeat remains; other controls retain key-repeat timing. Standalone GameMaker retest pending for this post-baseline change (F9 20/20 refers to the original f417372 checkpoint). Test rapid entry, spaces, held keys/Backspace, refocusing, immediate Enter, console and multiline behavior before declaring this revision a new standalone accepted baseline.

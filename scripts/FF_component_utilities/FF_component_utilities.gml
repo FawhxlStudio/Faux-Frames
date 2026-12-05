@@ -64,3 +64,42 @@ function FF_entry_delete(cmp) {
     global.ff.FF.frame.draw_break = true
     return true
 }
+
+
+// Single-line native text synchronization. Do not trim valid free text,
+// replay individual key presses, or calculate capacity from a stale caret.
+function FF_input_field_sync(cmp) {
+    var npt = cmp.inp_cfg
+    var raw = keyboard_string
+    var value = raw
+
+    if(value != npt.str) {
+        switch(npt.type) {
+            case FF_input.num:
+                if(value != "-") value = string_num(value)
+                break
+            case FF_input.posnum:
+                value = string_posnum(value)
+                break
+            case FF_input.negnum:
+                if(value != "-") value = string_negnum(value)
+                break
+            case FF_input.alpha: value = string_alpha(value); break
+            case FF_input.alphanum: value = string_alphanum(value); break
+        }
+    }
+
+    // Retain the configured character limit and the existing field-width
+    // constraint, but apply both to the candidate text, not last frame's text.
+    if(npt.limit != noone and string_length(value) > npt.limit)
+        value = string_copy(value,1,max(0,npt.limit))
+    var margin = global.ff.FF.margin
+    var available = max(0,cmp.xy[2]-cmp.xy[0]-margin.SM-margin.STR_H-1)
+    while(string_length(value)>0 and string_width(value)>available)
+        value = string_copy(value,1,string_length(value)-1)
+
+    npt.str = value
+    // Leave native input intact unless an actual validation rule rejected it.
+    if(value != raw) keyboard_string = value
+    return value
+}

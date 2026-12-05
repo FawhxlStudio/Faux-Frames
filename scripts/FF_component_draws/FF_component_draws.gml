@@ -1300,6 +1300,10 @@ function input_field_draw(cmp) {
 	
 	// Init
 	input_field_update(cmp)
+
+	// Consume the full native buffer before a release can commit or blur.
+	if(cmp.state and global.ff.FF.frame.component_focus == cmp)
+	    FF_input_field_sync(cmp)
 	
 	#region Draw Body
 		
@@ -1354,8 +1358,12 @@ function input_field_draw(cmp) {
 	        // Do Action if Clicked on
 	        if(FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay = 0) {
 				
-	            cmp[$"state"] = true
-	            keyboard_string = npt[$"str"] // So we don'true overwrite what we had on component
+	            // Only seed the engine buffer when acquiring focus, not on
+	            // subsequent clicks in the already-focused field.
+	            if(!cmp.state or global.ff.FF.frame.component_focus != cmp) {
+	                keyboard_string = npt.str
+	                cmp.state = true
+	            }
 				
 	            // Depress..
 	            if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -1404,42 +1412,13 @@ function input_field_draw(cmp) {
 				
 	            #region Input Logic
 					
-	                // Trim whitespace
-	                keyboard_string = string_trim2(keyboard_string,true,true,false)
-					
-	                // Trim inp_str if bigger than frame
-	                while (crt[$"xy"][2] >= cmp.xy[2]-global.ff.FF.margin.SM
-	                    or (npt[$"limit"] != noone and string_length(keyboard_string) > npt[$"limit"])) {
-						
-	                    // Trim from Input and update inp_str again
-	                    keyboard_string = string_copy(keyboard_string,0,string_length(keyboard_string)-1)
-	                    npt[$"str"] = keyboard_string
-						
-	                    // Reupdate Carot POS
-	                    crt[$"xy"][0] = (cmp.xy[0]+global.ff.FF.margin.SM)+string_width(npt[$"str"])
-	                    crt[$"xy"][2] = crt[$"xy"][0]+global.ff.FF.margin.STR_H
-						
-	                }
-					
-	                // Apply Input Rules
-	                if(keyboard_string != npt[$"str"]) {
-						
-	                    if(npt[$"type"] == FF_input.num and keyboard_string != "-") {
-	                        npt[$"str"] = string_num(keyboard_string)
-	                    } else if(npt[$"type"] == FF_input.posnum) {
-	                        npt[$"str"] = string_posnum(keyboard_string)
-	                    } else if(npt[$"type"] == FF_input.negnum and keyboard_string != "-") {
-	                        npt[$"str"] = string_negnum(keyboard_string)
-	                    } else if(npt[$"type"] == FF_input.alpha) {
-	                        npt[$"str"] = string_alpha(keyboard_string)
-	                    } else if(npt[$"type"] == FF_input.alphanum) {
-	                        npt[$"str"] = string_alphanum(keyboard_string)
-	                    } else npt[$"str"] = keyboard_string
-	                    keyboard_string = npt[$"str"]
-						
-	                }
-					
-	                // Enter Input
+	                // Synchronize once from GameMaker's complete printable text buffer.
+                // Caret geometry must reflect this frame's accepted text.
+                FF_input_field_sync(cmp)
+                crt.xy[0] = cmp.xy[0]+global.ff.FF.margin.SM*1.5+string_width(npt.str)
+                crt.xy[2] = cmp.xy[0]+global.ff.FF.margin.STR_H+string_width(npt.str)
+
+				                // Enter Input
 	                if(global.ff.FF.key_enter_p) {
 						
 	                    cmp[$"state"] = false

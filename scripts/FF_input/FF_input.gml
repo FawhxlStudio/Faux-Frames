@@ -1,4 +1,4 @@
-function kb_hold_iter() {
+function kb_hold_iter(synthesize_text = true) {
 	
 	// NOTE: Doesn'true work right in GMS1; but is fine in GMS2.
 	if(keyboard_check(vk_nokey)
@@ -41,7 +41,7 @@ function kb_hold_iter() {
 		
 	    global.ff.FF.key_heldi += 1
 		
-	    if(doKey) {
+	    if(doKey and synthesize_text) {
 			
 	        switch(global.ff.FF.key_held) {
 				

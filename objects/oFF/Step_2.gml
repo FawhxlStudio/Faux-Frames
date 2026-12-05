@@ -17,7 +17,10 @@ if(FF.debug) trace("End Step")
         #region Window/Keyboard Iterators (Frames/Seconds/Minutes)
             
             // Keyboard Key Hold Logic
-            kb_hold_iter()
+            // Preserve repeat timing for other controls; native single-line
+            // and console text must not be edited by synthetic repeats.
+            var cmp = FF.frame.component_focus
+            kb_hold_iter(is_struct(cmp) and cmp.cmpnt_type == FF_component.multf)
             
             FF.runtime_frame += 1 // Frame Iterate
             if(FF.runtime_frame_delay > 0) FF.runtime_frame_delay -= 1 // Second Delay Deiterate
