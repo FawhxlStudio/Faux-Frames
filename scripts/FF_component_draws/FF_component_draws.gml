@@ -108,7 +108,23 @@ function button_draw(cmp){
 
 function bind_button_draw(cmp) {
     // Optional host-owned binding transaction; no direct mutation of a key struct.
-    if(cmp[$"host_binding"]==true) return button_draw(cmp);
+    if(cmp[$"host_binding"]==true) {
+        var _inside=button_draw(cmp);
+        // Semantic conflict state overrides all theme gradients, opacity and hover.
+        if(cmp[$"theme_binding_conflict"]==true) {
+            var _a=draw_get_alpha(),_c=draw_get_color(),_h=draw_get_halign(),_v=draw_get_valign();
+            draw_set_alpha(1); draw_set_color(c_red);
+            draw_rectangle(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],false);
+            draw_set_color(c_black);
+            draw_rectangle(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],true);
+            draw_set_halign(fa_center); draw_set_valign(fa_middle);
+            var _scale=min(1,max(1,cmp.xy[2]-cmp.xy[0]-6)/max(1,string_width(cmp.str)),
+                max(1,cmp.xy[3]-cmp.xy[1]-4)/max(1,string_height(cmp.str)));
+            draw_text_transformed((cmp.xy[0]+cmp.xy[2])*0.5,(cmp.xy[1]+cmp.xy[3])*0.5,cmp.str,_scale,_scale,0);
+            draw_set_alpha(_a); draw_set_color(_c); draw_set_halign(_h); draw_set_valign(_v);
+        }
+        return _inside;
+    }
 	
 	#region Params
 		
