@@ -1425,25 +1425,15 @@ function input_field_draw(cmp) {
 	        global.ff.FF.frame.menu_override = true
 	        global.ff.FF.frame.component_focus = cmp
 			
-	        // Inits
-	        crt[$"xy"][0] = (cmp.xy[0]+(global.ff.FF.margin.SM*1.5))+string_width(npt[$"str"])
-	        crt[$"xy"][1] = cmp.xy[1]+global.ff.FF.margin.SM
-	        crt[$"xy"][2] = cmp.xy[0]+global.ff.FF.margin.STR_H+string_width(npt[$"str"])
-	        crt[$"xy"][3] = cmp.xy[3]-global.ff.FF.margin.SM
-			
+
 	        #region Logic & Draw Input/Carot
 				
 	            #region Input Logic
 					
 	                // Synchronize once from GameMaker's complete printable text buffer.
-                // Caret geometry must reflect this frame's accepted text.
                 FF_input_field_sync(cmp)
-                var _input_width=string_width(npt.str)
-                if(cmp[$"allow_long_text"]==true) _input_width=min(_input_width,max(1,cmp.w-3*global.ff.FF.margin.SM-global.ff.FF.margin.STR_H))
-                crt.xy[0] = cmp.xy[0]+global.ff.FF.margin.SM*1.5+_input_width
-                crt.xy[2] = cmp.xy[0]+global.ff.FF.margin.STR_H+_input_width
 
-				                // Enter Input
+	                // Enter Input
 	                if(global.ff.FF.key_enter_p) {
 						
 	                    cmp[$"state"] = false
@@ -1457,33 +1447,48 @@ function input_field_draw(cmp) {
 					
 	            #endregion
 				
-	            // Carot
-	            if(global.ff.FF.runtime_frame <= room_speed/2) draw_set_alpha(cmp.fga)
-	            else draw_set_alpha(0)
-	            FF_theme_rect(crt[$"xy"][0],crt[$"xy"][1],crt[$"xy"][2],crt[$"xy"][3],
-	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
-				
+
 	        #endregion
 			
 	    }
 		
-	    // Text
-	    var a
-	    if(!cmp[$"active"]) a = cmp.fga/2
-	    else a = cmp.fga
-	    var txt = npt[$"str"]
-	    var txtx = cmp.xy[0]+global.ff.FF.margin.SM
-	    var txty = cmp.xy[1]+global.ff.FF.margin.SM
-	    var txtw = string_width(txt)
-	    var txth = string_height(txt)
-	    draw_set_halign(fa_left)
-	    draw_set_valign(fa_top)
-	    if(cmp[$"allow_long_text"]==true) {
-            var _available=max(1,cmp.w-3*global.ff.FF.margin.SM-global.ff.FF.margin.STR_H)
-            var _scale=min(1,_available/max(1,txtw))
-            FF_theme_text_transformed(txtx,txty,txt,_scale,1,0,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
-        } else FF_theme_text(txtx,txty,npt.str,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
-		
+        // Resolve one shared text/caret layout from the current field rectangle.
+        // Uniform scaling preserves glyph proportions; resizing never edits text.
+        var _w=max(0,cmp.xy[2]-cmp.xy[0]);
+        var _h=max(0,cmp.xy[3]-cmp.xy[1]);
+        if(_w>=1 and _h>=1) {
+            var _margin=global.ff.FF.margin;
+            var _pad_x=min(max(1,_margin.SM),_w*0.12);
+            var _pad_y=min(max(1,_margin.SM*0.5),_h*0.12);
+            var _caret_gap=min(2,_w*0.025);
+            var _caret_w=min(max(1,_margin.STR_H*0.10),_w*0.08);
+            var _available_w=max(0.01,_w-2*_pad_x-_caret_gap-_caret_w);
+            var _available_h=max(0.01,_h-2*_pad_y);
+            var _text=npt.str;
+            var _text_w=string_width(_text);
+            var _text_h=max(1,string_height("Mg"),string_height(_text));
+            var _scale=min(1,_available_w/max(1,_text_w),_available_h/_text_h);
+            var _tx=cmp.xy[0]+_pad_x;
+            var _ty=(cmp.xy[1]+cmp.xy[3])*0.5;
+            var _alpha=cmp.active ? cmp.fga : cmp.fga*0.5;
+            draw_set_halign(fa_left);
+            draw_set_valign(fa_middle);
+            FF_theme_text_transformed(_tx,_ty,_text,_scale,_scale,0,
+                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],_alpha);
+
+            // End-of-text caret follows the very same scaled text, even when
+            // the window changes size during editing. Never draw it after blur.
+            var _cx=min(cmp.xy[2]-_pad_x-_caret_w,_tx+_text_w*_scale+_caret_gap);
+            var _ch=min(_available_h,max(0.01,_text_h*_scale));
+            crt.xy=[_cx,_ty-_ch*0.5,_cx+_caret_w,_ty+_ch*0.5];
+            if(cmp.state and global.ff.FF.frame.component_focus==cmp
+                and global.ff.FF.runtime_frame<=room_speed/2) {
+                draw_set_alpha(_alpha);
+                FF_theme_rect(crt.xy[0],crt.xy[1],crt.xy[2],crt.xy[3],
+                    cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false);
+            }
+        }
+
 	#endregion
 	
 	#region Text

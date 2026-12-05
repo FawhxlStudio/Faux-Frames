@@ -100,14 +100,17 @@ function FF_input_field_sync(cmp) {
         }
     }
 
-    // Retain the configured character limit and the existing field-width
-    // constraint, but apply both to the candidate text, not last frame's text.
+    // Content validation is independent of presentation dimensions. Keep
+    // configured character limits, but never delete input on a window resize.
+    // Hosts can explicitly opt into the legacy pixel-width restriction.
     if(npt.limit != noone and string_length(value) > npt.limit)
         value = string_copy(value,1,max(0,npt.limit))
-    var margin = global.ff.FF.margin
-    var available = max(0,cmp.xy[2]-cmp.xy[0]-margin.SM-margin.STR_H-1)
-    while(cmp[$"allow_long_text"]!=true and string_length(value)>0 and string_width(value)>available)
-        value = string_copy(value,1,string_length(value)-1)
+    if(cmp[$"limit_to_width"]==true and cmp[$"allow_long_text"]!=true) {
+        var margin = global.ff.FF.margin
+        var available = max(0,cmp.xy[2]-cmp.xy[0]-margin.SM-margin.STR_H-1)
+        while(string_length(value)>0 and string_width(value)>available)
+            value = string_copy(value,1,string_length(value)-1)
+    }
 
     npt.str = value
     // Leave native input intact unless an actual validation rule rejected it.
