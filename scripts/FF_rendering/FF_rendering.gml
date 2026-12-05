@@ -937,6 +937,8 @@ function draw_components(e, var_arr) {
         
 	        // Init Rest
 	        var varrw = array_length_2d(varr,iy)
+            var _center_pairs=space_evenly and e.cmpnt_cfg[$"center_label_pairs"]==true
+                and (hv[0]==fa_center or hv[0]==fa_middle) and FF_layout_label_pair_row(varr[iy]);
 	        var used_h = 0
 	        var realignx = false
         
@@ -2091,7 +2093,8 @@ function draw_components(e, var_arr) {
 	                    #region Realign Row w/ Tallest on row & reamining width
                         
 	                        // X Realign
-	                        if(remw > 0) {
+                            if(_center_pairs and ix==0) FF_layout_label_pairs(varr,iy,x1,x2,marx);
+	                        if(!_center_pairs and remw > 0) {
                             
 	                            if(hv[0] == fa_middle
 	                                or hv[0] == fa_center) {
@@ -2790,6 +2793,49 @@ function draw_components(e, var_arr) {
 
 	return [content_h,i,in_cmp]
 
+}
+
+// Opt-in paired rows: center the visible caption and control as a unit,
+// rather than distributing the unused width of right-aligned label slots.
+// All rows of the same column count use common caption tracks per column.
+function FF_layout_label_pair_row(_row) {
+    var _n=array_length(_row);
+    if(_n<2 or _n mod 2!=0) return false;
+    for(var ix=0;ix<_n;ix+=2) {
+        if(!is_struct(_row[ix]) or !is_struct(_row[ix+1])) return false;
+        if(_row[ix].cmpnt_type!=FF_component.lbl or _row[ix+1].cmpnt_type==FF_component.lbl) return false;
+    }
+    return true;
+}
+
+function FF_layout_label_pairs(_rows,_iy,_x1,_x2,_marx) {
+    var _row=_rows[_iy],_n=array_length(_row),_groups=_n div 2;
+    var _cell=max(1,(_x2-_x1)/_groups);
+    var _gap=min(max(4,_marx),max(1,_cell*0.05));
+    var _pad=min(_gap,max(0,_cell*0.04));
+    for(var ix=0;ix<_n;ix+=2) {
+        var _label=_row[ix],_control=_row[ix+1],_col=ix div 2;
+        var _cw=max(1,_control.xy[2]-_control.xy[0]);
+        // Measure captions in the same font used by the native label renderer.
+        var _desired=1;
+        for(var iy=0;iy<array_length(_rows);iy++) {
+            var _other=_rows[iy];
+            if(array_length(_other)==_n and FF_layout_label_pair_row(_other))
+                _desired=max(_desired,string_width(_other[ix].str)+2);
+        }
+        var _lw=max(1,min(_desired,_cell-_cw-_gap-2*_pad));
+        var _start=round(_x1+(_col+0.5)*_cell-(_lw+_gap+_cw)*0.5);
+        var _end=_start+round(_lw);
+        var _cx=round(_end+_gap),_dx=_cx-_control.xy[0];
+        _label.xy[0]=_start; _label.xy[2]=_end;
+        _label.bound[0]=_start; _label.bound[2]=_end;
+        _label.w_mx=max(1,_end-_start);
+        _label.w=min(_label.w_mx,string_width(_label.str));
+        _control.xy[0]+=_dx; _control.xy[2]+=_dx;
+        // Keep the interactive bounds local to the actual control, not the
+        // obsolete percentage-width slot. Y coordinates remain untouched.
+        _control.bound[0]=_control.xy[0]; _control.bound[2]=_control.xy[2];
+    }
 }
 
 function draw_gui_frames2(_layer = FF_layer.normal) {

@@ -690,7 +690,7 @@ function FF_theme_editor_sync() {
     var _preset_index=0,_names=FF_theme_preset_names();
     for(var i=0;i<array_length(_names);i++) if(_rt.theme[$"selected_preset"]==_names[i]) _preset_index=i+1;
     FF_theme_ui_select(_ed.preset,_preset_index);
-    var _rows=[[_ed.mode],[_ed.preset]];
+    var _rows=[[_ed.mode_label,_ed.mode],[_ed.preset_label,_ed.preset]];
     if(_mode==1) array_push(_rows,[_ed.role_label,_ed.role,_ed.element]);
     else array_push(_rows,[_ed.field_label,_ed.element]);
     array_push(_rows,[_ed.alpha]);
@@ -844,6 +844,8 @@ function FF_theme_ui_build(_e,_standalone=false) {
     _e.cmpnt_cfg.marginx=4; _e.cmpnt_cfg.marginy=2;
     _e.cmpnt_cfg.hvalign=[fa_center,fa_middle]; _e.cmpnt_cfg.space_evenly=true;
     _e.cmpnt_cfg.theme_aligned_fill=true;
+    _ed.mode_label=FF_theme_ui_side_label("Pattern:");
+    _ed.preset_label=FF_theme_ui_side_label("Preset:");
     _ed.mode=FF_theme_ui_dropdown(FF_theme_modes(),"mode",0.55);
     _ed.role_label=FF_theme_ui_side_label("Component:");
     _ed.field_label=FF_theme_ui_side_label("Palette:");
