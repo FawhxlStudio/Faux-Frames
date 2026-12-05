@@ -521,8 +521,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    FF_theme_text(tmx+totw,tmy,string(uid),ttl[$"fgc"][0],ttl[$"fgc"][1],
-	                        ttl[$"fgc"][2],ttl[$"fgc"][3],a)
+	                    FF_theme_recovery_tab_text(e,uid,tmx+totw,tmy,ttl.bgc,ttl.fgc,a)
                     
 	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0
                         and (!strict_tab_press or tg.press_uid == uid)) {
@@ -552,12 +551,10 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    FF_theme_text(tmx+totw,tmy,string(uid),ttl[$"bgc"][0],ttl[$"bgc"][1],
-	                        ttl[$"bgc"][2],ttl[$"bgc"][3],a)
+	                    FF_theme_recovery_tab_text(e,uid,tmx+totw,tmy,ttl.fgc,ttl.bgc,a)
                     
 	                }
                 
-	                FF_theme_recovery_tab_draw(e,uid,xy,tmx+totw,tmy,ttl);
 	                // Update Vars
 	                totw += tw
 	                t_min_w += string_width(string(uid))*2+(global.ff.FF.margin.SM*2)
@@ -2099,7 +2096,10 @@ function draw_components(e, var_arr) {
 	                            if(hv[0] == fa_middle
 	                                or hv[0] == fa_center) {
                                 
-	                                var addx = space_evenly ? 2*round(remw*ceil((ix+1)/column_group_size)/(ceil(varrw/column_group_size)+1)) : floor((remw/varrw)*(ix+(ix+1)))
+	                                // Incomplete groups (e.g. three standalone footer buttons)
+                                    // must not be paired with their neighbor.
+                                    var _row_group=varrw mod column_group_size==0 ? column_group_size : 1;
+	                                var addx = space_evenly ? 2*round(remw*ceil((ix+1)/_row_group)/(ceil(varrw/_row_group)+1)) : floor((remw/varrw)*(ix+(ix+1)))
 	                                cmp[$"xy"][0] += ceil(addx*0.5)
 	                                cmp[$"xy"][2] += floor(addx*0.5)
 	                                cmp[$"bound"][0] += ceil(addx*0.5)
