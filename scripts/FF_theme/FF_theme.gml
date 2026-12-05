@@ -147,6 +147,8 @@ function FF_theme_init() {
     _rt.theme_status="";
     _rt.theme_help_kind=""; _rt.theme_export=noone;
     _rt.theme_dirty=false;
+    _rt.theme_recovery_notified=false;
+    _rt.theme_recovery_notice_start=-1;
     _rt.theme_manual_checkpoint=FF_theme_read(FF_theme_backup_dir()+"last_edited.json");
     _rt.theme_checkpoint_due=-1;
     // Migrate the user's pre-upgrade saved theme as the first recovery point.
@@ -234,8 +236,10 @@ function FF_theme_apply_node(_node,_role) {
     if(is_string(_node[$"theme_sample_role"])) _role=_node.theme_sample_role;
     if(_role=="" or (_node[$"theme_exempt"]==true and _node[$"theme_simple_live"]!=true)) return;
     var _rt=global.ff.FF;
-    if(_node[$"theme_revision"]==_rt.theme_revision) return;
+    var _protect=FF_theme_recovery_enabled(_node);
+    if(_node[$"theme_revision"]==_rt.theme_revision and _node[$"theme_recovery_cached"]==_protect) return;
     _node.theme_revision=_rt.theme_revision;
+    _node.theme_recovery_cached=_protect;
     _node.theme_safe_bgc=undefined; _node.theme_safe_fgc=undefined;
     var _config=FF_theme_effective_record(_rt.theme,_role), _flat=_rt.theme_flat;
     // The editor itself is the live sample in the two Simple modes.
@@ -251,7 +255,7 @@ function FF_theme_apply_node(_node,_role) {
         var _old=_node[$_saved_key];
         var _simple_default=_rt.theme.mode!="gradient_custom" and !is_array(_override)
             and !(_key=="bgc" and (_role=="label" or _role=="title_text"));
-        if(!is_array(_old) and !_flat and !is_array(_override) and !_simple_default) continue;
+        if(!is_array(_old) and !_flat and !is_array(_override) and !_simple_default and !_protect) continue;
         if(!is_array(_old)) {
             var _rest=_node[$(_key+"_o")];
             _old=FF_theme_pack5(_node[$_ak],is_array(_rest) and array_length(_rest)==4 ? _rest : _colors);
@@ -267,19 +271,8 @@ function FF_theme_apply_node(_node,_role) {
         if(is_array(_node[$(_key+"_o")])) _node[$(_key+"_o")]=FF_theme_unpack(_chosen,_flat);
         _node[$("theme_alpha_"+_key)]=is_array(_override) and !_inherit ? _chosen[0] : undefined;
     }
-    // Recovery controls follow normal palettes unless the resulting text is
-    // effectively invisible. A neutral fallback keeps Reset/Mode accessible.
-    if(_node[$"theme_recovery"]==true and _rt.theme.mode!="gradient_custom"
-        and is_array(_node[$"bgc"]) and is_array(_node[$"fgc"])) {
-        var _bg=FF_theme_palette_luma(_node.bgc), _fg=FF_theme_palette_luma(_node.fgc);
-        if(_node.fga<0.20 or abs(_bg-_fg)<32) {
-            _node.bgc=array_create(4,c_black); _node.fgc=array_create(4,c_white);
-            _node.bga=0.95; _node.fga=1;
-            _node.theme_safe_bgc=0.95; _node.theme_safe_fgc=1;
-            if(is_array(_node[$"bgc_o"])) _node.bgc_o=array_create(4,c_black);
-            if(is_array(_node[$"fgc_o"])) _node.fgc_o=array_create(4,c_white);
-        }
-    }
+    // Render-only exception: never modify the theme or recovery checkpoint.
+    if(_protect) FF_theme_recovery_node(_node,_role);
 }
 
 function FF_theme_apply_frame(_e) {
@@ -445,6 +438,16 @@ function FF_theme_self_test() {
             and FF_theme_ui_direction(_roundtrip.universal.bgc5)==0
             and FF_theme_ui_direction(_roundtrip.universal.fgc5)==0);
     }
+    var _black=array_create(4,c_black),_white=array_create(4,c_white);
+    array_push(_tests,FF_theme_recovery_unsafe(_white,_white,1,1));
+    array_push(_tests,FF_theme_recovery_unsafe(_black,_black,1,1));
+    array_push(_tests,FF_theme_recovery_unsafe(_black,_white,1,0.1));
+    array_push(_tests,FF_theme_recovery_unsafe(_black,_white,0.1,1));
+    array_push(_tests,!FF_theme_recovery_unsafe(_black,_white,1,1));
+    array_push(_tests,!FF_theme_recovery_unsafe(_white,_black,1,1));
+    array_push(_tests,FF_theme_recovery_unsafe([c_black,c_white,c_white,c_black],[c_white,c_black,c_black,c_white],1,1));
+    array_push(_tests,FF_theme_recovery_notice_alpha(0)==0 and FF_theme_recovery_notice_alpha(200)==0.8);
+    array_push(_tests,FF_theme_recovery_notice_alpha(10200)==0.8 and FF_theme_recovery_notice_alpha(10400)==0);
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
@@ -706,8 +709,7 @@ function FF_theme_editor_sync() {
     for(var iy=0;iy<array_length(_rows);iy++) for(var ix=0;ix<array_length(_rows[iy]);ix++) {
         var _node=_rows[iy][ix];
         if(is_string(_node[$"theme_sample_role"])) continue;
-        if(_node==_ed.mode or _node==_ed.element or _node==_ed.reset_button or _node==_ed.role or _node==_ed.restore_button or _node==_ed.chaos_button or _node==_ed.import_button or _node==_ed.preset_bg or _node==_ed.preset_fg)
-            _node.theme_recovery=true;
+        _node.theme_recovery=true;
         if(_node[$"theme_simple_live"]!=true) {
             if(is_array(_node[$"bgc"])) _node.theme_original_bgc=FF_theme_pack5(_node.bga,_node.bgc);
             if(is_array(_node[$"fgc"])) _node.theme_original_fgc=FF_theme_pack5(_node.fga,_node.fgc);
@@ -828,6 +830,7 @@ function FF_theme_ui_build(_e,_standalone=false) {
     _rt.theme_editor=_ed;
     _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
     _e.theme_simple_live=true; _e.ttl_cfg.theme_simple_live=true; _e.ttl_cfg.str_cfg.theme_simple_live=true;
+    _e.theme_recovery=true;
     _ed.samples={};
     _e.cmpnt_cfg.marginx=4; _e.cmpnt_cfg.marginy=2;
     _e.cmpnt_cfg.hvalign=[fa_center,fa_middle]; _e.cmpnt_cfg.space_evenly=true;
@@ -1464,4 +1467,180 @@ function FF_theme_import_choose() {
     var _name=_im.picker.opt_cfg.arr[_im.picker.opt_cfg.val].val;
     FF_theme_import_path(FF_theme_backup_dir()+_name);
 }
+#endregion
+
+
+#region Scoped readability recovery and meta console
+
+function FF_theme_meta_color() { return make_color_rgb(255,0,255); }
+
+function FF_theme_recovery_enabled(_node) {
+    if(is_string(_node[$"theme_sample_role"]) or _node[$"theme_recovery"]!=true) return false;
+    if(_node[$"theme_recovery_ui_only"]==true) {
+        var _ed=global.ff.FF[$"theme_editor"];
+        if(!is_struct(_ed)) return false;
+        var _active=FF_tab_active(_ed.group);
+        return is_struct(_active) and _active.uid==_ed.uid;
+    }
+    return true;
+}
+
+function FF_theme_recovery_notice() {
+    var _rt=global.ff.FF;
+    if(_rt.theme_recovery_notified) return;
+    _rt.theme_recovery_notified=true;
+    _rt.theme_recovery_notice_start=current_time;
+}
+
+// Relative luminance; 3:1 is a minimal recovery threshold, not a universal
+// accessibility policy. Include the gradient center and foreground opacity.
+function FF_theme_contrast_channel(_v) {
+    var _s=_v/255;
+    return _s<=0.04045 ? _s/12.92 : power((_s+0.055)/1.055,2.4);
+}
+function FF_theme_contrast_luma(_c) {
+    return 0.2126*FF_theme_contrast_channel(color_get_red(_c))
+        +0.7152*FF_theme_contrast_channel(color_get_green(_c))
+        +0.0722*FF_theme_contrast_channel(color_get_blue(_c));
+}
+function FF_theme_contrast_ratio(_bg,_fg,_alpha=1) {
+    var _a=FF_theme_contrast_luma(_bg),_b=FF_theme_contrast_luma(merge_color(_bg,_fg,clamp(_alpha,0,1)));
+    return (max(_a,_b)+0.05)/(min(_a,_b)+0.05);
+}
+function FF_theme_contrast_min(_bg,_fg,_alpha=1,_all_pairs=false) {
+    if(!is_array(_bg) or !is_array(_fg) or array_length(_bg)!=4 or array_length(_fg)!=4) return 21;
+    var _min=21;
+    for(var i=0;i<4;i++) {
+        if(_all_pairs) {
+            for(var ix=0;ix<4;ix++) _min=min(_min,FF_theme_contrast_ratio(_bg[i],_fg[ix],_alpha));
+        } else _min=min(_min,FF_theme_contrast_ratio(_bg[i],_fg[i],_alpha));
+    }
+    var _mb=merge_color(merge_color(_bg[0],_bg[2],0.5),merge_color(_bg[1],_bg[3],0.5),0.5);
+    var _mf=merge_color(merge_color(_fg[0],_fg[2],0.5),merge_color(_fg[1],_fg[3],0.5),0.5);
+    return min(_min,FF_theme_contrast_ratio(_mb,_mf,_alpha));
+}
+function FF_theme_recovery_unsafe(_bg,_fg,_ba,_fa) {
+    return _ba<0.25 or _fa<0.4 or FF_theme_contrast_min(_bg,_fg,_fa)<3;
+}
+function FF_theme_recovery_set(_node,_bg,_fg) {
+    if(is_array(_node[$"bgc"])) {
+        _node.bgc=array_create(4,_bg); _node.bga=1; _node.theme_safe_bgc=1;
+        if(is_array(_node[$"bgc_o"])) _node.bgc_o=array_create(4,_bg);
+    }
+    if(is_array(_node[$"fgc"])) {
+        _node.fgc=array_create(4,_fg); _node.fga=1; _node.theme_safe_fgc=1;
+        if(is_array(_node[$"fgc_o"])) _node.fgc_o=array_create(4,_fg);
+    }
+    FF_theme_recovery_notice();
+}
+function FF_theme_recovery_node(_node,_role) {
+    var _bg=_node[$"bgc"],_fg=_node[$"fgc"];
+    if(!is_array(_fg) or array_length(_fg)!=4) return;
+    var _frame=global.ff.FF.frame.drawing_frame;
+    var _parent=is_struct(_frame) and _frame!=_node and _frame[$"bg"]==true ? _frame[$"bgc"] : undefined;
+    var _label=_role=="label",_external=_label or _role=="slider";
+    var _bad=false;
+    if(!_label and is_array(_bg) and array_length(_bg)==4)
+        _bad=FF_theme_recovery_unsafe(_bg,_fg,_node.bga,_node.fga);
+    if(_external and is_array(_parent))
+        _bad=_bad or _node.fga<0.4 or FF_theme_contrast_min(_parent,_fg,_node.fga,true)<3;
+    if(_role=="frame" and is_array(_bg)) {
+        var _white=FF_theme_contrast_min(_bg,array_create(4,c_white),1,true);
+        var _black=FF_theme_contrast_min(_bg,array_create(4,c_black),1,true);
+        _bad=_bad or max(_white,_black)<3;
+    }
+    if(!_bad) return;
+    var _ink=c_white,_paper=c_black;
+    if(_external and is_array(_parent)) {
+        var _white=FF_theme_contrast_min(_parent,array_create(4,c_white),1,true);
+        var _black=FF_theme_contrast_min(_parent,array_create(4,c_black),1,true);
+        if(_black>_white) { _ink=c_black; _paper=c_white; }
+    }
+    FF_theme_recovery_set(_node,_paper,_ink);
+}
+
+// Only the UI tab gets the override. Hit testing stays in the native renderer.
+function FF_theme_recovery_tab_draw(_e,_uid,_xy,_x,_y,_ttl) {
+    var _ed=global.ff.FF[$"theme_editor"];
+    if(!is_struct(_ed) or _e.tg_cfg.uid!=_ed.group or _uid!=_ed.uid) return;
+    var _selected=_e.uid==_uid;
+    if(!FF_theme_recovery_unsafe(_selected ? _ttl.fgc : _ttl.bgc,_selected ? _ttl.bgc : _ttl.fgc,_ttl.bga,_ttl.fga)) return;
+    var _a=draw_get_alpha(),_c=draw_get_color(),_h=draw_get_halign(),_v=draw_get_valign();
+    draw_set_alpha(1); draw_set_color(_selected ? c_white : c_black);
+    draw_rectangle(_xy[0],_xy[1],_xy[2],_xy[3],false);
+    draw_set_color(_selected ? c_black : c_white);
+    draw_rectangle(_xy[0],_xy[1],_xy[2],_xy[3],true);
+    draw_set_halign(fa_center); draw_set_valign(fa_middle);
+    draw_text(_x,_y,string(_uid));
+    draw_set_alpha(_a); draw_set_color(_c); draw_set_halign(_h); draw_set_valign(_v);
+    FF_theme_recovery_notice();
+}
+
+// Title draw uses a temporary palette after the tab strip has been drawn.
+function FF_theme_recovery_title_begin(_e,_ttl) {
+    var _ed=global.ff.FF[$"theme_editor"];
+    if(!is_struct(_ed) or _e.uid!=_ed.uid) return undefined;
+    if(!FF_theme_recovery_unsafe(_ttl.bgc,_ttl.fgc,_ttl.bga,_ttl.fga)
+        and !FF_theme_recovery_unsafe(_ttl.bgc,_ttl.str_cfg.fgc,_ttl.bga,_ttl.str_cfg.fga)) return undefined;
+    var _old={bgc:_ttl.bgc,fgc:_ttl.fgc,bgc_o:_ttl.bgc_o,fgc_o:_ttl.fgc_o,bga:_ttl.bga,fga:_ttl.fga,
+        text:_ttl.str_cfg.fgc,text_alpha:_ttl.str_cfg.fga,text_safe:_ttl.str_cfg[$"theme_safe_fgc"]};
+    _ttl.bgc=array_create(4,c_black); _ttl.bgc_o=array_create(4,c_black);
+    _ttl.fgc=array_create(4,c_white); _ttl.fgc_o=array_create(4,c_white);
+    _ttl.bga=1; _ttl.fga=1;
+    _ttl.str_cfg.fgc=array_create(4,c_white); _ttl.str_cfg.fga=1; _ttl.str_cfg.theme_safe_fgc=1;
+    FF_theme_recovery_notice();
+    return _old;
+}
+function FF_theme_recovery_title_end(_ttl,_old) {
+    if(!is_struct(_old)) return;
+    _ttl.bgc=_old.bgc; _ttl.fgc=_old.fgc; _ttl.bgc_o=_old.bgc_o; _ttl.fgc_o=_old.fgc_o;
+    _ttl.bga=_old.bga; _ttl.fga=_old.fga;
+    _ttl.str_cfg.fgc=_old.text; _ttl.str_cfg.fga=_old.text_alpha; _ttl.str_cfg.theme_safe_fgc=_old.text_safe;
+}
+
+function FF_theme_meta_console(_e) {
+    var _nodes=[_e,_e.ttl_cfg,_e.ttl_cfg.str_cfg,_e.con_cfg];
+    for(var i=0;i<array_length(_nodes);i++) {
+        var _n=_nodes[i];
+        _n.theme_exempt=true;
+        _n.bgc=array_create(4,c_black); _n.fgc=array_create(4,FF_theme_meta_color());
+        _n.bga=0.8; _n.fga=1;
+        if(is_array(_n[$"bgc_o"])) _n.bgc_o=array_create(4,c_black);
+        if(is_array(_n[$"fgc_o"])) _n.fgc_o=array_create(4,FF_theme_meta_color());
+    }
+}
+
+function FF_theme_recovery_notice_alpha(_elapsed) {
+    return 0.8*clamp(min(_elapsed/200,(10400-_elapsed)/200),0,1);
+}
+
+// Non-interactive cursor overlay, independent of theme and input ownership.
+function FF_theme_recovery_notice_draw() {
+    var _rt=global.ff.FF,_start=_rt[$"theme_recovery_notice_start"];
+    if(!is_real(_start) or _start<0) return;
+    var _elapsed=current_time-_start;
+    if(_elapsed>=10400) { _rt.theme_recovery_notice_start=-1; return; }
+    var _opacity=FF_theme_recovery_notice_alpha(_elapsed);
+    if(_opacity<=0) return;
+    var _a=draw_get_alpha(),_c=draw_get_color(),_h=draw_get_halign(),_v=draw_get_valign(),_f=draw_get_font();
+    draw_set_font(-1); draw_set_halign(fa_left); draw_set_valign(fa_top);
+    var _heading="[META] READABILITY EXCEPTION";
+    var _msg="High contrast exceptions are active on the Settings > UI recovery route so you can still find and control your theme. Once you're done torturing yourself, feel free to set a proper theme. Sorry for intruding on your otherwise uninhibited experience.";
+    var _vw=max(1,display_get_gui_width()),_vh=max(1,display_get_gui_height());
+    var _pad=10,_gap=14,_width=min(440,max(1,_vw-24)),_textw=max(1,_width-2*_pad);
+    var _sep=max(1,string_height("M")+2);
+    var _height=2*_pad+string_height_ext(_heading,_sep,_textw)+6+string_height_ext(_msg,_sep,_textw);
+    var _mx=device_mouse_x_to_gui(0),_my=device_mouse_y_to_gui(0),_x=_mx+_gap,_y=_my+_gap;
+    if(_x+_width>_vw-4) _x=_mx-_gap-_width;
+    if(_y+_height>_vh-4) _y=_my-_gap-_height;
+    _x=clamp(_x,4,max(4,_vw-_width-4)); _y=clamp(_y,4,max(4,_vh-_height-4));
+    draw_set_alpha(_opacity); draw_set_color(c_black);
+    draw_rectangle(_x,_y,_x+_width,_y+_height,false);
+    draw_set_color(FF_theme_meta_color());
+    draw_rectangle(_x,_y,_x+_width,_y+_height,true);
+    draw_text_ext(_x+_pad,_y+_pad,_heading,_sep,_textw);
+    draw_text_ext(_x+_pad,_y+_pad+string_height_ext(_heading,_sep,_textw)+6,_msg,_sep,_textw);
+    draw_set_font(_f); draw_set_alpha(_a); draw_set_color(_c); draw_set_halign(_h); draw_set_valign(_v);
+}
+
 #endregion
