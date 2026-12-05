@@ -241,6 +241,7 @@ function FF_theme_apply_node(_node,_role) {
     _node.theme_revision=_rt.theme_revision;
     _node.theme_recovery_cached=_protect;
     _node.theme_safe_bgc=undefined; _node.theme_safe_fgc=undefined;
+    _node.theme_recovery_raw_bga=undefined;
     var _config=FF_theme_effective_record(_rt.theme,_role), _flat=_rt.theme_flat;
     // The editor itself is the live sample in the two Simple modes.
     // Restore its authored appearance in Custom, where a dedicated sample is shown.
@@ -1524,6 +1525,7 @@ function FF_theme_recovery_unsafe(_bg,_fg,_ba,_fa) {
 }
 function FF_theme_recovery_set(_node,_bg,_fg) {
     if(is_array(_node[$"bgc"])) {
+        _node.theme_recovery_raw_bga=_node.bga;
         _node.bgc=array_create(4,_bg); _node.bga=1; _node.theme_safe_bgc=1;
         if(is_array(_node[$"bgc_o"])) _node.bgc_o=array_create(4,_bg);
     }
@@ -1538,7 +1540,7 @@ function FF_theme_recovery_node(_node,_role) {
     if(!is_array(_fg) or array_length(_fg)!=4) return;
     var _frame=global.ff.FF.frame.drawing_frame;
     var _parent=is_struct(_frame) and _frame!=_node and _frame[$"bg"]==true ? _frame[$"bgc"] : undefined;
-    var _label=_role=="label",_external=_label or _role=="slider";
+    var _label=_role=="label",_external=_label or _role=="slider" or _role=="input_field";
     var _bad=false;
     if(!_label and is_array(_bg) and array_length(_bg)==4)
         _bad=FF_theme_recovery_unsafe(_bg,_fg,_node.bga,_node.fga);

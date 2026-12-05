@@ -222,9 +222,13 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                e[$"bgc"][0],e[$"bgc"][1],e[$"bgc"][2],e[$"bgc"][3],false)
             
 	            // If title or tabs draw black background under them (to prevent transparency)
-	            if(e[$"title"] or e[$"tab_group"])
+	            if(e[$"title"] or e[$"tab_group"]) {
+                // Editor body recovery must not change the underlay of other tabs.
+                var _raw_alpha=e[$"theme_recovery_raw_bga"];
+                if(is_real(_raw_alpha)) draw_set_alpha(_raw_alpha);
 	                FF_theme_rect(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],y1,
 	                    global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,false)
+            }
             
 	        }
         
