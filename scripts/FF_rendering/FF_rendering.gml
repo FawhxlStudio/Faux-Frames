@@ -28,11 +28,12 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	    // Skip Inactive Frames
 	    if(!e[$"active"] or FF_frame_layer(e) != _layer) continue
 	    global.ff.FF.frame.drawing_frame = e
+        FF_theme_apply_frame(e)
     
     
         if(_layer == FF_layer.modal and e.modal_dim > 0) {
             draw_set_alpha(clamp(e.modal_dim,0,1))
-            draw_rectangle_color(0,0,global.ff.FF.runtime_width,global.ff.FF.runtime_height,
+            FF_theme_rect(0,0,global.ff.FF.runtime_width,global.ff.FF.runtime_height,
                 c_black,c_black,c_black,c_black,false)
             draw_set_alpha(1)
         }
@@ -216,12 +217,12 @@ function draw_gui_frames(_layer = FF_layer.normal) {
             
 	            // Draw Background
 	            draw_set_alpha(e[$"bga"])
-	            draw_rectangle_color(e[$"xy"][0],y1,e[$"xy"][2],y2,
+	            FF_theme_rect(e[$"xy"][0],y1,e[$"xy"][2],y2,
 	                e[$"bgc"][0],e[$"bgc"][1],e[$"bgc"][2],e[$"bgc"][3],false)
             
 	            // If title or tabs draw black background under them (to prevent transparency)
 	            if(e[$"title"] or e[$"tab_group"])
-	                draw_rectangle_color(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],y1,
+	                FF_theme_rect(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],y1,
 	                    global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,global.ff.FF.color.black.rgb,false)
             
 	        }
@@ -259,7 +260,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                                    // Draw a string from the array while it would still be inside the frame.
 	                                    if(e[$"xy"][1]+con[$"offy"]+content_h > (e[$"xy"][1])
 	                                        and e[$"xy"][1]+con[$"offy"]+content_h+arri_h < (e[$"xy"][3]))
-	                                        draw_text_ext_color(con[$"xy"][0]+con[$"offx"],(e[$"xy"][1]+con[$"offy"])+content_h,
+	                                        FF_theme_text_ext(con[$"xy"][0]+con[$"offx"],(e[$"xy"][1]+con[$"offy"])+content_h,
 	                                            out[$"arr"][arri],con[$"sep"],con[$"w"],con[$"fgc"][0],
 	                                            con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],a)
                                     
@@ -285,7 +286,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
                         
 	                        // BG
 	                        draw_set_alpha(e[$"bga"])
-	                        draw_rectangle_color(npt[$"xy"][0],npt[$"xy"][1],npt[$"xy"][2],npt[$"xy"][3],
+	                        FF_theme_rect(npt[$"xy"][0],npt[$"xy"][1],npt[$"xy"][2],npt[$"xy"][3],
 	                            con[$"bgc"][0],con[$"bgc"][1],con[$"bgc"][2],con[$"bgc"][3],false)
                         
 	                        // FG
@@ -369,7 +370,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        // Carot
 	                        if((global.ff.FF.frame.focus == i or !e[$"focus"]) and global.ff.FF.runtime_frame <= room_speed/2) {
 	                            draw_set_alpha(e[$"fga"])
-	                            draw_rectangle_color(crt[$"xy"][0],crt[$"xy"][1],crt[$"xy"][2],crt[$"xy"][3],
+	                            FF_theme_rect(crt[$"xy"][0],crt[$"xy"][1],crt[$"xy"][2],crt[$"xy"][3],
 	                                con[$"fgc"][0],con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],false)
 	                        }
                         
@@ -379,7 +380,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        else a = e[$"fga"]/2
 	                        draw_set_halign(fa_left)
 	                        draw_set_valign(fa_middle)
-	                        draw_text_color(npt[$"xy"][0]+global.ff.FF.margin.SM,incy,npt[$"str"],
+	                        FF_theme_text(npt[$"xy"][0]+global.ff.FF.margin.SM,incy,npt[$"str"],
 	                            con[$"fgc"][0],con[$"fgc"][1],con[$"fgc"][2],con[$"fgc"][3],a)
                             
 	                    }
@@ -497,13 +498,13 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        }
                         
 	                    } else draw_set_alpha(ttl[$"bga"]/2)
-	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"bgc"][0],
+	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],ttl[$"bgc"][0],
 	                        ttl[$"bgc"][1],ttl[$"bgc"][2],ttl[$"bgc"][3],false)
                     
 	                    // FG
 	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
 	                    else draw_set_alpha(ttl[$"fga"]/2)
-	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
+	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
 	                        ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                     
 	                    // Text
@@ -512,7 +513,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    draw_text_color(tmx+totw,tmy,string(uid),ttl[$"fgc"][0],ttl[$"fgc"][1],
+	                    FF_theme_text(tmx+totw,tmy,string(uid),ttl[$"fgc"][0],ttl[$"fgc"][1],
 	                        ttl[$"fgc"][2],ttl[$"fgc"][3],a)
                     
 	                    if(in_t and FF_pointer_input("MBLR") and global.ff.FF.runtime_frame_delay == 0) {
@@ -527,13 +528,13 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    if(global.ff.FF.frame.focus == i or !e[$"focus"])
 	                        draw_set_alpha(ttl[$"bga"])
 	                    else draw_set_alpha(ttl[$"bga"]/2)
-	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
+	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
 	                        ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                     
 	                    // FG
 	                    if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
 	                    else draw_set_alpha(ttl[$"fga"]/2)
-	                    draw_rectangle_color(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
+	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],ttl[$"fgc"][0],
 	                        ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                     
 	                    // Text
@@ -542,7 +543,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                    else a = ttl[$"fga"]/2
 	                    draw_set_halign(fa_middle)
 	                    draw_set_valign(fa_center)
-	                    draw_text_color(tmx+totw,tmy,string(uid),ttl[$"bgc"][0],ttl[$"bgc"][1],
+	                    FF_theme_text(tmx+totw,tmy,string(uid),ttl[$"bgc"][0],ttl[$"bgc"][1],
 	                        ttl[$"bgc"][2],ttl[$"bgc"][3],a)
                     
 	                }
@@ -605,7 +606,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
             
 	            // BG
 	            draw_set_alpha(ttl[$"bga"])
-	            draw_rectangle_color(ttl[$"xy"][0],ttl[$"xy"][1],ttl[$"xy"][2],ttl[$"xy"][3],
+	            FF_theme_rect(ttl[$"xy"][0],ttl[$"xy"][1],ttl[$"xy"][2],ttl[$"xy"][3],
 	                ttl[$"bgc"][0],ttl[$"bgc"][1],ttl[$"bgc"][2],ttl[$"bgc"][3],false)
             
 	            // FG
@@ -620,11 +621,11 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	            draw_set_halign(fa_left)
 	            draw_set_valign(fa_center)
 	            var a
-	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = ttl[$"bga"]
-	            else a = ttl[$"bga"]/2
-	            if(e[$"tab_group"] and !tg[$"hide_uid"]) draw_text_color(l_str_x,l_str_y,ttl[$"uid"] + " " + tg[$"uid"],
+	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) a = FF_theme_focus_alpha(ttl.str_cfg,"fgc",ttl.bga)
+	            else a = FF_theme_focus_alpha(ttl.str_cfg,"fgc",ttl.bga)/2
+	            if(e[$"tab_group"] and !tg[$"hide_uid"]) FF_theme_text(l_str_x,l_str_y,ttl[$"uid"] + " " + tg[$"uid"],
 	                ttl[$"str_cfg"][$"fgc"][0],ttl[$"str_cfg"][$"fgc"][1],ttl[$"str_cfg"][$"fgc"][2],ttl[$"str_cfg"][$"fgc"][3],a)
-	            else draw_text_color(l_str_x,l_str_y,ttl[$"uid"],ttl[$"str_cfg"][$"fgc"][0],ttl[$"str_cfg"][$"fgc"][1],
+	            else FF_theme_text(l_str_x,l_str_y,ttl[$"uid"],ttl[$"str_cfg"][$"fgc"][0],ttl[$"str_cfg"][$"fgc"][1],
 	                ttl[$"str_cfg"][$"fgc"][2],ttl[$"str_cfg"][$"fgc"][3],a)
             
 	            #region Label Buttons
@@ -653,7 +654,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                                    ttl[$"fgc"] = array_dupe(ttl[$"fgc"],ttl[$"fgc_o"])
                                 
 	                            }
-	                            draw_rectangle_color(xbtn_xy[0],xbtn_xy[1],xbtn_xy[2],xbtn_xy[3],ttl[$"fgc"][0],
+	                            FF_theme_rect(xbtn_xy[0],xbtn_xy[1],xbtn_xy[2],xbtn_xy[3],ttl[$"fgc"][0],
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                            // Close out Frame
@@ -679,7 +680,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                                    ttl[$"fgc"] = array_dupe(ttl[$"fgc"],ttl[$"fgc_o"])
                                 
 	                            }
-	                            draw_rectangle_color(xbtn_xy[0],xbtn_xy[1],xbtn_xy[2],xbtn_xy[3],ttl[$"fgc"][0],
+	                            FF_theme_rect(xbtn_xy[0],xbtn_xy[1],xbtn_xy[2],xbtn_xy[3],ttl[$"fgc"][0],
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                        }
@@ -690,7 +691,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        else a = ttl[$"fga"]/2
 	                        draw_set_halign(fa_middle)
 	                        draw_set_valign(fa_center)
-	                        draw_text_color(xbtnx,xbtny,"x",ttl[$"bgc"][0],ttl[$"bgc"][1],
+	                        FF_theme_text(xbtnx,xbtny,"x",ttl[$"bgc"][0],ttl[$"bgc"][1],
 	                            ttl[$"bgc"][2],ttl[$"bgc"][3],a)
                         
 	                        // Un-invert colors when done drawing this if haven't already
@@ -724,9 +725,9 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                                    ttl[$"fgc"] = array_dupe(ttl[$"fgc"],ttl[$"fgc_o"])
                                 
 	                            }
-	                            if(ttl[$"pbtn"]) draw_rectangle_color(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
+	                            if(ttl[$"pbtn"]) FF_theme_rect(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
-	                            else draw_rectangle_color(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
+	                            else FF_theme_rect(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                             
 	                            // Toggle on release
@@ -737,9 +738,9 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                            // Highlight/Fill
 	                            if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"pbtn"]) draw_set_alpha(ttl[$"fga"])
 	                            else draw_set_alpha(ttl[$"fga"]/2)
-	                            if(ttl[$"pbtn"]) draw_rectangle_color(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
+	                            if(ttl[$"pbtn"]) FF_theme_rect(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
-	                            else draw_rectangle_color(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
+	                            else FF_theme_rect(pbtn_xy[0],pbtn_xy[1],pbtn_xy[2],pbtn_xy[3],
 	                                ttl[$"fgc"][0],ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],true)
                             
 	                        }
@@ -771,7 +772,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                                    ttl[$"fgc"] = array_dupe(ttl[$"fgc"],ttl[$"fgc_o"])
                                 
 	                            }
-	                            draw_rectangle_color(mbtn_xy[0],mbtn_xy[1],mbtn_xy[2],mbtn_xy[3],ttl[$"fgc"][0],
+	                            FF_theme_rect(mbtn_xy[0],mbtn_xy[1],mbtn_xy[2],mbtn_xy[3],ttl[$"fgc"][0],
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                            // Toggle Minimize
@@ -782,7 +783,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                            // Highlight/Fill
 	                            if((global.ff.FF.frame.focus == i or !e[$"focus"]) and e[$"mbtn"]) draw_set_alpha(ttl[$"fga"])
 	                            else draw_set_alpha(ttl[$"fga"]/2)
-	                            draw_rectangle_color(mbtn_xy[0],mbtn_xy[1],mbtn_xy[2],mbtn_xy[3],ttl[$"fgc"][0],
+	                            FF_theme_rect(mbtn_xy[0],mbtn_xy[1],mbtn_xy[2],mbtn_xy[3],ttl[$"fgc"][0],
 	                                ttl[$"fgc"][1],ttl[$"fgc"][2],ttl[$"fgc"][3],false)
                             
 	                        }
@@ -793,7 +794,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        else a = ttl[$"fga"]/2
 	                        draw_set_halign(fa_middle)
 	                        draw_set_valign(fa_center)
-	                        draw_text_color(mbtnx,mbtny,"_",ttl[$"bgc"][0],ttl[$"bgc"][1],
+	                        FF_theme_text(mbtnx,mbtny,"_",ttl[$"bgc"][0],ttl[$"bgc"][1],
 	                            ttl[$"bgc"][2],ttl[$"bgc"][3],a)
                         
 	                        // Un-invert colors when done drawing this if haven't already
@@ -839,7 +840,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
             
 	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(e[$"fga"])
 	            else draw_set_alpha(e[$"fga"]/2)
-	            draw_rectangle_color(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],e[$"xy"][3],
+	            FF_theme_rect(e[$"xy"][0],e[$"xy"][1],e[$"xy"][2],e[$"xy"][3],
 	                e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],true)
             
 	        }
@@ -2117,6 +2118,12 @@ function draw_components(e, var_arr) {
 	                    if(global.ff.FF.debug_components) trace("Success!")
                     
 	                } else if(do_draw) {
+                        FF_theme_apply_node(cmp,FF_theme_component_role(cmp.cmpnt_type));
+                        if(i!=noone and e.focus) {
+                            var _dim=global.ff.FF.frame.focus==i ? 1 : 0.5;
+                            cmp.bga=FF_theme_focus_alpha(cmp,"bgc",e.bga)*_dim;
+                            cmp.fga=FF_theme_focus_alpha(cmp,"fgc",e.fga)*_dim;
+                        }
                     
 	                    #region Call Drawing Functions
                         
@@ -2761,6 +2768,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	    // Skip Inactive
 	    if(!e[$"active"] or FF_frame_layer(e) != _layer) continue
 	    global.ff.FF.frame.drawing_frame = e
+        FF_theme_apply_frame(e)
 
 	    #region Init CFG Vars
         
@@ -2788,6 +2796,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
                 
 	                // Init CMP
 	                var cmp = cmpn[$"varr"][iy][ix]
+                    if(is_struct(cmp)) FF_theme_apply_node(cmp,FF_theme_component_role(cmp.cmpnt_type));
 	                if(cmp = noone) continue
                 
 	                switch(cmp[$"cmpnt_type"]) {
@@ -2812,14 +2821,14 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                    // BG
 	                                    draw_set_alpha(e[$"bga"])
 	                                    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	                                        draw_rectangle_color(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
+	                                        FF_theme_rect(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
 	                                            cmp[$"bgc_o"][0],cmp[$"bgc_o"][1],cmp[$"bgc_o"][2],cmp[$"bgc_o"][3],false)
-	                                    else draw_rectangle_color(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
+	                                    else FF_theme_rect(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
 	                                        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
                                     
 	                                    // FG
 	                                    draw_set_alpha(e[$"fga"])
-	                                    draw_rectangle_color(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
+	                                    FF_theme_rect(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
 	                                        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
                                     
 	                                #endregion
@@ -2862,7 +2871,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                                    cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"]) // Un-invert when clicking
 	                                                else if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
 	                                                    cmp[$"fgc"] = invert_array(cmp[$"fgc"]) // When not clicking.. Reinvert
-	                                                draw_rectangle_color(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
+	                                                FF_theme_rect(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
 	                                                    menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1], cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                                 
 	                                                if(FF_pointer_input("MBLR")) {
@@ -2887,7 +2896,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                            and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]+cy and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < menu[$"xy"][1]+(cy+cell[$"h"]))) { // In Menu Cell
                                             
 	                                            draw_set_alpha(cmp[$"fga"]*.75)
-	                                            draw_rectangle_color(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
+	                                            FF_theme_rect(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
 	                                                menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                             
 	                                        }
@@ -2897,7 +2906,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                        var txty = menu[$"xy"][1]+cy+(cell[$"h"]/2)
 	                                        draw_set_halign(fa_middle)
 	                                        draw_set_valign(fa_center)
-	                                        draw_text_ext_color(txtx,txty,txt,global.ff.FF.margin.STR_H,menu[$"w"],cmp[$"bgc"][0],
+	                                        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,menu[$"w"],cmp[$"bgc"][0],
 	                                            cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],cmp[$"fga"])
                                         
 	                                    }
@@ -2982,22 +2991,22 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
                                             
 	                                            // BG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
+	                                            FF_theme_rect(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
 	                                                cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
                                             
 	                                            // Bar BG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
+	                                            FF_theme_rect(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
 	                                                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                             
 	                                            // Bar FG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
+	                                            FF_theme_rect(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
 	                                                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],true)
                                             
 	                                            // FG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
+	                                            FF_theme_rect(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
 	                                                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],true)
                                             
 	                                        #endregion
@@ -3057,22 +3066,22 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                            // Draw
 	                                            // BG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
+	                                            FF_theme_rect(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
 	                                                cmp[$"bgc"][3],cmp[$"bgc"][2],cmp[$"bgc"][1],cmp[$"bgc"][0],false)
                                             
 	                                            // Bar BG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
+	                                            FF_theme_rect(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
 	                                                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],false)
                                             
 	                                            // Bar FG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
+	                                            FF_theme_rect(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
 	                                                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
                                             
 	                                            // FG
 	                                            draw_set_alpha(1)
-	                                            draw_rectangle_color(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
+	                                            FF_theme_rect(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
 	                                                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
                                             
 	                                        #endregion
@@ -3123,17 +3132,17 @@ function draw_tool_tip(e, str_arr) {
 	
 	// ToolTip BG
 	draw_set_alpha(e[$"bga"])
-	draw_rectangle_color(global.ff.FF.mouse_gui_x+txto,global.ff.FF.mouse_gui_y+txto,txtx+txtwe+txtm+txto,txty+txthe+txtm+txto,
+	FF_theme_rect(global.ff.FF.mouse_gui_x+txto,global.ff.FF.mouse_gui_y+txto,txtx+txtwe+txtm+txto,txty+txthe+txtm+txto,
 	    e[$"bgc"][0],e[$"bgc"][1],e[$"bgc"][2],e[$"bgc"][3],false)
 	
 	// ToolTip FG
 	draw_set_alpha(e[$"fga"])
-	draw_rectangle_color(global.ff.FF.mouse_gui_x+txto,global.ff.FF.mouse_gui_y+txto,txtx+txtwe+txtm+txto,txty+txthe+txtm+txto,
+	FF_theme_rect(global.ff.FF.mouse_gui_x+txto,global.ff.FF.mouse_gui_y+txto,txtx+txtwe+txtm+txto,txty+txthe+txtm+txto,
 	    e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],true)
 	
 	// Draw ToolTip Text
 	var a = e[$"fga"]
-	draw_text_ext_color(txtx+txto,txty+txto,txt,global.ff.FF.margin.STR_H,txtw,
+	FF_theme_text_ext(txtx+txto,txty+txto,txt,global.ff.FF.margin.STR_H,txtw,
 	    e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],a)
 	
 	return noone

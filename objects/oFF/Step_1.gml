@@ -19,6 +19,7 @@ if(FF.debug) trace("Begin Step")
         FF.mouse_y_old = FF.mouse_gui_y
     }
     FF_tab_flush_request()
+    FF_theme_ui_apply_pending();
     
     #region Update Input Checks
         
@@ -87,6 +88,7 @@ if(FF.debug) trace("Begin Step")
     
     // Ensure FF.frame.focus is active
     FF_validate_focus()
+    FF_theme_help_tick();
     
     if(FF_has_callback(FF.on_begin_step)) FF.on_begin_step()
 

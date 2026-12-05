@@ -975,6 +975,21 @@ function FF_init_frames() {
         
     #endregion
     
+    // Shared theme prefab; existing template controls remain unchanged.
+    var _theme_frame=FF_frame_create(M.FF.runtime_width*.75,M.FF.runtime_height*.75,"UI");
+    _theme_frame.bg=true; _theme_frame.fg=true; _theme_frame.focus=true;
+    _theme_frame.mode=FF_content.cmpnt; _theme_frame.drag=true; _theme_frame.title=true;
+    _theme_frame.tg_cfg.hide_uid=true;
+    FF_tab_join(_theme_frame.uid,M.ET.UID.tg_stg);
+    enable_title_buttons(_theme_frame);
+    FF_theme_ui_build(_theme_frame,true);
+    var _video=FF_frame_get(M.ET.UID.stg_video);
+    if(is_struct(_video)) {
+        var _rows=_video.cmpnt_cfg.varr;
+        array_push(_rows,[FF_theme_ui_label("Efficient UI:",0.27),FF_theme_display_button()]);
+        _video.cmpnt_cfg.varr=_rows;
+    }
+
     // Finally (To update the global tab_group_active variable which is a map of arrays)
     update_tabs()
 	

@@ -58,6 +58,7 @@
     {"id":{"name":"FF_inventory","path":"scripts/FF_inventory/FF_inventory.yy",},},
     {"id":{"name":"FF_rendering","path":"scripts/FF_rendering/FF_rendering.yy",},},
     {"id":{"name":"FF_runtime","path":"scripts/FF_runtime/FF_runtime.yy",},},
+    {"id":{"name":"FF_theme","path":"scripts/FF_theme/FF_theme.yy",},},
     {"id":{"name":"FF_utilities","path":"scripts/FF_utilities/FF_utilities.yy",},},
   ],
   "resourceType":"GMProject",

@@ -808,3 +808,6 @@ global.ff = id
     #endregion
 
 #endregion
+
+// Load the portable, application-local theme before creating host frames.
+FF_theme_init();

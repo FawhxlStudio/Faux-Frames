@@ -1,0 +1,818 @@
+#region Portable theme configuration (v1)
+
+// Stable, host-independent role names. Corner order is TL, TR, BR, BL.
+// Color arrays on disk are [alpha,[r,g,b],[r,g,b],[r,g,b],[r,g,b]].
+function FF_theme_component_role(_type) {
+    switch(_type) {
+        case FF_component.btn: return "button";
+        case FF_component.sldr: return "slider";
+        case FF_component.pckr: return "picker";
+        case FF_component.col_pckr: return "color_picker";
+        case FF_component.iter: return "iterator";
+        case FF_component.togl: return "toggle";
+        case FF_component.drop: return "dropdown";
+        case FF_component.inpf: return "input_field";
+        case FF_component.multf: return "multi_field";
+        case FF_component.lbl: return "label";
+        case FF_component.bnd_btn: return "bind_button";
+        case FF_component.vbar: return "vertical_bar";
+        case FF_component.hbar: return "horizontal_bar";
+        case FF_component.preview: return "preview";
+        case FF_component.slot_grid: return "slot_grid";
+        case FF_component.cmp_list: return "component_list";
+        case FF_component.contain: return "container";
+        case FF_component.ent_btn: return "entry_button";
+        case FF_component.horiz_spcr: return "horizontal_spacer";
+        case FF_component.vert_spcr: return "vertical_spacer";
+    }
+    return "";
+}
+
+function FF_theme_role_names() {
+    return ["frame","title","title_text","console","button","slider","picker","color_picker",
+        "iterator","toggle","dropdown","input_field","multi_field","label","bind_button",
+        "vertical_bar","horizontal_bar","preview","slot_grid","component_list","container",
+        "entry_button","horizontal_spacer","vertical_spacer"];
+}
+
+function FF_theme_modes() {
+    return [{val:"gradient_simple",str:"Gradient Simple"},
+        {val:"gradient_custom",str:"Gradient Custom"},
+        {val:"efficient_simple",str:"Efficient Simple"}];
+}
+
+function FF_theme_defaults() {
+    return {format:"faux-frames-ui-theme",version:1,mode:"gradient_simple",roles:{}};
+}
+
+function FF_theme_valid_color5(_value) {
+    if(!is_array(_value) or array_length(_value)!=5) return false;
+    if(!is_real(_value[0]) or _value[0]<0 or _value[0]>1) return false;
+    for(var i=1;i<5;i++) {
+        var _rgb=_value[i];
+        if(!is_array(_rgb) or array_length(_rgb)!=3) return false;
+        for(var ix=0;ix<3;ix++)
+            if(!is_real(_rgb[ix]) or _rgb[ix]<0 or _rgb[ix]>255 or floor(_rgb[ix])!=_rgb[ix]) return false;
+    }
+    return true;
+}
+
+// Reject malformed input completely; never partially apply it.
+function FF_theme_validate(_data) {
+    if(!is_struct(_data) or _data[$"format"]!="faux-frames-ui-theme" or _data[$"version"]!=1) return false;
+    if(_data[$"mode"]!="gradient_simple" and _data[$"mode"]!="gradient_custom" and _data[$"mode"]!="efficient_simple") return false;
+    if(!is_struct(_data[$"roles"])) return false;
+    var _gm=_data[$"gradient_mode"];
+    if(!is_undefined(_gm) and _gm!="gradient_simple" and _gm!="gradient_custom") return false;
+    var _keys=variable_struct_get_names(_data.roles), _allowed=FF_theme_role_names();
+    for(var i=0;i<array_length(_keys);i++) {
+        var _key=_keys[i], _known=false;
+        for(var ix=0;ix<array_length(_allowed);ix++) if(_allowed[ix]==_key) { _known=true; break; }
+        if(!_known) return false;
+        var _role=_data.roles[$_key];
+        if(!is_struct(_role)) return false;
+        var _fields=variable_struct_get_names(_role);
+        for(var ix=0;ix<array_length(_fields);ix++) {
+            var _field=_fields[ix];
+            if(_field!="bgc5" and _field!="fgc5") return false;
+            if(!FF_theme_valid_color5(_role[$_field])) return false;
+        }
+    }
+    return true;
+}
+
+function FF_theme_path() {
+    return "faux_frames/ui_theme.json";
+}
+
+function FF_theme_read(_path) {
+    var _file=-1, _data=undefined;
+    if(!file_exists(_path)) return undefined;
+    try {
+        _file=file_text_open_read(_path);
+        if(_file<0) return undefined;
+        var _text="";
+        while(!file_text_eof(_file)) {
+            _text+=file_text_read_string(_file);
+            file_text_readln(_file);
+            if(string_length(_text)>262144) break;
+        }
+        file_text_close(_file); _file=-1;
+        if(string_length(_text)<=262144) _data=json_parse(_text);
+    } catch(_error) {
+        if(_file>=0) file_text_close(_file);
+        return undefined;
+    }
+    return FF_theme_validate(_data) ? _data : undefined;
+}
+
+function FF_theme_write(_path,_data) {
+    if(!FF_theme_validate(_data) or !is_string(_path) or _path=="") return false;
+    var _file=-1;
+    try {
+        _file=file_text_open_write(_path);
+        if(_file<0) return false;
+        file_text_write_string(_file,json_stringify(_data));
+        file_text_close(_file); _file=-1;
+        return true;
+    } catch(_error) {
+        if(_file>=0) file_text_close(_file);
+        return false;
+    }
+}
+
+function FF_theme_init() {
+    var _rt=global.ff.FF, _saved=FF_theme_read(FF_theme_path());
+    _rt.theme=is_struct(_saved) ? _saved : FF_theme_defaults();
+    _rt.theme_revision=0;
+    _rt.theme_flat=_rt.theme.mode=="efficient_simple";
+    _rt.theme_editor=noone;
+    _rt.theme_status="";
+    _rt.theme_help_kind=""; _rt.theme_export=noone;
+    _rt.theme_dirty=false;
+}
+
+function FF_theme_touch() {
+    var _rt=global.ff.FF;
+    _rt.theme_revision+=1;
+    _rt.theme_flat=_rt.theme.mode=="efficient_simple";
+    _rt.theme_dirty=true;
+}
+
+function FF_theme_replace(_data) {
+    if(!FF_theme_validate(_data)) return false;
+    global.ff.FF.theme=variable_clone(_data);
+    FF_theme_touch();
+    return true;
+}
+
+function FF_theme_save() {
+    var _rt=global.ff.FF;
+    if(!directory_exists("faux_frames")) directory_create("faux_frames");
+    var _ok=FF_theme_write(FF_theme_path(),_rt.theme);
+    if(_ok) _rt.theme_dirty=false;
+    return _ok;
+}
+
+function FF_theme_rgb(_col) {
+    return [color_get_red(_col),color_get_green(_col),color_get_blue(_col)];
+}
+
+function FF_theme_pack5(_alpha,_colors) {
+    return [_alpha,FF_theme_rgb(_colors[0]),FF_theme_rgb(_colors[1]),FF_theme_rgb(_colors[2]),FF_theme_rgb(_colors[3])];
+}
+
+function FF_theme_unpack(_value,_flat=false) {
+    var _out=[];
+    for(var i=1;i<5;i++) {
+        var _rgb=_value[_flat ? 1 : i];
+        array_push(_out,make_color_rgb(_rgb[0],_rgb[1],_rgb[2]));
+    }
+    return _out;
+}
+
+function FF_theme_gradient(_alpha,_a,_b,_direction) {
+    switch(_direction) {
+        case 0: return [_alpha,_a,_b,_b,_a]; // left to right
+        case 1: return [_alpha,_a,_a,_b,_b]; // top to bottom
+        case 2: return [_alpha,_a,FF_theme_mix_rgb(_a,_b),_b,FF_theme_mix_rgb(_a,_b)]; // TL to BR
+        case 3: return [_alpha,FF_theme_mix_rgb(_a,_b),_a,FF_theme_mix_rgb(_a,_b),_b]; // TR to BL
+    }
+    return [_alpha,_a,_a,_b,_b];
+}
+
+function FF_theme_mix_rgb(_a,_b) {
+    return [round((_a[0]+_b[0])/2),round((_a[1]+_b[1])/2),round((_a[2]+_b[2])/2)];
+}
+
+function FF_theme_role_set(_role,_field,_value) {
+    if(!FF_theme_valid_color5(_value) or (_field!="fgc5" and _field!="bgc5")) return false;
+    var _rt=global.ff.FF, _known=false, _roles=FF_theme_role_names();
+    for(var i=0;i<array_length(_roles);i++) if(_roles[i]==_role) { _known=true; break; }
+    if(!_known) return false;
+    if(!is_struct(_rt.theme.roles[$_role])) _rt.theme.roles[$_role]={};
+    var _record=_rt.theme.roles[$_role];
+    _record[$_field]=variable_clone(_value);
+    FF_theme_touch();
+    return true;
+}
+
+// Cache original authored palettes on first override, and reapply only on a
+// theme revision or new component. Do not traverse every registered tree each tick.
+function FF_theme_apply_node(_node,_role) {
+    if(!is_struct(_node) or _role=="" or _node[$"theme_exempt"]==true) return;
+    var _rt=global.ff.FF;
+    if(_node[$"theme_revision"]==_rt.theme_revision) return;
+    _node.theme_revision=_rt.theme_revision;
+    var _config=_rt.theme.roles[$_role], _flat=_rt.theme_flat;
+    var _fields=["bgc","fgc"], _alphas=["bga","fga"];
+    for(var i=0;i<2;i++) {
+        var _key=_fields[i], _ak=_alphas[i], _saved_key="theme_original_"+_key;
+        var _colors=_node[$_key];
+        if(!is_array(_colors) or array_length(_colors)!=4 or !is_real(_node[$_ak])) continue;
+        var _override=is_struct(_config) ? _config[$(_key+"5")] : undefined;
+        var _old=_node[$_saved_key];
+        if(!is_array(_old) and !_flat and !is_array(_override)) continue;
+        if(!is_array(_old)) {
+            var _rest=_node[$(_key+"_o")];
+            _old=FF_theme_pack5(_node[$_ak],is_array(_rest) and array_length(_rest)==4 ? _rest : _colors);
+            _node[$_saved_key]=_old;
+        }
+        var _chosen=is_array(_override) ? _override : _old;
+        _node[$_key]=FF_theme_unpack(_chosen,_flat);
+        _node[$_ak]=_chosen[0];
+        if(is_array(_node[$(_key+"_o")])) _node[$(_key+"_o")]=FF_theme_unpack(_chosen,_flat);
+        _node[$("theme_alpha_"+_key)]=is_array(_override) ? _chosen[0] : undefined;
+    }
+}
+
+function FF_theme_apply_frame(_e) {
+    FF_theme_apply_node(_e,"frame");
+    FF_theme_apply_node(_e.ttl_cfg,"title");
+    FF_theme_apply_node(_e.ttl_cfg.str_cfg,"title_text");
+    FF_theme_apply_node(_e.con_cfg,"console");
+}
+
+function FF_theme_focus_alpha(_cmp,_field,_fallback) {
+    var _alpha=_cmp[$("theme_alpha_"+_field)];
+    return is_real(_alpha) ? _alpha : _fallback;
+}
+
+// Flat mode bypasses gradient primitives; the ordinary engine draw state is
+// restored afterwards. Native sprite/semantic custom drawing remains untouched.
+function FF_theme_rect(_x1,_y1,_x2,_y2,_c1,_c2,_c3,_c4,_outline) {
+    if(!global.ff.FF.theme_flat) {
+        draw_rectangle_color(_x1,_y1,_x2,_y2,_c1,_c2,_c3,_c4,_outline);
+        return;
+    }
+    var _old=draw_get_color();
+    draw_set_color(_c1);
+    draw_rectangle(_x1,_y1,_x2,_y2,_outline);
+    draw_set_color(_old);
+}
+
+function FF_theme_text(_x,_y,_str,_c1,_c2,_c3,_c4,_alpha) {
+    if(!global.ff.FF.theme_flat) {
+        draw_text_color(_x,_y,_str,_c1,_c2,_c3,_c4,_alpha);
+        return;
+    }
+    var _old=draw_get_color(), _a=draw_get_alpha();
+    draw_set_color(_c1); draw_set_alpha(_alpha);
+    draw_text(_x,_y,_str);
+    draw_set_color(_old); draw_set_alpha(_a);
+}
+
+function FF_theme_text_ext(_x,_y,_str,_sep,_width,_c1,_c2,_c3,_c4,_alpha) {
+    if(!global.ff.FF.theme_flat) {
+        draw_text_ext_color(_x,_y,_str,_sep,_width,_c1,_c2,_c3,_c4,_alpha);
+        return;
+    }
+    var _old=draw_get_color(), _a=draw_get_alpha();
+    draw_set_color(_c1); draw_set_alpha(_alpha);
+    draw_text_ext(_x,_y,_str,_sep,_width);
+    draw_set_color(_old); draw_set_alpha(_a);
+}
+
+function FF_theme_text_transformed(_x,_y,_str,_sx,_sy,_angle,_c1,_c2,_c3,_c4,_alpha) {
+    if(!global.ff.FF.theme_flat) {
+        draw_text_transformed_color(_x,_y,_str,_sx,_sy,_angle,_c1,_c2,_c3,_c4,_alpha);
+        return;
+    }
+    var _old=draw_get_color(), _a=draw_get_alpha();
+    draw_set_color(_c1); draw_set_alpha(_alpha);
+    draw_text_transformed(_x,_y,_str,_sx,_sy,_angle);
+    draw_set_color(_old); draw_set_alpha(_a);
+}
+
+// Pure-data smoke tests; host runtime/rendering still needs manual verification.
+function FF_theme_self_test() {
+    var _d=FF_theme_defaults(), _a=[255,255,255], _b=[255,0,0];
+    var _c=FF_theme_gradient(0.67,_a,_b,0);
+    var _tests=[FF_theme_validate(_d),FF_theme_valid_color5(_c),
+        _c[1][1]==255 and _c[2][1]==0 and _c[3][1]==0 and _c[4][1]==255,
+        !FF_theme_valid_color5([1,[256,0,0],[0,0,0],[0,0,0],[0,0,0]]),
+        !FF_theme_valid_color5([2,_a,_b,_a,_b]),
+        array_equals(FF_theme_unpack(_c,true),array_create(4,c_white))];
+    _d.roles.button={bgc5:[0.67,_a,_b,_b,_b]};
+    array_push(_tests,FF_theme_validate(json_parse(json_stringify(_d))));
+    var _pass=0;
+    for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
+    return {passed:_pass,total:array_length(_tests)};
+}
+
+#endregion
+
+
+#region Shared UI theme editor prefab
+
+function FF_theme_options(_names) {
+    var _out=[];
+    for(var i=0;i<array_length(_names);i++)
+        array_push(_out,{val:_names[i],str:string_replace_all(_names[i],"_"," ")});
+    return _out;
+}
+
+function FF_theme_palette() {
+    var _out=[{str:"White / Gray",rgb:c_white}];
+    var _names=["Red","Scarlet","Orange","Amber","Yellow","Lime","Chartreuse","Leaf",
+        "Green","Mint","Jade","Aqua","Cyan","Sky","Azure","Blue","Indigo","Violet",
+        "Purple","Orchid","Magenta","Fuchsia","Rose","Crimson"];
+    for(var i=0;i<24;i++)
+        array_push(_out,{str:_names[i],rgb:make_color_hsv(round(i*256/24) mod 256,255,255)});
+    return _out;
+}
+
+function FF_theme_ui_style(_cmp,_w,_h,_key="") {
+    _cmp.w_pct=_w; _cmp.h_pct=_h; _cmp.fit_text=true;
+    _cmp.theme_key=_key; _cmp.theme_last=undefined; _cmp.theme_exempt=true;
+    _cmp.require_press=true; _cmp.press_owned=false;
+    if(_key!="") _cmp.on_action=FF_theme_ui_action;
+    return _cmp;
+}
+
+function FF_theme_ui_label(_str,_w=0.93,_h=0.06) {
+    return FF_theme_ui_style(label_create([0,0,0,0],array_create(4,c_white),1,_str,[fa_center,fa_middle]),_w,_h);
+}
+
+function FF_theme_ui_dropdown(_options,_key,_w=0.45) {
+    var _cmp=dropdown_create([0,0,0,0],array_create(4,c_black),0.9,
+        array_create(4,c_white),1,_options,noone,true);
+    _cmp.option_press=noone;
+    _cmp.menu_cfg.keep_in_frame=true;
+    return FF_theme_ui_style(_cmp,_w,0.075,_key);
+}
+
+function FF_theme_ui_slider(_key,_max,_w=0.44) {
+    var _cmp=slider_create([0,0,0,0],array_create(4,c_black),0.85,
+        array_create(4,c_white),1,"","",_max,0,_max,noone,true);
+    _cmp.num_dec=0; _cmp.endpoint_snap=0;
+    return FF_theme_ui_style(_cmp,_w,0.07,_key);
+}
+
+function FF_theme_ui_picker(_key) {
+    var _cmp=color_picker_create([0,0,0,0],array_create(4,c_black),0.85,
+        array_create(4,c_white),1,FF_theme_palette(),noone,true);
+    return FF_theme_ui_style(_cmp,0.37,0.075,_key);
+}
+
+function FF_theme_ui_button(_text,_key,_w=0.28) {
+    return FF_theme_ui_style(button_create([0,0,0,0],array_create(4,c_black),0.85,
+        array_create(4,c_white),1,_text,noone,true),_w,0.075,_key);
+}
+
+function FF_theme_ui_field(_label,_key,_w=0.25,_type=FF_input.posnum) {
+    var _cmp=input_field_create([0,0,0,0],array_create(4,c_black),0.85,
+        array_create(4,c_white),1,_label,_type,noone,true);
+    _cmp.inp_cfg.limit=_type==FF_input.posnum ? 3 : 1024;
+    return FF_theme_ui_style(_cmp,_w,0.075,_key);
+}
+
+function FF_theme_ui_select(_cmp,_index) {
+    _cmp.opt_cfg.val=clamp(_index,0,array_length(_cmp.opt_cfg.arr)-1);
+    _cmp.theme_last=_cmp.opt_cfg.val;
+    if(_cmp.cmpnt_type==FF_component.drop) {
+        _cmp.state=false; _cmp.opt_cfg.scrolly=0; _cmp.option_press=noone;
+    }
+}
+
+function FF_theme_ui_number(_cmp,_number) {
+    _cmp.val=round(_number); _cmp.theme_last=_cmp.val;
+}
+
+function FF_theme_ui_rgb_field(_cmp,_number) {
+    _cmp.inp_cfg.str=string(round(_number));
+    _cmp.theme_last=_cmp.inp_cfg.str;
+}
+
+function FF_theme_default_role_value(_role,_field) {
+    // Prefer an actual authored component/frame from this host; missing role
+    // falls back to a neutral palette without creating an override.
+    var _list=global.ff.FF.frame.map_list, _key=_field=="bgc5" ? "bgc" : "fgc";
+    var _alpha=_key=="bgc" ? "bga" : "fga";
+    for(var i=0;i<ds_list_size(_list);i++) {
+        var _e=_list[|i], _nodes=[];
+        if(_role=="frame") _nodes=[_e];
+        else if(_role=="title") _nodes=[_e.ttl_cfg];
+        else if(_role=="title_text") _nodes=[_e.ttl_cfg.str_cfg];
+        else if(_role=="console") _nodes=[_e.con_cfg];
+        else {
+            var _all=FF_component_tree_collect(_e,[]);
+            for(var ix=0;ix<array_length(_all);ix++) {
+                var _n=_all[ix];
+                if(FF_theme_component_role(_n[$"cmpnt_type"])==_role and _n[$"theme_exempt"]!=true)
+                    array_push(_nodes,_n);
+            }
+        }
+        for(var ix=0;ix<array_length(_nodes);ix++) {
+            var _n=_nodes[ix];
+            if(_n[$"theme_exempt"]==true) continue;
+            var _original=_n[$("theme_original_"+_key)];
+            if(is_array(_original)) return variable_clone(_original);
+            var _cols=_n[$(_key+"_o")];
+            if(!is_array(_cols)) _cols=_n[$_key];
+            if(is_array(_cols) and array_length(_cols)==4 and is_real(_n[$_alpha]))
+                return FF_theme_pack5(clamp(_n[$_alpha],0,1),_cols);
+        }
+    }
+    var _rgb=_key=="bgc" ? [0,0,0] : [255,255,255];
+    return [1,_rgb,_rgb,_rgb,_rgb];
+}
+
+function FF_theme_editor_value(_ed) {
+    var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
+    var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
+    var _data=global.ff.FF.theme.roles[$_role];
+    var _v=is_struct(_data) ? _data[$_field] : undefined;
+    return is_array(_v) ? variable_clone(_v) : FF_theme_default_role_value(_role,_field);
+}
+
+function FF_theme_editor_store(_ed,_value) {
+    var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
+    var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
+    if(FF_theme_role_set(_role,_field,_value)) _ed.value=variable_clone(_value);
+}
+
+function FF_theme_ui_norm(_rgb) {
+    var _v=max(_rgb[0],_rgb[1],_rgb[2]);
+    if(_v==0) return [255,255,255];
+    return [round(_rgb[0]*255/_v),round(_rgb[1]*255/_v),round(_rgb[2]*255/_v)];
+}
+
+function FF_theme_ui_scaled(_rgb,_brightness) {
+    return [round(_rgb[0]*_brightness/255),round(_rgb[1]*_brightness/255),round(_rgb[2]*_brightness/255)];
+}
+
+function FF_theme_ui_palette_index(_cmp,_rgb) {
+    var _best=0,_distance=1000000000;
+    for(var i=0;i<array_length(_cmp.opt_cfg.arr);i++) {
+        var _col=FF_theme_rgb(_cmp.opt_cfg.arr[i].rgb);
+        var _d=sqr(_col[0]-_rgb[0])+sqr(_col[1]-_rgb[1])+sqr(_col[2]-_rgb[2]);
+        if(_d<_distance) { _best=i; _distance=_d; }
+    }
+    return _best;
+}
+
+function FF_theme_ui_direction(_v) {
+    if(array_equals(_v[1],_v[4]) and array_equals(_v[2],_v[3])) return 0;
+    if(array_equals(_v[1],_v[2]) and array_equals(_v[3],_v[4])) return 1;
+    if(array_equals(_v[2],_v[4])) return 2;
+    if(array_equals(_v[1],_v[3])) return 3;
+    return 1;
+}
+
+function FF_theme_editor_sync() {
+    var _rt=global.ff.FF, _ed=_rt.theme_editor;
+    if(!is_struct(_ed)) return;
+    var _e=FF_frame_get(_ed.uid);
+    if(!is_struct(_e)) return;
+    var _modes=FF_theme_modes(), _mode=0;
+    for(var i=0;i<array_length(_modes);i++) if(_modes[i].val==_rt.theme.mode) _mode=i;
+    FF_theme_ui_select(_ed.mode,_mode);
+    var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
+    if(_role=="label" or _role=="title_text") {
+        FF_theme_ui_select(_ed.element,1); _ed.element.active=false;
+    } else _ed.element.active=true;
+    _ed.value=FF_theme_editor_value(_ed);
+    var _v=_ed.value, _dir=FF_theme_ui_direction(_v);
+    FF_theme_ui_select(_ed.direction,_dir);
+    _ed.base_a=FF_theme_ui_norm(_v[_mode==2 ? 1 : (_dir==3 ? 2 : 1)]);
+    _ed.base_b=FF_theme_ui_norm(_v[_dir==0 ? 2 : (_dir==3 ? 4 : 3)]);
+    var _aa=_v[_mode==2 ? 1 : (_dir==3 ? 2 : 1)], _bb=_v[_dir==0 ? 2 : (_dir==3 ? 4 : 3)];
+    FF_theme_ui_select(_ed.palette_a,FF_theme_ui_palette_index(_ed.palette_a,_ed.base_a));
+    FF_theme_ui_select(_ed.palette_b,FF_theme_ui_palette_index(_ed.palette_b,_ed.base_b));
+    FF_theme_ui_number(_ed.brightness_a,max(_aa[0],_aa[1],_aa[2]));
+    FF_theme_ui_number(_ed.brightness_b,max(_bb[0],_bb[1],_bb[2]));
+    FF_theme_ui_number(_ed.alpha,_v[0]*100);
+    var _rgb=_v[_ed.corner.opt_cfg.val+1];
+    for(var i=0;i<3;i++) FF_theme_ui_rgb_field(_ed.rgb[i],_rgb[i]);
+    var _rows=[[_ed.mode],[_ed.role_label,_ed.role,_ed.element],
+        [_ed.alpha_label,_ed.alpha]];
+    if(_mode==1) {
+        array_push(_rows,[_ed.corner_label,_ed.corner]);
+        array_push(_rows,_ed.rgb);
+    } else {
+        if(_mode==0) array_push(_rows,[_ed.direction_label,_ed.direction]);
+        array_push(_rows,[_ed.color_a_label,_ed.palette_a,_ed.brightness_a]);
+        if(_mode==0) array_push(_rows,[_ed.color_b_label,_ed.palette_b,_ed.brightness_b]);
+    }
+    array_push(_rows,[_ed.sample_label,_ed.sample]);
+    array_push(_rows,_ed.buttons);
+    array_push(_rows,[_ed.status]);
+    _e.cmpnt_cfg.varr=_rows;
+    _ed.status.str=_rt.theme_status;
+}
+
+function FF_theme_ui_sample_draw(_cmp,_ref,_x,_y) {
+    var _ed=global.ff.FF.theme_editor;
+    if(!is_struct(_ed)) return;
+    var _old_c=draw_get_color(), _old_a=draw_get_alpha();
+    var _v=_ed.value,_cols=FF_theme_unpack(_v,global.ff.FF.theme_flat);
+    draw_set_alpha(_v[0]);
+    FF_theme_rect(_cmp.xy[0]+2,_cmp.xy[1]+2,_cmp.xy[2]-2,_cmp.xy[3]-2,_cols[0],_cols[1],_cols[2],_cols[3],false);
+    draw_set_color(_old_c); draw_set_alpha(_old_a);
+}
+
+// Reusable prefab: host owns the tab/frame and its save transaction.
+function FF_theme_ui_build(_e,_standalone=false) {
+    var _rt=global.ff.FF;
+    var _ed={uid:_e.uid,group:_e.tg_cfg.uid,standalone:_standalone,pending:noone,value:[1,[0,0,0],[0,0,0],[0,0,0],[0,0,0]]};
+    _rt.theme_editor=_ed;
+    _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
+    _e.cmpnt_cfg.marginx=4; _e.cmpnt_cfg.marginy=2;
+    _e.cmpnt_cfg.hvalign=[fa_center,fa_middle]; _e.cmpnt_cfg.space_evenly=true;
+    _ed.mode=FF_theme_ui_dropdown(FF_theme_modes(),"mode",0.55);
+    _ed.role_label=FF_theme_ui_label("Element:",0.13);
+    _ed.role=FF_theme_ui_dropdown(FF_theme_options(FF_theme_role_names()),"role",0.40);
+    _ed.element=FF_theme_ui_dropdown([{val:"bgc5",str:"Background"},{val:"fgc5",str:"Foreground"}],"element",0.37);
+    _ed.alpha_label=FF_theme_ui_label("Opacity:",0.18);
+    _ed.alpha=FF_theme_ui_slider("alpha",100,0.66);
+    _ed.direction_label=FF_theme_ui_label("Direction:",0.18);
+    _ed.direction=FF_theme_ui_dropdown([{val:0,str:"Horizontal"},{val:1,str:"Vertical"},{val:2,str:"Diagonal forward"},{val:3,str:"Diagonal backward"}],"direction",0.56);
+    _ed.corner_label=FF_theme_ui_label("Corner:",0.18);
+    _ed.corner=FF_theme_ui_dropdown([{val:0,str:"1 - Top left"},{val:1,str:"2 - Top right"},{val:2,str:"3 - Bottom right"},{val:3,str:"4 - Bottom left"}],"corner",0.56);
+    _ed.rgb=[FF_theme_ui_field("R (0-255):","red"),FF_theme_ui_field("G (0-255):","green"),FF_theme_ui_field("B (0-255):","blue")];
+    _ed.color_a_label=FF_theme_ui_label("Color 1:",0.15);
+    _ed.color_b_label=FF_theme_ui_label("Color 2:",0.15);
+    _ed.palette_a=FF_theme_ui_picker("palette_a"); _ed.palette_b=FF_theme_ui_picker("palette_b");
+    _ed.brightness_a=FF_theme_ui_slider("brightness_a",255,0.39);
+    _ed.brightness_b=FF_theme_ui_slider("brightness_b",255,0.39);
+    _ed.sample_label=FF_theme_ui_label("Preview:",0.18);
+    _ed.sample=preview_create([0,0,0,0],array_create(4,c_black),1,array_create(4,c_white),1,"",noone,true);
+    _ed.sample.w_pct=0.58; _ed.sample.h_pct=0.075; _ed.sample.on_draw=FF_theme_ui_sample_draw; _ed.sample.ref={};
+    _ed.export_button=FF_theme_ui_button("Export JSON","export",0.26);
+    _ed.buttons=[FF_theme_ui_button("Reset element","reset_role",0.23),_ed.export_button];
+    if(_standalone) {
+        array_push(_ed.buttons,FF_theme_ui_button("Save theme","save",0.19));
+        array_push(_ed.buttons,FF_theme_ui_button("Revert","revert",0.19));
+    }
+    _ed.status=FF_theme_ui_label("",0.93,0.055);
+    FF_theme_editor_sync();
+}
+
+function FF_theme_ui_action(_cmp) {
+    var _rt=global.ff.FF, _ed=_rt.theme_editor;
+    if(!is_struct(_ed) or !is_string(_cmp[$"theme_key"])) return;
+    var _key=_cmp.theme_key, _value=true;
+    switch(_cmp.cmpnt_type) {
+        case FF_component.drop: case FF_component.col_pckr: _value=_cmp.opt_cfg.val; break;
+        case FF_component.sldr: _value=round(_cmp.val); break;
+        case FF_component.togl: _value=_cmp.state; break;
+        case FF_component.inpf: _value=_cmp.inp_cfg.str; break;
+    }
+    if(_cmp.cmpnt_type!=FF_component.btn and _value==_cmp.theme_last) return;
+    if(is_struct(_ed.pending)) return;
+    _cmp.theme_last=_value;
+    _ed.pending={key:_key,value:_value};
+}
+
+function FF_theme_ui_apply_pending() {
+    var _rt=global.ff.FF, _ed=_rt.theme_editor;
+    if(!is_struct(_ed) or !is_struct(_ed.pending)) return;
+    var _cmd=_ed.pending; _ed.pending=noone;
+    if(!is_struct(FF_tab_active(_ed.group))) return;
+    var _key=_cmd.key,_value=_cmd.value, _v=_ed.value;
+    switch(_key) {
+        case "mode":
+            var _modes=FF_theme_modes(); FF_theme_set_mode(_modes[_value].val); return;
+        case "role": case "element": case "corner": FF_theme_editor_sync(); return;
+        case "reset_role":
+            var _role=_ed.role.opt_cfg.arr[_ed.role.opt_cfg.val].val;
+            var _field=_ed.element.opt_cfg.arr[_ed.element.opt_cfg.val].val;
+            var _record=_rt.theme.roles[$_role];
+            if(is_struct(_record)) variable_struct_remove(_record,_field);
+            FF_theme_touch(); FF_theme_editor_sync(); return;
+        case "save":
+            _rt.theme_status=FF_theme_save() ? "Theme saved." : "Unable to save theme.";
+            FF_theme_editor_sync(); return;
+        case "revert":
+            var _saved=FF_theme_read(FF_theme_path());
+            FF_theme_replace(is_struct(_saved) ? _saved : FF_theme_defaults());
+            _rt.theme_dirty=false; _rt.theme_status="Theme restored.";
+            FF_theme_editor_sync(); return;
+        case "efficient_toggle": FF_theme_set_efficient(_value); return;
+        case "export": FF_theme_help_hide(); FF_theme_export_open(false); return;
+        case "export_cancel": FF_theme_export_close(); return;
+        case "export_next": FF_theme_export_open(true); return;
+        case "export_back": FF_theme_export_open(false,true); return;
+        case "export_write": FF_theme_export_write(); return;
+        case "discord": url_open("https://discord.gg/HK2S69dPUA"); return;
+        case "copy_discord": clipboard_set_text("https://discord.gg/HK2S69dPUA"); return;
+        case "alpha": _v[0]=clamp(_value/100,0,1); break;
+        case "red": case "green": case "blue":
+            var _channel=_key=="red" ? 0 : (_key=="green" ? 1 : 2), _corner=_ed.corner.opt_cfg.val+1;
+            var _num=_value=="" ? 0 : clamp(round(real(_value)),0,255);
+            var _rgb=_v[_corner]; _rgb[_channel]=_num; _v[_corner]=_rgb;
+            FF_theme_ui_rgb_field(_ed.rgb[_channel],_num);
+            break;
+        case "palette_a": case "palette_b": case "brightness_a": case "brightness_b": case "direction":
+            if(_key=="palette_a") _ed.base_a=FF_theme_rgb(_ed.palette_a.opt_cfg.arr[_value].rgb);
+            if(_key=="palette_b") _ed.base_b=FF_theme_rgb(_ed.palette_b.opt_cfg.arr[_value].rgb);
+            var _a=FF_theme_ui_scaled(_ed.base_a,clamp(round(_ed.brightness_a.val),0,255));
+            var _b=FF_theme_ui_scaled(_ed.base_b,clamp(round(_ed.brightness_b.val),0,255));
+            if(_rt.theme_flat) _v[1]=_a;
+            else _v=FF_theme_gradient(_v[0],_a,_b,_ed.direction.opt_cfg.val);
+            break;
+        default: return;
+    }
+    FF_theme_editor_store(_ed,_v);
+}
+
+#endregion
+
+#region Portable export dialog
+
+function FF_theme_export_directory() {
+    var _home=environment_get_variable(os_type==os_windows ? "USERPROFILE" : "HOME");
+    if(!is_string(_home) or _home=="") return game_save_id;
+    return _home+(os_type==os_windows ? "\\" : "/")+"Desktop";
+}
+
+function FF_theme_export_filename(_raw) {
+    var _name=string_trim(_raw);
+    // Strip any supplied extensions; user chooses only a basename.
+    var _dot=string_pos(".",_name);
+    if(_dot>0) _name=string_copy(_name,1,_dot-1);
+    var _out="";
+    for(var i=1;i<=string_length(_name);i++) {
+        var _ch=string_char_at(_name,i);
+        if(string_pos(_ch,"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_- ")>0) _out+=_ch;
+    }
+    _out=string_trim(_out);
+    return (_out=="" ? "ui_theme" : _out)+".json";
+}
+
+function FF_theme_export_close() {
+    var _rt=global.ff.FF;
+    if(FF_frame_get("FF Theme Export")!=noone) FF_modal_close("FF Theme Export");
+    _rt.theme_export=noone;
+}
+
+function FF_theme_export_open(_filename,_back=false) {
+    var _rt=global.ff.FF, _ex=_rt[$"theme_export"];
+    if(!is_struct(_ex)) _ex={directory:FF_theme_export_directory(),filename:"ui_theme",stage:0};
+    else if(_ex.stage==0 and is_struct(_ex[$"field"])) _ex.directory=_ex.field.inp_cfg.str;
+    else if(_ex.stage==1 and is_struct(_ex[$"field"])) _ex.filename=_ex.field.inp_cfg.str;
+    _rt.theme_export=_ex;
+    var _e=FF_frame_get("FF Theme Export");
+    if(_e==noone) {
+        _e=FF_frame_create(640,220,"FF Theme Export");
+        _e.bg=true; _e.fg=true; _e.mode=FF_content.cmpnt; _e.title=true; _e.focus=false;
+        _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
+        _e.cmpnt_cfg.marginx=5; _e.cmpnt_cfg.marginy=4;
+        _e.cmpnt_cfg.hvalign=[fa_center,fa_middle];
+        FF_frame_set_size(_e.uid,0.68,0.35,FF_size_mode.relative,FF_size_mode.relative);
+        FF_frame_set_constraints(_e.uid,1,1,760,280,true);
+        FF_frame_anchor(_e.uid,0.5,0.5,0.5,0.5,0,0,true);
+    }
+    _ex.stage=_filename ? 1 : 0;
+    _ex.field=FF_theme_ui_field(_filename ? "File Name: (.json)" : "Save in:",_filename ? "export_name" : "export_dir",0.93,FF_input.none);
+    _ex.field.inp_cfg.str=_filename ? _ex.filename : _ex.directory;
+    // No callback for editing path text; read the final field at the button.
+    _ex.field.on_action=FF_theme_export_field_noop;
+    _ex.status=FF_theme_ui_label(_filename ? "Confirm the location in the system Save As dialog." : "Desktop by default. The final Save As dialog can choose another folder.",0.93,0.10);
+    _e.cmpnt_cfg.varr=[[_ex.field],[_ex.status],
+        [FF_theme_ui_button("Cancel",_filename ? "export_back" : "export_cancel",0.32),
+         FF_theme_ui_button(_filename ? "Export JSON..." : "Save As...",_filename ? "export_write" : "export_next",0.42)]];
+    if(!_e.active) FF_modal_open(_e.uid,0.48);
+}
+
+function FF_theme_export_write() {
+    var _rt=global.ff.FF, _ex=_rt[$"theme_export"];
+    if(!is_struct(_ex) or _ex.stage!=1) return;
+    var _name=FF_theme_export_filename(_ex.field.inp_cfg.str), _path="";
+    if(os_type==os_windows or os_type==os_macosx) {
+        // Native file selection grants sandbox permission to the selected path.
+        _path=get_save_filename_ext("Faux Frames theme|*.json",_name,_ex.directory,"Export Faux Frames theme");
+        if(_path=="") return;
+        if(string_lower(filename_ext(_path))!=".json") { _ex.status.str="Choose a filename ending in .json."; return; }
+    } else {
+        // No arbitrary external path access on unsupported targets.
+        if(!directory_exists("faux_frames")) directory_create("faux_frames");
+        if(!directory_exists("faux_frames/exports")) directory_create("faux_frames/exports");
+        _path="faux_frames/exports/"+_name;
+        if(file_exists(_path)) { _ex.status.str="File exists. Choose another name."; return; }
+    }
+    if(!FF_theme_write(_path,_rt.theme)) { _ex.status.str="Export failed. Choose another location."; return; }
+    _rt.theme_status="Theme exported: "+filename_name(_path);
+    FF_theme_export_close();
+    FF_theme_editor_sync();
+}
+
+#endregion
+
+function FF_theme_export_field_noop(_cmp) { return noone; }
+
+
+#region Theme shortcut and pinned help
+
+function FF_theme_set_mode(_mode) {
+    var _rt=global.ff.FF;
+    if(_mode!="gradient_simple" and _mode!="gradient_custom" and _mode!="efficient_simple") return;
+    if(_rt.theme.mode==_mode) return;
+    if(_rt.theme.mode!="efficient_simple") _rt.theme.gradient_mode=_rt.theme.mode;
+    _rt.theme.mode=_mode;
+    if(_mode!="efficient_simple") _rt.theme.gradient_mode=_mode;
+    FF_theme_touch(); FF_theme_editor_sync();
+}
+
+function FF_theme_set_efficient(_enabled) {
+    var _rt=global.ff.FF, _previous=_rt.theme[$"gradient_mode"];
+    FF_theme_set_mode(_enabled ? "efficient_simple" : (_previous=="gradient_custom" ? "gradient_custom" : "gradient_simple"));
+}
+
+function FF_theme_display_button(_w=0.075) {
+    var _cmp=toggle_create([0,0,0,0],array_create(4,c_black),0.85,
+        array_create(4,c_white),1,"",global.ff.FF.theme_flat,noone,true);
+    FF_theme_ui_style(_cmp,_w,0.075,"efficient_toggle");
+    _cmp.theme_exempt=false; _cmp.square_in_slot=true;
+    _cmp.theme_last=_cmp.state;
+    global.ff.FF.theme_display_button=_cmp;
+    return _cmp;
+}
+
+function FF_theme_display_sync() {
+    var _rt=global.ff.FF, _cmp=_rt[$"theme_display_button"];
+    if(is_struct(_cmp)) { _cmp.state=_rt.theme_flat; _cmp.theme_last=_cmp.state; }
+}
+
+function FF_theme_hit_rect(_xy,_mx,_my) {
+    return is_array(_xy) and array_length(_xy)==4 and _mx>=_xy[0] and _mx<=_xy[2]
+        and _my>=_xy[1] and _my<=_xy[3];
+}
+
+function FF_theme_help_hide() {
+    var _rt=global.ff.FF, _e=FF_frame_get("FF Theme Help");
+    if(is_struct(_e) and _e.active) FF_frame_close(_e.uid);
+    _rt.theme_help_kind="";
+}
+
+// Hover popup is an actual overlay frame, so normal framework arbitration
+// blocks click-through and the pointer may travel directly into the popup.
+function FF_theme_help_tick() {
+    var _rt=global.ff.FF,_ed=_rt.theme_editor;
+    FF_theme_display_sync();
+    if(!is_struct(_ed)) return;
+    var _active=FF_tab_active(_ed.group);
+    var _focused=(os_type==os_windows or os_type==os_macosx or os_type==os_gxgames) ? window_has_focus() : !os_is_paused();
+    if(!is_struct(_active) or FF_modal_top()!=noone or !_focused) {
+        FF_theme_help_hide();
+        if(!is_struct(_active) and is_struct(_rt[$"theme_export"])) FF_theme_export_close();
+        return;
+    }
+    var _group=FF_tab_group_get(_ed.group),_tabs=_active.tg_cfg.xy;
+    if(!is_struct(_group) or !is_array(_tabs)) { FF_theme_help_hide(); return; }
+    var _tab=noone, _count=array_length(_group.members);
+    if(_count>0) {
+        var _tw=(_tabs[2]-_tabs[0])/_count;
+        for(var i=0;i<_count;i++) if(_group.members[i]==_ed.uid) {
+            _tab=[_tabs[0]+i*_tw,_tabs[1],_tabs[0]+(i+1)*_tw,_tabs[3]];
+            break;
+        }
+    }
+    var _mx=_rt.mouse_gui_x,_my=_rt.mouse_gui_y,_kind="",_trigger=noone;
+    var _popup=FF_frame_get("FF Theme Help");
+    var _old_kind=_rt[$"theme_help_kind"];
+    if(is_struct(_popup) and _popup.active and FF_theme_hit_rect(_popup.xy,_mx,_my)) return;
+    if(FF_theme_hit_rect(_tab,_mx,_my)) { _kind="tab"; _trigger=_tab; }
+    else if(_active.uid==_ed.uid and FF_theme_hit_rect(_ed.export_button.xy,_mx,_my)) {
+        _kind="export"; _trigger=_ed.export_button.xy;
+    }
+    if(_kind=="") { FF_theme_help_hide(); return; }
+    if(_rt.frame.component_focus!=noone or _rt.frame.menu_override or
+        mouse_check_button(mb_left) or mouse_check_button(mb_right)) {
+        // Keep an already-open popup stable during its click gesture.
+        if(!is_struct(_popup) or !_popup.active) return;
+    }
+    if(_popup==noone) {
+        _popup=FF_frame_create(460,126,"FF Theme Help");
+        _popup.mode=FF_content.cmpnt; _popup.bg=true; _popup.fg=true; _popup.bga=0.97;
+        _popup.theme_exempt=true; _popup.focus=false;
+        _popup.cmpnt_cfg.marginx=4; _popup.cmpnt_cfg.marginy=2;
+        _popup.cmpnt_cfg.hvalign=[fa_center,fa_middle];
+        _rt.theme_help_text=FF_theme_ui_label("",0.94,0.45);
+        _popup.cmpnt_cfg.varr=[[_rt.theme_help_text],
+            [FF_theme_ui_button("Open Discord","discord",0.42),FF_theme_ui_button("Copy invite","copy_discord",0.42)]];
+        for(var i=0;i<2;i++) _popup.cmpnt_cfg.varr[1][i].h_pct=0.30;
+        FF_frame_set_layer(_popup.uid,FF_layer.overlay);
+    }
+    if(_kind!=_old_kind or !_popup.active) {
+        _rt.theme_help_kind=_kind;
+        _rt.theme_help_text.str=_kind=="tab"
+            ? "Powered by Faux Frames, by Fawhxl Studio.\nJoin Discord for the repository link and community."
+            : "Portable theme: copy to the target app's save area\nfaux_frames/ui_theme.json, then restart. Repo link in Discord.";
+    }
+    var _w=min(480,max(1,_rt.runtime_width-8)),_h=min(136,max(1,_rt.runtime_height-8));
+    var _x=clamp((_trigger[0]+_trigger[2]-_w)*0.5,4,max(4,_rt.runtime_width-_w-4));
+    // Touch the trigger edge exactly, with no dead gap between hover regions.
+    var _y=_trigger[3];
+    if(_y+_h>_rt.runtime_height-4) _y=_trigger[1]-_h;
+    _y=clamp(_y,4,max(4,_rt.runtime_height-_h-4));
+    if(_popup.size_cfg.requested_w!=_w or _popup.size_cfg.requested_h!=_h)
+        FF_frame_set_size(_popup.uid,_w,_h,FF_size_mode.fixed,FF_size_mode.fixed);
+    if(!_popup.layout_cfg.enabled or _popup.layout_cfg.offset_x!=_x or _popup.layout_cfg.offset_y!=_y)
+        FF_frame_anchor(_popup.uid,0,0,0,0,_x,_y,true);
+    if(!_popup.active) FF_frame_open(_popup.uid,false);
+}
+
+#endregion
+
