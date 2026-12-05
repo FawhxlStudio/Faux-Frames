@@ -1650,7 +1650,8 @@ function FF_theme_recovery_notice_draw() {
     var _opacity=FF_theme_recovery_notice_alpha(_elapsed);
     if(_opacity<=0) return;
     var _a=draw_get_alpha(),_c=draw_get_color(),_h=draw_get_halign(),_v=draw_get_valign(),_f=draw_get_font();
-    draw_set_font(-1); draw_set_halign(fa_left); draw_set_valign(fa_top);
+    var _meta_font=_rt[$"host_meta_font"];
+    draw_set_font(is_undefined(_meta_font) ? -1 : _meta_font); draw_set_halign(fa_left); draw_set_valign(fa_top);
     var _heading="[META] READABILITY EXCEPTION";
     var _msg="High contrast exceptions are active on the Settings > UI recovery route so you can still find and control your theme. Once you're done torturing yourself, feel free to set a proper theme. Sorry for intruding on your otherwise uninhibited experience.";
     var _vw=max(1,display_get_gui_width()),_vh=max(1,display_get_gui_height());
