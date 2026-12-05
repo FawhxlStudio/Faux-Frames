@@ -62,6 +62,7 @@ function FF_theme_validate(_data) {
     if(!is_struct(_data) or _data[$"format"]!="faux-frames-ui-theme" or _data[$"version"]!=1) return false;
     if(_data[$"mode"]!="gradient_simple" and _data[$"mode"]!="gradient_custom" and _data[$"mode"]!="efficient_simple") return false;
     if(!is_struct(_data[$"roles"])) return false;
+    if(!is_undefined(_data[$"selected_preset"]) and !is_string(_data.selected_preset)) return false;
     var _universal=_data[$"universal"];
     if(!is_undefined(_universal) and !FF_theme_valid_record(_universal)) return false;
     var _gm=_data[$"gradient_mode"];
@@ -243,7 +244,6 @@ function FF_theme_apply_node(_node,_role) {
     _node.theme_revision=_rt.theme_revision;
     _node.theme_recovery_cached=_protect;
     _node.theme_safe_bgc=undefined; _node.theme_safe_fgc=undefined;
-    _node.theme_recovery_raw_bga=undefined;
     var _config=FF_theme_effective_record(_rt.theme,_role), _flat=_rt.theme_flat;
     // The editor itself is the live sample in the two Simple modes.
     // Restore its authored appearance in Custom, where a dedicated sample is shown.
@@ -627,6 +627,9 @@ function FF_theme_editor_store(_ed,_value,_alpha_changed=false) {
     var _record=FF_theme_effective_record(_theme,_role);
     if(_alpha_changed and is_struct(_record) and variable_struct_exists(_record,_field+"_inherit_alpha"))
         variable_struct_remove(_record,_field+"_inherit_alpha");
+    // A real edit immediately clears the displayed preset, without rebuilding
+    // the rows or stealing focus from a slider/input currently being edited.
+    FF_theme_ui_select(_ed.preset,0);
     FF_theme_manual_checkpoint();
 }
 
@@ -1502,8 +1505,8 @@ function FF_theme_recovery_notice() {
     _rt.theme_recovery_notice_start=current_time;
 }
 
-// Relative luminance; 3:1 is a minimal recovery threshold, not a universal
-// accessibility policy. Include the gradient center and foreground opacity.
+// Relative luminance. Detection uses a majority of samples below 2:1;
+// corrected foreground shades target 3:1 when possible.
 function FF_theme_contrast_channel(_v) {
     var _s=_v/255;
     return _s<=0.04045 ? _s/12.92 : power((_s+0.055)/1.055,2.4);
