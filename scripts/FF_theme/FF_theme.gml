@@ -149,6 +149,13 @@ function FF_theme_init() {
     _rt.theme_dirty=false;
     _rt.theme_manual_checkpoint=FF_theme_read(FF_theme_backup_dir()+"last_edited.json");
     _rt.theme_checkpoint_due=-1;
+    // Migrate the user's pre-upgrade saved theme as the first recovery point.
+    // Future presets/defaults/chaos cannot replace this baseline.
+    if(!is_struct(_rt.theme_manual_checkpoint)) {
+        _rt.theme_manual_checkpoint=variable_clone(_rt.theme);
+        _rt.theme_checkpoint_due=current_time;
+        FF_theme_checkpoint_flush(true);
+    }
     _rt.theme_import=noone;
     FF_theme_seed_presets();
 }
@@ -421,6 +428,23 @@ function FF_theme_self_test() {
     array_push(_tests,array_equals(_vertical[1],_vertical[2]) and array_equals(_vertical[3],_vertical[4]));
     array_push(_tests,array_equals(_diagonal_a[1],_a) and array_equals(_diagonal_a[3],_b));
     array_push(_tests,array_equals(_diagonal_b[2],_a) and array_equals(_diagonal_b[4],_b));
+    // New color-only fields retain authored opacity unless explicitly edited.
+    var _record={bgc5:FF_theme_gradient(0.37,_a,_b,1)};
+    FF_theme_record_colors(_record,"bgc5",FF_theme_gradient(1,_b,_a,0));
+    array_push(_tests,_record.bgc5[0]==0.37 and array_equals(_record.bgc5[1],_b));
+    var _empty={};
+    FF_theme_record_colors(_empty,"fgc5",FF_theme_gradient(1,_a,_b,0));
+    array_push(_tests,_empty.fgc5_inherit_alpha==true and FF_theme_valid_record(_empty));
+    array_push(_tests,!FF_theme_valid_record({bgc5_inherit_alpha:true}));
+    var _names=FF_theme_preset_names();
+    for(var i=0;i<array_length(_names);i++) {
+        var _preset=FF_theme_defaults();
+        _preset.universal=FF_theme_preset_record(i); _preset.preset=true;
+        var _roundtrip=json_parse(json_stringify(_preset));
+        array_push(_tests,FF_theme_validate(_roundtrip)
+            and FF_theme_ui_direction(_roundtrip.universal.bgc5)==0
+            and FF_theme_ui_direction(_roundtrip.universal.fgc5)==0);
+    }
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
@@ -992,7 +1016,9 @@ function FF_theme_export_open(_filename,_back=false) {
     _ex.field.allow_long_text=true;
     // No callback for editing path text; read the final field at the button.
     _ex.field.on_action=FF_theme_export_field_noop;
-    _ex.status=FF_theme_ui_label(_filename ? "Confirm the location in the system Save As dialog." : "Desktop by default. The final Save As dialog can choose another folder.",0.93,0.10);
+    var _native=os_type==os_windows or os_type==os_macosx;
+    _ex.status=FF_theme_ui_label(_native ? (_filename ? "Confirm the location in the system Save As dialog." : "Desktop by default. The final Save As dialog can choose another folder.")
+        : "Native picker unavailable. Export uses the local faux_frames/exports folder.",0.93,0.10);
     _e.cmpnt_cfg.varr=[[_ex.field],[_ex.status],
         [FF_theme_ui_button("Cancel",_filename ? "export_back" : "export_cancel",0.32),
          FF_theme_ui_button(_filename ? "Export JSON..." : "Save As...",_filename ? "export_write" : "export_next",0.42)]];
@@ -1237,6 +1263,7 @@ function FF_theme_seed_presets() {
         if(file_exists(_path)) continue;
         var _data=FF_theme_defaults();
         _data.universal=FF_theme_preset_record(i);
+        _data.preset=true;
         FF_theme_write(_path,_data);
     }
 }
@@ -1336,6 +1363,24 @@ function FF_theme_import_path(_path) {
     var _rt=global.ff.FF,_data=FF_theme_read(_path);
     if(!is_struct(_data)) {
         _rt.theme_status="Invalid or unreadable theme. Nothing changed.";
+    } else if((_data[$"preset"]==true or string_pos("preset_",string_lower(filename_name(_path)))==1)
+        and is_struct(_data[$"universal"]) and is_array(_data.universal[$"bgc5"]) and is_array(_data.universal[$"fgc5"])) {
+        // Opening a named preset applies its two palettes globally while
+        // retaining the user's mode and every existing opacity override.
+        FF_theme_checkpoint_flush(true);
+        var _t=_rt.theme,_roles=FF_theme_role_names(),_fields=["bgc5","fgc5"];
+        if(!is_struct(_t[$"universal"])) _t.universal={};
+        for(var i=0;i<2;i++) FF_theme_record_colors(_t.universal,_fields[i],_data.universal[$_fields[i]]);
+        for(var i=0;i<array_length(_roles);i++) {
+            var _role=_roles[i];
+            if(!is_struct(_t.roles[$_role])) _t.roles[$_role]={};
+            for(var ix=0;ix<2;ix++) {
+                if(ix==0 and (_role=="label" or _role=="title_text")) continue;
+                FF_theme_record_colors(_t.roles[$_role],_fields[ix],_data.universal[$_fields[ix]]);
+            }
+        }
+        FF_theme_touch();
+        _rt.theme_status="Preset opened: "+filename_name(_path)+". Opacity retained.";
     } else {
         FF_theme_replace(_data);
         _rt.theme_status="Theme opened: "+filename_name(_path)+". Save to keep it active.";
@@ -1360,7 +1405,8 @@ function FF_theme_import_open() {
     // sandbox enabled and enumerate the local backup directory instead.
     var _options=[],_file=file_find_first(_dir+"*.json",0);
     while(_file!="") {
-        array_push(_options,{str:_file,val:_file});
+        var _name=filename_name(_file);
+        array_push(_options,{str:_name,val:_name});
         _file=file_find_next();
     }
     file_find_close();
@@ -1379,6 +1425,7 @@ function FF_theme_import_open() {
         FF_frame_anchor(_e.uid,0.5,0.5,0.5,0.5,0,0,true);
     }
     var _picker=FF_theme_ui_dropdown(_options,"",0.88);
+    _picker.on_action=FF_theme_sample_noop;
     _rt.theme_import={picker:_picker};
     _e.cmpnt_cfg.varr=[[FF_theme_ui_label("Open from local backup directory")],[_picker],
         [FF_theme_ui_button("Cancel","import_cancel",0.32),FF_theme_ui_button("Open JSON","import_choose",0.42)]];
