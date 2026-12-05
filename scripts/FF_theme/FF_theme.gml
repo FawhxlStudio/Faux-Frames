@@ -213,11 +213,16 @@ function FF_theme_role_set(_role,_field,_value) {
 // Cache original authored palettes on first override, and reapply only on a
 // theme revision or new component. Do not traverse every registered tree each tick.
 function FF_theme_apply_node(_node,_role) {
-    if(!is_struct(_node) or _role=="" or _node[$"theme_exempt"]==true) return;
+    if(!is_struct(_node)) return;
+    if(is_string(_node[$"theme_sample_role"])) _role=_node.theme_sample_role;
+    if(_role=="" or (_node[$"theme_exempt"]==true and _node[$"theme_simple_live"]!=true)) return;
     var _rt=global.ff.FF;
     if(_node[$"theme_revision"]==_rt.theme_revision) return;
     _node.theme_revision=_rt.theme_revision;
     var _config=FF_theme_effective_record(_rt.theme,_role), _flat=_rt.theme_flat;
+    // The editor itself is the live sample in the two Simple modes.
+    // Restore its authored appearance in Custom, where a dedicated sample is shown.
+    if(_node[$"theme_simple_live"]==true and _rt.theme.mode=="gradient_custom") _config=undefined;
     var _fields=["bgc","fgc"], _alphas=["bga","fga"];
     for(var i=0;i<2;i++) {
         var _key=_fields[i], _ak=_alphas[i], _saved_key="theme_original_"+_key;
@@ -248,8 +253,15 @@ function FF_theme_apply_frame(_e) {
 }
 
 function FF_theme_focus_alpha(_cmp,_field,_fallback) {
+    var _safe=_cmp[$("theme_safe_"+_field)];
+    if(is_real(_safe)) return _safe;
     var _alpha=_cmp[$("theme_alpha_"+_field)];
-    return is_real(_alpha) ? _alpha : _fallback;
+    if(is_real(_alpha)) return _alpha;
+    if(is_string(_cmp[$"theme_sample_role"])) {
+        var _sample_alpha=_cmp[$(_field=="bgc" ? "theme_sample_bga" : "theme_sample_fga")];
+        if(is_real(_sample_alpha)) return _sample_alpha;
+    }
+    return _fallback;
 }
 
 // Flat mode bypasses gradient primitives; the ordinary engine draw state is
@@ -427,7 +439,7 @@ function FF_theme_default_role_value(_role,_field) {
         }
         for(var ix=0;ix<array_length(_nodes);ix++) {
             var _n=_nodes[ix];
-            if(_n[$"theme_exempt"]==true) continue;
+            if(_n[$"theme_exempt"]==true or is_string(_n[$"theme_sample_role"])) continue;
             var _original=_n[$("theme_original_"+_key)];
             if(is_array(_original)) return variable_clone(_original);
             var _cols=_n[$(_key+"_o")];
@@ -530,21 +542,134 @@ function FF_theme_editor_sync() {
     }
     _ed.brightness_a.str=_mode==2 ? "Brightness" : "Color 1 Brightness";
     _ed.reset_button.str=_mode==1 ? "Reset Component" : "Reset Palette";
-    array_push(_rows,[_ed.sample_label,_ed.sample]);
+    if(_mode==1) {
+        var _sample=FF_theme_sample_get(_ed,_role);
+        array_push(_rows,[_ed.sample_label,_sample]);
+    }
     array_push(_rows,_ed.buttons);
     _ed.status.str=_rt.theme_status;
     if(_ed.status.str!="") array_push(_rows,[_ed.status]);
     _e.cmpnt_cfg.varr=_rows;
+    // Keep the mode, palette selector and reset accessible even if the user
+    // deliberately makes every ordinary foreground or background transparent.
+    for(var iy=0;iy<array_length(_rows);iy++) for(var ix=0;ix<array_length(_rows[iy]);ix++) {
+        var _node=_rows[iy][ix];
+        if(is_string(_node[$"theme_sample_role"])) continue;
+        if(_node==_ed.mode or _node==_ed.element or _node==_ed.reset_button or _node==_ed.role) {
+            _node.theme_safe_bgc=0.95; _node.theme_safe_fgc=1;
+            continue;
+        }
+        if(_node[$"theme_simple_live"]!=true) {
+            if(is_array(_node[$"bgc"])) _node.theme_original_bgc=FF_theme_pack5(_node.bga,_node.bgc);
+            if(is_array(_node[$"fgc"])) _node.theme_original_fgc=FF_theme_pack5(_node.fga,_node.fgc);
+            _node.theme_simple_live=true;
+        }
+    }
 }
 
-function FF_theme_ui_sample_draw(_cmp,_ref,_x,_y) {
-    var _ed=global.ff.FF.theme_editor;
-    if(!is_struct(_ed)) return;
-    var _old_c=draw_get_color(), _old_a=draw_get_alpha();
-    var _v=_ed.value,_cols=FF_theme_unpack(_v,global.ff.FF.theme_flat);
-    draw_set_alpha(_v[0]);
-    FF_theme_rect(_cmp.xy[0]+2,_cmp.xy[1]+2,_cmp.xy[2]-2,_cmp.xy[3]-2,_cols[0],_cols[1],_cols[2],_cols[3],false);
-    draw_set_color(_old_c); draw_set_alpha(_old_a);
+// Samples use native component factories wherever safe. No sample action can
+// invoke host gameplay, settings persistence, bindings or inventory transfers.
+function FF_theme_sample_noop(_cmp,_delta=0) { return noone; }
+
+function FF_theme_sample_iterator(_cmp,_delta=0) {
+    var _opt=_cmp.opt_cfg;
+    _opt.val=clamp(_opt.val+_delta,_opt.val_mn,_opt.val_mx);
+}
+
+function FF_theme_sample_get(_ed,_role) {
+    var _cached=_ed.samples[$_role];
+    if(is_struct(_cached)) return _cached;
+    var _xy=[0,0,0,0],_bg=FF_theme_default_role_value(_role,"bgc5"),_fg=FF_theme_default_role_value(_role,"fgc5");
+    var _b=FF_theme_unpack(_bg),_f=FF_theme_unpack(_fg),_ba=_bg[0],_fa=_fg[0];
+    var _options=[{str:"Option1",val:0},{str:"Option2",val:1},{str:"Option3",val:2}];
+    var _sample=noone;
+    switch(_role) {
+        case "button": _sample=button_create(_xy,_b,_ba,_f,_fa,"Label",noone,true); break;
+        case "slider":
+            _sample=slider_create(_xy,_b,_ba,_f,_fa,"Label","%",50,0,100,noone,true);
+            _sample.num_dec=0; _sample.show_hover_value=false; break;
+        case "picker": _sample=picker_create(_xy,_b,_ba,_f,_fa,_options,noone,true); break;
+        case "color_picker":
+            _sample=color_picker_create(_xy,_b,_ba,_f,_fa,[{str:"Black",rgb:c_black},{str:"Gray",rgb:c_gray},{str:"White",rgb:c_white}],function(_cmp) {},true);
+            break;
+        case "iterator":
+            _sample=iterator_create(_xy,_b,_ba,_f,_fa,{str:"Label",val:2,val_mn:1,val_mx:3},function(_cmp,_delta) {},true);
+            _sample.on_action=FF_theme_sample_iterator; break;
+        case "toggle": _sample=toggle_create(_xy,_b,_ba,_f,_fa,"Label",true,noone,true); break;
+        case "dropdown":
+            _sample=dropdown_create(_xy,_b,_ba,_f,_fa,_options,noone,true);
+            _sample.menu_cfg.keep_in_frame=true; _sample.option_press=noone; break;
+        case "input_field":
+            _sample=input_field_create(_xy,_b,_ba,_f,_fa,"Label",FF_input.none,noone,true);
+            _sample.inp_cfg.str="Label"; _sample.inp_cfg.limit=24; break;
+        case "label": _sample=label_create(_xy,_f,_fa,"Label",[fa_center,fa_middle]); break;
+        case "bind_button":
+            _sample=FF_host_bind_button_create(_xy,_b,_ba,_f,_fa,ord("A"),FF_theme_sample_noop);
+            _sample.str="Label"; break;
+        case "entry_button":
+            _sample=entry_button_create(_xy,_b,_ba,_f,_fa,"Label",noone,true);
+            _sample.on_delete=FF_theme_sample_noop; break;
+        default:
+            // Structural examples are read-only and avoid creating extra registered
+            // frames, surfaces, data structures or live inventory/binding state.
+            _sample=preview_create(_xy,_b,_ba,_f,_fa,"",noone,true);
+            _sample.ref={role:_role}; _sample.on_draw=FF_theme_sample_structure_draw;
+            break;
+    }
+    _sample.w_pct=0.72; _sample.h_pct=0.075; _sample.fit_text=true;
+    _sample.theme_sample_role=_role; _sample.require_press=true; _sample.press_owned=false;
+    if(_role!="iterator") _sample.on_action=FF_theme_sample_noop;
+    // The sample alpha must remain independent of the host frame's focus alpha.
+    _sample.theme_sample_bga=_ba; _sample.theme_sample_fga=_fa;
+    if(is_array(_sample[$"bgc"])) _sample.theme_original_bgc=FF_theme_pack5(_ba,_sample.bgc);
+    if(is_array(_sample[$"fgc"])) _sample.theme_original_fgc=FF_theme_pack5(_fa,_sample.fgc);
+    _ed.samples[$_role]=_sample;
+    return _sample;
+}
+
+function FF_theme_sample_structure_draw(_cmp,_ref,_x,_y) {
+    var _old_c=draw_get_color(),_old_a=draw_get_alpha(),_old_h=draw_get_halign(),_old_v=draw_get_valign();
+    var _b=_cmp.bgc,_f=_cmp.fgc,_ba=_cmp.bga,_fa=_cmp.fga;
+    var _x1=_cmp.xy[0]+3,_y1=_cmp.xy[1]+3,_x2=_cmp.xy[2]-3,_y2=_cmp.xy[3]-3;
+    var _w=max(1,_x2-_x1),_h=max(1,_y2-_y1),_role=_ref.role;
+    draw_set_halign(fa_center); draw_set_valign(fa_middle);
+    switch(_role) {
+        case "slot_grid": case "component_list":
+            for(var i=0;i<3;i++) {
+                var _l=_x1+i*_w/3+2,_r=_x1+(i+1)*_w/3-2;
+                draw_set_alpha(_ba);
+                FF_theme_rect(_l,_y1,_r,_y2,_b[0],_b[1],_b[2],_b[3],false);
+                draw_set_alpha(_fa);
+                FF_theme_rect(_l,_y1,_r,_y2,_f[0],_f[1],_f[2],_f[3],true);
+                FF_theme_text((_l+_r)*0.5,_y,"Option"+string(i+1),_f[0],_f[1],_f[2],_f[3],_fa);
+            }
+            break;
+        case "vertical_bar": case "horizontal_bar":
+            var _vertical=_role=="vertical_bar";
+            var _l=_vertical ? _x-_h*0.25 : _x1+_w*0.18;
+            var _r=_vertical ? _x+_h*0.25 : _x2-_w*0.18;
+            var _t=_vertical ? _y1 : _y-_h*0.24;
+            var _bt=_vertical ? _y2 : _y+_h*0.24;
+            draw_set_alpha(_fa);
+            FF_theme_rect(_l,_t,_r,_bt,_f[0],_f[1],_f[2],_f[3],true);
+            draw_set_alpha(_ba);
+            FF_theme_rect(_l,_vertical ? lerp(_t,_bt,0.4) : _t,_vertical ? _r : lerp(_l,_r,0.6),_bt,_b[0],_b[1],_b[2],_b[3],false);
+            break;
+        case "horizontal_spacer": case "vertical_spacer":
+            draw_set_alpha(_fa);
+            if(_role=="horizontal_spacer") FF_theme_rect(_x1,_y-1,_x2,_y+1,_f[0],_f[1],_f[2],_f[3],false);
+            else FF_theme_rect(_x-1,_y1,_x+1,_y2,_f[0],_f[1],_f[2],_f[3],false);
+            break;
+        case "frame": case "title": case "title_text":
+            draw_set_alpha(_fa);
+            FF_theme_rect(_x1,_y1,_x2,_role=="frame" ? _y1+_h*0.45 : _y2,_f[0],_f[1],_f[2],_f[3],true);
+            FF_theme_text(_x,_role=="frame" ? _y1+_h*0.23 : _y,"Label",_f[0],_f[1],_f[2],_f[3],_fa);
+            break;
+        default:
+            FF_theme_text(_x,_y,"Label",_f[0],_f[1],_f[2],_f[3],_fa);
+            break;
+    }
+    draw_set_color(_old_c); draw_set_alpha(_old_a); draw_set_halign(_old_h); draw_set_valign(_old_v);
 }
 
 // Reusable prefab: host owns the tab/frame and its save transaction.
@@ -553,6 +678,8 @@ function FF_theme_ui_build(_e,_standalone=false) {
     var _ed={uid:_e.uid,group:_e.tg_cfg.uid,standalone:_standalone,pending:noone,value:[1,[0,0,0],[0,0,0],[0,0,0],[0,0,0]]};
     _rt.theme_editor=_ed;
     _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
+    _e.theme_simple_live=true; _e.ttl_cfg.theme_simple_live=true; _e.ttl_cfg.str_cfg.theme_simple_live=true;
+    _ed.samples={};
     _e.cmpnt_cfg.marginx=4; _e.cmpnt_cfg.marginy=2;
     _e.cmpnt_cfg.hvalign=[fa_center,fa_middle]; _e.cmpnt_cfg.space_evenly=true;
     _e.cmpnt_cfg.theme_aligned_fill=true;
@@ -571,8 +698,6 @@ function FF_theme_ui_build(_e,_standalone=false) {
     _ed.brightness_a=FF_theme_ui_slider("brightness_a",255,0.39,"Color 1 Brightness");
     _ed.brightness_b=FF_theme_ui_slider("brightness_b",255,0.39,"Color 2 Brightness");
     _ed.sample_label=FF_theme_ui_side_label("Preview:");
-    _ed.sample=preview_create([0,0,0,0],array_create(4,c_black),1,array_create(4,c_white),1,"",noone,true);
-    _ed.sample.w_pct=0.58; _ed.sample.h_pct=0.075; _ed.sample.on_draw=FF_theme_ui_sample_draw; _ed.sample.ref={};
     _ed.export_button=FF_theme_ui_button("Export JSON","export",0.26);
     _ed.reset_button=FF_theme_ui_button("Reset Palette","reset_role",0.26);
     _ed.buttons=[_ed.reset_button,_ed.export_button];

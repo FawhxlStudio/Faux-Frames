@@ -2147,8 +2147,9 @@ function draw_components(e, var_arr) {
                         FF_theme_apply_node(cmp,FF_theme_component_role(cmp.cmpnt_type));
                         if(i!=noone and e.focus) {
                             var _dim=global.ff.FF.frame.focus==i ? 1 : 0.5;
-                            cmp.bga=FF_theme_focus_alpha(cmp,"bgc",e.bga)*_dim;
-                            cmp.fga=FF_theme_focus_alpha(cmp,"fgc",e.fga)*_dim;
+                            var _editor=e.cmpnt_cfg[$"theme_aligned_fill"]==true;
+                            cmp.bga=FF_theme_focus_alpha(cmp,"bgc",_editor ? (is_array(cmp[$"theme_original_bgc"]) ? cmp.theme_original_bgc[0] : 0.9) : e.bga)*_dim;
+                            cmp.fga=FF_theme_focus_alpha(cmp,"fgc",_editor ? (is_array(cmp[$"theme_original_fgc"]) ? cmp.theme_original_fgc[0] : 1) : e.fga)*_dim;
                         }
                     
 	                    #region Call Drawing Functions
@@ -2848,7 +2849,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                #region Menu Frame
                                     
 	                                    // BG
-	                                    draw_set_alpha(e[$"bga"])
+	                                    draw_set_alpha(e.cmpnt_cfg[$"theme_aligned_fill"]==true ? FF_theme_focus_alpha(cmp,"bgc",cmp.bga) : e.bga)
 	                                    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	                                        FF_theme_rect(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
 	                                            cmp[$"bgc_o"][0],cmp[$"bgc_o"][1],cmp[$"bgc_o"][2],cmp[$"bgc_o"][3],false)
@@ -2856,7 +2857,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
                                     
 	                                    // FG
-	                                    draw_set_alpha(e[$"fga"])
+	                                    draw_set_alpha(e.cmpnt_cfg[$"theme_aligned_fill"]==true ? FF_theme_focus_alpha(cmp,"fgc",cmp.fga) : e.fga)
 	                                    FF_theme_rect(menu[$"xy"][0],menu[$"xy"][1],menu[$"xy"][2],menu[$"xy"][3],
 	                                        cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
                                     
