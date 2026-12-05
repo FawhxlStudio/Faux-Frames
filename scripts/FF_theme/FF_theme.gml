@@ -972,6 +972,21 @@ function FF_theme_export_directory() {
     return _desktop;
 }
 
+function FF_theme_normalize_path(_path) {
+    var _out=string_replace_all(_path,"\\","/");
+    return os_type==os_windows or os_type==os_macosx ? string_lower(_out) : _out;
+}
+
+function FF_theme_export_protected(_path) {
+    var _absolute=FF_theme_normalize_path(_path),_save=FF_theme_normalize_path(game_save_id);
+    var _active=FF_theme_normalize_path(FF_theme_path());
+    if(_absolute==_active or _absolute==_save+_active) return true;
+    var _backup=FF_theme_normalize_path(FF_theme_backup_dir()),_name=string_lower(filename_name(_absolute));
+    if(string_pos(_save+_backup,_absolute)==1 or string_pos(_backup,_absolute)==1)
+        return _name=="last_edited.json" or string_pos("preset_",_name)==1;
+    return false;
+}
+
 function FF_theme_export_filename(_raw) {
     var _name=string_trim(_raw);
     // Strip any supplied extensions; user chooses only a basename.
@@ -1040,6 +1055,9 @@ function FF_theme_export_write() {
         if(!directory_exists("faux_frames/exports")) directory_create("faux_frames/exports");
         _path="faux_frames/exports/"+_name;
         if(file_exists(_path)) { _ex.status.str="File exists. Choose another name."; return; }
+    }
+    if(FF_theme_export_protected(_path)) {
+        _ex.status.str="That is a protected settings/recovery/preset file. Choose another filename."; return;
     }
     if(!FF_theme_write(_path,_rt.theme)) { _ex.status.str="Export failed. Choose another location."; return; }
     var _backup=FF_theme_backup_dir()+"export_"+FF_theme_export_filename(filename_name(_path)), _suffix=1;
@@ -1260,7 +1278,14 @@ function FF_theme_seed_presets() {
     var _names=FF_theme_preset_names();
     for(var i=0;i<array_length(_names);i++) {
         var _path=FF_theme_preset_path(i);
-        if(file_exists(_path)) continue;
+        if(file_exists(_path)) {
+            // Preserve player-modified preset RGB; add metadata to interim files.
+            var _existing=FF_theme_read(_path);
+            if(is_struct(_existing) and _existing[$"preset"]!=true) {
+                _existing.preset=true; FF_theme_write(_path,_existing);
+            }
+            continue;
+        }
         var _data=FF_theme_defaults();
         _data.universal=FF_theme_preset_record(i);
         _data.preset=true;
@@ -1323,6 +1348,7 @@ function FF_theme_apply_preset(_ed,_key,_index) {
         if(!is_struct(_rt.theme.roles[$_role])) _rt.theme.roles[$_role]={};
     } else if(!is_struct(_rt.theme[$"universal"])) _rt.theme.universal={};
     FF_theme_record_colors(FF_theme_effective_record(_rt.theme,_role),_field,_data.universal[$_field]);
+    FF_theme_ui_select(_ed.element,_field=="bgc5" ? 0 : 1);
     FF_theme_touch();
     var _names=FF_theme_preset_names();
     _rt.theme_status=_names[_index-1]+" applied to "+(_field=="bgc5" ? "background." : "foreground.");
@@ -1363,7 +1389,7 @@ function FF_theme_import_path(_path) {
     var _rt=global.ff.FF,_data=FF_theme_read(_path);
     if(!is_struct(_data)) {
         _rt.theme_status="Invalid or unreadable theme. Nothing changed.";
-    } else if((_data[$"preset"]==true or string_pos("preset_",string_lower(filename_name(_path)))==1)
+    } else if(_data[$"preset"]==true
         and is_struct(_data[$"universal"]) and is_array(_data.universal[$"bgc5"]) and is_array(_data.universal[$"fgc5"])) {
         // Opening a named preset applies its two palettes globally while
         // retaining the user's mode and every existing opacity override.
