@@ -506,7 +506,7 @@ function toggle_create(xy, bgc_arr, bga, fgc_arr, fga, str, ste, action, active)
 	
 	#region Args
 		
-	    var cmp = new FFComponent(FF_component.togl, xy, bgc_arr, bga, invert_array(fgc_arr), fga, active)
+	    var cmp = new FFComponent(FF_component.togl, xy, bgc_arr, bga, fgc_arr, fga, active)
 	    cmp.str = str
 	    cmp.state = ste
 	    cmp.action = action

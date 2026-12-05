@@ -294,7 +294,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(con[$"fga"])
 	                        else draw_set_alpha(con[$"fga"]/2)
 	                        draw_line_color(npt[$"xy"][0],npt[$"xy"][1],npt[$"xy"][2],npt[$"xy"][1],
-	                            con[$"fgc"][0],con[$"fgc"][2])
+	                            con[$"fgc"][0],con[$"fgc"][1])
                         
 	                        #region Input Logic
                             
@@ -492,7 +492,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                        if(in_t and FF_pointer_input("MBL")) {
                             
 	                            if(array_equals(ttl[$"bgc"],ttl[$"bgc_o"]))
-	                                ttl[$"bgc"] = invert_array(ttl[$"bgc"])
+	                                ttl[$"bgc"] = FF_theme_pressed_colors(ttl[$"bgc"])
                             
 	                        } else {
                             
@@ -618,7 +618,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	            if(global.ff.FF.frame.focus == i or !e[$"focus"]) draw_set_alpha(ttl[$"fga"])
 	            else draw_set_alpha(ttl[$"fga"]/2)
 	            draw_line_color(ttl[$"xy"][0],ttl[$"xy"][3],ttl[$"xy"][2],ttl[$"xy"][3],
-	                ttl[$"fgc"][0],ttl[$"fgc"][2])
+	                ttl[$"fgc"][3],ttl[$"fgc"][2])
             
 	            // Label
 	            var l_str_x = ttl[$"xy"][0]+global.ff.FF.margin.SM
@@ -651,7 +651,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                            if(FF_pointer_input("MBL")) {
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
-	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
+	                                    ttl[$"fgc"] = FF_theme_pressed_colors(ttl[$"fgc"])
                                 
 	                            } else {
                                 
@@ -720,7 +720,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                                if(!ttl[$"pbtn"]) draw_set_alpha(ttl[$"fga"]*.5)
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
-	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
+	                                    ttl[$"fgc"] = FF_theme_pressed_colors(ttl[$"fgc"])
                                 
 	                            } else {
                                 
@@ -769,7 +769,7 @@ function draw_gui_frames(_layer = FF_layer.normal) {
 	                            if(FF_pointer_input("MBL")) {
                                 
 	                                if(array_equals(ttl[$"fgc"],ttl[$"fgc_o"]))
-	                                    ttl[$"fgc"] = invert_array(ttl[$"fgc"])
+	                                    ttl[$"fgc"] = FF_theme_pressed_colors(ttl[$"fgc"])
                                 
 	                            } else {
                                 
@@ -2870,11 +2870,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
                                 if(strict_press and global.ff.FF.MBLP) cmp.option_press=noone
                                 
 	                                #region Draw Dropdown Menu & Logic
-                                    
-                                    
-	                                    // Invert Menu Foreground (To make them look like buttons, this is done weirdly here since usually we only do it with BG)
-	                                    if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
-	                                        cmp[$"fgc"] = invert_array(cmp[$"fgc"])
+                                    // Keep option foreground corner order stable.
 	                                    for(var iz = 0; iz < c_cnt; iz++) {
                                         
 	                                        var cy = cell[$"h"]*iz
@@ -2898,11 +2894,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                            if(global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > menu[$"xy"][1]+cy
                                                     and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < menu[$"xy"][1]+(cy+cell[$"h"])) { // In Menu Cell
                                                 
-	                                                draw_set_alpha(cmp[$"fga"]) 
-	                                                if(FF_pointer_input("MBL") and !array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
-	                                                    cmp[$"fgc"] = array_dupe(cmp[$"fgc"],cmp[$"fgc_o"]) // Un-invert when clicking
-	                                                else if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
-	                                                    cmp[$"fgc"] = invert_array(cmp[$"fgc"]) // When not clicking.. Reinvert
+	                                                draw_set_alpha(cmp[$"fga"]*(FF_pointer_input("MBL") ? 0.55 : 1))
 	                                                FF_theme_rect(menu[$"xy"][0]+global.ff.FF.margin.SM,menu[$"xy"][1]+cy+global.ff.FF.margin.SM,menu[$"xy"][2]-global.ff.FF.margin.SM,
 	                                                    menu[$"xy"][1]+(cy+cell[$"h"])-global.ff.FF.margin.SM,cmp[$"fgc"][0],cmp[$"fgc"][1], cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                                 
@@ -2917,10 +2909,6 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                                }
                                                 
 	                                            }
-                                            
-	                                            // Re-invert for next button
-	                                            if(array_equals(cmp[$"fgc"],cmp[$"fgc_o"]))
-	                                                cmp[$"fgc"] = invert_array(cmp[$"fgc"])
                                             
 	                                        }
                                             
@@ -3038,12 +3026,12 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                            // Bar FG
 	                                            draw_set_alpha(1)
 	                                            FF_theme_rect(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
-	                                                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],true)
+	                                                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
                                             
 	                                            // FG
 	                                            draw_set_alpha(1)
 	                                            FF_theme_rect(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
-	                                                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],true)
+	                                                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],true)
                                             
 	                                        #endregion
                                         
@@ -3103,12 +3091,12 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 	                                            // BG
 	                                            draw_set_alpha(1)
 	                                            FF_theme_rect(sbbg_xy[0],sbbg_xy[1],sbbg_xy[2],sbbg_xy[3],
-	                                                cmp[$"bgc"][3],cmp[$"bgc"][2],cmp[$"bgc"][1],cmp[$"bgc"][0],false)
+	                                                cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
                                             
 	                                            // Bar BG
 	                                            draw_set_alpha(1)
 	                                            FF_theme_rect(sbfg_xy[0],sbfg_xy[1],sbfg_xy[2],sbfg_xy[3],
-	                                                cmp[$"fgc"][3],cmp[$"fgc"][2],cmp[$"fgc"][1],cmp[$"fgc"][0],false)
+	                                                cmp[$"fgc"][0],cmp[$"fgc"][1],cmp[$"fgc"][2],cmp[$"fgc"][3],false)
                                             
 	                                            // Bar FG
 	                                            draw_set_alpha(1)

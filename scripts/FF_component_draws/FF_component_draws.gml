@@ -34,7 +34,7 @@ function button_draw(cmp){
 			
 	        if(strict_press and FF_pointer_input("MBLP")) cmp.press_owned = true
 	        // Draw
-	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
@@ -50,7 +50,7 @@ function button_draw(cmp){
 	            button_action(cmp)
 				
 	        } else if(FF_pointer_input("MBL") and (!strict_press or cmp.press_owned) and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])  // Depress look
 			
 	    } else {
 			
@@ -139,7 +139,7 @@ function bind_button_draw(cmp) {
 	        and cmp[$"active"] and (!global.ff.FF.frame.menu_override or global.ff.FF.frame.component_focus == cmp) and !cmp[$"override"]) {
 			
 	        // Draw
-	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
+	        if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	        else draw_set_alpha(cmp.fga*.125)
 	        FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
@@ -156,7 +156,7 @@ function bind_button_draw(cmp) {
 	            global.ff.FF.runtime_frame_delay = 2
 				
 	        } else if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])  // Depress look
 			
 	    } else {
 			
@@ -395,8 +395,7 @@ function color_picker_draw(cmp) {
 		
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(cmp.xy[0]+cmp_h,cmp.xy[1],cmp.xy[2]-cmp_h,cmp.xy[3],
-	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(cmp.xy[0]+cmp_h,cmp.xy[1],cmp.xy[2]-cmp_h,cmp.xy[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Outline
 	    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
@@ -451,13 +450,12 @@ function color_picker_draw(cmp) {
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 		
 	    // Left
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Undepress..
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -480,13 +478,12 @@ function color_picker_draw(cmp) {
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 		
 	    // Right
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Undepress..
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -777,10 +774,8 @@ function dropdown_draw(cmp) {
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	    FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2]-menu[$"offx"],cmp.xy[3],
-	        cmp[$"bgc_o"][0],cmp[$"bgc_o"][1],cmp[$"bgc_o"][2],cmp[$"bgc_o"][3],false)
-	    else FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2]-menu[$"offx"],cmp.xy[3],
-	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(cmp.xy[0],cmp.xy[1],cmp.xy[2]-menu[$"offx"],cmp.xy[3],cmp[$"bgc_o"][0],cmp[$"bgc_o"][1],cmp[$"bgc_o"][2],cmp[$"bgc_o"][3],false,cmp.xy)
+	    else FF_theme_rect_part(cmp.xy[0],cmp.xy[1],cmp.xy[2]-menu[$"offx"],cmp.xy[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Outline
 	    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
@@ -811,7 +806,7 @@ function dropdown_draw(cmp) {
 	        and !cmp[$"override"]) {
 			
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 	        else if(!FF_pointer_input("MBL") and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 			
@@ -819,8 +814,7 @@ function dropdown_draw(cmp) {
 	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
 		
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Outline
 	    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
@@ -957,7 +951,7 @@ function entry_button_draw(cmp) {
 	            if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.34)
 	            else draw_set_alpha(cmp.fga*.5)
 	            FF_theme_rect(xy1[0]-global.ff.FF.margin.SM,xy1[1]-global.ff.FF.margin.SM,xy1[2]+global.ff.FF.margin.SM,xy1[3]+global.ff.FF.margin.SM,
-	                cmp.fgc[3],cmp.fgc[2],cmp.fgc[1],cmp.fgc[0],false)
+	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
             
 	            if(FF_pointer_input("MBLR")) {
                 
@@ -973,7 +967,7 @@ function entry_button_draw(cmp) {
 	        } else {
             
 	            // Draw Hilight
-	            if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*0)
+	            if(FF_pointer_input("MBL")) draw_set_alpha(cmp.fga*.05)
 	            else draw_set_alpha(cmp.fga*.125)
 	            FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
 	                cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
@@ -989,7 +983,7 @@ function entry_button_draw(cmp) {
 	                entry_button_action(cmp)
                 
 	            } else if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])  // Depress look
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])  // Depress look
             
 	            // Set Alpha for X
 	            if(cmp[$"del_btn"]) draw_set_alpha(.5)
@@ -1193,7 +1187,7 @@ function horiz_space_draw(cmp) {
 					
 	                draw_set_alpha(cmp.fga)
 	                draw_line_width_color(cmp.xy[0],line_y,txtx-txtwe-global.ff.FF.margin.MD,line_y,
-	                    cmp[$"line_w"],cmp.fgc[0],cmp.fgc[2])
+	                    cmp[$"line_w"],merge_color(cmp.fgc[0],cmp.fgc[3],0.5),merge_color(cmp.fgc[1],cmp.fgc[2],0.5))
 					
 	            }
 				
@@ -1202,7 +1196,7 @@ function horiz_space_draw(cmp) {
 					
 	                draw_set_alpha(cmp.fga)
 	                draw_line_width_color(txtx+txtwe+global.ff.FF.margin.MD,line_y,cmp.xy[2],line_y,
-	                    cmp[$"line_w"],cmp.fgc[0],cmp.fgc[2])
+	                    cmp[$"line_w"],merge_color(cmp.fgc[0],cmp.fgc[3],0.5),merge_color(cmp.fgc[1],cmp.fgc[2],0.5))
 					
 	            }
 				
@@ -1210,7 +1204,7 @@ function horiz_space_draw(cmp) {
 				
 	            draw_set_alpha(cmp.fga)
 	            draw_line_width_color(cmp.xy[0],line_y,cmp.xy[2],line_y,
-	                cmp[$"line_w"],cmp.fgc[0],cmp.fgc[2])
+	                cmp[$"line_w"],merge_color(cmp.fgc[0],cmp.fgc[3],0.5),merge_color(cmp.fgc[1],cmp.fgc[2],0.5))
 				
 	        }
 			
@@ -1360,7 +1354,7 @@ function input_field_draw(cmp) {
 					
 	                // Depress..
 	                if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	                    cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	                    cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 					
 	            } else {
 					
@@ -1390,7 +1384,7 @@ function input_field_draw(cmp) {
 				
 	            // Depress..
 	            if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	                cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	                cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 				
 	        }
 			
@@ -1413,7 +1407,7 @@ function input_field_draw(cmp) {
 			
 	        // Depress..
 	        if(cmp[$"state"] and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 	        // Undepress..
 	        else if(!cmp[$"state"] and !array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	            cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
@@ -1528,8 +1522,7 @@ function iterator_draw(cmp) {
 		
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(cmp.xy[0]+cmp_h,cmp.xy[1],cmp.xy[2]-cmp_h,cmp.xy[3],
-	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(cmp.xy[0]+cmp_h,cmp.xy[1],cmp.xy[2]-cmp_h,cmp.xy[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Outline
 	    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
@@ -1573,13 +1566,12 @@ function iterator_draw(cmp) {
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 		
 	    // Left
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Undepress..
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -1600,8 +1592,7 @@ function iterator_draw(cmp) {
 	    // Color Demo
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyv[0],xyv[1],xyv[2],xyv[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyv[0],xyv[1],xyv[2],xyv[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Outline
 	    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
@@ -1628,13 +1619,12 @@ function iterator_draw(cmp) {
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 		
 	    // Right
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Undepress..
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
@@ -2662,8 +2652,7 @@ function picker_draw(cmp) {
 		
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(cmp.xy[0]+cmp_h,cmp.xy[1],cmp.xy[2]-cmp_h,cmp.xy[3],
-	        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(cmp.xy[0]+cmp_h,cmp.xy[1],cmp.xy[2]-cmp_h,cmp.xy[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    // Outline
 	    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
@@ -2699,13 +2688,12 @@ function picker_draw(cmp) {
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyl[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyl[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 		
 	    // Left
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyl[0],xyl[1],xyl[2],xyl[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
@@ -2727,13 +2715,12 @@ function picker_draw(cmp) {
 	        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] > xyr[1]-global.ff.FF.margin.SM and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] < xyr[3]+global.ff.FF.margin.SM
 	        and cmp[$"active"] and !global.ff.FF.frame.menu_override and !cmp[$"override"])
 	        if(FF_pointer_input("MBL") and array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 		
 	    // Right
 	    // BG
 	    draw_set_alpha(cmp[$"bga"])
-	    FF_theme_rect(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],
-	        cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	    FF_theme_rect_part(xyr[0],xyr[1],xyr[2],xyr[3],cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false,cmp.xy)
 		
 	    if(!array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
 	        cmp[$"bgc"] = array_dupe(cmp[$"bgc"],cmp[$"bgc_o"])
@@ -2912,9 +2899,13 @@ function slider_draw(cmp) {
 	
 	#region Draw Body
 		
-	    // Outline (BG)
-	    if(!cmp[$"active"]) draw_set_alpha(cmp[$"bga"]/2)
-	    else draw_set_alpha(cmp[$"bga"])
+	    // Track background uses BGC; the value fill uses FGC.
+        draw_set_alpha(cmp.active ? cmp.bga : cmp.bga*0.5)
+        FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
+            cmp.bgc[0],cmp.bgc[1],cmp.bgc[2],cmp.bgc[3],false)
+        // Outline (FG)
+	    if(!cmp.active) draw_set_alpha(cmp.fga/2)
+        else draw_set_alpha(cmp.fga)
 	    FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
 		
@@ -2949,8 +2940,8 @@ function slider_draw(cmp) {
 	var pct = span > 0 ? clamp((cmp.val-cmp.val_mn)/span,0,1) : 0
 	var x2 = cmp.xy[0]+(cmp.xy[2]-cmp.xy[0])*pct
 	draw_set_alpha(cmp.fga*(editing ? 0.34 : (in_cmp ? 0.5 : 0.75)))
-	FF_theme_rect(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
-	    cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
+	if(pct>0) FF_theme_rect_part(cmp.xy[0],cmp.xy[1],x2,cmp.xy[3],cmp.fgc[0],
+        cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false,cmp.xy)
 	if((in_cmp or editing) and cmp[$"show_hover_value"]!=false) {
 	    draw_set_halign(fa_middle)
 	    draw_set_valign(fa_top)
@@ -3035,7 +3026,7 @@ function slot_grid_draw(cmp) {
 			
 	        draw_set_alpha(cmp[$"bga"])
 	        FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
-	            cmp[$"bgc"][3],cmp[$"bgc"][2],cmp[$"bgc"][1],cmp[$"bgc"][0],false)
+	            cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 			
 	    }
 		
@@ -3045,7 +3036,7 @@ function slot_grid_draw(cmp) {
 	        if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
 	        else draw_set_alpha(cmp.fga)
 	        FF_theme_rect(cmp.xy[0],cmp.xy[1],cmp.xy[2],cmp.xy[3],
-	            cmp.fgc[3],cmp.fgc[2],cmp.fgc[1],cmp.fgc[0],true)
+	            cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
 			
 	    }
 		
@@ -3132,13 +3123,13 @@ function slot_grid_draw(cmp) {
 	                        if(((FF_pointer_input("MBL") and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
 	                            or (FF_pointer_input("MBR") and global.ff.FF.mouse_drag_list != noone))
 	                            and array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
-	                            cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	                            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 							
 	                    }
 						
 	                    draw_set_alpha(cmp[$"bga"])
 	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],
-	                        cmp[$"bgc"][3],cmp[$"bgc"][2],cmp[$"bgc"][1],cmp[$"bgc"][0],false)
+	                        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
 						
 	                    if(!array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
 	                        array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
@@ -3155,7 +3146,7 @@ function slot_grid_draw(cmp) {
 	                    else draw_set_alpha(cmp.fga)
 						
 	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],
-	                        cmp.fgc[3],cmp.fgc[2],cmp.fgc[1],cmp.fgc[0],true)
+	                        cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
 						
 	                }
 					
@@ -3292,8 +3283,7 @@ function slot_grid_draw(cmp) {
 						
 	                    if(FF_pointer_input("MBL") or FF_pointer_input("MBR")) draw_set_alpha(0.05)
 	                    else draw_set_alpha(.125)
-	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],cmp.fgc[3],cmp.fgc[2],
-	                        cmp.fgc[1],cmp.fgc[0],false)
+	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
 						
 	                #endregion
 					
@@ -3550,7 +3540,7 @@ function toggle_draw(cmp) {
 					
 	                // Depress..
 	                if(array_equals(cmp[$"bgc"],cmp[$"bgc_o"]))
-	                    cmp[$"bgc"] = invert_array(cmp[$"bgc"])
+	                    cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
 					
 	            } else {
 					
@@ -3575,7 +3565,7 @@ function toggle_draw(cmp) {
 	                // If Clicking..
 	                // Depress..
 	                if(array_equals(cmp.fgc,cmp[$"fgc_o"]))
-	                    cmp.fgc = invert_array(cmp.fgc)
+	                    cmp.fgc = FF_theme_pressed_colors(cmp.fgc)
 					
 	            } else {
 					
@@ -3717,7 +3707,7 @@ function vert_space_draw(cmp) {
 	        draw_set_alpha(cmp.fga)
 	        var xx = lerp(cmp.xy[0],cmp.xy[2],.5)+1
 	        draw_line_width_color(xx,cmp.xy[1],xx,cmp.xy[3],
-	            cmp[$"line_w"],cmp.fgc[0],cmp.fgc[2])
+	            cmp[$"line_w"],merge_color(cmp.fgc[0],cmp.fgc[1],0.5),merge_color(cmp.fgc[3],cmp.fgc[2],0.5))
 			
 	        break
 			

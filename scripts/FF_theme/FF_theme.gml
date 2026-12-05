@@ -219,6 +219,7 @@ function FF_theme_apply_node(_node,_role) {
     var _rt=global.ff.FF;
     if(_node[$"theme_revision"]==_rt.theme_revision) return;
     _node.theme_revision=_rt.theme_revision;
+    _node.theme_safe_bgc=undefined; _node.theme_safe_fgc=undefined;
     var _config=FF_theme_effective_record(_rt.theme,_role), _flat=_rt.theme_flat;
     // The editor itself is the live sample in the two Simple modes.
     // Restore its authored appearance in Custom, where a dedicated sample is shown.
@@ -247,6 +248,19 @@ function FF_theme_apply_node(_node,_role) {
         if(is_array(_node[$(_key+"_o")])) _node[$(_key+"_o")]=FF_theme_unpack(_chosen,_flat);
         _node[$("theme_alpha_"+_key)]=is_array(_override) ? _chosen[0] : undefined;
     }
+    // Recovery controls follow normal palettes unless the resulting text is
+    // effectively invisible. A neutral fallback keeps Reset/Mode accessible.
+    if(_node[$"theme_recovery"]==true and _rt.theme.mode!="gradient_custom"
+        and is_array(_node[$"bgc"]) and is_array(_node[$"fgc"])) {
+        var _bg=FF_theme_palette_luma(_node.bgc), _fg=FF_theme_palette_luma(_node.fgc);
+        if(_node.fga<0.20 or abs(_bg-_fg)<32) {
+            _node.bgc=array_create(4,c_black); _node.fgc=array_create(4,c_white);
+            _node.bga=0.95; _node.fga=1;
+            _node.theme_safe_bgc=0.95; _node.theme_safe_fgc=1;
+            if(is_array(_node[$"bgc_o"])) _node.bgc_o=array_create(4,c_black);
+            if(is_array(_node[$"fgc_o"])) _node.fgc_o=array_create(4,c_white);
+        }
+    }
 }
 
 function FF_theme_apply_frame(_e) {
@@ -270,6 +284,48 @@ function FF_theme_focus_alpha(_cmp,_field,_fallback) {
 
 // Flat mode bypasses gradient primitives; the ordinary engine draw state is
 // restored afterwards. Native sprite/semantic custom drawing remains untouched.
+// All public color arrays and engine draw calls use clockwise corners:
+// [TL, TR, BR, BL]. State styling changes brightness, never positions.
+function FF_theme_palette_luma(_colors) {
+    var _sum=0;
+    for(var i=0;i<4;i++) {
+        var _c=_colors[i];
+        _sum+=color_get_red(_c)*0.2126+color_get_green(_c)*0.7152+color_get_blue(_c)*0.0722;
+    }
+    return _sum*0.25;
+}
+
+function FF_theme_pressed_colors(_colors) {
+    // Preserve every corner index. Darken light palettes, lighten dark ones.
+    var _target=FF_theme_palette_luma(_colors)>128 ? c_black : c_white;
+    return [merge_color(_colors[0],_target,0.18),merge_color(_colors[1],_target,0.18),
+        merge_color(_colors[2],_target,0.18),merge_color(_colors[3],_target,0.18)];
+}
+
+// Sample the same parent gradient at the bounds of a subcontrol. The
+// interpolated endpoints prevent the gradient restarting at arrow seams.
+function FF_theme_color_at(_c1,_c2,_c3,_c4,_u,_v) {
+    if(_c1==_c4 and _c2==_c3) return merge_color(_c1,_c2,clamp(_u,0,1));
+    if(_c1==_c2 and _c4==_c3) return merge_color(_c1,_c4,clamp(_v,0,1));
+    return merge_color(merge_color(_c1,_c2,clamp(_u,0,1)),
+        merge_color(_c4,_c3,clamp(_u,0,1)),clamp(_v,0,1));
+}
+
+function FF_theme_rect_part(_x1,_y1,_x2,_y2,_c1,_c2,_c3,_c4,_outline,_parent) {
+    if(global.ff.FF.theme_flat) {
+        FF_theme_rect(_x1,_y1,_x2,_y2,_c1,_c1,_c1,_c1,_outline);
+        return;
+    }
+    var _w=max(1,_parent[2]-_parent[0]),_h=max(1,_parent[3]-_parent[1]);
+    var _u1=(_x1-_parent[0])/_w,_u2=(_x2-_parent[0])/_w;
+    var _v1=(_y1-_parent[1])/_h,_v2=(_y2-_parent[1])/_h;
+    FF_theme_rect(_x1,_y1,_x2,_y2,
+        FF_theme_color_at(_c1,_c2,_c3,_c4,_u1,_v1),
+        FF_theme_color_at(_c1,_c2,_c3,_c4,_u2,_v1),
+        FF_theme_color_at(_c1,_c2,_c3,_c4,_u2,_v2),
+        FF_theme_color_at(_c1,_c2,_c3,_c4,_u1,_v2),_outline);
+}
+
 function FF_theme_rect(_x1,_y1,_x2,_y2,_c1,_c2,_c3,_c4,_outline) {
     if(!global.ff.FF.theme_flat) {
         draw_rectangle_color(_x1,_y1,_x2,_y2,_c1,_c2,_c3,_c4,_outline);
@@ -341,6 +397,18 @@ function FF_theme_self_test() {
     array_push(_tests,FF_theme_ui_direction(_default_bg)==1 and FF_theme_ui_direction(_default_fg)==1);
     array_push(_tests,array_equals(FF_theme_ui_scaled(FF_theme_ui_norm(_default_bg[3]),64),_default_bg[3]));
     array_push(_tests,array_equals(FF_theme_ui_scaled(FF_theme_ui_norm(_default_fg[3]),192),_default_fg[3]));
+    var _corners=[c_red,c_lime,c_blue,c_yellow];
+    array_push(_tests,FF_theme_color_at(_corners[0],_corners[1],_corners[2],_corners[3],0,0)==_corners[0]);
+    array_push(_tests,FF_theme_color_at(_corners[0],_corners[1],_corners[2],_corners[3],1,0)==_corners[1]);
+    array_push(_tests,FF_theme_color_at(_corners[0],_corners[1],_corners[2],_corners[3],1,1)==_corners[2]);
+    array_push(_tests,FF_theme_color_at(_corners[0],_corners[1],_corners[2],_corners[3],0,1)==_corners[3]);
+    var _pressed=FF_theme_pressed_colors([c_white,c_black,c_black,c_white]);
+    array_push(_tests,color_get_red(_pressed[0])>color_get_red(_pressed[1]) and _pressed[0]==_pressed[3] and _pressed[1]==_pressed[2]);
+    var _vertical=FF_theme_gradient(1,_a,_b,1);
+    var _diagonal_a=FF_theme_gradient(1,_a,_b,2), _diagonal_b=FF_theme_gradient(1,_a,_b,3);
+    array_push(_tests,array_equals(_vertical[1],_vertical[2]) and array_equals(_vertical[3],_vertical[4]));
+    array_push(_tests,array_equals(_diagonal_a[1],_a) and array_equals(_diagonal_a[3],_b));
+    array_push(_tests,array_equals(_diagonal_b[2],_a) and array_equals(_diagonal_b[4],_b));
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
@@ -587,10 +655,8 @@ function FF_theme_editor_sync() {
     for(var iy=0;iy<array_length(_rows);iy++) for(var ix=0;ix<array_length(_rows[iy]);ix++) {
         var _node=_rows[iy][ix];
         if(is_string(_node[$"theme_sample_role"])) continue;
-        if(_node==_ed.mode or _node==_ed.element or _node==_ed.reset_button or _node==_ed.role) {
-            _node.theme_safe_bgc=0.95; _node.theme_safe_fgc=1;
-            continue;
-        }
+        if(_node==_ed.mode or _node==_ed.element or _node==_ed.reset_button or _node==_ed.role)
+            _node.theme_recovery=true;
         if(_node[$"theme_simple_live"]!=true) {
             if(is_array(_node[$"bgc"])) _node.theme_original_bgc=FF_theme_pack5(_node.bga,_node.bgc);
             if(is_array(_node[$"fgc"])) _node.theme_original_fgc=FF_theme_pack5(_node.fga,_node.fgc);
