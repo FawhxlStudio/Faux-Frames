@@ -956,11 +956,13 @@ function FF_theme_ui_apply_pending() {
         case "import": FF_theme_help_hide(); FF_theme_import_open(); return;
         case "import_cancel": FF_theme_import_close(); return;
         case "import_choose": FF_theme_import_choose(); return;
+        case "import_browse": FF_theme_import_browse(); return;
         case "export": FF_theme_help_hide(); FF_theme_export_open(false); return;
         case "export_cancel": FF_theme_export_close(); return;
         case "export_next": FF_theme_export_open(true); return;
         case "export_back": FF_theme_export_open(false,true); return;
         case "export_write": FF_theme_export_write(); return;
+        case "export_local": FF_theme_export_write(true); return;
         case "discord": url_open("https://discord.gg/HK2S69dPUA"); return;
         case "copy_discord": clipboard_set_text("https://discord.gg/HK2S69dPUA"); return;
         case "alpha": _v[0]=clamp(_value/100,0,1); break;
@@ -998,11 +1000,32 @@ function FF_theme_editor_swatches(_ed) {
 #region Portable export dialog
 
 function FF_theme_export_directory() {
-    var _home=environment_get_variable(os_type==os_windows ? "USERPROFILE" : "HOME");
-    if(!is_string(_home) or _home=="") return game_save_id;
-    var _desktop=_home+(os_type==os_windows ? "\\" : "/")+"Desktop";
-    // If the OS has redirected Desktop, the native picker may choose another folder.
-    return _desktop;
+    // working_directory may resolve to packaged assets; use the actual save root.
+    var _root=string_replace_all(game_save_id,"\\","/");
+    if(string_char_at(_root,string_length(_root))!="/") _root+="/";
+    return _root+FF_theme_backup_dir();
+}
+
+// Dialog rows use their own heights rather than the full editor's compact rows.
+// Keep the same theme roles as ordinary UI; protect actionable text if unreadable.
+function FF_theme_dialog_component(_cmp,_height) {
+    _cmp.h_pct=_height;
+    _cmp.theme_exempt=false;
+    _cmp.theme_recovery=true;
+    return _cmp;
+}
+
+function FF_theme_dialog_frame(_e) {
+    _e.theme_exempt=false;
+    _e.ttl_cfg.theme_exempt=false;
+    _e.ttl_cfg.str_cfg.theme_exempt=false;
+    _e.ttl_cfg.str_cfg.theme_recovery=true;
+    _e.cmpnt_cfg.marginx=5; _e.cmpnt_cfg.marginy=4;
+    _e.cmpnt_cfg.hvalign=[fa_center,fa_middle];
+    FF_frame_set_size(_e.uid,0.68,0.42,FF_size_mode.relative,FF_size_mode.relative);
+    FF_frame_set_constraints(_e.uid,1,1,760,340,true);
+    FF_frame_anchor(_e.uid,0.5,0.5,0.5,0.5,0,0,true);
+    return _e;
 }
 
 function FF_theme_normalize_path(_path) {
@@ -1012,6 +1035,7 @@ function FF_theme_normalize_path(_path) {
 
 function FF_theme_export_protected(_path) {
     var _absolute=FF_theme_normalize_path(_path),_save=FF_theme_normalize_path(game_save_id);
+    if(string_char_at(_save,string_length(_save))!="/") _save+="/";
     var _active=FF_theme_normalize_path(FF_theme_path());
     if(_absolute==_active or _absolute==_save+_active) return true;
     var _backup=FF_theme_normalize_path(FF_theme_backup_dir()),_name=string_lower(filename_name(_absolute));
@@ -1051,54 +1075,57 @@ function FF_theme_export_open(_filename,_back=false) {
     if(_e==noone) {
         _e=FF_frame_create(640,220,"FF Theme Export");
         _e.bg=true; _e.fg=true; _e.mode=FF_content.cmpnt; _e.title=true; _e.focus=false;
-        _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
-        _e.cmpnt_cfg.marginx=5; _e.cmpnt_cfg.marginy=4;
-        _e.cmpnt_cfg.hvalign=[fa_center,fa_middle];
-        FF_frame_set_size(_e.uid,0.68,0.35,FF_size_mode.relative,FF_size_mode.relative);
-        FF_frame_set_constraints(_e.uid,1,1,760,280,true);
-        FF_frame_anchor(_e.uid,0.5,0.5,0.5,0.5,0,0,true);
+        FF_theme_dialog_frame(_e);
     }
     _ex.stage=_filename ? 1 : 0;
-    _ex.field=FF_theme_ui_field(_filename ? "File Name: (.json)" : "Save in:",_filename ? "export_name" : "export_dir",0.93,FF_input.none);
+    _ex.field=FF_theme_dialog_component(FF_theme_ui_field(_filename ? "File Name: (.json)" : "Save in:",_filename ? "export_name" : "export_dir",0.93,FF_input.none),0.21);
     _ex.field.inp_cfg.str=_filename ? _ex.filename : _ex.directory;
     _ex.field.allow_long_text=true;
     // No callback for editing path text; read the final field at the button.
     _ex.field.on_action=FF_theme_export_field_noop;
     var _native=os_type==os_windows or os_type==os_macosx;
-    _ex.status=FF_theme_ui_label(_native ? (_filename ? "Confirm the location in the system Save As dialog." : "Desktop by default. The final Save As dialog can choose another folder.")
-        : "Native picker unavailable. Export uses the local faux_frames/exports folder.",0.93,0.10);
+    _ex.status=FF_theme_dialog_component(FF_theme_ui_label(_native ? (_filename ? "Save locally or choose another folder." : "Defaults to your saved UI theme library.")
+        : "Exports are saved in the local UI theme library.",0.93,0.17),0.17);
     _e.cmpnt_cfg.varr=[[_ex.field],[_ex.status],
-        [FF_theme_ui_button("Cancel",_filename ? "export_back" : "export_cancel",0.32),
-         FF_theme_ui_button(_filename ? "Export JSON..." : "Save As...",_filename ? "export_write" : "export_next",0.42)]];
+        [FF_theme_dialog_component(FF_theme_ui_button(_filename ? "Back" : "Cancel",_filename ? "export_back" : "export_cancel",0.32),0.20),
+         FF_theme_dialog_component(FF_theme_ui_button(_filename ? "Export JSON..." : "Next",_filename ? "export_write" : "export_next",0.42),0.20)]];
+    if(_filename) array_push(_e.cmpnt_cfg.varr,
+        [FF_theme_dialog_component(FF_theme_ui_button("Save to UI library","export_local",0.76),0.16)]);
     if(!_e.active) FF_modal_open(_e.uid,0.48);
 }
 
-function FF_theme_export_write() {
+function FF_theme_export_write(_local=false) {
     var _rt=global.ff.FF, _ex=_rt[$"theme_export"];
     if(!is_struct(_ex) or _ex.stage!=1) return;
     var _name=FF_theme_export_filename(_ex.field.inp_cfg.str), _path="";
-    if(os_type==os_windows or os_type==os_macosx) {
+    if(!_local and (os_type==os_windows or os_type==os_macosx)) {
         // Native file selection grants sandbox permission to the selected path.
         _path=get_save_filename_ext("Faux Frames theme|*.json",_name,_ex.directory,"Export Faux Frames theme");
         if(_path=="") return;
         if(string_lower(filename_ext(_path))!=".json") { _ex.status.str="Choose a filename ending in .json."; return; }
     } else {
-        // No arbitrary external path access on unsupported targets.
-        if(!directory_exists("faux_frames")) directory_create("faux_frames");
-        if(!directory_exists("faux_frames/exports")) directory_create("faux_frames/exports");
-        _path="faux_frames/exports/"+_name;
+        // A guaranteed sandbox-local route, independent of native picker behavior.
+        _path=FF_theme_backup_dir()+_name;
         if(file_exists(_path)) { _ex.status.str="File exists. Choose another name."; return; }
     }
     if(FF_theme_export_protected(_path)) {
         _ex.status.str="That is a protected settings/recovery/preset file. Choose another filename."; return;
     }
     if(!FF_theme_write(_path,_rt.theme)) { _ex.status.str="Export failed. Choose another location."; return; }
-    var _backup=FF_theme_backup_dir()+"export_"+FF_theme_export_filename(filename_name(_path)), _suffix=1;
-    while(file_exists(_backup)) {
-        _backup=FF_theme_backup_dir()+"export_"+string(_suffix)+"_"+FF_theme_export_filename(filename_name(_path));
-        _suffix+=1;
+    var _norm=FF_theme_normalize_path(_path);
+    var _local_dir=FF_theme_normalize_path(FF_theme_backup_dir());
+    var _absolute_dir=FF_theme_normalize_path(FF_theme_export_directory());
+    var _copied=string_pos(_local_dir,_norm)==1 or string_pos(_absolute_dir,_norm)==1;
+    // A file already in the library is its own copy. External exports retain
+    // a separate non-overwriting local backup.
+    if(!_copied) {
+        var _backup=FF_theme_backup_dir()+"export_"+FF_theme_export_filename(filename_name(_path)), _suffix=1;
+        while(file_exists(_backup)) {
+            _backup=FF_theme_backup_dir()+"export_"+string(_suffix)+"_"+FF_theme_export_filename(filename_name(_path));
+            _suffix+=1;
+        }
+        _copied=FF_theme_write(_backup,_rt.theme);
     }
-    var _copied=FF_theme_write(_backup,_rt.theme);
     _rt.theme_status="Theme exported: "+filename_name(_path)+(_copied ? " (backup saved)" : " (backup failed)");
     FF_theme_export_close();
     FF_theme_editor_sync();
@@ -1192,13 +1219,13 @@ function FF_theme_help_tick() {
     if(_popup==noone) {
         _popup=FF_frame_create(460,126,"FF Theme Help");
         _popup.mode=FF_content.cmpnt; _popup.bg=true; _popup.fg=true; _popup.bga=0.97;
-        _popup.theme_exempt=true; _popup.focus=false;
+        _popup.theme_exempt=false; _popup.focus=false;
         _popup.cmpnt_cfg.marginx=4; _popup.cmpnt_cfg.marginy=2;
         _popup.cmpnt_cfg.hvalign=[fa_center,fa_middle];
-        _rt.theme_help_text=FF_theme_ui_label("",0.94,0.45);
+        _rt.theme_help_text=FF_theme_dialog_component(FF_theme_ui_label("",0.94,0.45),0.45);
         _popup.cmpnt_cfg.varr=[[_rt.theme_help_text],
-            [FF_theme_ui_button("Open Discord","discord",0.42),FF_theme_ui_button("Copy invite","copy_discord",0.42)]];
-        for(var i=0;i<2;i++) _popup.cmpnt_cfg.varr[1][i].h_pct=0.30;
+            [FF_theme_dialog_component(FF_theme_ui_button("Open Discord","discord",0.42),0.30),
+             FF_theme_dialog_component(FF_theme_ui_button("Copy invite","copy_discord",0.42),0.30)]];
         FF_frame_set_layer(_popup.uid,FF_layer.overlay);
     }
     if(_kind!=_old_kind or !_popup.active) {
@@ -1459,13 +1486,9 @@ function FF_theme_import_close() {
 
 function FF_theme_import_open() {
     var _rt=global.ff.FF,_dir=FF_theme_backup_dir();
-    if(os_type==os_windows or os_type==os_macosx) {
-        var _path=get_open_filename_ext("Faux Frames theme|*.json","",game_save_id+_dir,"Open Faux Frames theme");
-        if(_path!="") FF_theme_import_path(_path);
-        return;
-    }
-    // GameMaker native file dialogs are unavailable on Linux. Keep the
-    // sandbox enabled and enumerate the local backup directory instead.
+    // Always show the persistent local library first. Native dialogs may
+    // ignore their initial directory; external browsing is explicitly opt-in.
+    FF_theme_seed_presets();
     var _options=[],_file=file_find_first(_dir+"*.json",0);
     while(_file!="") {
         var _name=filename_name(_file);
@@ -1473,33 +1496,37 @@ function FF_theme_import_open() {
         _file=file_find_next();
     }
     file_find_close();
-    if(array_length(_options)==0) {
-        _rt.theme_status="No JSON files in backup directory."; FF_theme_editor_sync(); return;
-    }
+    var _has_local=array_length(_options)>0;
+    if(!_has_local) array_push(_options,{str:"No saved UI themes",val:""});
     var _e=FF_frame_get("FF Theme Import");
     if(_e==noone) {
         _e=FF_frame_create(640,220,"FF Theme Import");
         _e.bg=true; _e.fg=true; _e.mode=FF_content.cmpnt; _e.title=true; _e.focus=false;
-        _e.theme_exempt=true; _e.ttl_cfg.theme_exempt=true; _e.ttl_cfg.str_cfg.theme_exempt=true;
-        _e.cmpnt_cfg.marginx=5; _e.cmpnt_cfg.marginy=4;
-        _e.cmpnt_cfg.hvalign=[fa_center,fa_middle];
-        FF_frame_set_size(_e.uid,0.68,0.35,FF_size_mode.relative,FF_size_mode.relative);
-        FF_frame_set_constraints(_e.uid,1,1,760,280,true);
-        FF_frame_anchor(_e.uid,0.5,0.5,0.5,0.5,0,0,true);
+        FF_theme_dialog_frame(_e);
     }
-    var _picker=FF_theme_ui_dropdown(_options,"",0.88);
+    var _picker=FF_theme_dialog_component(FF_theme_ui_dropdown(_options,"",0.88),0.20);
     _picker.on_action=FF_theme_sample_noop;
     _rt.theme_import={picker:_picker};
-    _e.cmpnt_cfg.varr=[[FF_theme_ui_label("Open from local backup directory")],[_picker],
-        [FF_theme_ui_button("Cancel","import_cancel",0.32),FF_theme_ui_button("Open JSON","import_choose",0.42)]];
+    var _open=FF_theme_dialog_component(FF_theme_ui_button("Open JSON","import_choose",0.42),0.20);
+    _open.active=_has_local;
+    _e.cmpnt_cfg.varr=[[FF_theme_dialog_component(FF_theme_ui_label("Saved UI themes and presets"),0.15)],[_picker],
+        [FF_theme_dialog_component(FF_theme_ui_button("Cancel","import_cancel",0.32),0.20),_open]];
+    if(os_type==os_windows or os_type==os_macosx)
+        array_push(_e.cmpnt_cfg.varr,[FF_theme_dialog_component(FF_theme_ui_button("Browse other files...","import_browse",0.76),0.16)]);
     if(!_e.active) FF_modal_open(_e.uid,0.48);
+}
+
+function FF_theme_import_browse() {
+    if(os_type!=os_windows and os_type!=os_macosx) return;
+    var _path=get_open_filename_ext("Faux Frames theme|*.json","",FF_theme_export_directory(),"Open Faux Frames theme");
+    if(_path!="") FF_theme_import_path(_path);
 }
 
 function FF_theme_import_choose() {
     var _im=global.ff.FF[$"theme_import"];
     if(!is_struct(_im)) return;
     var _name=_im.picker.opt_cfg.arr[_im.picker.opt_cfg.val].val;
-    FF_theme_import_path(FF_theme_backup_dir()+_name);
+    if(_name!="") FF_theme_import_path(FF_theme_backup_dir()+_name);
 }
 #endregion
 
