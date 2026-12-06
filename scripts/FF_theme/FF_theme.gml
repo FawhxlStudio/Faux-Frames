@@ -473,6 +473,10 @@ function FF_theme_self_test() {
     array_push(_tests,FF_theme_contrast_ratio(c_black,FF_theme_recovery_ink(c_black,c_black))>=3);
     array_push(_tests,FF_theme_recovery_notice_alpha(0)==0 and FF_theme_recovery_notice_alpha(200)==0.8);
     array_push(_tests,FF_theme_recovery_notice_alpha(10200)==0.8 and FF_theme_recovery_notice_alpha(10400)==0);
+    array_push(_tests,FF_theme_join_directory("C:/GameSave","faux_frames/backup/")=="C:/GameSave/faux_frames/backup/");
+    array_push(_tests,FF_theme_join_directory("C:\\GameSave\\","faux_frames/backup/")=="C:/GameSave/faux_frames/backup/");
+    var _dialog_node=FF_theme_dialog_component({theme_exempt:true,h_pct:0.075},0.20);
+    array_push(_tests,_dialog_node.theme_exempt==false and _dialog_node.theme_recovery==true and _dialog_node.h_pct==0.20);
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
@@ -999,11 +1003,15 @@ function FF_theme_editor_swatches(_ed) {
 
 #region Portable export dialog
 
+function FF_theme_join_directory(_root,_relative) {
+    _root=string_replace_all(_root,"\\","/");
+    if(string_char_at(_root,string_length(_root))!="/") _root+="/";
+    return _root+_relative;
+}
+
 function FF_theme_export_directory() {
     // working_directory may resolve to packaged assets; use the actual save root.
-    var _root=string_replace_all(game_save_id,"\\","/");
-    if(string_char_at(_root,string_length(_root))!="/") _root+="/";
-    return _root+FF_theme_backup_dir();
+    return FF_theme_join_directory(game_save_id,FF_theme_backup_dir());
 }
 
 // Dialog rows use their own heights rather than the full editor's compact rows.
@@ -1034,8 +1042,7 @@ function FF_theme_normalize_path(_path) {
 }
 
 function FF_theme_export_protected(_path) {
-    var _absolute=FF_theme_normalize_path(_path),_save=FF_theme_normalize_path(game_save_id);
-    if(string_char_at(_save,string_length(_save))!="/") _save+="/";
+    var _absolute=FF_theme_normalize_path(_path),_save=FF_theme_normalize_path(FF_theme_join_directory(game_save_id,""));
     var _active=FF_theme_normalize_path(FF_theme_path());
     if(_absolute==_active or _absolute==_save+_active) return true;
     var _backup=FF_theme_normalize_path(FF_theme_backup_dir()),_name=string_lower(filename_name(_absolute));
@@ -1089,7 +1096,7 @@ function FF_theme_export_open(_filename,_back=false) {
     _e.cmpnt_cfg.varr=[[_ex.field],[_ex.status],
         [FF_theme_dialog_component(FF_theme_ui_button(_filename ? "Back" : "Cancel",_filename ? "export_back" : "export_cancel",0.32),0.20),
          FF_theme_dialog_component(FF_theme_ui_button(_filename ? "Export JSON..." : "Next",_filename ? "export_write" : "export_next",0.42),0.20)]];
-    if(_filename) array_push(_e.cmpnt_cfg.varr,
+    if(_filename and _native) array_push(_e.cmpnt_cfg.varr,
         [FF_theme_dialog_component(FF_theme_ui_button("Save to UI library","export_local",0.76),0.16)]);
     if(!_e.active) FF_modal_open(_e.uid,0.48);
 }
