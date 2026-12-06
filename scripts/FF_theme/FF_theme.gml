@@ -310,6 +310,25 @@ function FF_theme_palette_luma(_colors) {
     return _sum*0.25;
 }
 
+// Derived UI surfaces retain gradient direction and shift brightness
+// opposite to the parent palette. This is styling, not a recovery override.
+function FF_theme_surface_shift(_colors,_amount=0.28) {
+    var _target=FF_theme_palette_luma(_colors)>128 ? c_black : c_white;
+    return [merge_color(_colors[0],_target,_amount),merge_color(_colors[1],_target,_amount),
+        merge_color(_colors[2],_target,_amount),merge_color(_colors[3],_target,_amount)];
+}
+
+function FF_theme_surface_palette(_parent=noone,_bga=0.88,_fga=1) {
+    var _rt=global.ff.FF;
+    if(!is_struct(_parent) or !is_array(_parent[$"bgc"]) or !is_array(_parent[$"fgc"])) {
+        var _base=FF_theme_simple_default("bgc5",_bga),_ink=FF_theme_simple_default("fgc5",_fga);
+        _parent={bgc:FF_theme_unpack(_base,false),fgc:FF_theme_unpack(_ink,false),bga:_bga,fga:_fga};
+        FF_theme_apply_node(_parent,"frame");
+    }
+    return {bgc:FF_theme_surface_shift(_parent.bgc),fgc:FF_theme_surface_shift(_parent.fgc),
+        bga:_parent.bga,fga:_parent.fga};
+}
+
 function FF_theme_pressed_colors(_colors) {
     // Preserve every corner index. Darken light palettes, lighten dark ones.
     var _target=FF_theme_palette_luma(_colors)>128 ? c_black : c_white;

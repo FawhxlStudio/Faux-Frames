@@ -3195,6 +3195,7 @@ function draw_gui_frames2(_layer = FF_layer.normal) {
 function draw_tool_tip(e, str_arr) {
 	
 	// Params
+    var _palette=FF_theme_surface_palette(e);
 	
 	// Init ToolTip Text
 	var txt = string_complex_multiline(str_arr)
@@ -3209,19 +3210,19 @@ function draw_tool_tip(e, str_arr) {
 	draw_set_valign(fa_top)
 	
 	// ToolTip BG
-	draw_set_alpha(e[$"bga"])
+	draw_set_alpha(_palette.bga)
 	FF_theme_rect(global.ff.FF.mouse_gui_x+txto,global.ff.FF.mouse_gui_y+txto,txtx+txtwe+txtm+txto,txty+txthe+txtm+txto,
-	    e[$"bgc"][0],e[$"bgc"][1],e[$"bgc"][2],e[$"bgc"][3],false)
+	    _palette.bgc[0],_palette.bgc[1],_palette.bgc[2],_palette.bgc[3],false)
 	
 	// ToolTip FG
-	draw_set_alpha(e[$"fga"])
+	draw_set_alpha(_palette.fga)
 	FF_theme_rect(global.ff.FF.mouse_gui_x+txto,global.ff.FF.mouse_gui_y+txto,txtx+txtwe+txtm+txto,txty+txthe+txtm+txto,
-	    e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],true)
+	    _palette.fgc[0],_palette.fgc[1],_palette.fgc[2],_palette.fgc[3],true)
 	
 	// Draw ToolTip Text
-	var a = e[$"fga"]
+	var a = _palette.fga
 	FF_theme_text_ext(txtx+txto,txty+txto,txt,global.ff.FF.margin.STR_H,txtw,
-	    e[$"fgc"][0],e[$"fgc"][1],e[$"fgc"][2],e[$"fgc"][3],a)
+	    _palette.fgc[0],_palette.fgc[1],_palette.fgc[2],_palette.fgc[3],a)
 	
 	return noone
 	

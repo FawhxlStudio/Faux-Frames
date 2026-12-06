@@ -3029,6 +3029,7 @@ function slider_draw(cmp) {
 }
 
 function slot_grid_draw(cmp) {
+    var _slot_palette=FF_theme_surface_palette(global.ff.FF.frame.drawing_frame,cmp.bga,cmp.fga);
 	
 	#region Params
 		
@@ -3132,23 +3133,23 @@ function slot_grid_draw(cmp) {
 	            #region Draw Slot BG
 					
 	                if(cmp[$"bg"]) {
+                        var _slot_bg=_slot_palette.bgc;
 						
 	                    if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] >= xy[0] and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] <= xy[2]
 	                        and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] >= xy[1] and global.ff.FF.mouse_gui_y-global.ff.FF.surface_xy[1] <= xy[3]) {
 							
 	                        if(((FF_pointer_input("MBL") and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
 	                            or (FF_pointer_input("MBR") and global.ff.FF.mouse_drag_list != noone))
-	                            and array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
-	                            cmp[$"bgc"] = FF_theme_pressed_colors(cmp[$"bgc"])
+	                            and true)
+	                            _slot_bg = FF_theme_pressed_colors(_slot_bg)
 							
 	                    }
 						
-	                    draw_set_alpha(cmp[$"bga"])
+	                    draw_set_alpha(_slot_palette.bga)
 	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],
-	                        cmp[$"bgc"][0],cmp[$"bgc"][1],cmp[$"bgc"][2],cmp[$"bgc"][3],false)
+	                        _slot_bg[0],_slot_bg[1],_slot_bg[2],_slot_bg[3],false)
 						
-	                    if(!array_equals(cmp[$"bgc_o"],cmp[$"bgc"]))
-	                        array_copy(cmp[$"bgc"],0,cmp[$"bgc_o"],0,array_length_1d(cmp[$"bgc_o"]))
+	                    
 						
 	                }
 					
@@ -3158,11 +3159,11 @@ function slot_grid_draw(cmp) {
 					
 	                if(cmp[$"fg"]) {
 						
-	                    if(!cmp[$"active"]) draw_set_alpha(cmp.fga/2)
-	                    else draw_set_alpha(cmp.fga)
+	                    if(!cmp[$"active"]) draw_set_alpha(_slot_palette.fga/2)
+	                    else draw_set_alpha(_slot_palette.fga)
 						
 	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],
-	                        cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],true)
+	                        _slot_palette.fgc[0],_slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],true)
 						
 	                }
 					
@@ -3202,8 +3203,8 @@ function slot_grid_draw(cmp) {
                     var txth = max(1,xy[3]-xy[1]-global.ff.FF.margin.SM*2)
                     if(!FF_draw_item_sprite(ref,txtx,txty,txtw,txth,a)) {
                         var scl = min(1,txtw/max(1,string_width(txt)),txth/max(1,string_height(txt)))
-                        FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
-                            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+                        FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,_slot_palette.fgc[0],
+                            _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
                     }
 						
 	                    if(ge[$"val_arr"] != noone) {
@@ -3219,8 +3220,8 @@ function slot_grid_draw(cmp) {
 	                        var txty = xy[1]+global.ff.FF.margin.SM
 	                        var txtw = xy[2]-xy[0]
 	                        var scl = min(1,max(1,txtw-global.ff.FF.margin.SM*2)/max(1,string_width(txt)))
-                            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.fgc[0],
-                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+                            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,_slot_palette.fgc[0],
+                                _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
 							
 	                    }
 						
@@ -3238,8 +3239,8 @@ function slot_grid_draw(cmp) {
 	                        var txty = lerp(xy[1],xy[3],0.5)
 	                        var txtw = xy[2]-xy[0]
 	                        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
-	                            FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
-	                                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	                            FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,_slot_palette.fgc[0],
+	                                _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
 							
 	                    }
 						
@@ -3299,7 +3300,7 @@ function slot_grid_draw(cmp) {
 						
 	                    if(FF_pointer_input("MBL") or FF_pointer_input("MBR")) draw_set_alpha(0.05)
 	                    else draw_set_alpha(.125)
-	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],false)
+	                    FF_theme_rect(xy[0],xy[1],xy[2],xy[3],_slot_palette.fgc[0],_slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],false)
 						
 	                #endregion
 					
@@ -3490,8 +3491,8 @@ function slot_grid_draw(cmp) {
 	    if(cmp[$"str"] != noone and cmp[$"str"] != "") {
 			
 	        var a
-	        if(!cmp[$"active"]) a = cmp.fga/2
-	        else a = cmp.fga
+	        if(!cmp[$"active"]) a = _slot_palette.fga/2
+	        else a = _slot_palette.fga
 	        draw_set_halign(fa_left)
 	        draw_set_valign(fa_bottom)
 	        var txt = cmp[$"str"]
@@ -3499,8 +3500,8 @@ function slot_grid_draw(cmp) {
 	        var txty = cmp.xy[1]-global.ff.FF.margin.SM
 	        var txtw = cmp.xy[2]-cmp.xy[0]
 	        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
-	            FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
-	                cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
+	            FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,_slot_palette.fgc[0],
+	                _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
 			
 	    }
 		
