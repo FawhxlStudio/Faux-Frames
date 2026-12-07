@@ -1,5 +1,11 @@
 # Faux Frames integration guide
 
+## Downstream Manhwa RPG integration status (2026-12-07)
+
+Manhwa RPG's dedicated integration is accepted and closed by its developer at host source checkpoint `0186deb`. Generic fixes and reusable prefabs developed in the RPG will continue to be ported here as appropriate, without RPG-specific dependencies. Independent standalone testing, comprehensive audit/rework and final framework documentation reconciliation are deferred until after RPG development. Current upstream source checkpoint `2826372` is not independently runtime accepted; the older F9 20/20 baseline below remains historical. Do not use RPG acceptance as evidence that the standalone Everything Template passes on the latest source.
+
+Recent shared additions include theme-aware local JSON import/export dialogs, surface-relative text contrast, passive label/tooltip frames, custom label font support and opt-in height-filling label scaling. The host copy retains namespace and input/lifecycle adaptations; do not blindly replace it with upstream files. No runtime source change accompanies this status update.
+
 ## Accepted baseline
 
 Pin the source to `f417372f3b5251ab146815454a5bcb901cd2357f` (FF-03h.4). Developer-reported GameMaker regression: manual pass, F9 20/20. Preserve that source revision when comparing downstream adaptations. Documentation commits do not alter the accepted runtime.
