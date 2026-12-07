@@ -1734,7 +1734,17 @@ function iterator_draw(cmp) {
 	
 }
 
+// Fit by measured font dimensions. Ordinary labels only shrink; opt-in
+// headings may grow to occupy a chosen fraction of their available height.
+function FF_label_fit_scale(_width,_height,_text_width,_text_height,_fill=false,_height_fraction=1) {
+    var _scale=min(max(1,_width)/max(1,_text_width),
+        max(1,_height*clamp(_height_fraction,0.01,1))/max(1,_text_height));
+    return _fill ? _scale : min(1,_scale);
+}
+
 function label_draw(cmp) {
+    var _old_font=draw_get_font();
+    if(!is_undefined(cmp[$"font"])) draw_set_font(cmp.font);
 	
 	#region Params
 		
@@ -1760,7 +1770,8 @@ function label_draw(cmp) {
 	    else if(cmp[$"hvalign"][1] == fa_bottom) txty = cmp.xy[3]
 		
 	    if(cmp[$"fit_text"] == true) {
-            var scl = min(1,max(1,cmp.w_mx)/max(1,string_width(txt)),max(1,cmp.xy[3]-cmp.xy[1])/max(1,string_height(txt)))
+            var _fraction=is_real(cmp[$"fit_text_height_fraction"]) ? cmp.fit_text_height_fraction : 1;
+            var scl=FF_label_fit_scale(cmp.w_mx,cmp.xy[3]-cmp.xy[1],string_width(txt),string_height(txt),cmp[$"fit_text_fill"]==true,_fraction);
             FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
         } else if(string_width_ext(txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
 	        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"],cmp.fgc[0],
@@ -1779,6 +1790,7 @@ function label_draw(cmp) {
 	#endregion
 	
 	// in_btn does not apply to labels
+	draw_set_font(_old_font);
 	return false
 	
 }
