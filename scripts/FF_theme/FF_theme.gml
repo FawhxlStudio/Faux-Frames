@@ -329,6 +329,71 @@ function FF_theme_surface_palette(_parent=noone,_bga=0.88,_fga=1) {
         bga:_parent.bga,fga:_parent.fga};
 }
 
+// Content ink is derived from the actual surface, not independently shifted.
+// Preserve the authored hue when readable; otherwise move brightness away
+// from the background until a useful contrast ratio is reached.
+function FF_theme_surface_ink(_background,_preferred) {
+    if(FF_theme_contrast_ratio(_background,_preferred)>=4.5) return _preferred;
+    var _target=FF_theme_contrast_ratio(_background,c_white)>FF_theme_contrast_ratio(_background,c_black) ? c_white : c_black;
+    for(var i=1;i<=20;i++) {
+        var _ink=merge_color(_preferred,_target,i/20);
+        if(FF_theme_contrast_ratio(_background,_ink)>=4.5) return _ink;
+    }
+    return _target;
+}
+
+function FF_theme_surface_text(_background,_preferred) {
+    var _out=[];
+    for(var i=0;i<4;i++) array_push(_out,FF_theme_surface_ink(_background[i],_preferred[i]));
+    return _out;
+}
+
+// Single-colour text over a gradient (e.g. fitted slot text) uses its
+// sampled background instead of the frame's unrelated foreground shade.
+function FF_theme_surface_text_at(_background,_preferred,_u=0.5,_v=0.5) {
+    var _bg=FF_theme_color_at(_background[0],_background[1],_background[2],_background[3],_u,_v);
+    var _fg=FF_theme_color_at(_preferred[0],_preferred[1],_preferred[2],_preferred[3],_u,_v);
+    return FF_theme_surface_ink(_bg,_fg);
+}
+
+// Generic noninteractive label frame, useful for world-anchored captions
+// and transient tooltips. No pointer ownership, focus or simulation state.
+function FF_passive_label_frame(_uid,_font,_layer=FF_layer.overlay,_alpha=0.88) {
+    var _e=FF_frame_get(_uid);
+    if(is_struct(_e)) return _e;
+    _e=FF_frame_create(120,36,_uid);
+    _e.mode=FF_content.cmpnt; _e.bg=true; _e.fg=true; _e.bga=_alpha;
+    _e.pointer_enabled=false; _e.focus=false;
+    _e.cmpnt_cfg.marginx=2; _e.cmpnt_cfg.marginy=2;
+    _e.cmpnt_cfg.hvalign=[fa_center,fa_middle];
+    var _label=label_create([0,0,0,0],array_create(4,c_white),1,"",[fa_center,fa_middle]);
+    _label.w_pct=0.96; _label.h_pct=0.90; _label.fit_text=true; _label.font=_font;
+    _e.cmpnt_cfg.varr=[[_label]];
+    FF_frame_set_layer(_uid,_layer);
+    return _e;
+}
+
+function FF_passive_label_show(_e,_text,_x,_y,_w,_h) {
+    var _rt=global.ff.FF;
+    _w=max(1,min(_w,_rt.runtime_width-8)); _h=max(1,min(_h,_rt.runtime_height-8));
+    _e.cmpnt_cfg.varr[0][0].str=_text;
+    if(_e.size_cfg.requested_w!=_w or _e.size_cfg.requested_h!=_h or !_e.size_cfg.enabled)
+        FF_frame_set_size(_e.uid,_w,_h,FF_size_mode.fixed,FF_size_mode.fixed);
+    FF_frame_set_position(_e.uid,clamp(_x,4,max(4,_rt.runtime_width-_w-4)),clamp(_y,4,max(4,_rt.runtime_height-_h-4)),true);
+    if(!_e.active) FF_frame_open(_e.uid,false);
+}
+
+// Tooltip prefab uses the same passive label frame and viewport-safe bounds.
+function FF_tooltip_show(_uid,_text,_mx,_my,_font,_above=true) {
+    var _e=FF_passive_label_frame(_uid,_font,FF_layer.overlay,0.92);
+    var _old=draw_get_font(); draw_set_font(_font);
+    var _w=min(global.ff.FF.runtime_width-8,max(32,string_width(_text)+24));
+    var _h=string_height(_text)+16;
+    draw_set_font(_old);
+    FF_passive_label_show(_e,_text,_mx-_w*0.5,_above ? _my-_h-8 : _my+12,_w,_h);
+    return _e;
+}
+
 function FF_theme_pressed_colors(_colors) {
     // Preserve every corner index. Darken light palettes, lighten dark ones.
     var _target=FF_theme_palette_luma(_colors)>128 ? c_black : c_white;
@@ -477,6 +542,11 @@ function FF_theme_self_test() {
     array_push(_tests,FF_theme_join_directory("C:\\GameSave\\","faux_frames/backup/")=="C:/GameSave/faux_frames/backup/");
     var _dialog_node=FF_theme_dialog_component({theme_exempt:true,h_pct:0.075},0.20);
     array_push(_tests,_dialog_node.theme_exempt==false and _dialog_node.theme_recovery==true and _dialog_node.h_pct==0.20);
+    var _mid=make_color_rgb(112,89,145),_pale=make_color_rgb(151,131,171);
+    array_push(_tests,FF_theme_contrast_ratio(_mid,FF_theme_surface_ink(_mid,_pale))>=4.5);
+    array_push(_tests,FF_theme_surface_ink(c_black,c_white)==c_white and FF_theme_surface_ink(c_white,c_black)==c_black);
+    var _slot_bg=[c_black,c_white,c_white,c_black],_slot_ink=FF_theme_surface_text(_slot_bg,array_create(4,c_gray));
+    array_push(_tests,FF_theme_contrast_ratio(_slot_bg[0],_slot_ink[0])>=4.5 and FF_theme_contrast_ratio(_slot_bg[1],_slot_ink[1])>=4.5);
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
