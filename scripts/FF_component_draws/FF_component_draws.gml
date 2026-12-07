@@ -3030,6 +3030,8 @@ function slider_draw(cmp) {
 
 function slot_grid_draw(cmp) {
     var _slot_palette=FF_theme_surface_palette(global.ff.FF.frame.drawing_frame,cmp.bga,cmp.fga);
+    var _normal_ink=FF_theme_surface_text(_slot_palette.bgc,_slot_palette.fgc);
+    var _pressed_ink=FF_theme_surface_text(FF_theme_pressed_colors(_slot_palette.bgc),_slot_palette.fgc);
 	
 	#region Params
 		
@@ -3132,7 +3134,8 @@ function slot_grid_draw(cmp) {
 				
 	            #region Draw Slot BG
 					
-	                if(cmp[$"bg"]) {
+	                var _slot_ink=_normal_ink;
+                    if(cmp[$"bg"]) {
                         var _slot_bg=_slot_palette.bgc;
 						
 	                    if(FF_component_pointer_here(cmp) and cmp[$"active"] and !cmp[$"override"] and !global.ff.FF.frame.menu_override and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] >= xy[0] and global.ff.FF.mouse_gui_x-global.ff.FF.surface_xy[0] <= xy[2]
@@ -3141,7 +3144,7 @@ function slot_grid_draw(cmp) {
 	                        if(((FF_pointer_input("MBL") and (ge[$"val"] != noone or ge[$"val_arr"] != noone))
 	                            or (FF_pointer_input("MBR") and global.ff.FF.mouse_drag_list != noone))
 	                            and true)
-	                            _slot_bg = FF_theme_pressed_colors(_slot_bg)
+	                            { _slot_bg = FF_theme_pressed_colors(_slot_bg); _slot_ink=_pressed_ink; }
 							
 	                    }
 						
@@ -3177,8 +3180,7 @@ function slot_grid_draw(cmp) {
 	                    draw_set_valign(fa_bottom)
 	                    var txtx = lerp(xy[0],xy[2],0.9)
 	                    var txty = lerp(xy[1],xy[3],0.95)
-	                    FF_theme_text(txtx,txty,1+(ir*cols)+ic,c_white,
-	                        c_white,c_white,c_white,6.7)
+	                    FF_theme_text(txtx,txty,1+(ir*cols)+ic,_slot_ink[0],_slot_ink[1],_slot_ink[2],_slot_ink[3],1)
 						
 	                }
 					
@@ -3203,8 +3205,8 @@ function slot_grid_draw(cmp) {
                     var txth = max(1,xy[3]-xy[1]-global.ff.FF.margin.SM*2)
                     if(!FF_draw_item_sprite(ref,txtx,txty,txtw,txth,a)) {
                         var scl = min(1,txtw/max(1,string_width(txt)),txth/max(1,string_height(txt)))
-                        FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,_slot_palette.fgc[0],
-                            _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
+                        FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,_slot_ink[0],
+                            _slot_ink[1],_slot_ink[2],_slot_ink[3],a)
                     }
 						
 	                    if(ge[$"val_arr"] != noone) {
@@ -3212,7 +3214,7 @@ function slot_grid_draw(cmp) {
 	                        var sz = array_length_1d(ge[$"val_arr"])
 	                        var lim = ge[$"val_arr"][0][$"ref"].stack_lim
 							
-	                        var a = 0.67
+	                        var a = 1
 	                        draw_set_halign(fa_left)
 	                        draw_set_valign(fa_top)
 	                        var txt = string("{0}{1}{2}",sz,"/",lim)
@@ -3220,8 +3222,8 @@ function slot_grid_draw(cmp) {
 	                        var txty = xy[1]+global.ff.FF.margin.SM
 	                        var txtw = xy[2]-xy[0]
 	                        var scl = min(1,max(1,txtw-global.ff.FF.margin.SM*2)/max(1,string_width(txt)))
-                            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,_slot_palette.fgc[0],
-                                _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
+                            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,_slot_ink[0],
+                                _slot_ink[1],_slot_ink[2],_slot_ink[3],a)
 							
 	                    }
 						
@@ -3231,7 +3233,7 @@ function slot_grid_draw(cmp) {
 	                    // Slot Label
 	                    if(!is_undefined(ge[$"type"].str)) {
 							
-	                        var a = 0.67
+	                        var a = 1
 	                        draw_set_halign(fa_middle)
 	                        draw_set_valign(fa_center)
 	                        var txt = ge[$"type"].str
@@ -3239,8 +3241,8 @@ function slot_grid_draw(cmp) {
 	                        var txty = lerp(xy[1],xy[3],0.5)
 	                        var txtw = xy[2]-xy[0]
 	                        if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
-	                            FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,_slot_palette.fgc[0],
-	                                _slot_palette.fgc[1],_slot_palette.fgc[2],_slot_palette.fgc[3],a)
+	                            FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,_slot_ink[0],
+	                                _slot_ink[1],_slot_ink[2],_slot_ink[3],a)
 							
 	                    }
 						
