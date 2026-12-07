@@ -373,13 +373,18 @@ function FF_passive_label_frame(_uid,_font,_layer=FF_layer.overlay,_alpha=0.88) 
     return _e;
 }
 
+function FF_passive_label_bounds(_x,_y,_w,_h,_vw,_vh) {
+    _w=max(1,min(_w,_vw-8)); _h=max(1,min(_h,_vh-8));
+    return {x:clamp(_x,4,max(4,_vw-_w-4)),y:clamp(_y,4,max(4,_vh-_h-4)),w:_w,h:_h};
+}
+
 function FF_passive_label_show(_e,_text,_x,_y,_w,_h) {
     var _rt=global.ff.FF;
-    _w=max(1,min(_w,_rt.runtime_width-8)); _h=max(1,min(_h,_rt.runtime_height-8));
+    var _b=FF_passive_label_bounds(_x,_y,_w,_h,_rt.runtime_width,_rt.runtime_height);
     _e.cmpnt_cfg.varr[0][0].str=_text;
-    if(_e.size_cfg.requested_w!=_w or _e.size_cfg.requested_h!=_h or !_e.size_cfg.enabled)
-        FF_frame_set_size(_e.uid,_w,_h,FF_size_mode.fixed,FF_size_mode.fixed);
-    FF_frame_set_position(_e.uid,clamp(_x,4,max(4,_rt.runtime_width-_w-4)),clamp(_y,4,max(4,_rt.runtime_height-_h-4)),true);
+    if(_e.size_cfg.requested_w!=_b.w or _e.size_cfg.requested_h!=_b.h or !_e.size_cfg.enabled)
+        FF_frame_set_size(_e.uid,_b.w,_b.h,FF_size_mode.fixed,FF_size_mode.fixed);
+    FF_frame_set_position(_e.uid,_b.x,_b.y,true);
     if(!_e.active) FF_frame_open(_e.uid,false);
 }
 
@@ -547,6 +552,10 @@ function FF_theme_self_test() {
     array_push(_tests,FF_theme_surface_ink(c_black,c_white)==c_white and FF_theme_surface_ink(c_white,c_black)==c_black);
     var _slot_bg=[c_black,c_white,c_white,c_black],_slot_ink=FF_theme_surface_text(_slot_bg,array_create(4,c_gray));
     array_push(_tests,FF_theme_contrast_ratio(_slot_bg[0],_slot_ink[0])>=4.5 and FF_theme_contrast_ratio(_slot_bg[1],_slot_ink[1])>=4.5);
+    var _edge_label=FF_passive_label_bounds(390,290,120,40,400,300);
+    array_push(_tests,_edge_label.x==276 and _edge_label.y==256 and _edge_label.w==120 and _edge_label.h==40);
+    var _large_label=FF_passive_label_bounds(-20,-20,800,600,400,300);
+    array_push(_tests,_large_label.x==4 and _large_label.y==4 and _large_label.w==392 and _large_label.h==292);
     var _pass=0;
     for(var i=0;i<array_length(_tests);i++) if(_tests[i]) _pass+=1;
     return {passed:_pass,total:array_length(_tests)};
