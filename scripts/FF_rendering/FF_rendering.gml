@@ -3220,9 +3220,10 @@ function draw_tool_tip(e, str_arr) {
 	    _palette.fgc[0],_palette.fgc[1],_palette.fgc[2],_palette.fgc[3],true)
 	
 	// Draw ToolTip Text
-	var a = _palette.fga
+	var a = 1
+    var _ink=FF_theme_surface_text(_palette.bgc,_palette.fgc)
 	FF_theme_text_ext(txtx+txto,txty+txto,txt,global.ff.FF.margin.STR_H,txtw,
-	    _palette.fgc[0],_palette.fgc[1],_palette.fgc[2],_palette.fgc[3],a)
+	    _ink[0],_ink[1],_ink[2],_ink[3],a)
 	
 	return noone
 	
