@@ -474,6 +474,56 @@ function FF_theme_text_transformed(_x,_y,_str,_sx,_sy,_angle,_c1,_c2,_c3,_c4,_al
     draw_set_color(_old); draw_set_alpha(_a);
 }
 
+// Optional host-supplied ordered font families, smallest to largest.
+// Font assets remain host-owned; no runtime font creation or SDF dependency.
+// Preserve the requested fit bounds and choose the largest native raster that
+// fits. A residual transform is only needed below the smallest raster.
+function FF_text_fit_plan(_text,_scale) {
+    var _base=draw_get_font();
+    _scale=max(0.001,_scale);
+    var _plan={font:_base,scale:_scale};
+    if(_scale>=1) return _plan;
+    var _families=global.ff.FF[$"text_font_families"];
+    if(!is_array(_families)) return _plan;
+    var _w=max(1,string_width(_text))*_scale,_h=max(1,string_height("Mg"),string_height(_text))*_scale;
+    for(var i=0;i<array_length(_families);i++) {
+        var _family=_families[i];
+        if(!is_array(_family) or !array_contains(_family,_base)) continue;
+        var _smallest=_base;
+        for(var ix=array_length(_family)-1;ix>=0;ix--) {
+            var _font=_family[ix];
+            if(!font_exists(_font)) continue;
+            draw_set_font(_font);
+            _smallest=_font;
+            if(string_width(_text)<=_w+0.001 and max(string_height("Mg"),string_height(_text))<=_h+0.001) {
+                _plan={font:_font,scale:1}; break;
+            }
+        }
+        if(_plan.scale!=1) {
+            draw_set_font(_smallest);
+            _plan={font:_smallest,scale:min(1,_w/max(1,string_width(_text)),_h/max(1,string_height("Mg"),string_height(_text)))};
+        }
+        draw_set_font(_base);
+        break;
+    }
+    return _plan;
+}
+
+// Aligned fitted text uses native font pixels wherever possible. Filtering
+// is scoped to a residual transform and restored before other UI/world draws.
+function FF_theme_text_fitted(_x,_y,_text,_scale,_c1,_c2,_c3,_c4,_alpha) {
+    if(_text=="") return;
+    var _old=draw_get_font(),_plan=FF_text_fit_plan(_text,_scale);
+    var _smooth=abs(_plan.scale-1)>0.001;
+    var _filter=_smooth ? gpu_get_texfilter() : false;
+    if(_plan.font!=_old) draw_set_font(_plan.font);
+    if(_smooth and !_filter) gpu_set_texfilter(true);
+    if(!_smooth) FF_theme_text(round(_x),round(_y),_text,_c1,_c2,_c3,_c4,_alpha);
+    else FF_theme_text_transformed(round(_x),round(_y),_text,_plan.scale,_plan.scale,0,_c1,_c2,_c3,_c4,_alpha);
+    if(_smooth and !_filter) gpu_set_texfilter(false);
+    if(_plan.font!=_old) draw_set_font(_old);
+}
+
 // Pure-data smoke tests; host runtime/rendering still needs manual verification.
 function FF_theme_self_test() {
     var _d=FF_theme_defaults(), _a=[255,255,255], _b=[255,0,0];

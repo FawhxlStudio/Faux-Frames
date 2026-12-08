@@ -91,9 +91,10 @@ function button_draw(cmp){
 	    var txtw = cmp.xy[2]-cmp.xy[0]
 	    if(cmp[$"fit_text"] == true) {
 	        var available_w = max(1,txtw-2*global.ff.FF.margin.SM)
-	        var available_h = max(1,cmp.xy[3]-cmp.xy[1]-2*global.ff.FF.margin.SM)
+	        var _height=max(1,cmp.xy[3]-cmp.xy[1]);
+	        var available_h=max(1,_height-2*min(global.ff.FF.margin.SM,floor(_height*0.08)))
 	        var scale = min(1,available_w/max(1,string_width(txt)),available_h/max(1,string_height(txt)))
-	        FF_theme_text_transformed(txtx,txty,txt,scale,scale,0,cmp.fgc[0],
+	        FF_theme_text_fitted(txtx,txty,txt,scale,cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],a)
 	    } else if(string_width_ext(txt,global.ff.FF.margin.STR_H,txtw) < txtw)
 	        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,txtw,cmp.fgc[0],
@@ -1772,7 +1773,7 @@ function label_draw(cmp) {
 	    if(cmp[$"fit_text"] == true) {
             var _fraction=is_real(cmp[$"fit_text_height_fraction"]) ? cmp.fit_text_height_fraction : 1;
             var scl=FF_label_fit_scale(cmp.w_mx,cmp.xy[3]-cmp.xy[1],string_width(txt),string_height(txt),cmp[$"fit_text_fill"]==true,_fraction);
-            FF_theme_text_transformed(txtx,txty,txt,scl,scl,0,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
+            FF_theme_text_fitted(txtx,txty,txt,scl,cmp.fgc[0],cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
         } else if(string_width_ext(txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"]) < cmp[$"w_mx"])
 	        FF_theme_text_ext(txtx,txty,txt,global.ff.FF.margin.STR_H,cmp[$"w_mx"],cmp.fgc[0],
 	            cmp.fgc[1],cmp.fgc[2],cmp.fgc[3],cmp.fga)
